@@ -1,0 +1,103 @@
+@import "../abstract/variables.scss";
+
+.articles-container {
+    display: flex;
+    flex-direction: column;
+    flex: 8 8 80%;
+    margin-top: 3rem;
+    padding-right: 5rem;
+    overflow: scroll;
+
+    &-heading {
+        font-size: 10rem;
+        margin-top: 5rem;
+        font-weight: lighter;
+
+        &-sub {
+            padding-top: 3rem;
+            z-index: 100;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            color: $color-gold;
+        }
+    }
+
+    .articles-column-container {
+      display: flex;
+      flex-direction: column;
+      // height: 20vh;
+    }
+
+
+    .articles-row {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        flex-wrap: wrap;
+        
+        .article-column {
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            width: 20rem;
+            // height: 35vh;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(50px);  /* Start with elements below */
+            animation: slideUp 0.4s forwards ease-in;  /* Animation for sliding up */
+            animation-delay: 0.2s; 
+            transition: all 1s ease-out;
+
+            &-image {
+              height: 15vh;
+            }
+
+            h4 {
+                z-index: 100;
+                margin-top: -1rem;
+                color: $color-darkish-grey;
+                opacity: 0.6;
+            }
+
+            .article-info-container {
+              margin-top: 1rem;
+
+              p, h3 {
+                font-size: 1.2rem;
+              }
+
+              h3 {
+                width: 70%;
+              }
+              p {
+                margin-top: 1rem;
+                text-decoration: underline;
+                opacity: 0.8;
+              }
+            }
+        }
+
+    }
+    
+    .articles-row-container {
+      border-bottom: 0.5px solid $color-gold;
+      margin-top: 3rem;
+      // max-height: 70vh;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    .articles-view-all-button {
+      font-size: 1.2rem;
+      color: $color-gold;
+      margin: 1rem 0;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      
+      &:hover {
+          color: darken($color-gold, 10%);
+      }
+  } 
+}

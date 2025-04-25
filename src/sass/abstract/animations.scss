@@ -1,0 +1,57 @@
+@keyframes moveInLeft {
+
+    0% {
+        opacity: 0;
+        transform: translateX(-10rem);
+    }
+
+    70% {
+        transform: translateX(1rem);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0);
+    }
+}
+
+
+@keyframes moveInTop {
+    0% {
+        opacity: 0.5;
+        transform: translateY(-20rem);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(100px);  /* Start below */
+    }
+
+    // 25% {
+    //     opacity: 0.25;
+    //     transform: translateY(35px);
+    // }
+
+    // 50% {
+    //   opacity: 0.5;
+    //   transform: translateY(20px);  /* Start below */
+    // }
+
+    // 75% {
+    //     opacity: 0.75;
+    //     transform: translateY(5px);
+    // }
+    
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);  /* End at original position */
+    }
+  }

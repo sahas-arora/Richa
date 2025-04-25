@@ -1,0 +1,13 @@
+@import "./fonts/fonts.scss";
+
+@import './abstract/mixins.scss';
+
+@import './layout/nav.scss';
+
+@import './pages/home.scss';
+@import './pages/profile.scss';
+@import './pages/contact.scss';
+@import './pages/articles.scss';
+
+@import "./base/base.scss";
+@import "./base/images.scss";
