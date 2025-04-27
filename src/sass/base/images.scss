@@ -1,133 +1,177 @@
-@import "../abstract/variables.scss";
+:root {
+  --page-bg-color: #141414;
+  --border-color: bisque;
+  --border-height: 250px;
+  --border-width: 300px;
+  --border-thickness: 3px;
+  --border-radius: 50px;
+  --image-margin: 20px;
+}
+
+@mixin circle($color) {
+  box-sizing: border-box;
+  position: absolute;
+  height: var(--border-radius);
+  width: var(--border-radius);
+  border-radius: 50%;
+  background-color: $color;
+}
+
+.page {
+  box-sizing: border-box;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--page-bg-color);
+  padding: 50px;
+}
 
 .border {
-    background-color: $border-color;
-    height: $border-height;
-    width: $border-width;
-    position: relative;
-    padding: $border-thickness;
-    box-sizing: border-box;
- }
-  
-  .circle1,
-  .circle2,
-  .circle3,
-  .circle4 {
-    z-index: 4;
-  }
-  
-  .circle1 {
-    @include circle($page-bg-color);
-    top: -$border-radius/2;
-    left: -$border-radius/2;
-  }
-  
-  .circle2 {
-    @include circle($page-bg-color);
-    top: -$border-radius/2;
-    left: $border-width - $border-radius/2;
-  }
-  
-  .circle3 {
-    @include circle($page-bg-color);
-    top: $border-height - $border-radius/2;
-    left: $border-width - $border-radius/2;
-  }
-  
-  .circle4 {
-    @include circle($page-bg-color);
-    top: $border-height - $border-radius/2;
-    left: -$border-radius/2;
-  }
-  
-  .inner-border {
-    background-color: $page-bg-color;
-    height: 100%;
-    width: 100%;
-    position: relative;
-    z-index: 1;
-    padding: $image-margin $image-margin $image-margin 0;
-    box-sizing: border-box;
-  }
-  
-  .inner-circle1,
-  .inner-circle2,
-  .inner-circle3,
-  .inner-circle4 {
-    z-index: 3;
-  }
-  
-  .inner-circle1 {
-    @include circle($border-color);
-    top: -$border-radius/2;
-    left: -$border-radius/2;
-    clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
-  }
-  
-  .inner-circle2 {
-    @include circle($border-color);
-    top: -$border-radius/2;
-    left: $border-width - $border-radius/2 - (2 * $border-thickness);
-    clip-path: polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%);
-  }
-  
-  .inner-circle3 {
-    @include circle($border-color);
-    clip-path: polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%);
-    top: $border-height - $border-radius/2 - (2 * $border-thickness);
-    left: $border-width - $border-radius/2 - (2 * $border-thickness);
-  }
-  
-  .inner-circle4 {
-    @include circle($border-color);
-    clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%);
-    top: $border-height - $border-radius/2 - (2 * $border-thickness);
-    left: -$border-radius/2;
-  }
-  
-  .image {
-    width: 12.5rem;
-    position: relative;
-    z-index: 1;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  background-color: var(--border-color);
+  height: var(--border-height);
+  width: var(--border-width);
+  position: relative;
+  padding: var(--border-thickness);
+}
 
-  }
-  
-  .image-circle1,
-  .image-circle2,
-  .image-circle3,
-  .image-circle4 {
-    z-index: 2;
-  }
-  
-  .image-circle1 {
-    @include circle($page-bg-color);
-    top: -$border-radius/1.9;
-    left: -$border-radius/1.9;
-    clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
-  }
-  
-  .image-circle2 {
-    @include circle($page-bg-color);
-    top: -$border-radius/1.9;
-    left: $border-width - $border-radius/2 - (2 * $border-thickness) -
-      (2 * $image-margin);
-    clip-path: polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%);
-  }
-  
-  .image-circle3 {
-    @include circle($page-bg-color);
-    clip-path: polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%);
-    top: $border-height - $border-radius/2 - (2 * $border-thickness) -
-      (2 * $image-margin);
-    left: $border-width - $border-radius/2 - (2 * $border-thickness) -
-      (2 * $image-margin);
-  }
-  
-  .image-circle4 {
-    @include circle($page-bg-color);
-    clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%);
-    top: $border-height - $border-radius/2 - (2 * $border-thickness) -
-      (2 * $image-margin);
-    left: -$border-radius/2;
-  }
+.circle1,
+.circle2,
+.circle3,
+.circle4 {
+  box-sizing: border-box;
+  z-index: 4;
+}
+
+.circle1 {
+  @include circle(var(--page-bg-color));
+  top: calc(var(--border-radius) / -2);
+  left: calc(var(--border-radius) / -2);
+}
+
+.circle2 {
+  @include circle(var(--page-bg-color));
+  top: calc(var(--border-radius) / -2);
+  left: calc(var(--border-width) - var(--border-radius) / 2);
+}
+
+.circle3 {
+  @include circle(var(--page-bg-color));
+  top: calc(var(--border-height) - var(--border-radius) / 2);
+  left: calc(var(--border-width) - var(--border-radius) / 2);
+}
+
+.circle4 {
+  @include circle(var(--page-bg-color));
+  top: calc(var(--border-height) - var(--border-radius) / 2);
+  left: calc(var(--border-radius) / -2);
+}
+
+.inner-border {
+  box-sizing: border-box;
+  background-color: var(--page-bg-color);
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  padding: var(--image-margin);
+}
+
+.inner-circle1,
+.inner-circle2,
+.inner-circle3,
+.inner-circle4 {
+  z-index: 3;
+}
+
+.inner-circle1 {
+  @include circle(var(--border-color));
+  top: calc(var(--border-radius) / -2);
+  left: calc(var(--border-radius) / -2);
+  clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
+}
+
+.inner-circle2 {
+  @include circle(var(--border-color));
+  top: calc(var(--border-radius) / -2);
+  left: calc(
+    var(--border-width) - var(--border-radius) / 2 - 2 * var(--border-thickness)
+  );
+  clip-path: polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%);
+}
+
+.inner-circle3 {
+  @include circle(var(--border-color));
+  top: calc(
+    var(--border-height) - var(--border-radius) / 2 - 2 *
+      var(--border-thickness)
+  );
+  left: calc(
+    var(--border-width) - var(--border-radius) / 2 - 2 * var(--border-thickness)
+  );
+  clip-path: polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%);
+}
+
+.inner-circle4 {
+  @include circle(var(--border-color));
+  top: calc(
+    var(--border-height) - var(--border-radius) / 2 - 2 *
+      var(--border-thickness)
+  );
+  left: calc(var(--border-radius) / -2);
+  clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%);
+}
+
+.image {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.image-circle1,
+.image-circle2,
+.image-circle3,
+.image-circle4 {
+  z-index: 2;
+}
+
+.image-circle1 {
+  @include circle(var(--page-bg-color));
+  top: calc(var(--border-radius) / -2);
+  left: calc(var(--border-radius) / -2);
+  clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
+}
+
+.image-circle2 {
+  @include circle(var(--page-bg-color));
+  top: calc(var(--border-radius) / -2);
+  left: calc(
+    var(--border-width) - var(--border-radius) / 2 - 2 *
+      var(--border-thickness) - 2 * var(--image-margin)
+  );
+  clip-path: polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%);
+}
+
+.image-circle3 {
+  @include circle(var(--page-bg-color));
+  top: calc(
+    var(--border-height) - var(--border-radius) / 2 - 2 *
+      var(--border-thickness) - 2 * var(--image-margin)
+  );
+  left: calc(
+    var(--border-width) - var(--border-radius) / 2 - 2 *
+      var(--border-thickness) - 2 * var(--image-margin)
+  );
+  clip-path: polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%);
+}
+
+.image-circle4 {
+  @include circle(var(--page-bg-color));
+  top: calc(
+    var(--border-height) - var(--border-radius) / 2 - 2 *
+      var(--border-thickness) - 2 * var(--image-margin)
+  );
+  left: calc(var(--border-radius) / -2);
+  clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%);
+}

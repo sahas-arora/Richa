@@ -17,7 +17,7 @@ export const Nav = () => {
 
   const enquireMedium = useCallback(() => setOnEnquireHover(true), []);
   const removeEnquireMedium = useCallback(() => setOnEnquireHover(false), []);
-  
+
   const aboutMedium = useCallback(() => setOnAboutHover(true), []);
   const removeAboutMedium = useCallback(() => setOnAboutHover(false), []);
 
@@ -38,53 +38,53 @@ export const Nav = () => {
       <nav className={`nav-overlay ${isOpen ? "show" : ""}`}>
         <div className="nav-content">
           <div className="nav-left">
-          <Instagram color='#C9B083' style={{ backgroundColor: "transparent" }} />
-            <Linkedin color='#C9B083' style={{ backgroundColor: "transparent", marginLeft: "2rem"}} />             <div className="nav-links">
-              <p 
-                style={{ 
-                  position: "relative", 
+            <Instagram width={20} height={20} color='#C9B083' style={{ backgroundColor: "transparent" }} />
+            <Linkedin height={20} width={20} color='#C9B083' style={{ backgroundColor: "transparent", marginLeft: "2rem" }} />             <div className="nav-links">
+              <p
+                style={{
+                  position: "relative",
                   fontFamily: "AzSRegular",
                   color: "#C9B083"
-                }} 
+                }}
                 onMouseEnter={setToTrue}
               >
                 HOME
               </p>
-              <p 
-                style={{ 
-                  position: "relative", 
+              <p
+                style={{
+                  position: "relative",
                   fontFamily: "AzSRegular",
                   color: "#C9B083"
-                }} 
+                }}
                 onMouseEnter={setToTrue}
               >
                 SERVICES
               </p>
-            
-              <a 
-                onMouseEnter={enquireMedium} 
-                onMouseLeave={removeEnquireMedium} 
+
+              <a
+                onMouseEnter={enquireMedium}
+                onMouseLeave={removeEnquireMedium}
                 href="/contact"
               >
-                DIGITAL CAMPAIGNS 
+                DIGITAL CAMPAIGNS
               </a>
-              <a 
-                onMouseEnter={aboutMedium} 
-                onMouseLeave={removeAboutMedium} 
+              <a
+                onMouseEnter={aboutMedium}
+                onMouseLeave={removeAboutMedium}
                 href="/about"
               >
                 ARTICLES
               </a>
-              <a 
-                onMouseEnter={aboutMedium} 
-                onMouseLeave={removeAboutMedium} 
+              <a
+                onMouseEnter={aboutMedium}
+                onMouseLeave={removeAboutMedium}
                 href="/about"
               >
                 PROFILE
               </a>
-              <a 
-                onMouseEnter={aboutMedium} 
-                onMouseLeave={removeAboutMedium} 
+              <a
+                onMouseEnter={aboutMedium}
+                onMouseLeave={removeAboutMedium}
                 href="/about"
               >
                 BOOK
