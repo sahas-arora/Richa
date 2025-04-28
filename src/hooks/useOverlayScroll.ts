@@ -5,7 +5,7 @@ export const useOverlayScroll = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            const hero = document.querySelector('.hero-section') as HTMLElement;
+            const hero = document.querySelector('.campaigns-richa--p') as HTMLElement;
             if (!hero) return;
 
             const rect = hero.getBoundingClientRect();

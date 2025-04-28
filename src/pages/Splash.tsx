@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import "../sass/pages/splash.scss";
 
-export const Splash = ({ onFinish }: { onFinish: () => void }) => {
+export const Splash = ({ onFinish }: { onFinish: Dispatch<SetStateAction<boolean>> }) => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
     const timer = setTimeout(() => {
-      onFinish();
+      onFinish(false);
     }, 2000);
     return () => clearTimeout(timer);
   }, [onFinish]);
