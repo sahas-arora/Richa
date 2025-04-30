@@ -1,6 +1,8 @@
 import React, { useState, useCallback } from "react";
 import "../sass/main.scss";
 import { Instagram, Linkedin } from "react-feather";
+import insta from "../assets/images/icons/insta.svg";
+import linkedIn from "../assets/images/icons/linkedIn.svg";
 
 export const Nav = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,9 +40,11 @@ export const Nav = () => {
       <nav className={`nav-overlay ${isOpen ? "show" : ""}`}>
         <div className="nav-content">
           <div className="nav-left">
-            <Instagram width={20} height={20} color='#C9B083' style={{ backgroundColor: "transparent" }} />
-            <Linkedin height={20} width={20} color='#C9B083' style={{ backgroundColor: "transparent", marginLeft: "2rem" }} />             <div className="nav-links">
-              <p
+            <img src={insta} />
+            <img src={linkedIn} />
+
+            <div className="nav-links">
+              {/* <p
                 style={{
                   position: "relative",
                   fontFamily: "AzSRegular",
@@ -88,11 +92,11 @@ export const Nav = () => {
                 href="/about"
               >
                 BOOK
-              </a>
+              </a> */}
             </div>
           </div>
         </div>
-      </nav>
-    </div>
+      </nav >
+    </div >
   );
 };

@@ -8,30 +8,43 @@ import { Contact } from "./pages/Contact";
 import { Articles } from "./pages/Articles";
 // import { DigitalCampaigns } from "./pages/DigitalCampaigns";
 
-// import { ReactLenis } from "lenis/react";
+import { ReactLenis } from "lenis/react";
 import { UpdatedDC } from "./pages/campaigns/UpdatedDC";
+import { NewNaV } from "./components/NewNav";
+import { Gallery } from "./pages/Gallery/Gallery";
 
 const App = (): JSX.Element => {
-  const [showSplash, setShowSplash] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
 
   // const lenis = useLenis();
 
-  return showSplash ? (
-    <Splash onFinish={setShowSplash} />
-  ) : (
-    // <ReactLenis root>
+  return (
     <BrowserRouter>
-      <Nav />
+      <NewNaV />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={
+          showSplash ?
+            <Splash onFinish={setShowSplash} />
+            :
+            <Home />
+        } />
         <Route path="/profile" element={<Profile />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/articles" element={<Articles />} />
+        <Route path="/articles" element={
+          <ReactLenis root>
+            <Articles />
+          </ReactLenis>
+
+        } />
         <Route path="/campaigns" element={<UpdatedDC />} />
+        <Route path="/gallery" element={
+          <ReactLenis root>
+            <Gallery />
+          </ReactLenis>
+        } />
         {/* <Route path="/campaigns" element={<DigitalCampaigns />} /> */}
       </Routes>
     </BrowserRouter>
-    // </ReactLenis>
   );
 };
 export default App;

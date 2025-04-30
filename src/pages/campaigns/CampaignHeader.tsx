@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/campaigns/introPhotos/DC_*.png",
@@ -10,7 +11,7 @@ const CampaignHeader = () => {
   const [virtualScrollY, setVirtualScrollY] = useState(0);
   const containerRef = useRef(null);
   const [isUnlocked, setIsUnlocked] = useState(false);
-  const unlockAt = 1000;
+  const unlockAt = 600;
 
   useEffect(() => {
     const handleWheel = (e) => {
@@ -80,22 +81,24 @@ const CampaignHeader = () => {
   }, [virtualScrollY]);
 
   return (
-    <div className="campaigns-header" ref={containerRef}>
-        <div className="campaigns-header-imageHeading-container">
-          <h1 className="campaigns-header-imageHeading-container-heading">
-            CAMPAIGNS
-          </h1>
-          {images.map((img, i) => (
-            <img
-              key={i}
-              src={img}
-              alt={`Digital_Campaign_${i}`}
-              id={`container-header-img-${i + 1}`}
-              className={`campaigns-header-imageHeading-container__photo campaigns-header-imageHeading-container__photo--p${i + 1}`}
-            />
-          ))}
-        </div>
-    </div>
+    <motion.div
+      className="campaigns-header" ref={containerRef}>
+      <div className="campaigns-header-imageHeading-container">
+        <h1 className="campaigns-header-imageHeading-container-heading">
+          CAMPAIGNS
+
+        </h1>
+        {images.map((img, i) => (
+          <img
+            key={i}
+            src={img}
+            alt={`Digital_Campaign_${i}`}
+            id={`container-header-img-${i + 1}`}
+            className={`campaigns-header-imageHeading-container__photo campaigns-header-imageHeading-container__photo--p${i + 1}`}
+          />
+        ))}
+      </div>
+    </motion.div>
   );
 };
 

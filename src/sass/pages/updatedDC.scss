@@ -24,7 +24,7 @@
       transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg)
         rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg) translate(-50%, -50%);
       transform-style: preserve-3d;
-      font-size: 10rem;
+      font-size: 7rem;
       font-weight: lighter;
       color: $color-gold;
       margin-bottom: 1rem;
@@ -80,7 +80,9 @@
 
   h2 {
     margin: 0 auto;
-    font-size: 6rem;
+    letter-spacing: 0.3rem;
+    line-height: 6rem;
+    font-size: 5rem;
     font-family: AzSLight;
     width: 60%;
     text-align: center;
@@ -99,9 +101,9 @@
 
   &--p {
     position: relative;
-    color: #d9d9d9;
-    font-size: 2rem;
-    font-family: AzSLight;
+    color: #cccccc;
+    font-size: 1.8rem;
+    font-family: Inter;
     text-align: justify;
     width: 60%;
     margin: -12rem auto 0; // top right/left bottom
@@ -123,3 +125,127 @@
     }
   }
 }
+
+.dc-insta-row-1,
+.dc-insta-row-2 {
+  display: flex;
+  justify-content: center;
+  width: 80%;
+  border-bottom: 1px solid #808080;
+  margin: 8rem auto;
+  // border: 1px solid red;
+  .dc-insta-image {
+    height: 25vh;
+    width: 16rem;
+    padding: 2rem;
+    margin-bottom: 8rem;
+  }
+}
+
+.process-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #141414;
+  position: relative;
+  height: 100vh;
+  // width: 100%;
+  margin: 8rem 12rem;
+
+
+  h2 {
+    line-height: 1.2;
+    margin-bottom: 4rem;
+    font-size: 4rem;
+    width: 20%;
+    font-family: AzSLight;
+    background: linear-gradient(#c9b083 0%, #635741 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .process-text {
+    color: $color-gold;
+    font-size: 2.8rem;
+    font-weight: 400;
+
+    .process-steps {
+      list-style: none;
+      padding: 0;
+      margin: 4rem 0 0 0;
+
+      li {
+        color: $color-lightish-grey;
+        font-family: "Inter";
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+        font-weight: 100;
+      }
+    }
+
+    .contact-now {
+      margin-top: 1rem;
+      font-size: 2.2rem;
+      font-family: AzSLight;
+
+      padding: 1rem 0;
+      background: none;
+      color: $color-gold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+
+      &:hover {
+        color: darken($color-gold, 10%);
+      }
+    }
+  }
+
+  .process-image {
+    position: absolute;
+    object-fit: contain;
+    background-color: transparent;
+
+    &-1 {
+      width: 45rem;
+      top: 10%;
+      left: 30%;
+      z-index: 2;
+    }
+    
+    &-2 {
+      margin-top: 2rem;
+      top: 26%;
+      height: 24.5rem;
+      width: 37rem;
+      left: 0;
+    }
+
+    &-3 {
+      top: 50%;
+      left: 40%;
+      height: 15rem;
+      background-color: transparent;
+      opacity: 1;
+      z-index: 2;
+
+    }
+
+    &-4 {
+      bottom: 7%;
+      left: 65%;
+      width: 22rem;
+      background-color: transparent;
+      z-index: 1;
+    }
+
+    &-5 {
+      top: 35%;
+      right: 0;
+      z-index: 0;
+      width: 50rem;
+    }
+  }
+}
+

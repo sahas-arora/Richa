@@ -66,8 +66,8 @@ const RichaIntro = () => {
 
       <div className="campaigns-richa--p">
         Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen
-        and a deep-rooted passion for the gem and jewelry industry. Armed with a
-        Bachelor’s degree in Commerce, an MBA, and specialized training from the
+        and a deep-rooted passion for the gem and jewellery industry. Armed with a
+        Bachelor's degree in Commerce, an MBA, and specialized training from the
         Gemological Institute of America (GIA), she combines business strategy
         with captivating storytelling to craft impactful digital campaigns.
         <div

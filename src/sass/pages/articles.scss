@@ -9,24 +9,24 @@
     min-height: 100vh;
 
     &-heading {
-        font-size: 10rem;
+        font-size: clamp(3rem, 5vw, 6rem);
         font-weight: lighter;
         color: $color-gold;
         margin-bottom: 1rem;
         position: relative;
         
-        &::after {
-            content: '';
-            position: absolute;
-            bottom: -1rem;
-            left: 0;
-            width: 10rem;
-            height: 2px;
-            background: $color-gold;
-            transform-origin: left;
-            transform: scaleX(0);
-            transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-        }
+        // &::after {
+        //     content: '';
+        //     position: absolute;
+        //     bottom: -1rem;
+        //     left: 0;
+        //     width: 10rem;
+        //     height: 2px;
+        //     background: $color-gold;
+        //     transform-origin: left;
+        //     transform: scaleX(0);
+        //     transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        // }
 
         &:hover::after {
             transform: scaleX(1);
@@ -41,6 +41,7 @@
             position: relative;
             display: inline-block;
             cursor: default;
+            margin-top: 2rem;
             
             &::after {
                 content: '';
@@ -71,68 +72,70 @@
         justify-content: space-between;
         width: 100%;
         flex-wrap: wrap;
-        margin-top: 2rem;
+        margin: 2rem 0 6rem 0;
         gap: 2rem;
         
         .article-column {
             display: flex;
             flex-direction: column;
             box-sizing: border-box;
-            width: 20rem;
+            width: 20%;
             margin-bottom: 2rem;
             cursor: pointer;
             transition: all 0.3s ease;
-            padding: 1rem;
             border-radius: 8px;
             
             &:hover {
-                transform: translateY(-254px);
                 box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             }
 
             h4 {
                 z-index: 100;
-                margin-top: 1rem;
-                color: $color-darkish-grey;
+                margin-top: 2rem;
+                color: rgb(204, 204, 204);
                 opacity: 0.6;
                 font-weight: 300;
                 letter-spacing: 1px;
+                font-family: AzSLight;
+
             }
 
             .article-info-container {
-                margin-top: 1rem;
                 padding: 1rem 0;
                 transition: all 0.3s ease;
                 
                 p, h3 {
-                    font-size: 1.2rem;
+                    font-size: 1.39rem;
+                    font-family: AzSLight;
                 }
 
                 h3 {
-                    width: 70%;
+                    width: 65%;
                     color: $color-gold;
                     font-weight: 400;
                     line-height: 1.4;
-                    margin-bottom: 0.5rem;
+                    letter-spacing: 0.7px;
                 }
                 
                 p {
-                    margin-top: 1rem;
+                    // margin-top: 1rem;
                     text-decoration: underline;
                     opacity: 0.8;
                     color: $color-gold;
                     font-weight: 300;
                     letter-spacing: 0.5px;
                     display: inline-block;
+                    color: $color-darkish-grey;
                 }
             }
         }
     }
     
     .articles-row-container {
-        border-bottom: 0.5px solid rgba($color-gold, 0.2);
-        margin-top: 3rem;
-        padding-bottom: 3rem;
+        border-bottom: 1px solid #808080;
+        margin-top: 2rem;
+
+        padding-top: 2rem;
         
         &:first-child {
             margin-top: 0;
@@ -146,12 +149,11 @@
         cursor: pointer;
         transition: all 0.3s ease;
         display: inline-block;
-        padding: 0.5rem 1rem;
         border-radius: 4px;
         
         &:hover {
             color: darken($color-gold, 10%);
-            background-color: $color-gold;
+            background-color: transparent;
         }
     } 
 }
