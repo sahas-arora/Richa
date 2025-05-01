@@ -3,7 +3,7 @@
 x::after {
     margin: 0;
     padding: 0;
-    box-sizing: inherit;
+    box-sizing: border-box;
     background-color: #141414;
     color: #fff;
 }
@@ -30,6 +30,30 @@ h1 {
     font-family: "AcademyEngraved";
     color: #C9B083;
     font-weight: 100;
+    font-size: (3rem, 5vw, 6rem)
+}
+
+.overlay-heading {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #141414d5;
+    animation: illuminate 1s ease-in-out forwards;
+    animation-delay: 0.8s;
+  }
+  
+  @keyframes illuminate {
+    0% {
+      left: 0;
+    }
+    50% {
+      left: 50%;
+    }
+    100% {
+      left: 100%;
+    }
 }
 
 h3, h2 {

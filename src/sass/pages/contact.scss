@@ -1,91 +1,199 @@
-.contact-form {
-    flex: 8 8 80%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-self: center;
-    margin-bottom: 10rem;
-    margin-right: 4rem;
+// .contact-form {
+//     flex: 8 8 80%;
+//     display: flex;
+//     flex-direction: column;
+//     justify-content: space-around;
+//     align-self: center;
+//     margin-bottom: 10rem;
+//     margin-right: 4rem;
+//     position: relative;
+
+//     // .profile-contact-intro {
+//     //   position: absolute;
+//     //   top: 0;
+//     //   left: 0;
+//     //   bottom: 0;
+//     //   right: 0;
+//     //   height: 100vh;
+//     //   width: 100vw;
+//     //   overflow: visible;
+//     //   z-index: -1;
+//     // }
 
 
-    h1 {
-        font-size: 10rem;
-        font-weight: lighter;
-        margin-bottom: 5rem;
-    }
-    color: #c3a56a; // Gold color
+//     background-image: url("../assets/images/profile_contact_intro.png");
+//     background-attachment: fixed;
+//     background-size: cover;
+//     background-position: center;
+//     background-repeat: no-repeat;
   
-    .input-group {
-      display: flex;
-      justify-content: space-between;
-    //   margin-top: 2rem;
+//     padding: 10rem 4rem; // to make space for form
   
-      .input-container {
-        flex: 1;
-        &:first-child {
-          margin-right: 10px;
-        }
-      }
-    }
+
+
+
+//     h1 {
+//         font-size: 10rem;
+//         font-weight: lighter;
+//         margin-bottom: 5rem;
+//     }
+//     color: #c3a56a; // Gold color
   
-    .input-container {
-      display: flex;
-      flex-direction: column;
+//     .input-group {
+//       display: flex;
+//       justify-content: space-between;
+//     //   margin-top: 2rem;
+  
+//       .input-container {
+//         flex: 1;
+//         &:first-child {
+//           margin-right: 10px;
+//         }
+//       }
+//     }
+  
+//     .input-container {
+//       display: flex;
+//       flex-direction: column;
 
   
-      label {
-        font-family: 'AzSMedium';
-        font-size: 14px;
-        // margin-bottom: 5px;
-        color:#c3a56a;
-      }
+//       label {
+//         font-family: 'AzSMedium';
+//         font-size: 14px;
+//         // margin-bottom: 5px;
+//         color:#c3a56a;
+//       }
   
-      input,
-      textarea {
-        // background: transparent;
-        border: none;
-        border-bottom: 0.1rem solid #555;
-        color: white;
-        padding: 8px 0;
-        font-size: 16px;
-        outline: none;
-        width: 100%;
-      }
+//       input,
+//       textarea {
+//         // background: transparent;
+//         border: none;
+//         border-bottom: 0.1rem solid #555;
+//         color: white;
+//         padding: 8px 0;
+//         font-size: 16px;
+//         outline: none;
+//         width: 100%;
+//       }
   
-      textarea {
-        height: 60px;
-        resize: none;
-      }
-    }
+//       textarea {
+//         height: 60px;
+//         resize: none;
+//       }
+//     }
   
-    .send-button {
-      background: transparent;
-      color: #c3a56a;
-      font-size: 16px;
-      font-weight: bold;
-      border: none;
-      text-transform: uppercase;
-      cursor: pointer;
-      font-family: AzSMedium;
+//     .send-button {
+//       background: transparent;
+//       color: #c3a56a;
+//       font-size: 16px;
+//       font-weight: bold;
+//       border: none;
+//       text-transform: uppercase;
+//       cursor: pointer;
+//       font-family: AzSMedium;
 
-    //   margin-top: 30px;
-    }
+//     //   margin-top: 30px;
+//     }
   
-    .email-footer {
-      font-size: 20px;
-      font-weight: bold;
-      margin: auto 0;
-      font-family: AzSMedium;
-    //   margin-top: 30px;
-    }
+//     .email-footer {
+//       font-size: 20px;
+//       font-weight: bold;
+//       margin: auto 0;
+//       font-family: AzSMedium;
+//     //   margin-top: 30px;
+//     }
 
-    .send-container {
-        display: flex;
-        justify-content: space-between;
-        text-align: center;
-        align-content: center;
-        margin-top: 2rem;
-        width: 100%;
-    }
+//     .send-container {
+//         display: flex;
+//         justify-content: space-between;
+//         text-align: center;
+//         align-content: center;
+//         margin-top: 2rem;
+//         width: 100%;
+//     }
+//   }
+  
+
+.contact-container {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  border: 1px solid red;
+  overflow: visible;
+    background-image: url("../assets/images/profile_contact_intro.png");
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  h1 {
+    position: absolute;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    // left: 50%;
+    
   }
   
+  .contact-form {
+    display: flex;
+    flex-direction: row;
+    position: absolute;
+    bottom: -50%;
+    width: 100%;
+    height: 50%;
+    background-color: transparent;
+    
+    &-left,&-right {
+      flex: 0.5;
+      border: 1px solid red;
+      background-color: inherit;
+
+      h1, div, h2, input,a {
+        background-color: transparent;
+      }
+    }
+
+    &-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    &-right {
+      display: flex;
+
+      &-image-container-1 {
+        position: relative;
+        width: 70%;
+        height: 100%;
+        
+        &-img1 {
+          position: absolute;
+          height: 80%;
+          width: 100%;
+          bottom: 0;
+          left: 0;
+        }
+      }
+      
+      &-image-container-2 {
+        position: relative;
+        width: 70%;
+        height: 100%;
+        &-img2 {
+          position: absolute;
+          height: 70%;
+          width: 100%;
+          top: 0;
+          right: 0;
+        }
+      }
+
+      
+      
+
+
+    }
+
+  }
+}

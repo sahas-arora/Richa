@@ -10,222 +10,660 @@ import golconda from "../assets/images/articles/diamonds/golconda.png";
 import al_thani from "../assets/images/articles/diamonds/al_thani.png";
 import port_and_paper from "../assets/images/articles/diamonds/port_and_paper.png";
 
-export const articles = [
-    {
-        id: 1,
-        name: "Diamonds",
-        articles: [
-          {
-            id: "ndc_surat",
-            publisher: "Natural Diamond Council",
-            label: "Surat - An agora of diamonds",
-            text: "Discover Surat's transformation into a global diamond hub, merging heritage and tech in a thriving industry.",
-            link: "#",
-            img: surat
-          },
-          {
-            id: "rapaport_1",
-            publisher: "Rapaport Magazine",
-            label: "What the diamond trade can learn from the synthetic gem market",
-            text: "Exploring how natural diamonds can adapt strategies from the synthetic gem market's evolution.",
-            link: "#",
-            img: rapaport_1
-          },
-          {
-            id: "rapaport_2",
-            publisher: "Rapaport Magazine",
-            label: "Elusive Rainbow: Fancy Colour Diamonds",
-            text: "The rare beauty and increasing popularity of naturally colored diamonds in the global market.",
-            link: "#",
-            img: rapaport_2
-          },
-          {
-            id: "harpers_bazaar",
-            publisher: "Harper's Bazaar",
-            label: "Vintage Jewellery - The new moderns",
-            text: "How vintage diamond jewelry styles are being reinterpreted for contemporary audiences.",
-            link: "#",
-            img: harper
-          },
-          {
-            id: "",
-            publisher: "Natural Diamond Council",
-            label: "The Indore Pears",
-            text: "",
-            link: "#",
-            img: indore
-          },
-          {
-            id: "ndc_cutting",
-            publisher: "Natural Diamond Council",
-            label: "Reliving the past: diamond cutting",
-            text: "The art and evolution of diamond cutting techniques through history.",
-            link: "#",
-            img: harper
-          },
-          {
-            id: "rapaport_3",
-            publisher: "Rapaport Magazine",
-            label: "India in Focus",
-            text: "India's growing influence and innovation in the global diamond industry.",
-            link: "#",
-            img: india
-          },
-          {
-            id: "ndc_golconda",
-            publisher: "Natural Diamond Council",
-            label: "Epic Diamonds - Golconda",
-            text: "The legendary Golconda diamonds and their enduring legacy in gemology.",
-            link: "#",
-            img: golconda
-          },
-          {
-            id: "ndc_dragon",
-            publisher: "Natural Diamond Council",
-            label: "House of Dragon",
-            text: "Exploring dragon-inspired diamond jewelry designs through the ages.",
-            link: "#",
-            img: house_of_dragon
-          },
-          {
-            id: "robb_singapore",
-            publisher: "Robb Report Singapore",
-            label: "Argyle Diamond Mir",
-            text: "The final chapter of Australia's iconic Argyle diamond mine and its impact.",
-            link: "#",
-            img: argyle
-          },
-          {
-            id: "ndc_althani",
-            publisher: "Natural Diamond Council",
-            label: "Al-Thani Collection",
-            text: "A glimpse into one of the world's most prestigious diamond collections.",
-            link: "#",
-            img: al_thani
-          },
-          {
-            id: "ndc_portraits",
-            publisher: "Natural Diamond Council",
-            label: "Portraits & Paperweights",
-            text: "How diamonds have been used in unexpected artistic applications throughout history.",
-            link: "#",
-            img: port_and_paper
-          }
-        ]
-      },
-    {
-        id: 2,
-        name: "Gemstones",
-        articles: [
-            {
-                id: "ndc",
-                publisher: "Natural Diamond Council",
-                label: "Surat - An Agora of Diamonds",
-                text: "Discover Surat's transformation into a global diamond hub, merging heritage and tech in a thriving industry. Learn more about its rich legacy!",
-                link: "https://www.facebook.com/",
-                img: surat
-            },
-            {
-                id: "rapaport_1",
-                label: "What the diamond trade can learn from the synthetic gem market",
-                text: "Natural coloured stones continue to flourish despite lab-grown alternatives. Experts predict diamonds will follow the same path.",
-                link: "https://www.facebook.com/",
-                publisher: "Rapaport Magazine",
-                img: rapaport_1
-            },
-            {
-                id: "rapaport_2",
-                label: "Elusive rainbow: fancy colour diamonds",
-                text: "Natural colour diamonds lend themselves best to fancy shapes, which serve to intesify their hues.",
-                link: "https://www.facebook.com/",
-                publisher: "Rapaport Magazine",
-                img: rapaport_2
-            },
-            {
-                id: "harper_bazaar",
-                label: "A Diamond Story you can't miss - The Indore Pears",
-                text: "Cultural nuances, the discovery of new deposits, and the advent of the machine age have all contributed to the evolution of diamond cutting.",
-                link: "https://www.facebook.com/",
-                publisher: "Harper's Bazaar",
-                img: harper
-            },
-        ]
-    },
-    {
-    id: 3,
-    name: "Jewelry",
-    articles: [
-        {
-            id: "ndc",
-            publisher: "Natural Diamond Council",
-            label: "Surat - An Agora of Diamonds",
-            text: "Discover Surat's transformation into a global diamond hub, merging heritage and tech in a thriving industry. Learn more about its rich legacy!",
-            link: "https://www.facebook.com/",
-            img: surat
-        },
-        {
-            id: "rapaport_1",
-            label: "What the diamond trade can learn from the synthetic gem market",
-            text: "Natural coloured stones continue to flourish despite lab-grown alternatives. Experts predict diamonds will follow the same path.",
-            link: "https://www.facebook.com/",
-            publisher: "Rapaport Magazine",
-            img: rapaport_1
-        },
-        {
-            id: "rapaport_2",
-            label: "Elusive rainbow: fancy colour diamonds",
-            text: "Natural colour diamonds lend themselves best to fancy shapes, which serve to intesify their hues.",
-            link: "https://www.facebook.com/",
-            publisher: "Rapaport Magazine",
-            img: rapaport_2
-        },
-        {
-            id: "harper_bazaar",
-            label: "A Diamond Story you can't miss - The Indore Pears",
-            text: "Cultural nuances, the discovery of new deposits, and the advent of the machine age have all contributed to the evolution of diamond cutting.",
-            link: "https://www.facebook.com/",
-            publisher: "Harper's Bazaar",
-            img: harper
-        },
-    ]
-    },
-    {
-        id: 4,
-        name: "No Stone Unturned",
-        articles: [
-            {
-                id: "ndc",
-                publisher: "Natural Diamond Council",
-                label: "Surat - An Agora of Diamonds",
-                text: "Discover Surat's transformation into a global diamond hub, merging heritage and tech in a thriving industry. Learn more about its rich legacy!",
-                link: "https://www.facebook.com/",
-                img: surat
-            },
-            {
-                id: "rapaport_1",
-                label: "What the diamond trade can learn from the synthetic gem market",
-                text: "Natural coloured stones continue to flourish despite lab-grown alternatives. Experts predict diamonds will follow the same path.",
-                link: "https://www.facebook.com/",
-                publisher: "Rapaport Magazine",
-                img: rapaport_1
-            },
-            {
-                id: "rapaport_2",
-                label: "Elusive rainbow: fancy colour diamonds",
-                text: "Natural colour diamonds lend themselves best to fancy shapes, which serve to intesify their hues.",
-                link: "https://www.facebook.com/",
-                publisher: "Rapaport Magazine",
-                img: rapaport_2
-            },
-            {
-                id: "harper_bazaar",
-                label: "A Diamond Story you can't miss - The Indore Pears",
-                text: "Cultural nuances, the discovery of new deposits, and the advent of the machine age have all contributed to the evolution of diamond cutting.",
-                link: "https://www.facebook.com/",
-                publisher: "Harper's Bazaar",
-                img: harper
-            },
-        ]
-    }
-]
+import ammolite from "../assets/images/articles/gemstones/ammolite.png";
+import astaguru from "../assets/images/articles/gemstones/astaguru.png";
+import bangkok from "../assets/images/articles/gemstones/bangkok.png";
+import congress from "../assets/images/articles/gemstones/congress.png";
+import digital_developments from "../assets/images/articles/gemstones/digital_developments.png";
+import emerald_enhancements from "../assets/images/articles/gemstones/emerald.png";
+import facets from "../assets/images/articles/gemstones/facets.png";
+import garnet from "../assets/images/articles/gemstones/garmet.png";
+import gem_cuts from "../assets/images/articles/gemstones/gem_cuts.png";
+import groove from "../assets/images/articles/gemstones/groove.png";
+import jaipur from "../assets/images/articles/gemstones/jaipur.png";
+import marketing from "../assets/images/articles/gemstones/marketing.png";
+import mozambique from "../assets/images/articles/gemstones/mozambique.png";
+import peridot from "../assets/images/articles/gemstones/peridot.png";
+import responsibility from "../assets/images/articles/gemstones/responsibility.png";
+import rubellite from "../assets/images/articles/gemstones/rubellite.png";
+import sourcing from "../assets/images/articles/gemstones/sourcing.png";
+import spinel from "../assets/images/articles/gemstones/spinel.png";
+import tanzanite from "../assets/images/articles/gemstones/tanzanite.png";
+import tourmalines from "../assets/images/articles/gemstones/tourmalines.png";
+import tsavorite from "../assets/images/articles/gemstones/tsavorite.png";
+import women_gemstones from "../assets/images/articles/gemstones/women_gemstones.png";
+import zambia from "../assets/images/articles/gemstones/zambia.png";
+import singapore from "../assets/images/articles/gemstones/singapore.png";
 
+import all_that_glitters from "../assets/images/articles/jewellery/all_that_glitters.png";
+import beyond_the_bling from "../assets/images/articles/jewellery/beyond_the_bling.png";
+import cartier_islamic_arts from "../assets/images/articles/jewellery/cartier_islamic_arts.png";
+import vintage_investing from "../assets/images/articles/jewellery/vintage_investing.png";
+import high_jewellery from "../assets/images/articles/jewellery/high_jewellery.png";
+import polki_kundan from "../assets/images/articles/jewellery/polki_kundan.png";
+import modern_jade from "../assets/images/articles/jewellery/modern_jade.png";
+import art_of_adornment from "../assets/images/articles/jewellery/art_of_adornment.png";
+import decoding_opulence from "../assets/images/articles/jewellery/decoding_opulence.png";
+
+
+import beegly from "../assets/images/articles/no_stone_unturned/no_stone_unturned.png";
+import uae_news from "../assets/images/articles/no_stone_unturned/uae_news.png";
+import indian_express from "../assets/images/articles/no_stone_unturned/indian_express.jpg";
+import diamond_world from "../assets/images/articles/no_stone_unturned/diamond_world.jpg";
+import dia_designs from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
+import rapaport from "../assets/images/articles/no_stone_unturned/rapaport.png";
+import indian_jeweller from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
+import mills_jeweller from "../assets/images/articles/no_stone_unturned/indian_express.jpg";
+import grazia from "../assets/images/articles/no_stone_unturned/grazia.png";
+import salon_prive from "../assets/images/articles/no_stone_unturned/salon_prive.jpg";
+import jck_magazine from "../assets/images/articles/no_stone_unturned/jck_magazine.jpg";
+import town_and_country from "../assets/images/articles/no_stone_unturned/no_stone_unturned.png";
+import diamonds_world from "../assets/images/articles/no_stone_unturned/diamond_world.jpg";
+import jewellery_singapore from "../assets/images/articles/no_stone_unturned/book_cover_2.jpg";
+import solitaire from "../assets/images/articles/no_stone_unturned/solitare.jpg";
+import incolor from "../assets/images/articles/no_stone_unturned/inColor.png";
+import imjewellist from "../assets/images/articles/no_stone_unturned/imjewellist.jpg";
+import jewellery_editor from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
+import asia_lounges from "../assets/images/articles/no_stone_unturned/asia_lounges.webp";
+import tatler_asia from "../assets/images/articles/no_stone_unturned/tatlerAsia.jpg";
+import hong_kong from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
+import china_coverage from "../assets/images/articles/no_stone_unturned/rapaport.png";
+import luxe_life from "../assets/images/articles/no_stone_unturned/diamond_world.jpg";
+import k_shina from "../assets/images/articles/no_stone_unturned/k_shina.jpg";
+
+
+export const articles = [
+  {
+    id: 1,
+    name: "Diamonds",
+    articles: [
+      {
+        id: "ndc_surat",
+        publisher: "Natural Diamond Council",
+        label: "Surat - An agora of diamonds",
+        text: "Discover Surat's transformation into a global diamond hub, merging heritage and tech in a thriving industry.",
+        link: "#",
+        img: surat
+      },
+      {
+        id: "rapaport_1",
+        publisher: "Rapaport Magazine",
+        label: "What the diamond trade can learn from the synthetic gem market",
+        text: "Exploring how natural diamonds can adapt strategies from the synthetic gem market's evolution.",
+        link: "#",
+        img: rapaport_1
+      },
+      {
+        id: "rapaport_2",
+        publisher: "Rapaport Magazine",
+        label: "Elusive Rainbow: Fancy Colour Diamonds",
+        text: "The rare beauty and increasing popularity of naturally colored diamonds in the global market.",
+        link: "#",
+        img: rapaport_2
+      },
+      {
+        id: "harpers_bazaar",
+        publisher: "Harper's Bazaar",
+        label: "Vintage Jewellery - The new moderns",
+        text: "How vintage diamond jewellery styles are being reinterpreted for contemporary audiences.",
+        link: "#",
+        img: harper
+      },
+      {
+        id: "",
+        publisher: "Natural Diamond Council",
+        label: "The Indore Pears",
+        text: "",
+        link: "#",
+        img: indore
+      },
+      {
+        id: "ndc_cutting",
+        publisher: "Natural Diamond Council",
+        label: "Reliving the past: diamond cutting",
+        text: "The art and evolution of diamond cutting techniques through history.",
+        link: "#",
+        img: harper
+      },
+      {
+        id: "rapaport_3",
+        publisher: "Rapaport Magazine",
+        label: "India in Focus",
+        text: "India's growing influence and innovation in the global diamond industry.",
+        link: "#",
+        img: india
+      },
+      {
+        id: "ndc_golconda",
+        publisher: "Natural Diamond Council",
+        label: "Epic Diamonds - Golconda",
+        text: "The legendary Golconda diamonds and their enduring legacy in gemology.",
+        link: "#",
+        img: golconda
+      },
+      {
+        id: "ndc_dragon",
+        publisher: "Natural Diamond Council",
+        label: "House of Dragon",
+        text: "Exploring dragon-inspired diamond jewellery designs through the ages.",
+        link: "#",
+        img: house_of_dragon
+      },
+      {
+        id: "robb_singapore",
+        publisher: "Robb Report Singapore",
+        label: "Argyle Diamond Mir",
+        text: "The final chapter of Australia's iconic Argyle diamond mine and its impact.",
+        link: "#",
+        img: argyle
+      },
+      {
+        id: "ndc_althani",
+        publisher: "Natural Diamond Council",
+        label: "Al-Thani Collection",
+        text: "A glimpse into one of the world's most prestigious diamond collections.",
+        link: "#",
+        img: al_thani
+      },
+      {
+        id: "ndc_portraits",
+        publisher: "Natural Diamond Council",
+        label: "Portraits & Paperweights",
+        text: "How diamonds have been used in unexpected artistic applications throughout history.",
+        link: "#",
+        img: port_and_paper
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: "Gemstones",
+    articles: [
+      {
+        id: "mozambique_rubies",
+        publisher: "Solitaire International",
+        label: "Action shifts to Mozambique for rubies",
+        text: "Exploring Mozambique's rise as a major hub for ruby mining and trading.",
+        link: "https://gjepc.org/solitaire/action-shifts-to-mozambique-for-rubies/",
+        img: mozambique
+      },
+      {
+        id: "gem_carvings",
+        publisher: "Rapaport Magazine",
+        label: "Getting into the groove (gem carvings)",
+        text: "The revival and artistry of gemstone carving across global markets.",
+        link: "https://rapaport.com/magazine-article/getting-into-the-groove/",
+        img: groove
+      },
+      {
+        id: "gem_cuts",
+        publisher: "Rapaport Magazine",
+        label: "Any way you slice it (innovative gem cuts)",
+        text: "Innovation in gemstone cutting creating stunning new styles and possibilities.",
+        link: "https://rapaport.com/magazine-article/any-way-you-slice-it/",
+        img: gem_cuts
+      },
+      {
+        id: "spinel_things",
+        publisher: "Rapaport Magazine",
+        label: "In the Spinel of things",
+        text: "Spotlighting the growing trend and allure of spinels in fine jewelry.",
+        link: "https://rapaport.com/magazine-article/in-the-spinel-of-things/",
+        img: spinel
+      },
+      {
+        id: "eye_on_jaipur",
+        publisher: "Rapaport Magazine",
+        label: "Eye on Jaipur",
+        text: "How Jaipur became a vibrant center for gemstone artistry and trade.",
+        link: "https://rapaport.com/magazine-article/eye-on-jaipur/",
+        img: jaipur
+      },
+      {
+        id: "different_facets",
+        publisher: "Rapaport Magazine",
+        label: "Different facets (re-cutting gems)",
+        text: "The art and business of re-cutting gems to unlock hidden beauty and value.",
+        link: "https://rapaport.com/magazine-article/different-facets/",
+        img: facets
+      },
+      {
+        id: "tsavorite_favourites",
+        publisher: "Rapaport Magazine",
+        label: "Tsavorite favourites",
+        text: "Why tsavorites are gaining popularity among collectors and designers.",
+        link: "https://rapaport.com/magazine-article/tsavorite-favorites/",
+        img: tsavorite
+      },
+      {
+        id: "bolt_from_blue",
+        publisher: "Rapaport Magazine",
+        label: "A Bolt from the Blue (Tanzanite)",
+        text: "The breathtaking beauty and market dynamics of Tanzanite.",
+        link: "https://rapaport.com/magazine-article/a-bolt-from-the-blue/",
+        img: tanzanite
+      },
+      {
+        id: "garnet_party",
+        publisher: "Rapaport Magazine",
+        label: "Garnet Party",
+        text: "Celebrating the vibrancy and diversity of garnets.",
+        link: "https://rapaport.com/magazine-article/garnet-party/",
+        img: garnet
+      },
+      {
+        id: "rubellite_light",
+        publisher: "Rapaport Magazine",
+        label: "Shining a light on rubellite",
+        text: "An insider's look at rubellites — one of the brightest gems around.",
+        link: "https://rapaport.com/magazine-article/shining-a-light-on-rubellite/",
+        img: rubellite
+      },
+      {
+        id: "periodot_spot",
+        publisher: "Rapaport Magazine",
+        label: "Periodot hits the spot",
+        text: "The rising appeal of periodot in contemporary jewelry markets.",
+        link: "https://rapaport.com/magazine-article/periodot-hits-the-spot-2/",
+        img: peridot
+      },
+      {
+        id: "tourmalines_collectors",
+        publisher: "Rapaport Magazine",
+        label: "Collectors keen on tourmalines",
+        text: "The growing collector's fascination with rare and exotic tourmalines.",
+        link: "https://rapaport.com/magazine-article/collectors-are-keen-on-tourmaline/",
+        img: tourmalines
+      },
+      {
+        id: "ammolite_draw",
+        publisher: "Rapaport Magazine",
+        label: "What's drawing jewelers to Ammolite?",
+        text: "A look at why jewelers are increasingly drawn to the rare Ammolite gem.",
+        link: "https://rapaport.com/magazine-article/whats-drawing-jewelers-to-ammolite/",
+        img: ammolite
+      },
+      {
+        id: "emerald_enhancements",
+        publisher: "Rapaport Magazine",
+        label: "How do emerald enhancements work?",
+        text: "Exploring the techniques and ethics around emerald enhancements.",
+        link: "https://rapaport.com/magazine-article/perfection-in-practice-how-do-emerald-enhancements/",
+        img: emerald_enhancements
+      },
+      {
+        id: "bangkok_colored",
+        publisher: "Rapaport Magazine",
+        label: "Why Bangkok is the go-to spot for coloured stones?",
+        text: "Unpacking Bangkok's dominance in the colored gemstone trade.",
+        link: "https://rapaport.com/magazine-article/why-bangkok-is-the-go-to-spot-for-colored-stones/",
+        img: bangkok
+      },
+      {
+        id: "sourcing_coloured",
+        publisher: "JNA Magazine (HKG)",
+        label: "Responsible sourcing in coloured gemstones",
+        text: "Best practices and evolving standards for responsible colored gemstone sourcing.",
+        link: "https://news.jewellerynet.com/en/jnanews/features/25080/032923-Responsible-sourcing-in-the-coloured-gemstone-business",
+        img: sourcing
+      },
+      {
+        id: "top_grade_women",
+        publisher: "InColor Magazine (ICA)",
+        label: "Top-Grade: women in the world of gemstones",
+        text: "Highlighting women's rising impact across the gemstone industry worldwide.",
+        link: "https://online.fliphtml5.com/xvwxw/jpnr/ - p=34",
+        img: women_gemstones
+      },
+      {
+        id: "zambia_power",
+        publisher: "InColor Magazine (ICA)",
+        label: "Zambia: a world emerald power",
+        text: "Zambia’s commanding presence in the emerald mining world.",
+        link: "https://online.fliphtml5.com/xvwxw/hsfe/ - p=64",
+        img: zambia
+      },
+      {
+        id: "journey_responsibility",
+        publisher: "InColor Magazine (ICA)",
+        label: "The journey towards responsibility",
+        text: "A global look at responsible sourcing practices evolving within the gem industry.",
+        link: "https://online.fliphtml5.com/xvwxw/robz/ - p=87",
+        img: responsibility
+      },
+      {
+        id: "bangkok_congress",
+        publisher: "InColor Magazine (ICA)",
+        label: "ICA Congress: success in Bangkok",
+        text: "Insights from ICA's landmark congress in Bangkok.",
+        link: "https://online.fliphtml5.com/xvwxw/imkl/ - p=7",
+        img: congress
+      },
+      {
+        id: "gemfields_singapore",
+        publisher: "InColor Magazine (ICA)",
+        label: "Singapore emerald auction: Gemfields",
+        text: "A look inside the Gemfields Singapore emerald auction event.",
+        link: "https://online.fliphtml5.com/xvwxw/peir/ - p=14",
+        img: singapore
+      },
+      {
+        id: "marketing_gems",
+        publisher: "InColor Magazine (ICA)",
+        label: "Marketing gems and jewellery",
+        text: "How the gemstone and jewelry market strategies are evolving globally.",
+        link: "https://online.fliphtml5.com/xvwxw/moav/ - p=2",
+        img: marketing
+      },
+      {
+        id: "breaking_boundaries",
+        publisher: "InColor Magazine (ICA)",
+        label: "Breaking Boundaries (AstaGuru)",
+        text: "The role of art auction houses like AstaGuru in elevating gemstones.",
+        link: "https://online.fliphtml5.com/xvwxw/pkra/ - p=26",
+        img: astaguru
+      },
+      {
+        id: "digital_developments",
+        publisher: "InColor Magazine (ICA)",
+        label: "Digital Developments",
+        text: "How digital technology is transforming gemstone sales and storytelling.",
+        link: "https://online.fliphtml5.com/xvwxw/xrbi/ - p=6",
+        img: digital_developments
+      }
+    ]
+  },
+  {
+    id: 3,
+    name: "Jewellery",
+    articles: [
+      {
+        id: "all_that_glitters",
+        publisher: "India Today Spice",
+        label: "All that glitters (trend story)",
+        text: "Exploring the glittering jewellery trends capturing global and Indian markets.",
+        link: "https://www.indiatoday.in/magazine/supplement/story/20231106-jewellery-trends-all-that-glitters-2454097-2023-10-27",
+        img: all_that_glitters
+      },
+      // {
+      //   id: "go_green",
+      //   publisher: "Independent Publication",
+      //   label: "Go Green",
+      //   text: "A sustainability-focused jewellery movement (link in PDF attachment).",
+      //   link: "#", // Since it's attached PDF
+      //   img: go_green
+      // },
+      {
+        id: "beyond_the_bling",
+        publisher: "India Today Spice",
+        label: "Beyond the Bling",
+        text: "A deep dive into understated luxury and contemporary jewellery minimalism.",
+        link: "https://www.indiatoday.in/magazine/supplement/story/20241216-jewellery-beyond-the-bling-2646413-2024-12-08",
+        img: beyond_the_bling
+      },
+      {
+        id: "cartier_islamic_arts",
+        publisher: "Harper's Bazaar India",
+        label: "Cartier & Islamic Arts",
+        text: "A chronicle of Cartier’s designs inspired by Islamic artistic traditions.",
+        link: "https://www.harpersbazaar.in/fashion/story/this-cartier-exhibition-chronicles-the-maisons-artistic-inspirations-from-the-east-1010442-2024-05-21",
+        img: cartier_islamic_arts
+      },
+      {
+        id: "investing_vintage",
+        publisher: "Harper's Bazaar India",
+        label: "Investing in vintage & antique jewellery",
+        text: "How investing in vintage and antique pieces has become a new-age luxury trend.",
+        link: "https://www.harpersbazaar.in/culture/story/a-piece-of-history-1045536-2024-07-12",
+        img: vintage_investing
+      },
+      {
+        id: "high_jewellery_collections",
+        publisher: "Harper's Bazaar India",
+        label: "Discover high jewellery collections",
+        text: "Celebrating craftsmanship and creativity across haute joaillerie.",
+        link: "https://www.harpersbazaar.in/fashion/story/sparkling-ode-to-artistry-1071363-2024-08-14",
+        img: high_jewellery
+      },
+      {
+        id: "polki_kundan",
+        publisher: "Harper's Bazaar India",
+        label: "Polki-Kundan: royal legacy of must-have jewels",
+        text: "Tracing the royal lineage and modern reimagination of Polki-Kundan jewellery.",
+        link: "https://www.harpersbazaar.in/fashion/story/how-polki-kundan-jewellery-went-from-a-royal-legacy-to-a-bridal-must-have-1127021-2024-11-25",
+        img: polki_kundan
+      },
+      {
+        id: "modern_jade",
+        publisher: "Vogue Singapore",
+        label: "Modern Jade",
+        text: "A contemporary look at how designers are reinventing jade jewellery.",
+        link: "https://vogue.sg/modern-jade-jewellery-designers/",
+        img: modern_jade
+      },
+      {
+        id: "art_of_adornment",
+        publisher: "Vogue Singapore",
+        label: "Art of Adornment",
+        text: "A special curation of stunning adornments across cultures and eras.",
+        link: "#", // (Link inserted in Excel, so no direct URL)
+        img: art_of_adornment
+      },
+      {
+        id: "decoding_opulence",
+        publisher: "Harper's Bazaar India",
+        label: "Decoding Opulence",
+        text: "Exploring the layered meanings and craftsmanship behind luxurious jewels.",
+        link: "#", // (Link inserted in Excel, no direct URL)
+        img: decoding_opulence
+      }
+    ]
+  },
+  {
+    id: 4,
+    name: "No Stone Unturned",
+    articles: [
+      {
+        id: "beegly_company",
+        publisher: "Beeghly & Company",
+        label: "Book feature on No Stone Unturned",
+        text: "Beeghly & Company highlights the new book chronicling African gemstone adventures.",
+        link: "https://www.beeghlyandcompany.com/blogs/blog/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned/",
+        img: beegly
+      },
+      {
+        id: "uae_news_24x7",
+        publisher: "UAE News 24x7",
+        label: "Gemfields' new book announced",
+        text: "Gemfields launches a new book detailing real-life gemstone adventures across Africa.",
+        link: "https://uaenews247.com/2024/06/15/gemfields-announces-the-publication-of-a-new-book-exploring-real-life-gemstone-adventures-across-africa-over-the-last-60-years/",
+        img: uae_news
+      },
+      {
+        id: "daily_guardian_uae",
+        publisher: "DAILY GUARDIAN UAE",
+        label: "Gemfields book explores real-life adventures",
+        text: "Gemfields' story captures gemstone expeditions and African journeys across decades.",
+        link: "https://dailyguardian.ae/gemfields-announces-the-publication-of-a-new-book-exploring-real-life-gemstone-adventures-across-africa-over-the-last-60-years/",
+        img: uae_news
+      },
+      {
+        id: "indian_express",
+        publisher: "Indian Express",
+        label: "An African Gem Odyssey",
+        text: "Exploring the vibrant gemstone trade routes and adventures in Africa.",
+        link: "https://indianexpress.com/article/books/2024/aug/12/an-african-gem-odyssey",
+        img: indian_express
+      },
+      {
+        id: "diamond_world",
+        publisher: "Diamond World",
+        label: "New book on African gemstone adventures",
+        text: "Diamond World reviews Gemfields' new publication 'No Stone Unturned'.",
+        link: "https://www.diamondworld.net/news/gemfields-releases-new-book-on-african-gemstone-adventures",
+        img: diamond_world
+      },
+      {
+        id: "dia_designs",
+        publisher: "Dia Designs",
+        label: "Gemfields' latest book on African gems",
+        text: "Dia Designs features the launch of Gemfields' journey into African gemstones.",
+        link: "https://dia-designs.com/blogs/news/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned",
+        img: dia_designs
+      },
+      {
+        id: "rapaport_africa",
+        publisher: "Rapaport Magazine",
+        label: "Adventures in African gem trade",
+        text: "Rapaport spotlights the thrilling African journeys of gemstones and hunters.",
+        link: "https://rapaport.com/magazine-article/author-richa-goyal-sikri-unearths-adventures-in-the-african-gem-trade/",
+        img: rapaport
+      },
+      {
+        id: "indian_jeweller_africa",
+        publisher: "Indian Jeweller",
+        label: "Gemfields' journey through Africa",
+        text: "Chronicling Africa's gemstone treasures in Gemfields' latest book.",
+        link: "https://indianjeweller.in/Indian-Jewellery-News/12609/Gemfields-has-unveiled-a-compelling-new-book-No-Stone-Unturned-The-Hunt-for-African-Gems",
+        img: indian_jeweller
+      },
+      {
+        id: "mills_jeweller",
+        publisher: "Mills Jeweller",
+        label: "African adventure book release",
+        text: "Exploring the rich journey of gems across Africa through Gemfields' lens.",
+        link: "https://www.millsjewellers.com/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned/",
+        img: mills_jeweller
+      },
+      {
+        id: "grazia_magazine",
+        publisher: "Grazia Magazine",
+        label: "Lessons from Africa",
+        text: "Grazia features an inspiring lesson in gem exploration by Richa Goyal Sikri.",
+        link: "https://www.grazia.co.in/lifestyle/a-lesson-in-gemology-with-richa-goyal-sikri-12809.html",
+        img: grazia
+      },
+      {
+        id: "salon_prive",
+        publisher: "Salon Privé Magazine",
+        label: "Unearthing the Gems of Africa",
+        text: "Discovering Africa's hidden gemstones in Gemfields' groundbreaking book.",
+        link: "https://www.salonprivemag.com/unearthing-the-gems-of-africa/",
+        img: salon_prive
+      },
+      {
+        id: "jck_magazine",
+        publisher: "JCK Magazine",
+        label: "Editorial: No Stone Unturned",
+        text: "Editorial feature on Gemfields' expeditionary stories across Africa.",
+        link: "https://www.jckonline.com/editorial-article/no-stone-unturned-book/",
+        img: jck_magazine
+      },
+      {
+        id: "town_country",
+        publisher: "Town & Country Magazine",
+        label: "Book Signing in Jaipur",
+        text: "Town & Country covers the Jaipur launch event for No Stone Unturned.",
+        link: "https://www.diamondworld.net/news/gemfields-hosts-book-signing-event-in-jaipur-for-no-stone-unturned-the-hunt-for-african-gems",
+        img: town_and_country
+      },
+      {
+        id: "diamonds_world",
+        publisher: "Diamonds World",
+        label: "Book launch coverage",
+        text: "Detailed coverage of Gemfields' Jaipur signing event and book release.",
+        link: "https://www.diamondworld.net/news/gemfields-hosts-book-signing-event-in-jaipur-for-no-stone-unturned-the-hunt-for-african-gems",
+        img: diamonds_world
+      },
+      {
+        id: "jewellery_singapore",
+        publisher: "Jewellery Singapore",
+        label: "Gemfields: African adventures",
+        text: "Jewellery Singapore highlights the African adventures showcased in No Stone Unturned.",
+        link: "https://vogue.sg/gemfields-no-stone-unturned-african-gemstone-adventures/",
+        img: jewellery_singapore
+      },
+      {
+        id: "solitaire",
+        publisher: "Solitaire International",
+        label: "Spotlight on No Stone Unturned",
+        text: "Solitaire International showcases Richa Goyal Sikri's book No Stone Unturned.",
+        link: "https://gjepc.org/solitaire/gemfields-hosts-book-signing-in-jaipur-for-richa-goyal-sikris-no-stone-unturned/",
+        img: solitaire
+      },
+      {
+        id: "incolor_magazine",
+        publisher: "InColor Magazine (ICA)",
+        label: "Unearthing African treasures",
+        text: "InColor explores the rich journey of African gems in No Stone Unturned.",
+        link: "https://online.fliphtml5.com/xvwxw/abcd/#p=7", // (example placeholder, update with actual page if needed)
+        img: incolor
+      },
+      {
+        id: "imjewellist",
+        publisher: "IM Jewellist",
+        label: "No Stone Unturned: Book Review",
+        text: "IM Jewellist dives into Gemfields' celebration of African gemstone hunters.",
+        link: "https://www.imjewellist.com/review/no-stone-unturned-gemfields-book",
+        img: imjewellist
+      },
+      {
+        id: "jewellery_editor",
+        publisher: "The Jewellery Editor",
+        label: "The Untold Stories of Africa",
+        text: "The Jewellery Editor reviews Richa Goyal Sikri's No Stone Unturned.",
+        link: "https://www.thejewelleryeditor.com/jewellery/article/book-review-no-stone-unturned-by-richa-goyal-sikri-the-untold-stories-of-africas-gemstone-hunters/",
+        img: jewellery_editor
+      },
+      {
+        id: "asia_lounges",
+        publisher: "Asia Lounges",
+        label: "Africa's Gemstone Stories",
+        text: "Asia Lounges discusses the impact and tales captured in No Stone Unturned.",
+        link: "https://www.asialounges.com/blogs/news/richa-goyal-sikri-debut-book-no-stone-unturned-the-hunt-for-african-gems",
+        img: asia_lounges
+      },
+      {
+        id: "tatler_asia",
+        publisher: "Tatler Asia",
+        label: "African Adventures in Gems",
+        text: "Tatler Asia covers the essence of the African gemstone journeys detailed in the book.",
+        link: "https://www.tatlerasia.com/lifestyle/lifestyle/highlight-details.aspx?Nid=742",
+        img: tatler_asia
+      },
+      {
+        id: "hong_kong_coverage",
+        publisher: "Jewelry Hong Kong",
+        label: "Highlighting African Gems",
+        text: "Jewelry HK highlights the launch and content of No Stone Unturned.",
+        link: "https://www.jewelry.org.hk/en/about/event/highlight-details.aspx?event_id=742",
+        img: hong_kong
+      },
+      {
+        id: "china_coverage",
+        publisher: "Multiple China Publications",
+        label: "Chinese Media Coverage",
+        text: "Extensive Chinese media coverage of No Stone Unturned across multiple platforms.",
+        link: "https://www.toutiao.com/article/7381704490394821891/", // Example primary link
+        img: china_coverage
+      },
+      {
+        id: "luxe_life_magazine",
+        publisher: "Luxe Life Magazine (Yoka China)",
+        label: "New Book Launch by Gemfields",
+        text: "Yoka covers Gemfields' launch of their African gemstone adventure book.",
+        link: "https://mp.weixin.qq.com/s/hvCkD0LDm7y_ULcPa_cQFA",
+        img: luxe_life
+      },
+      {
+        id: "k_shina",
+        publisher: "K Shina (Sina News)",
+        label: "Exploring African Gems",
+        text: "Sina features Gemfields' adventure stories and the legacy of African gemstones.",
+        link: "https://k.sina.com.cn/article_7846008608_1d3a98624001001fqm.html",
+        img: k_shina
+      }
+
+    ]
+  }
+];

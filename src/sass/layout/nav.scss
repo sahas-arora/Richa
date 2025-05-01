@@ -25,7 +25,7 @@
 .hamburger {
   font-size: 24px;
   color: $color-gold;
-  line-height: 1;
+  line-height: 0.6;
   margin-bottom: 0.2rem;
 }
 
@@ -63,9 +63,9 @@
   .nav-left  {
     display: flex;
     img {
-      width: 20vw;
-      height: 5rem;
-      margin: 1.5rem 0;
+      width: 2rem;
+      height: 2rem;
+      margin: 1.5rem 0.5rem;
     }
   }
   .nav-links {
@@ -100,7 +100,7 @@
       position: absolute;
       top: 120%;
       width: 25%;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.5);
       border-radius: 1rem;
       
       li {

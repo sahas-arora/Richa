@@ -36,7 +36,7 @@ export const Profile = (): React.JSX.Element => {
                     <img src={richa_profile_short} alt="Richa" className="profile-background-container-row-image" />
                 </div>
             </div>
-            
+
             <div className="profile-journey-begins">
                 <div className="profile-journey-begins-left">
                     <img src={journey_begins_left} className="profile-journey-begins-left-image" />
@@ -44,12 +44,12 @@ export const Profile = (): React.JSX.Element => {
                     <div className="profile-journey-begins-left-container">
                         <h3>THE JOURNEY BEGINS</h3>
                         <p>
-                        A connoisseur of gems and jewellery (and given her
-                        tourism background), Richa started curating and executing 'Gem Journeys' to mines, manufacturing hubs, artist
-                        studios, and museums in 2014. The objective: to learn and
-                        become a more discerning collector. The success of her
-                        first trip led to more with gem-enthusiasts from around the
-                        world who joined her adventures.
+                            A connoisseur of gems and jewellery (and given her
+                            tourism background), Richa started curating and executing 'Gem Journeys' to mines, manufacturing hubs, artist
+                            studios, and museums in 2014. The objective: to learn and
+                            become a more discerning collector. The success of her
+                            first trip led to more with gem-enthusiasts from around the
+                            world who joined her adventures.
                         </p>
                     </div>
                 </div>
@@ -66,30 +66,30 @@ export const Profile = (): React.JSX.Element => {
             <div className="profile-last-para">
                 <div className="profile-last-para-left">
                     <h3>
-                    RESEARCH-LED WRITING, EDUCATION & STORYTELLING
+                        RESEARCH-LED WRITING, EDUCATION & STORYTELLING
                     </h3>
                     <p>
-                    Laterally, she began researching jewelry design history, enrolled in
-                    a GIA course, documenting her bespoke experiences and learnings
-                    on Instagram in 2017. Her efforts led to organic, content driven
-                    growth, fetching high scores on social media audits, and a curated
-                    audience of ~64,800 on Insta.
+                        Laterally, she began researching jewellery design history, enrolled in
+                        a GIA course, documenting her bespoke experiences and learnings
+                        on Instagram in 2017. Her efforts led to organic, content driven
+                        growth, fetching high scores on social media audits, and a curated
+                        audience of ~64,800 on Insta.
                     </p>
 
                     <p>
-                    Her style of education via storytelling garnered interest, and
-                    engagement for content creation with key press and industry
-                    stakeholders. Notable ones include, Gemfields, Robb Report, Art
-                    Science Museum (Singapore), Rapaport magazine, Vogue, World
-                    Emerald Symposium (Colombia), Natural Diamond Council.
+                        Her style of education via storytelling garnered interest, and
+                        engagement for content creation with key press and industry
+                        stakeholders. Notable ones include, Gemfields, Robb Report, Art
+                        Science Museum (Singapore), Rapaport magazine, Vogue, World
+                        Emerald Symposium (Colombia), Natural Diamond Council.
                     </p>
 
                     <p>
-                    In 2020, Richa was commissioned by Gemfields to write a
-                    collection of short adventure stories based on actual events related
-                    to coloured gems from Africa. The book - <b> NO STONE UNTURNED:
-                    THE HUNT FOR AFRICA GEMS </b> - is slated for publication in the UK
-                    in November 2023.
+                        In 2020, Richa was commissioned by Gemfields to write a
+                        collection of short adventure stories based on actual events related
+                        to coloured gems from Africa. The book - <b> NO STONE UNTURNED:
+                            THE HUNT FOR AFRICA GEMS </b> - is slated for publication in the UK
+                        in November 2023.
                     </p>
 
                     <h3>
@@ -100,7 +100,7 @@ export const Profile = (): React.JSX.Element => {
                     <img src={profile_last_para} className="profile-last-para-right-image" />
                 </div>
 
-                
+
             </div>
 
             <div className="profile-last-row">
