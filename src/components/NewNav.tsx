@@ -29,12 +29,12 @@ export const NewNaV = () => {
                             </a>
                         </p>
                         <p>
-                            <a>
+                            <a href="/services">
                                 Services
                             </a>
                         </p>
                         <p>
-                            <a>
+                            <a href="/book">
                                 The Book
                             </a>
                         </p>
@@ -59,7 +59,7 @@ export const NewNaV = () => {
                             </a>
                         </p>
                         <p>
-                            <a>
+                            <a href="/contact">
                                 Contact
                             </a>
                         </p>

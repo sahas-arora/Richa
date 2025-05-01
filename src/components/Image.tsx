@@ -10,6 +10,8 @@ type ImgBorderProps = {
   imageMargin?: string | number;
   children?: React.ReactNode;
   disableBorder?: boolean;
+  style?: React.CSSProperties;
+  className?: string;
 };
 
 export const ImageWithBorder: FC<ImgBorderProps> = ({
@@ -17,7 +19,9 @@ export const ImageWithBorder: FC<ImgBorderProps> = ({
   borderHeight,
   borderRadius,
   children,
-  disableBorder = false
+  disableBorder = false,
+  style,
+  className = ''
 }: ImgBorderProps): JSX.Element => {
   useEffect(() => {
     if (disableBorder) {
@@ -35,7 +39,8 @@ export const ImageWithBorder: FC<ImgBorderProps> = ({
 
   return (
     <div
-      className="border"
+      className={`border ${className}`}
+      style={style ?? {}}
     >
       <div className="circle1" />
       <div className="circle2" />

@@ -7,15 +7,6 @@ import SvgButton from "./BorderedButton";
 export const ArticleColumn = ({ article }) => {
     const [isHovering, setIsHovering] = useState<boolean>(false);
 
-    // const renderReadMore = useMemo(() => {
-    //     return <SvgButton borderColor={isHovering ? "#C9B083" : "#141414"}>
-    //         <p style={{ textDecoration: isHovering ? "none" : "underline", color: isHovering ? "#C9B083" : "#cccccc", marginTop: "0", fontSize: "1rem", fontFamily: "Inter" }}>
-    //             READ MORE
-    //         </p>
-    //     </SvgButton>
-    // }, [isHovering]);
-
-
     return <motion.div
         key={article.id}
         className="article-column"

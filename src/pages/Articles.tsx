@@ -2,7 +2,6 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { articles } from "../data/articles";
 import "../sass/main.scss";
-import { ImageWithBorder } from "../components/Image";
 import SvgButton from "../components/BorderedButton";
 import { ArticleColumn } from "../components/ArticleColumn";
 
@@ -17,16 +16,16 @@ export const Articles = (): JSX.Element => {
         }));
     };
 
-    const renderReadMore = useMemo(() => {
-        return isHovering ? <SvgButton>
-            <p style={{ textDecoration: "none", color: "#C9B083", marginTop: "0", fontSize: "1rem" }}>
-                READ MORE
-            </p>
-        </SvgButton> : <p style={{ textDecoration: "none", color: "#cccccc", marginTop: "0", fontSize: "1rem", transition: "0.1s all ease-in" }}>
-            READ MORE
-        </p>
-        // return <p>READ MORE</p>
-    }, [isHovering]);
+    // const renderReadMore = useMemo(() => {
+    //     return isHovering ? <SvgButton>
+    //         <p style={{ textDecoration: "none", color: "#C9B083", marginTop: "0", fontSize: "1rem" }}>
+    //             READ MORE
+    //         </p>
+    //     </SvgButton> : <p style={{ textDecoration: "none", color: "#cccccc", marginTop: "0", fontSize: "1rem", transition: "0.1s all ease-in" }}>
+    //         READ MORE
+    //     </p>
+    //     // return <p>READ MORE</p>
+    // }, [isHovering]);
 
     const renderArticles = useMemo(() => {
         return (
@@ -73,7 +72,7 @@ export const Articles = (): JSX.Element => {
                 ))}
             </>
         );
-    }, [expandedCategories, renderReadMore]);
+    }, [expandedCategories]);
 
     return (
         <motion.div

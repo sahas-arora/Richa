@@ -4,6 +4,8 @@ import "../../sass/main.scss";
 import { gsap, } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { ImageWithBorder } from "../../components/Image";
+import { motion } from "framer-motion";
+
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
     "../../assets/images/gallery/gallery_*.png",
@@ -32,6 +34,14 @@ export const Gallery = () => {
 
     }, []);
 
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        setIsVisible(true);
+        return () => setIsVisible(false);
+    }, []);
+
+
 
     useEffect(() => {
         if (galleryInitialized.current) return;
@@ -41,6 +51,7 @@ export const Gallery = () => {
 
         const minimap = document.querySelector(".minimap .preview");
         const fullSizeContainer = document.querySelector(".images");
+
 
         const getRandomLeft = () => {
             const values = [-15, -7.5, 0, 7.5, 15];
@@ -65,10 +76,20 @@ export const Gallery = () => {
             thumbnailDiv.appendChild(imgThumbnail);
             minimap?.appendChild(thumbnailDiv);
 
+            //Create Gallery Intro Div
+
             // Create full size image
             const imgDiv = document.createElement('div');
             imgDiv.className = 'img';
-            // imgDiv.style.left = randomLeft;
+            imgDiv.style.left = randomLeft;
+
+            const galleryIntroDiv = document.createElement('div');
+            galleryIntroDiv.className = "intro-container";
+            galleryIntroDiv.style.height = "50vh";
+            galleryIntroDiv.style.width = "100vw";
+            galleryIntroDiv.style.border = "1px solid red";
+            const galleryIntroH1 = document.createElement('h1');
+            galleryIntroDiv.appendChild(galleryIntroH1);
 
             const imgFull = document.createElement('img');
             imgFull.src = imagePath;
@@ -102,16 +123,39 @@ export const Gallery = () => {
 
 
     return (
-        <div className="gallery">
-            <div className="minimap">
-                <div className="preview">
+        <>
+            {/* <motion.div
+                initial={{ opacity: 0, z: 500 }}
+                animate={{
+                    opacity: isVisible ? 1 : 0,
+
+                    z: 200,
+                }}
+                transition={{
+                    duration: 0.5,
+                    ease: [0.16, 1, 0.3, 1], // Custom easing curve for smoothness
+                }}
+                className="intro-container"
+            >
+                <motion.h1
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.2 }}
+                >
+                    GALLERY
+                </motion.h1>
+            </motion.div> */}
+            <div className="gallery">
+                <div className="minimap">
+                    <div className="preview">
+                    </div>
+                </div>
+                <div className="images">
+                    <ImageWithBorder borderHeight={"1000px"} borderWidth={"800px"} borderRadius={"20px"} disableBorder={false}>
+                        {/* {renderGallery()} */}
+                    </ImageWithBorder>
                 </div>
             </div>
-            <div className="images">
-                <ImageWithBorder borderHeight={"1000px"} borderWidth={"800px"} borderRadius={"20px"} disableBorder={false}>
-                    {/* {renderGallery()} */}
-                </ImageWithBorder>
-            </div>
-        </div>
+        </>
     )
 }

@@ -12,6 +12,8 @@ import { ReactLenis } from "lenis/react";
 import { UpdatedDC } from "./pages/campaigns/UpdatedDC";
 import { NewNaV } from "./components/NewNav";
 import { Gallery } from "./pages/Gallery/Gallery";
+import { Book } from "./pages/book/Book";
+import { Services } from "./pages/services/Services";
 
 const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
@@ -42,6 +44,8 @@ const App = (): JSX.Element => {
             <Gallery />
           </ReactLenis>
         } />
+        <Route path="/book" element={<Book />} />
+        <Route path="/services" element={<Services />} />
         {/* <Route path="/campaigns" element={<DigitalCampaigns />} /> */}
       </Routes>
     </BrowserRouter>
