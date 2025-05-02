@@ -1,161 +1,136 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import "../../sass/main.scss";
-import { gsap, } from "gsap";
+import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
-import { ImageWithBorder } from "../../components/Image";
-import { motion } from "framer-motion";
-
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-    "../../assets/images/gallery/gallery_*.png",
-    { eager: true }
+  "../../assets/images/gallery/gallery_*.png",
+  { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
 export const Gallery = () => {
+  const imageRefs = useRef<HTMLDivElement[]>([]);
+  const thumbnailRefs = useRef<HTMLDivElement[]>([]);
+  const [activeThumbnail, setActiveThumbnail] = useState<HTMLDivElement | null>(
+    null
+  );
 
-    const [activeThumbnail, setActiveThumbnail] = useState<HTMLDivElement | null>(null);
-    const galleryInitialized = useRef(false);
+  const animateThumbnail = useCallback(
+    (thumbnail: HTMLDivElement | null, isActive: boolean) => {
+      if (!thumbnail) return;
+      gsap.to(thumbnail, {
+        borderColor: isActive ? "#fff" : "transparent", // Use transparent instead of red
+        opacity: isActive ? 1 : 0.5,
+        scale: isActive ? 1.3 : 1,
+        zIndex: isActive ? 10000 : 1,
+        duration: 0.3,
+        ease: "power1.out",
+        borderWidth: isActive ? "2px" : "1px", // Control border separately
+        borderStyle: "solid",
+      });
+    },
+    []
+  );
 
-    const animateThumbnail = useCallback((thumbnail: HTMLDivElement | null, isActive: boolean) => {
-        if (!thumbnail) return;
-        gsap.to(thumbnail, {
-            borderColor: isActive ? '#fff' : 'transparent', // Use transparent instead of red
-            opacity: isActive ? 1 : 0.5,
-            scale: isActive ? 1.3 : 1,
-            zIndex: isActive ? 10000 : 1,
-            duration: 0.3,
-            ease: "power1.out",
-            borderWidth: isActive ? '2px' : '1px', // Control border separately
-            borderStyle: 'solid'
-        });
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
 
+    imageRefs.current.forEach((imgDiv, i) => {
+      const thumbnailDiv = thumbnailRefs.current[i];
 
-    }, []);
+      ScrollTrigger.create({
+        trigger: imgDiv,
+        start: "top center",
+        end: "bottom center",
+        onToggle: (self) => {
+          console.log("scroll toggle?");
+          if (self.isActive) {
+            if (activeThumbnail && activeThumbnail !== thumbnailDiv) {
+              animateThumbnail(activeThumbnail, false);
+            }
+            animateThumbnail(thumbnailDiv, true);
+            setActiveThumbnail(thumbnailDiv);
+          } else if (activeThumbnail === thumbnailDiv) {
+            animateThumbnail(thumbnailDiv, false);
+            setActiveThumbnail(null);
+          }
+        },
+      });
+    });
 
-    const [isVisible, setIsVisible] = useState(false);
+    return () => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
+  }, [activeThumbnail, animateThumbnail]);
 
-    useEffect(() => {
-        setIsVisible(true);
-        return () => setIsVisible(false);
-    }, []);
+  //   const getRandomLeft = () => {
+  //     const values = [-15, -7.5, 0, 7.5, 15];
+  //     return values[Math.floor(Math.random() * values.length)] + "px";
+  //   };
 
+  const handleClick = useCallback((index: number) => {
+    const target = imageRefs.current[index];
+    const thumbnail = thumbnailRefs.current[index];
+    if (target) {
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+    if (activeThumbnail && activeThumbnail !== thumbnail) {
+      animateThumbnail(activeThumbnail, false);
+    }
+    animateThumbnail(thumbnail, true);
+    setActiveThumbnail(thumbnail);
+  }, []);
 
-
-    useEffect(() => {
-        if (galleryInitialized.current) return;
-        galleryInitialized.current = true;
-
-        gsap.registerPlugin(ScrollTrigger);
-
-        const minimap = document.querySelector(".minimap .preview");
-        const fullSizeContainer = document.querySelector(".images");
-
-
-        const getRandomLeft = () => {
-            const values = [-15, -7.5, 0, 7.5, 15];
-            return values[Math.floor(Math.random() * values.length)] + 'px';
-        }
-
-        if (minimap) minimap.innerHTML = '';
-        if (fullSizeContainer) fullSizeContainer.innerHTML = '';
-
-        for (let i = 0; i < 16; i++) {
-            const randomLeft = getRandomLeft();
-            const imagePath = images[i % images.length];
-
-            // Create thumbnail
-            const thumbnailDiv = document.createElement('div');
-            thumbnailDiv.className = 'img-thumbnail';
-            thumbnailDiv.style.left = randomLeft;
-            thumbnailDiv.style.position = "relative";
-
-            const imgThumbnail = document.createElement('img');
-            imgThumbnail.src = imagePath;
-            thumbnailDiv.appendChild(imgThumbnail);
-            minimap?.appendChild(thumbnailDiv);
-
-            //Create Gallery Intro Div
-
-            // Create full size image
-            const imgDiv = document.createElement('div');
-            imgDiv.className = 'img';
-            imgDiv.style.left = randomLeft;
-
-            const galleryIntroDiv = document.createElement('div');
-            galleryIntroDiv.className = "intro-container";
-            galleryIntroDiv.style.height = "50vh";
-            galleryIntroDiv.style.width = "100vw";
-            galleryIntroDiv.style.border = "1px solid red";
-            const galleryIntroH1 = document.createElement('h1');
-            galleryIntroDiv.appendChild(galleryIntroH1);
-
-            const imgFull = document.createElement('img');
-            imgFull.src = imagePath;
-            imgDiv.appendChild(imgFull);
-            fullSizeContainer.appendChild(imgDiv);
-
-            ScrollTrigger.create({
-                trigger: imgDiv,
-                start: "top center",
-                end: "bottom center",
-                onToggle: self => {
-                    if (self.isActive) {
-                        // Deactivate current active thumbnail if exists
-                        if (activeThumbnail && activeThumbnail !== thumbnailDiv) {
-
-                            animateThumbnail(activeThumbnail, false);
-                        }
-                        // Activate new thumbnail
-                        animateThumbnail(thumbnailDiv, true);
-                        setActiveThumbnail(thumbnailDiv);
-                    }
-                    else if (activeThumbnail !== thumbnailDiv) {
-                        // Only deactivate if this was the active thumbnail
-                        animateThumbnail(thumbnailDiv, false);
-                        setActiveThumbnail(null);
-                    }
-                }
-            })
-        }
-    }, [activeThumbnail, animateThumbnail]);
-
-
-    return (
-        <>
-            {/* <motion.div
-                initial={{ opacity: 0, z: 500 }}
-                animate={{
-                    opacity: isVisible ? 1 : 0,
-
-                    z: 200,
+  return (
+    <>
+      <div className="gallery">
+        <div className="minimap">
+          <div className="preview">
+            {images.map((image, index) => (
+              <div
+                key={`thumb-${index}`}
+                className="img-thumbnail"
+                ref={(el) => {
+                  if (el) thumbnailRefs.current[index] = el;
                 }}
-                transition={{
-                    duration: 0.5,
-                    ease: [0.16, 1, 0.3, 1], // Custom easing curve for smoothness
+                onClick={() => handleClick(index)}
+              >
+                <img src={image} />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="gallerymap">
+          <div className="gallery-header">
+            <h1 className="gallery-heading">GALLERY</h1>
+            <h2 className="gallery-subheading">
+              Jounalist, Gemoloigist, Author, Digital Storyteller
+            </h2>
+            <h3 className="gallery-sub-subheading">
+              Specializig in Gemstones, Diamonds, Vintage and Contenporary
+              Jewellery
+            </h3>
+          </div>
+          <div className="images">
+            {images.map((image, index) => (
+              <div
+                key={`img-${index}`}
+                className="img"
+                ref={(el) => {
+                  if (el) imageRefs.current[index] = el;
                 }}
-                className="intro-container"
-            >
-                <motion.h1
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.2 }}
-                >
-                    GALLERY
-                </motion.h1>
-            </motion.div> */}
-            <div className="gallery">
-                <div className="minimap">
-                    <div className="preview">
-                    </div>
-                </div>
-                <div className="images">
-                    <ImageWithBorder borderHeight={"1000px"} borderWidth={"800px"} borderRadius={"20px"} disableBorder={false}>
-                        {/* {renderGallery()} */}
-                    </ImageWithBorder>
-                </div>
-            </div>
-        </>
-    )
-}
+              >
+                <img src={image} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
