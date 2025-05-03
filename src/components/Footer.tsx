@@ -1,5 +1,5 @@
 import React from "react";
-import "./Footer.scss";
+// import "./Footer.scss";
 import instagramIcon from "../assets/images/icons/insta.png";
 import linkedinIcon from "../assets/images/icons/linkedIn.svg";
 

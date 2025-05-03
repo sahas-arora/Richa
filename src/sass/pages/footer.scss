@@ -1,0 +1,222 @@
+:root {
+  --page-bg-color: #141414;
+  --footer-border-color: #c9b083;
+  --footer-border-height: 50px;
+  --footer-border-width: 90vw;
+  --footer-border-thickness: 1px;
+  --footer-border-radius: 10px;
+  --footer-image-margin: 0px;
+}
+
+@mixin verticallyCenter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@mixin circle($color) {
+  box-sizing: border-box;
+  position: absolute;
+  height: var(--footer-border-radius);
+  width: var(--footer-border-radius);
+  border-radius: 50%;
+  background-color: $color;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+
+  .border {
+    box-sizing: border-box;
+    background-color: var(--footer-border-color);
+    height: var(--footer-border-height);
+    width: var(--footer-border-width);
+    position: relative;
+    padding: var(--footer-border-thickness);
+  }
+
+  .circle1,
+  .circle2,
+  .circle3,
+  .circle4 {
+    box-sizing: border-box;
+    z-index: 4;
+  }
+
+  .circle1 {
+    @include circle(var(--page-bg-color));
+    top: calc(var(--footer-border-radius) / -2);
+    left: calc(var(--footer-border-radius) / -2);
+  }
+
+  .circle2 {
+    @include circle(var(--page-bg-color));
+    top: calc(var(--footer-border-radius) / -2);
+    left: calc(var(--footer-border-width) - var(--footer-border-radius) / 2);
+  }
+
+  .circle3 {
+    @include circle(var(--page-bg-color));
+    top: calc(var(--footer-border-height) - var(--footer-border-radius) / 2);
+    left: calc(var(--footer-border-width) - var(--footer-border-radius) / 2);
+  }
+
+  .circle4 {
+    @include circle(var(--page-bg-color));
+    top: calc(var(--footer-border-height) - var(--footer-border-radius) / 2);
+    left: calc(var(--footer-border-radius) / -2);
+  }
+
+  .inner-border {
+    box-sizing: border-box;
+    background-color: var(--page-bg-color);
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    padding: var(--footer-image-margin);
+  }
+
+  .inner-circle1,
+  .inner-circle2,
+  .inner-circle3,
+  .inner-circle4 {
+    z-index: 3;
+  }
+
+  .inner-circle1 {
+    @include circle(var(--footer-border-color));
+    top: calc(var(--footer-border-radius) / -2);
+    left: calc(var(--footer-border-radius) / -2);
+    clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
+  }
+
+  .inner-circle2 {
+    @include circle(var(--footer-border-color));
+    top: calc(var(--footer-border-radius) / -2);
+    left: calc(
+      var(--footer-border-width) - var(--footer-border-radius) / 2 - 2 *
+        var(--footer-border-thickness)
+    );
+    clip-path: polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%);
+  }
+
+  .inner-circle3 {
+    @include circle(var(--footer-border-color));
+    top: calc(
+      var(--footer-border-height) - var(--footer-border-radius) / 2 - 2 *
+        var(--footer-border-thickness)
+    );
+    left: calc(
+      var(--footer-border-width) - var(--footer-border-radius) / 2 - 2 *
+        var(--footer-border-thickness)
+    );
+    clip-path: polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%);
+  }
+
+  .inner-circle4 {
+    @include circle(var(--footer-border-color));
+    top: calc(
+      var(--footer-border-height) - var(--footer-border-radius) / 2 - 2 *
+        var(--footer-border-thickness)
+    );
+    left: calc(var(--footer-border-radius) / -2);
+    clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%);
+  }
+
+  .image-circle1,
+  .image-circle2,
+  .image-circle3,
+  .image-circle4 {
+    z-index: 2;
+  }
+
+  .image-circle1 {
+    @include circle(var(--page-bg-color));
+    top: calc(var(--footer-border-radius) / -2);
+    left: calc(var(--footer-border-radius) / -2);
+    clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
+  }
+
+  .image-circle2 {
+    @include circle(var(--page-bg-color));
+    top: calc(var(--footer-border-radius) / -2);
+    left: calc(
+      var(--footer-border-width) - var(--footer-border-radius) / 2 - 2 *
+        var(--footer-border-thickness) - 2 * var(--footer-image-margin)
+    );
+    clip-path: polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%);
+  }
+
+  .image-circle3 {
+    @include circle(var(--page-bg-color));
+    top: calc(
+      var(--footer-border-height) - var(--footer-border-radius) / 2 - 2 *
+        var(--footer-border-thickness) - 2 * var(--footer-image-margin)
+    );
+    left: calc(
+      var(--footer-border-width) - var(--footer-border-radius) / 2 - 2 *
+        var(--footer-border-thickness) - 2 * var(--footer-image-margin)
+    );
+    clip-path: polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%);
+  }
+
+  .image-circle4 {
+    @include circle(var(--page-bg-color));
+    top: calc(
+      var(--footer-border-height) - var(--footer-border-radius) / 2 - 2 *
+        var(--footer-border-thickness) - 2 * var(--footer-image-margin)
+    );
+    left: calc(var(--footer-border-radius) / -2);
+    clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%);
+  }
+
+  // actual footer content css
+  &--content {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 30px;
+
+    &--email {
+      @include verticallyCenter;
+      color: #666666;
+      font-family: AzMRegular;
+    }
+
+    &--name {
+      @include verticallyCenter;
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+      align-items: center;
+
+      &--fname {
+        display: flex;
+        color: #c9b083;
+        font-size: 2.5rem;
+        font-family: "AcademyEngraved";
+      }
+
+      &--lname {
+        color: #c9b083;
+        font-family: AzMRegular;
+        font-size: 3px;
+        margin-top: -10px;
+        letter-spacing: 1.5px;
+      }
+    }
+
+    &--social {
+      @include verticallyCenter;
+
+      &--items {
+        display: flex;
+        gap: 5px;
+      }
+    }
+  }
+}
