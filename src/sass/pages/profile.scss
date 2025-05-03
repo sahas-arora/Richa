@@ -14,7 +14,6 @@
   font-size: 1.5rem;
   text-align: center;
   font-weight: 100;
-  padding-bottom: 200px;
 }
 
 .profile {
@@ -140,6 +139,7 @@
 
   &--researchDesc {
     @include desc;
+    padding-bottom: 200px;
   }
 
   &--richaImg {
