@@ -1,11 +1,21 @@
-import { useEffect } from "react";
+import { FC, useEffect } from "react";
 
 import insta from "../assets/images/icons/insta.svg";
 import linkedIn from "../assets/images/icons/linkedIn.svg";
 
 import "../sass/pages/footer.scss";
 
-const FooterNew = ({ footerWidth, footerHeight, borderRadius }) => {
+type FooterNewProps = {
+  footerWidth: string | number;
+  footerHeight: string | number;
+  borderRadius: string | number;
+};
+
+const FooterNew: FC<FooterNewProps> = ({
+  footerWidth,
+  footerHeight,
+  borderRadius,
+}) => {
   useEffect(() => {
     // set required height and width
     document.documentElement.style.setProperty(

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Home } from "./pages/Home";
 import { Splash } from "./pages/Splash";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Nav } from "./components/Nav";
 import { Profile } from "./pages/Profile";
 import { Contact } from "./pages/Contact";
 import { Articles } from "./pages/Articles";
