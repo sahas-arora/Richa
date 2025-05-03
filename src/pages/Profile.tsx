@@ -1,5 +1,7 @@
 import richa from "../assets/images/profile/richa.jpg";
 
+import "../sass/pages/profile.scss";
+
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../assets/images/profile/collage/*.jpg",
   { eager: true }
@@ -9,9 +11,10 @@ const images = Object.values(imagesMap).map((mod) => mod.default);
 export const Profile = (): React.JSX.Element => {
   return (
     <div className="profile">
-      <h1 className="profile--heading">PROFILE</h1>
+      <div className="profile--heading">
+        <h1>PROFILE</h1>
+      </div>
       <div className="profile--richaImg">
-        {/* change below with actual image */}
         <img src={richa} />
       </div>
       <div className="profile--richaName">RICHA GOYAL SIKRI</div>
@@ -20,6 +23,9 @@ export const Profile = (): React.JSX.Element => {
           Richa began her career in the travel and tourism industry, spending
           over two decades as a second-generation entrepreneur, in one of Asia’s
           largest companies in aviation, and luxury travel, STIC Travel Group.
+        </p>
+        <br />
+        <p>
           An MBA with a specialisation in marketing, her work involved
           conceptualising and executing business plans for brands STIC
           exclusively managed in India, like Virgin Atlantic Airways, Holland
@@ -43,12 +49,15 @@ export const Profile = (): React.JSX.Element => {
           <img
             key={i}
             src={img}
-            alt={`journey_${i}`}
+            alt={`journey_${i + 1}`}
             className={`profile--journeyCollage--${i + 1}`}
           />
         ))}
       </div>
-      <div className="profile--jouneryTitle">AND THE JOURNEY BEGAN</div>
+      <div className="profile--jouneryTitle">
+        <p>AND THE</p>
+        <p> JOURNEY BEGAN</p>
+      </div>
       <div className="profile--jouneryDesc">
         Laterally, she began researching jewelry design history, enrolled in a
         GIA course, documenting her bespoke experiences and learnings on
@@ -61,7 +70,9 @@ export const Profile = (): React.JSX.Element => {
         Symposium (Colombia), Natural Diamond Council.
       </div>
       <div className="profile--researchTitle">
-        Research-led Writing, Education & Storytelling
+        <p>Research-led</p>
+        <p>Writing, Education &</p>
+        <p>Storytelling</p>
       </div>
       <div className="profile--researchDesc">
          In 2020, Richa was commissioned by coloured gemstone mining and

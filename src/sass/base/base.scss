@@ -1,91 +1,91 @@
 *,
 *::before,
 x::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background-color: #141414;
-    color: #fff;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: #fff;
 }
-
+body {
+  background-color: #141414;
+}
 html {
-    //This defines what 1rem is. 62.5% of 16px
+  //This defines what 1rem is. 62.5% of 16px
 
-    font-size: 62.5%; //1 rem = 10px, 10/16 = 62.5%
+  font-size: 62.5%; //1 rem = 10px, 10/16 = 62.5%
 
-    @include respond(tab-land) {
-        font-size: 56.25%; // 1 rem = 9px, 9/16 = 56.25%
-    }
+  @include respond(tab-land) {
+    font-size: 56.25%; // 1 rem = 9px, 9/16 = 56.25%
+  }
 
-    @include respond(tab-port) {
-        font-size: 50%; // 1 rem = 8px, 8/16 = 50%
-    }
+  @include respond(tab-port) {
+    font-size: 50%; // 1 rem = 8px, 8/16 = 50%
+  }
 
-    @include respond(desktop) {
-        font-size: 72.5%; // 1 rem = 12px, 12/16 = 72.5%
-    }
+  @include respond(desktop) {
+    font-size: 72.5%; // 1 rem = 12px, 12/16 = 72.5%
+  }
 }
 
 h1 {
-    font-family: "AcademyEngraved";
-    color: #C9B083;
-    font-weight: 100;
-    font-size: (3rem, 5vw, 6rem)
+  font-family: "AcademyEngraved";
+  color: #c9b083;
+  font-weight: 100;
+  font-size: (3rem, 5vw, 6rem);
 }
 
 .overlay-heading {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #141414d5;
-    animation: illuminate 1s ease-in-out forwards;
-    animation-delay: 0.8s;
-  }
-  
-  @keyframes illuminate {
-    0% {
-      left: 0;
-    }
-    50% {
-      left: 50%;
-    }
-    100% {
-      left: 100%;
-    }
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #141414d5;
+  animation: illuminate 1s ease-in-out forwards;
+  animation-delay: 0.8s;
 }
 
-h3, h2 {
-    color: #C9B083;
-    font-family: 'AzSLight';
-    font-size: 1.8rem;
+@keyframes illuminate {
+  0% {
+    left: 0;
+  }
+  50% {
+    left: 50%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+h3,
+h2 {
+  color: #c9b083;
+  font-family: "AzSLight";
+  font-size: 1.8rem;
 }
 
 h4 {
-    font-family: 'AzSMedium';
-    color: #C9B083;
-    text-transform: uppercase;
-    
+  font-family: "AzSMedium";
+  color: #c9b083;
+  text-transform: uppercase;
 }
 
 p {
-    font-family: 'AzSRegular';
-    font-size: 1.3rem;
-    color: #808080;
+  font-family: "AzSRegular";
+  font-size: 1.3rem;
+  color: #808080;
 }
 
 a {
-    font-family: 'AzSRegular';
+  font-family: "AzSRegular";
 }
 
 .button-gold {
-    width: 290px;
-    height: 90px;
-    background-color: turquoise;
-    font-size: 1rem;
-    border-radius: 1rem;
-    transition-property: background-color;
-    transition-duration: 1s;
+  width: 290px;
+  height: 90px;
+  background-color: turquoise;
+  font-size: 1rem;
+  border-radius: 1rem;
+  transition-property: background-color;
+  transition-duration: 1s;
 }
-
