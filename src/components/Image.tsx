@@ -12,6 +12,7 @@ type ImgBorderProps = {
   disableBorder?: boolean;
   style?: React.CSSProperties;
   className?: string;
+  ref?: any;
 };
 
 export const ImageWithBorder: FC<ImgBorderProps> = ({
@@ -21,8 +22,10 @@ export const ImageWithBorder: FC<ImgBorderProps> = ({
   children,
   disableBorder = false,
   style,
-  className = ''
+  className = '',
+  ref
 }: ImgBorderProps): JSX.Element => {
+
   useEffect(() => {
     if (disableBorder) {
       // disable outer border
@@ -41,6 +44,7 @@ export const ImageWithBorder: FC<ImgBorderProps> = ({
     <div
       className={`border ${className}`}
       style={style ?? {}}
+      ref={ref}
     >
       <div className="circle1" />
       <div className="circle2" />
@@ -52,7 +56,10 @@ export const ImageWithBorder: FC<ImgBorderProps> = ({
         <div className="inner-circle2" />
         <div className="inner-circle3" />
         <div className="inner-circle4" />
+
+        {/* <div style={{ display: "flex" }}> */}
         {children}
+        {/* </div> */}
 
         <div className="image-circle1" />
         <div className="image-circle2" />

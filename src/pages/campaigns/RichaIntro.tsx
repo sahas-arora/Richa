@@ -61,7 +61,7 @@ const RichaIntro = () => {
   return (
     <div className="campaigns-richa">
       <h2>DIGITAL CAMPAIGNS BY </h2>
-      <h2>RICHA GOYAL SEKRI</h2>
+      <h2>RICHA GOYAL SIKRI</h2>
       <img src={richa_cutout_dc} />
 
       <div className="campaigns-richa--p">

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { CSSProperties } from "react";
 
 import instaImage_1 from "../../assets/images/campaigns/instaReels/dc_instaReel-1.png"
 import instaImage_2 from "../../assets/images/campaigns/instaReels/dc_instaReel-2.png"
@@ -13,12 +13,12 @@ const instaImages = [
 ]
 
 
-export const InstaRow = () => {
+export const InstaRow = ({ style, imageStyle }: { style: CSSProperties, imageStyle: CSSProperties }) => {
     return (
-        <div className="dc-insta-row-1">
+        <div className="dc-insta-row-1" style={style ?? {}}>
             {
                 instaImages.map((img, i) => (
-                    <img key={i} src={img} className="dc-insta-image" />
+                    <img key={i} src={img} style={imageStyle ?? {}} className="dc-insta-image" />
                 ))
             }
         </div>

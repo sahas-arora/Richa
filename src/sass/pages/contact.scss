@@ -1,3 +1,5 @@
+@import "../abstract/variables.scss";
+
 .contact-container {
   display: flex;
   flex-direction: column;
@@ -13,6 +15,7 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+
 .contact-header {
   text-align: center;
   margin: 30px 0;
@@ -22,7 +25,7 @@
 
 .contact-form {
   z-index: 1;
-  margin-top: 75vh;
+  margin-top: 30vh;
   // padding and margin total 100vh to show more of the gradient
   padding-top: 35vh;
   display: flex;
@@ -38,25 +41,39 @@
 .contact-sections {
   background-color: transparent;
   display: flex;
-  width: 70%;
-  margin: 0 auto 200px;
+  width: 100%;
+  margin: 10rem auto;
 
   &-left {
     background-color: transparent;
-    flex: 1;
-    padding: 30px;
+    flex: 0.6;
+    padding: 4rem 8rem;
     display: flex;
     flex-direction: column;
     gap: 10px;
 
     h2 {
-      font-style: AzSLight; // not working
+      letter-spacing: 0.2rem;
+      font-family: "AzSLight"; // not working
     }
 
+    a {
+      font-family: AzSLight;
+      color: $color-gold;
+      margin-top: 1rem;
+      font-size: 1.3rem;
+    }
+
+
     input {
-      padding: 10px 0px;
+      padding: 1.8rem 0px;
       border: none;
       border-bottom: 1px solid #737b7d;
+      
+
+      &::placeholder {
+        font-size: 1.3rem;
+      }
 
       &:focus {
         outline: none;
@@ -66,32 +83,55 @@
     button {
       border: none;
       outline: none;
+      align-self: flex-start;
+      margin-top: 2rem;
+      color: $color-gold;
     }
   }
 
   &-right {
-    padding: 30px;
+    padding: 4rem;
     // height: 300px;
     position: relative;
     background-color: transparent;
-    flex: 2;
+    flex: 0.4;
+    margin-right: 14rem;
 
     &-img1 {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 70%;
+      bottom: 4rem;
+      left: -4rem;
+      width: 90%;
       height: auto;
-      scale: (0.8);
+      z-index: -1;
+      padding-bottom: 4rem;
+      padding-left: 4rem;
+      // scale: (0.75);
     }
 
     &-img2 {
-      scale: (0.8);
-      width: 50%;
+      // scale: (0.9);
+      width: 90%;
       height: auto;
       position: absolute;
-      top: 0;
-      right: 0;
+      top: 8rem;
+      right: -4rem;
+      background-color: transparent;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
     }
   }
+}
+
+.input-checkbox-container {
+  margin-top: 3rem;
+  
+  span {
+    font-size: 1.3rem;
+    font-family: AzSLight;
+    color: $color-darkish-grey;
+  }
+}
+
+div[data-lastpass-icon-root] {
+  display: none;
 }

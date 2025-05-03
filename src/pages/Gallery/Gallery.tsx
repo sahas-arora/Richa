@@ -84,7 +84,7 @@ export const Gallery = () => {
     }
     animateThumbnail(thumbnail, true);
     setActiveThumbnail(thumbnail);
-  }, []);
+  }, [activeThumbnail, animateThumbnail]);
 
   return (
     <>
@@ -95,6 +95,7 @@ export const Gallery = () => {
               <div
                 key={`thumb-${index}`}
                 className="img-thumbnail"
+                style={{ transform: `rotate(${(index % 4) * 5 - 10}deg)` }}
                 ref={(el) => {
                   if (el) thumbnailRefs.current[index] = el;
                 }}
@@ -121,11 +122,30 @@ export const Gallery = () => {
               <div
                 key={`img-${index}`}
                 className="img"
+                // style={{ backgroundImage: `url(${image})`, objectFit: "contain", objectPosition: "center", backgroundRepeat: "no-repeat", width: "100%" }}
                 ref={(el) => {
                   if (el) imageRefs.current[index] = el;
                 }}
               >
-                <img src={image} />
+                <img src={image} style={{ height: "702px", flex: 1, width: "50%", objectFit: "contain", scale: 0.8 }} />
+                {images[index + 1] && (
+                  <img
+                    src={images[index + 1]}
+                    style={{
+                      height: "702px",
+                      flex: 1,
+                      width: "50%",
+                      objectFit: "contain",
+                      scale: 0.8
+                      // opacity: 0.5, // Optional visual tweak
+                      // position: "absolute", // If overlaying
+                      // top: 0,
+                      // left: 0,
+                    }}
+                    className="next-image-preview"
+                    alt="next"
+                  />
+                )}
               </div>
             ))}
           </div>

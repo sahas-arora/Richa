@@ -1,8 +1,6 @@
 import React from "react";
 import contact_1 from "../assets/images/contact/contact_1.png";
 import contact_2 from "../assets/images/contact/contact_2.png";
-
-import { ImageWithBorder } from "../components/Image";
 import "../sass/pages/contact.scss";
 
 export const Contact = () => {
@@ -16,7 +14,7 @@ export const Contact = () => {
             <h2>GET IN TOUCH</h2>
             <a>info@richa.com</a>
 
-            <input type="text" placeholder="Full name" />
+            <input data-lpignore="true" type="text" placeholder="Full name" />
             <input type="text" placeholder="Address" />
             <div
               style={{
@@ -32,7 +30,7 @@ export const Contact = () => {
             <input type="email" placeholder="E-mail" />
             <input type="email" placeholder="Message" />
 
-            <div style={{ display: "flex", gap: "20px" }}>
+            <div style={{ display: "flex", gap: "1rem", }} className="input-checkbox-container">
               <input type="checkbox" />
               <span>I want to protect my data by signing an NDA</span>
             </div>
@@ -40,8 +38,8 @@ export const Contact = () => {
             <button>SEND MESSAGE</button>
           </div>
           <div className="contact-sections-right">
-            <img className="contact-sections-right-img1" src={contact_1} />
-            <img src={contact_2} className="contact-sections-right-img2" />
+            <img src={contact_1} className="contact-sections-right-img2" />
+            <img className="contact-sections-right-img1" src={contact_2} />
           </div>
         </div>
       </div>

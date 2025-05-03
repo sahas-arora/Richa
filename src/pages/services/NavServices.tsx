@@ -1,3 +1,4 @@
+import { ImageWithBorder } from "../../components/Image";
 import { services } from "../../data/services";
 import "../../sass/layout/servicesNav.scss";
 
@@ -6,13 +7,18 @@ export const NavServices = ({ setCurrentTab }: { setCurrentTab: React.Dispatch<R
 
     return (
         <div className="services-nav">
-            {
-                names.map((service, index) => {
-                    return (
-                        <p onClick={() => setCurrentTab(service)} key={index}><a>{service}</a></p>
-                    )
-                })
-            }
+            <ImageWithBorder borderHeight={"10vh"} borderWidth={"80vw"} disableBorder={false} borderRadius="20px" borderColor={"blue"}
+            >
+                <div style={{ display: "flex" }}>
+                    {
+                        names.map((service, index) => {
+                            return (
+                                <p onClick={() => setCurrentTab(service)} key={index}><a>{service}</a></p>
+                            )
+                        })
+                    }
+                </div>
+            </ImageWithBorder>
         </div>
     )
 }

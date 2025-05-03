@@ -1,13 +1,15 @@
 .services-nav {
-    border: 1px solid red;
+    // border: 1px solid red;
     width: 80vw;
     margin: 0 auto;
     background-color: transparent;
     display: flex;
-    justify-content: space-around;
-
+    justify-content: space-between;
+text-align: center;
     p {
-        font-size: 1.5rem;
+        font-size: 1.7rem;
+        flex: 0.2;
+        align-self: center;
         a {
             text-decoration: none;
             color: white;

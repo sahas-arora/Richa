@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-    "../../assets/images/campaigns/introPhotos/DC_*.png",
+    "../../assets/images/services/header/services_header_*.png",
     { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
