@@ -49,7 +49,7 @@ export const NewNaV = () => {
                             </a>
                         </p>
                         <p>
-                            <a>
+                            <a href="/profile">
                                 Profile
                             </a>
                         </p>
