@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Home } from "./pages/Home";
 import { Splash } from "./pages/Splash";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Profile } from "./pages/Profile";
+import { Profile } from "./pages/Profile/Profile";
 import { Contact } from "./pages/Contact";
 import { Articles } from "./pages/Articles";
 // import { DigitalCampaigns } from "./pages/DigitalCampaigns";

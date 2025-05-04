@@ -1,9 +1,10 @@
-import richa from "../assets/images/profile/richa.jpg";
+import richa from "../../assets/images/profile/richa.jpg";
 
-import "../sass/pages/profile.scss";
+import "../../sass/pages/profile.scss";
+import ProfileDesc from "./ProfileDesc";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../assets/images/profile/collage/*.jpg",
+  "../../assets/images/profile/collage/*.jpg",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
@@ -18,21 +19,7 @@ export const Profile = (): React.JSX.Element => {
         <img src={richa} />
       </div>
       <div className="profile--richaName">RICHA GOYAL SIKRI</div>
-      <div className="profile--richaDesc">
-        <p>
-          Richa began her career in the travel and tourism industry, spending
-          over two decades as a second-generation entrepreneur, in one of Asia’s
-          largest companies in aviation, and luxury travel, STIC Travel Group.
-        </p>
-        <br />
-        <p>
-          An MBA with a specialisation in marketing, her work involved
-          conceptualising and executing business plans for brands STIC
-          exclusively managed in India, like Virgin Atlantic Airways, Holland
-          America Cruises, United Airlines, Wyndham Hotels & Resorts to name a
-          few.
-        </p>
-      </div>
+      <ProfileDesc />
       <div className="profile--richaEnthusiast">
         From A Travel Enthusiast to A Gemstone Storyteller
       </div>
