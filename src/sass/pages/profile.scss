@@ -62,31 +62,55 @@
   }
 
   &--richaDesc {
-    padding: 5% 10%;
     margin: -30px auto 0px;
     line-height: 3rem;
-    height: 60vh;
+    max-height: 60vh;
     width: 90%;
-    background-image: url("../../assets/images/profile/enthu.jpg");
-    background-size: cover;
     position: relative;
+    overflow: scroll;
 
-    &::before {
-      content: "";
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      position: absolute;
-      background-color: #141414;
-      opacity: 0.85;
+    &--img {
+      background-size: cover;
+      height: 60vh;
+      width: 100%;
+      position: relative;
+
+      &::before {
+        content: "";
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        position: absolute;
+        background-color: #141414;
+        opacity: 0.85;
+      }
     }
 
-    p {
-      position: relative;
-      color: #cdcccc;
-      font-family: "Inter";
-      letter-spacing: 1px;
+    .img1 {
+      margin-top: -330px;
+      background-image: url("../../assets/images/profile/enthu.jpg");
+    }
+    .img2 {
+      background-image: url("../../assets/images/profile/enthu2.jpg");
+      background-position: 0% 40%;
+    }
+    .img3 {
+      background-image: url("../../assets/images/profile/enthu.jpg");
+    }
+
+    &--content {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      padding: 5% 10%;
+
+      p {
+        color: #cdcccc;
+        font-family: "Inter";
+        letter-spacing: 1px;
+      }
     }
   }
 

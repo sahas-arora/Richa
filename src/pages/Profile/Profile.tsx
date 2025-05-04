@@ -1,14 +1,54 @@
-import richa from "../assets/images/profile/richa.jpg";
+import { useEffect, useRef, useState } from "react";
+import richa from "../../assets/images/profile/richa.jpg";
 
-import "../sass/pages/profile.scss";
+import "../../sass/pages/profile.scss";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../assets/images/profile/collage/*.jpg",
+  "../../assets/images/profile/collage/*.jpg",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
 export const Profile = (): React.JSX.Element => {
+  const richaDescRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = richaDescRef.current;
+    if (!el) return;
+
+    const handleScroll = () => {
+      const img1 = document.querySelector(
+        ".profile--richaDesc--img.img1"
+      ) as HTMLElement | null;
+
+      const imageHeight = img1?.offsetHeight as number;
+
+      const imageScroll = el.scrollTop % imageHeight;
+
+      const zoom = imageScroll / 100 + 100;
+
+      if (img1) {
+        img1.style.backgroundSize = `${zoom}%`;
+      }
+
+      if (el.scrollTop > imageHeight) {
+        const img2 = document.querySelector(
+          ".profile--richaDesc--img.img2"
+        ) as HTMLElement | null;
+
+        if (img2) {
+          img2.style.backgroundSize = `${zoom}%`;
+        }
+      }
+    };
+
+    el.addEventListener("scroll", handleScroll);
+
+    return () => {
+      el.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <div className="profile">
       <div className="profile--heading">
@@ -18,20 +58,26 @@ export const Profile = (): React.JSX.Element => {
         <img src={richa} />
       </div>
       <div className="profile--richaName">RICHA GOYAL SIKRI</div>
-      <div className="profile--richaDesc">
-        <p>
-          Richa began her career in the travel and tourism industry, spending
-          over two decades as a second-generation entrepreneur, in one of Asia’s
-          largest companies in aviation, and luxury travel, STIC Travel Group.
-        </p>
-        <br />
-        <p>
-          An MBA with a specialisation in marketing, her work involved
-          conceptualising and executing business plans for brands STIC
-          exclusively managed in India, like Virgin Atlantic Airways, Holland
-          America Cruises, United Airlines, Wyndham Hotels & Resorts to name a
-          few.
-        </p>
+      <div className="profile--richaDesc" ref={richaDescRef}>
+        <div className="profile--richaDesc--content">
+          <p>
+            Richa began her career in the travel and tourism industry, spending
+            over two decades as a second-generation entrepreneur, in one of
+            Asia’s largest companies in aviation, and luxury travel, STIC Travel
+            Group.
+          </p>
+          <br />
+          <p>
+            An MBA with a specialisation in marketing, her work involved
+            conceptualising and executing business plans for brands STIC
+            exclusively managed in India, like Virgin Atlantic Airways, Holland
+            America Cruises, United Airlines, Wyndham Hotels & Resorts to name a
+            few.
+          </p>
+        </div>
+        <div className="profile--richaDesc--img img1"></div>
+        <div className="profile--richaDesc--img img2"></div>
+        <div className="profile--richaDesc--img img3"></div>
       </div>
       <div className="profile--richaEnthusiast">
         From A Travel Enthusiast to A Gemstone Storyteller
