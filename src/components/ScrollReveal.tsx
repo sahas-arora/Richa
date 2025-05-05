@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useMemo, ReactNode, RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "../sass/components/scrollReveal.scss";
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -1,13 +1,12 @@
 import CampaignHeader from "./CampaignHeader";
 import RichaIntro from "./RichaIntro";
 
-import "../../sass/pages/updatedDC.scss";
 import { InstaRow } from "./InstaRow";
 import { RichaProcesses } from "./RichaProcesses";
 import ScrollReveal from "../../components/ScrollReveal";
 import AnimatedContent from "../../components/AnimatedContent";
 
-export const UpdatedDC = () => {
+export const DigitalCampaigns = () => {
   return (
     <div className="campaings-container">
       <CampaignHeader />
@@ -19,7 +18,6 @@ export const UpdatedDC = () => {
         baseRotation={3}
         blurStrength={4}
         textClassName="campaigns-richa--p"
-      // textClassName=""
       >
         Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen
         and a deep-rooted passion for the gem and jewellery industry. Armed with a

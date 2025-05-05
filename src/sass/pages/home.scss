@@ -1,61 +1,62 @@
-@import '../abstract/animations.scss';
+@import "../abstract/animations.scss";
+@import "../abstract/variables.scss";
 
 // Add these updates to your existing SCSS
 .container {
-    overflow: hidden;
-    position: relative;
-  }
-  
-  .main-content {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  
-  .intro-container {
-    position: relative;
-    z-index: 10;
-    text-align: center;
-    padding: 2rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.main-content {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.intro-container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  background-color: transparent;
+  border-radius: 1rem;
+
+  h1 {
+    font-size: clamp(3rem, 5vw, 6rem);
     background-color: transparent;
-    border-radius: 1rem;
-    
-    h1 {
-      font-size: clamp(3rem, 5vw, 6rem);
-      background-color: transparent;
-    }
-  
-    &-sub-heading {
-      font-size: clamp(1rem, 2vw, 2rem);
-      background-color: transparent;
-      color: $color-darkish-grey;
-      text-align: center;
-    }
-  
-    &-sub-heading-sub {
-      font-size: clamp(1rem, 1.5vw, 1.5rem);
-      background-color: transparent;
-      width: 70%;
-      margin: 1rem auto;
-      color: $color-darkish-grey;
-      text-align: center;
-    }
-  }
-  
-  .image-grid {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
   }
 
-  .image-wrapper {
-    opacity: 0;
-    transform: scale(1.2);
-    transition: none; // GSAP handles all animations
-    will-change: transform, opacity;
+  &-sub-heading {
+    font-size: clamp(1rem, 2vw, 2rem);
+    background-color: transparent;
+    color: $color-darkish-grey;
+    text-align: center;
   }
+
+  &-sub-heading-sub {
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    background-color: transparent;
+    width: 70%;
+    margin: 1rem auto;
+    color: $color-darkish-grey;
+    text-align: center;
+  }
+}
+
+.image-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.image-wrapper {
+  opacity: 0;
+  transform: scale(1.2);
+  transition: none; // GSAP handles all animations
+  will-change: transform, opacity;
+}

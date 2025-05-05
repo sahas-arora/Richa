@@ -1,7 +1,6 @@
 import richa from "../../assets/images/profile/richa.jpg";
 import ScrollReveal from "../../components/ScrollReveal";
 
-import "../../sass/pages/profile.scss";
 import ProfileDesc from "./ProfileDesc";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(

@@ -5,20 +5,19 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Profile } from "./pages/Profile/Profile";
 import { Contact } from "./pages/Contact";
 import { Articles } from "./pages/Articles";
-// import { DigitalCampaigns } from "./pages/DigitalCampaigns";
+import { DigitalCampaigns } from "./pages/campaigns/DigitalCampaigns";
 
 import { ReactLenis } from "lenis/react";
-import { UpdatedDC } from "./pages/campaigns/UpdatedDC";
 import { NewNaV } from "./components/NewNav";
 import { Gallery } from "./pages/Gallery/Gallery";
 import { Book } from "./pages/book/Book";
 import { Services } from "./pages/services/Services";
 import FooterNew from "./components/FooterNew";
 
+import './sass/main.scss';
+
 const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
-
-  // const lenis = useLenis();
 
   return (
     <BrowserRouter>
@@ -38,7 +37,6 @@ const App = (): JSX.Element => {
             </ReactLenis>
           }
         />
-        <Route path="/campaigns" element={<UpdatedDC />} />
         <Route
           path="/gallery"
           element={
@@ -49,7 +47,7 @@ const App = (): JSX.Element => {
         />
         <Route path="/book" element={<Book />} />
         <Route path="/services" element={<Services />} />
-        {/* <Route path="/campaigns" element={<DigitalCampaigns />} /> */}
+        <Route path="/campaigns" element={<DigitalCampaigns />} />
       </Routes>
       <FooterNew footerWidth="85vw" footerHeight="100px" borderRadius="20px" />
     </BrowserRouter>

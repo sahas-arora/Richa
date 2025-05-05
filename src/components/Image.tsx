@@ -1,5 +1,6 @@
 import { FC, useEffect } from "react";
-import "../sass/main.scss";
+
+import '../sass/base/images.scss';
 
 type ImgBorderProps = {
   borderWidth: string | number;

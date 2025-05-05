@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { ImageWithBorder } from "./Image";
 import { motion } from "framer-motion";
-import SvgButton from "./BorderedButton";
 import { ReadMoreButton } from "./ReadMoreButton";
 
 

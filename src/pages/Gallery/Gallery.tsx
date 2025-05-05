@@ -1,6 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
-
-import "../../sass/main.scss";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 
@@ -54,12 +52,11 @@ export const Gallery = () => {
           const progress = self.progress;
           minimap.scrollTo({
             top: progress * minimapHeight,
-            behavior: 'auto'
+            behavior: "auto",
           });
-        }
+        },
       });
     }
-
 
     imageRefs.current.forEach((imgDiv, i) => {
       const thumbnailDiv = thumbnailRefs.current[i];
@@ -94,21 +91,24 @@ export const Gallery = () => {
   //     return values[Math.floor(Math.random() * values.length)] + "px";
   //   };
 
-  const handleClick = useCallback((index: number) => {
-    const target = imageRefs.current[index];
-    const thumbnail = thumbnailRefs.current[index];
-    if (target) {
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }
-    if (activeThumbnail && activeThumbnail !== thumbnail) {
-      animateThumbnail(activeThumbnail, false);
-    }
-    animateThumbnail(thumbnail, true);
-    setActiveThumbnail(thumbnail);
-  }, [activeThumbnail, animateThumbnail]);
+  const handleClick = useCallback(
+    (index: number) => {
+      const target = imageRefs.current[index];
+      const thumbnail = thumbnailRefs.current[index];
+      if (target) {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+      if (activeThumbnail && activeThumbnail !== thumbnail) {
+        animateThumbnail(activeThumbnail, false);
+      }
+      animateThumbnail(thumbnail, true);
+      setActiveThumbnail(thumbnail);
+    },
+    [activeThumbnail, animateThumbnail]
+  );
 
   return (
     <>
@@ -151,7 +151,16 @@ export const Gallery = () => {
                   if (el) imageRefs.current[index] = el;
                 }}
               >
-                <img src={image} style={{ height: "702px", flex: 1, width: "50%", objectFit: "contain", scale: 0.8 }} />
+                <img
+                  src={image}
+                  style={{
+                    height: "702px",
+                    flex: 1,
+                    width: "50%",
+                    objectFit: "contain",
+                    scale: 0.8,
+                  }}
+                />
                 {/* {images[index + 1] && (
                   <img
                     src={images[index + 1]}
