@@ -34,6 +34,8 @@ const FooterNew: FC<FooterNewProps> = ({
 
   const circleArray = Array.from({ length: 4 }, (_, i) => i + 1);
 
+  if (window.location.pathname === "/") return;
+
   return (
     <footer className="footer">
       <div className="border">

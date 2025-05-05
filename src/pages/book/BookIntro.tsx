@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import book_intro from "../../assets/images/book/intro/book_intro.png";
-import book_small from "../../assets/images/book/intro/book_small.png";
+import richa_cutout_dc from "../../assets/images/campaigns/richa_cutout_dc.jpg";
 
 export const BookIntro = () => {
   const [isInView, setIsInView] = useState(false);
@@ -64,9 +64,9 @@ export const BookIntro = () => {
       <h2 style={{ width: "75%" }}>THE HUNT FOR AFRICAN GEMS</h2>
       <div className="book-intro--image">
         <img src={book_intro} />
-        <div className="book-intro--image--subimage">
-          <img src={book_small} />
-        </div>
+        {/* <div className="book-intro--image--subimage">
+          <img src={richa_cutout_dc} />
+        </div> */}
       </div>
 
       <div style={{ display: "flex" }} className="book-intro--p">

@@ -49,6 +49,7 @@
   align-items: center;
   overflow-y: auto;
   flex: 1;
+  scrollbar-color: $color-gold;
 
   img {
     width: 100%;
@@ -59,18 +60,19 @@
 
 .gallerymap {
   position: relative;
-  top: 0;
   width: 80%;
+  // height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+
 }
 
 .img {
   position: relative;
-  // width: 50vw;
   overflow: hidden;
   margin: 50px auto;
   padding: 5rem 0;
   display: flex;
-  // border: 1px solid red;
   justify-content: space-between;
   width: auto;
   height: 100%;
@@ -80,8 +82,7 @@
 .img-thumbnail {
   position: relative;
   margin-top: 5px;
-  width: 30px;
-  height: 40px;
+  width: 10rem;
   height: auto;
   border-radius: 10px;
   overflow: hidden;
@@ -95,6 +96,5 @@
 
 
 .images {
-  // border: 1px solid red;
   width: 80vw;
 }

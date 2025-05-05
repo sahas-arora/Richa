@@ -16,6 +16,8 @@ export const Gallery = () => {
   const [activeThumbnail, setActiveThumbnail] = useState<HTMLDivElement | null>(
     null
   );
+  const minimapRef = useRef<HTMLDivElement>(null);
+  const gallerymapRef = useRef<HTMLDivElement>(null);
 
   const animateThumbnail = useCallback(
     (thumbnail: HTMLDivElement | null, isActive: boolean) => {
@@ -36,6 +38,28 @@ export const Gallery = () => {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+
+    const gallerymap = gallerymapRef.current;
+    const minimap = minimapRef.current;
+
+    if (gallerymap && minimap) {
+      const galleryHeight = gallerymap.scrollHeight - gallerymap.clientHeight;
+      const minimapHeight = minimap.scrollHeight - minimap.clientHeight;
+
+      ScrollTrigger.create({
+        trigger: gallerymap,
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: (self) => {
+          const progress = self.progress;
+          minimap.scrollTo({
+            top: progress * minimapHeight,
+            behavior: 'auto'
+          });
+        }
+      });
+    }
+
 
     imageRefs.current.forEach((imgDiv, i) => {
       const thumbnailDiv = thumbnailRefs.current[i];
@@ -89,7 +113,7 @@ export const Gallery = () => {
   return (
     <>
       <div className="gallery">
-        <div className="minimap">
+        <div className="minimap" ref={minimapRef}>
           <div className="preview">
             {images.map((image, index) => (
               <div
@@ -106,7 +130,7 @@ export const Gallery = () => {
             ))}
           </div>
         </div>
-        <div className="gallerymap">
+        <div className="gallerymap" ref={gallerymapRef}>
           <div className="gallery-header">
             <h1 className="gallery-heading">GALLERY</h1>
             <h2 className="gallery-subheading">
@@ -128,7 +152,7 @@ export const Gallery = () => {
                 }}
               >
                 <img src={image} style={{ height: "702px", flex: 1, width: "50%", objectFit: "contain", scale: 0.8 }} />
-                {images[index + 1] && (
+                {/* {images[index + 1] && (
                   <img
                     src={images[index + 1]}
                     style={{
@@ -145,7 +169,7 @@ export const Gallery = () => {
                     className="next-image-preview"
                     alt="next"
                   />
-                )}
+                )} */}
               </div>
             ))}
           </div>

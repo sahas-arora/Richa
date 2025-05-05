@@ -2,20 +2,25 @@ import { useMemo, useState } from "react";
 import { ImageWithBorder } from "./Image";
 import { motion } from "framer-motion";
 import SvgButton from "./BorderedButton";
+import { ReadMoreButton } from "./ReadMoreButton";
 
 
-export const ArticleColumn = ({ article }) => {
+export const ArticleColumn = ({ article, articleKey }) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
+  const renderReadMore = useMemo(() => {
+    return isHovering ?
+      <ReadMoreButton borderHeight={"2vh"} borderWidth={"10px"} disableBorder={false} borderRadius="20px">
+        Read More
+      </ReadMoreButton> : <p style={{ textDecoration: "none", color: "#cccccc", marginTop: "0", fontSize: "1rem", transition: "0.1s all ease-in" }}>
+        READ MORE
+      </p>
+    // return <p>READ MORE</p>
+  }, [isHovering]);
+
 
   return (
-    <motion.div
-      key={article.id}
-      className="article-column"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.02 }}
-      whileHover={{ translateY: "-1rem" }}
-    >
+
+    <>
       <ImageWithBorder
         borderHeight="12rem"
         borderWidth="12rem"
@@ -45,7 +50,10 @@ export const ArticleColumn = ({ article }) => {
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
         >
-          <p
+          {renderReadMore}
+          {/* <p
+            onMouseEnter={() => setIsHovering(true)}
+            onMouseLeave={() => setIsHovering(false)}
             style={{
               textDecoration: isHovering ? "none" : "underline",
               color: isHovering ? "#C9B083" : "#cccccc",
@@ -54,18 +62,9 @@ export const ArticleColumn = ({ article }) => {
             }}
           >
             READ MORE
-          </p>
+          </p> */}
         </div>
-        {/* <motion.p
-            className="read-more-button"
-            whileHover={{ 
-                letterSpacing: '1px',
-                transition: { duration: 0.2 }
-            }}
-        >
-            READ MORE
-        </motion.p> */}
       </motion.div>
-    </motion.div>
+    </>
   );
 };

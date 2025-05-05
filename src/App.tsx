@@ -51,7 +51,7 @@ const App = (): JSX.Element => {
         <Route path="/services" element={<Services />} />
         {/* <Route path="/campaigns" element={<DigitalCampaigns />} /> */}
       </Routes>
-      <FooterNew footerWidth="90vw" footerHeight="50px" borderRadius="10px" />
+      <FooterNew footerWidth="85vw" footerHeight="100px" borderRadius="20px" />
     </BrowserRouter>
   );
 };

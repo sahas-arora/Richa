@@ -9,7 +9,10 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
 
         return (
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                <InstaRow style={{ borderBottom: 0, margin: "3rem auto" }} imageStyle={{ marginBottom: "2rem", width: "100%" }} />
+                <InstaRow
+                    style={{ borderBottom: 0 }}
+                    imageStyle={{ height: "40vh", width: "25vw", objectFit: "fill" }}
+                />
                 <div style={{ border: "1px solid red", width: "50%", margin: "0 auto" }}>
                     <h2 style={{ textAlign: "center", fontSize: "3rem" }}>
                         {currentService.name}

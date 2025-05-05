@@ -8,9 +8,9 @@
 
 .contact-bg {
   width: 100vw;
-  height: 100vh;
+  height: 80vh;
   position: fixed;
-  background-image: url("../../assets/images/profile_contact_intro.png");
+  background-image: url("../../assets/images/contact/contact_intro.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -42,7 +42,7 @@
   background-color: transparent;
   display: flex;
   width: 100%;
-  margin: 10rem auto;
+  margin: 0rem auto 10rem auto;
 
   &-left {
     background-color: transparent;
@@ -69,6 +69,7 @@
       padding: 1.8rem 0px;
       border: none;
       border-bottom: 1px solid #737b7d;
+      background-color: transparent;
       
 
       &::placeholder {
@@ -86,6 +87,7 @@
       align-self: flex-start;
       margin-top: 2rem;
       color: $color-gold;
+      background-color: transparent;
     }
   }
 

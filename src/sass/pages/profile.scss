@@ -64,10 +64,11 @@
   &--richaDesc {
     margin: -30px auto 0px;
     line-height: 3rem;
-    max-height: 60vh;
-    width: 90%;
+    max-height: 100vh;
+    width: 100vw;
     position: relative;
     overflow: scroll;
+    // border: 1px solid red;
 
     &--img {
       background-size: cover;
@@ -101,15 +102,17 @@
 
     &--content {
       position: sticky;
-      top: 0;
+      top: 25%;
       left: 0;
       z-index: 2;
       padding: 5% 10%;
+      // border: 1px solid red;
 
       p {
         color: #cdcccc;
         font-family: "Inter";
         letter-spacing: 1px;
+        text-align: justify;
       }
     }
   }
@@ -127,6 +130,7 @@
 
   &--richaEnthusiastDesc {
     @include desc;
+    text-align: justify;
   }
 
   &--jouneryTitle {
@@ -145,6 +149,7 @@
 
   &--jouneryDesc {
     @include desc;
+    text-align: justify;
   }
 
   &--researchTitle {
@@ -158,12 +163,14 @@
       font-family: "Inter";
       font-size: 3.5rem;
       text-transform: uppercase;
+      // text-align: justify
     }
   }
 
   &--researchDesc {
     @include desc;
     padding-bottom: 200px;
+    text-align: justify;
   }
 
   &--richaImg {

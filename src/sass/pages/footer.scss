@@ -1,3 +1,5 @@
+@import "../abstract/variables.scss";
+
 :root {
   --page-bg-color: #141414;
   --footer-border-color: #c9b083;
@@ -183,8 +185,8 @@
 
     &--email {
       @include verticallyCenter;
-      color: #666666;
-      font-family: AzMRegular;
+      color: $color-darkish-grey;
+      font-family: AzMLight;
     }
 
     &--name {
@@ -197,15 +199,15 @@
       &--fname {
         display: flex;
         color: #c9b083;
-        font-size: 2.5rem;
+        font-size: 4rem;
         font-family: "AcademyEngraved";
       }
 
       &--lname {
         color: #c9b083;
-        font-family: AzMRegular;
-        font-size: 3px;
-        margin-top: -10px;
+        font-family: AzMLight;
+        font-size: 0.9rem;
+        margin-top: -15px;
         letter-spacing: 1.5px;
       }
     }
@@ -215,7 +217,7 @@
 
       &--items {
         display: flex;
-        gap: 5px;
+        gap: 15px;
       }
     }
   }

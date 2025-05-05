@@ -1,35 +1,53 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { articles } from "../data/articles";
 import "../sass/main.scss";
 import SvgButton from "../components/BorderedButton";
 import { ArticleColumn } from "../components/ArticleColumn";
+import AnimatedContent from "../components/AnimatedContent";
+import BlurText from "../components/BlurText";
+import { ImageWithBorder } from "../components/Image";
 
 export const Articles = (): JSX.Element => {
     const [expandedCategories, setExpandedCategories] = useState<Record<number, boolean>>({});
     const [isHovering, setIsHovering] = useState<boolean>(false);
 
-    const toggleCategory = (categoryId: number) => {
-        setExpandedCategories(prev => ({
-            ...prev,
-            [categoryId]: !prev[categoryId]
-        }));
-    };
 
-    // const renderReadMore = useMemo(() => {
-    //     return isHovering ? <SvgButton>
-    //         <p style={{ textDecoration: "none", color: "#C9B083", marginTop: "0", fontSize: "1rem" }}>
-    //             READ MORE
-    //         </p>
-    //     </SvgButton> : <p style={{ textDecoration: "none", color: "#cccccc", marginTop: "0", fontSize: "1rem", transition: "0.1s all ease-in" }}>
-    //         READ MORE
-    //     </p>
-    //     // return <p>READ MORE</p>
-    // }, [isHovering]);
+    const toggleCategory = (categoryId: number) => {
+        setExpandedCategories((prev) => {
+            const isCurrentlyExpanded = prev[categoryId];
+
+            // Scroll only when collapsing
+            if (isCurrentlyExpanded && categoryRefs.current[categoryId]) {
+                categoryRefs.current[categoryId]?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
+
+            return {
+                ...prev,
+                [categoryId]: !isCurrentlyExpanded
+            };
+        });
+    };
+    const categoryRefs = useRef<Record<number, HTMLDivElement | null>>({});
+
 
     const renderArticles = useMemo(() => {
         return (
-            <>
+            <AnimatedContent
+                initialOpacity={0}
+                distance={10}
+                delay={0}
+                direction="vertical"
+                reverse={false}
+                config={{ tension: 80, friction: 30 }}
+                animateOpacity
+                scale={1}
+                threshold={0.2}
+            >
+
                 {articles.map((category, index) => (
                     <motion.div
                         className="articles-row-container"
@@ -37,6 +55,8 @@ export const Articles = (): JSX.Element => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1, duration: 0.6 }}
+                        ref={(el) => (categoryRefs.current[category.id] = el)} // 👈 add this
+
                     >
                         <motion.h3
                             className="articles-container-heading-sub"
@@ -46,12 +66,32 @@ export const Articles = (): JSX.Element => {
                             {category.name}
                         </motion.h3>
 
-                        <div className="articles-row">
-                            {category.articles
-                                .slice(0, expandedCategories[category.id] ? category.articles.length : 4)
-                                .map((article, i) => <ArticleColumn article={article} key={i} />)
-                            }
-                        </div>
+                        <AnimatedContent>
+                            <div className="articles-row">
+                                {category.articles
+                                    .slice(0, expandedCategories[category.id] ? category.articles.length : 4)
+                                    .map((article, i) => {
+                                        const isNewItem = expandedCategories[category.id] && i >= 4;
+
+                                        return <motion.div
+                                            key={article.id}
+                                            className="article-column"
+                                            initial={isNewItem ? { opacity: 0, y: 20 } : false}
+                                            animate={isNewItem ? { opacity: 1, y: 0 } : false}
+                                            transition={{ duration: 0.02, delay: 0.05 }}
+                                            // initial={{ opacity: 0 }}
+                                            // animate={{ opacity: 1 }}
+                                            // transition={{ duration: 0.02 }}
+                                            whileHover={{ translateY: "-1rem" }}
+                                            style={{ padding: i % 4 === 0 ? "0" : "0px 20px" }}
+                                        >
+                                            <ArticleColumn article={article} articleKey={i} />
+                                        </motion.div>
+
+                                    })
+                                }
+                            </div>
+                        </AnimatedContent>
 
                         {category.articles.length > 4 && (
                             <motion.p
@@ -70,7 +110,7 @@ export const Articles = (): JSX.Element => {
                         )}
                     </motion.div>
                 ))}
-            </>
+            </AnimatedContent>
         );
     }, [expandedCategories]);
 
@@ -81,15 +121,16 @@ export const Articles = (): JSX.Element => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
         >
-            <motion.h1
+            {/* <motion.h1
                 className="articles-container-heading"
                 initial={{ y: -20 }}
                 animate={{ y: 0 }}
                 transition={{ type: "spring", stiffness: 100 }}
             >
                 ARTICLES
-                <div className="overlay-heading"></div>
-            </motion.h1>
+            </motion.h1> */}
+            <BlurText text="ARTICLES" direction="top" delay={500} className="articles-container-heading" />
+
 
             <div className="articles-column-container">
                 <AnimatePresence>

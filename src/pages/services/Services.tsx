@@ -9,7 +9,7 @@ export const Services = () => {
     return (
         <div className="services-container">
             <ServicesHeader />
-            <NavServices setCurrentTab={setCurrentTab} />
+            <NavServices currentTab={currentTab} setCurrentTab={setCurrentTab} />
             <ServiceContent currentTab={currentTab} />
         </div>
     )

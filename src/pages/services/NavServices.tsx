@@ -2,7 +2,7 @@ import { ImageWithBorder } from "../../components/Image";
 import { services } from "../../data/services";
 import "../../sass/layout/servicesNav.scss";
 
-export const NavServices = ({ setCurrentTab }: { setCurrentTab: React.Dispatch<React.SetStateAction<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclass" | "Panels & Speaking Engagements">> }) => {
+export const NavServices = ({ currentTab, setCurrentTab }: { currentTab: string, setCurrentTab: React.Dispatch<React.SetStateAction<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclass" | "Panels & Speaking Engagements">> }) => {
     const names = services.map(s => s.name);
 
     return (
@@ -13,7 +13,7 @@ export const NavServices = ({ setCurrentTab }: { setCurrentTab: React.Dispatch<R
                     {
                         names.map((service, index) => {
                             return (
-                                <p onClick={() => setCurrentTab(service)} key={index}><a>{service}</a></p>
+                                <p onClick={() => setCurrentTab(service)} key={index}><a style={{ color: currentTab === service ? "#C9B083" : "inherit" }}>{service}</a></p>
                             )
                         })
                     }
