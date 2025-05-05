@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
-import { ContentWithBorder } from "./Image";
+import { ContentWithBorder } from "./ContentWithBorder";
 import { motion } from "framer-motion";
-import { ReadMoreButton } from "./ReadMoreButton";
 
 export const ArticleColumn = ({ article, articleKey }) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);

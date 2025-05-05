@@ -1,4 +1,4 @@
-import { ContentWithBorder } from "../../components/Image";
+import { ContentWithBorder } from "../../components/ContentWithBorder";
 import { services } from "../../data/services";
 
 export const NavServices = ({

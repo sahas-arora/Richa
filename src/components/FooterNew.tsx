@@ -1,6 +1,6 @@
 import insta from "../assets/images/icons/insta.svg";
 import linkedIn from "../assets/images/icons/linkedIn.svg";
-import { ContentWithBorder } from "./Image";
+import { ContentWithBorder } from "./ContentWithBorder";
 
 const FooterNew = () => {
   return (
