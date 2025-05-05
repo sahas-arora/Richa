@@ -1,41 +1,63 @@
 import { useMemo, useState } from "react";
-import { ImageWithBorder } from "./Image";
+import { ContentWithBorder } from "./Image";
 import { motion } from "framer-motion";
 import { ReadMoreButton } from "./ReadMoreButton";
-
 
 export const ArticleColumn = ({ article, articleKey }) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
   const renderReadMore = useMemo(() => {
-    return isHovering ?
-      <ReadMoreButton borderHeight={"2vh"} borderWidth={"10px"} disableBorder={false} borderRadius="20px">
-        Read More
-      </ReadMoreButton> : <p style={{ textDecoration: "none", color: "#cccccc", marginTop: "0", fontSize: "1rem", transition: "0.1s all ease-in" }}>
+    return isHovering ? (
+      <ContentWithBorder
+        borderHeight="25px"
+        borderWidth="100px"
+        borderRadius="8px"
+        imageMargin="0px"
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            textAlign: 'center',
+            height: '100%',
+            fontFamily: 'AzSLight',
+            color: '#808080'
+          }}
+        >
+          {" "}
+          READ MORE
+        </div>
+      </ContentWithBorder>
+    ) : (
+      <p
+        style={{
+          textDecoration: "none",
+          color: "#cccccc",
+          marginTop: "0",
+          fontSize: "1rem",
+          transition: "0.1s all ease-in",
+        }}
+      >
         READ MORE
       </p>
-    // return <p>READ MORE</p>
+    );
   }, [isHovering]);
 
-
   return (
-
     <>
-      <ImageWithBorder
+      <ContentWithBorder
         borderHeight="12rem"
         borderWidth="12rem"
         borderRadius="20px"
         disableBorder
       >
         <div
-          className="image"
+          className="article-image"
           style={{
             backgroundImage: `url(${article.img})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            // backgroundRepeat: "no"
           }}
         ></div>
-      </ImageWithBorder>
+      </ContentWithBorder>
       <h4>{article.publisher}</h4>
       <motion.div
         className="article-info-container"
@@ -50,18 +72,6 @@ export const ArticleColumn = ({ article, articleKey }) => {
           onMouseLeave={() => setIsHovering(false)}
         >
           {renderReadMore}
-          {/* <p
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
-            style={{
-              textDecoration: isHovering ? "none" : "underline",
-              color: isHovering ? "#C9B083" : "#cccccc",
-              marginTop: "0",
-              fontSize: "1rem",
-            }}
-          >
-            READ MORE
-          </p> */}
         </div>
       </motion.div>
     </>
