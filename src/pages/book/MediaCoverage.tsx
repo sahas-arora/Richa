@@ -1,9 +1,6 @@
-import React from "react";
 import { articles } from "../../data/articles";
 import { ArticleColumn } from "../../components/ArticleColumn";
 
-import "../../sass/layout/book/media-coverage.scss";
-import "../../sass/pages/articles.scss";
 
 export const MediaCoverage = () => {
   const mediaCoverageArticles = articles.filter(

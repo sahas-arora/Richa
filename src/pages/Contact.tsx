@@ -1,11 +1,7 @@
-import React from "react";
 import contact_1 from "../assets/images/contact/contact_1.png";
 import contact_2 from "../assets/images/contact/contact_2.png";
-import "../sass/pages/contact.scss";
 import TiltedCard from "../components/TiltedCard";
 import AnimatedContent from "../components/AnimatedContent";
-import MetallicPaint from "../components/MetallicPaint";
-import { Component } from "../components/BPD";
 
 export const Contact = () => {
   return (
@@ -39,13 +35,20 @@ export const Contact = () => {
                 }}
               >
                 <input style={{ flex: 0.7 }} type="text" placeholder="City" />
-                <input style={{ flex: 0.3 }} type="text" placeholder="Postcode" />
+                <input
+                  style={{ flex: 0.3 }}
+                  type="text"
+                  placeholder="Postcode"
+                />
               </div>
               <input type="text" placeholder="Contact Phone" />
               <input type="email" placeholder="E-mail" />
               <input type="email" placeholder="Message" />
 
-              <div style={{ display: "flex", gap: "1rem", }} className="input-checkbox-container">
+              <div
+                style={{ display: "flex", gap: "1rem" }}
+                className="input-checkbox-container"
+              >
                 <input type="checkbox" />
                 <span>I want to protect my data by signing an NDA</span>
               </div>
@@ -72,7 +75,7 @@ export const Contact = () => {
             </div>
           </div>
         </AnimatedContent>
-      </div >
+      </div>
     </div>
   );
 };

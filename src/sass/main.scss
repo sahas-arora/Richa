@@ -1,16 +1,26 @@
 @import "./fonts/fonts.scss";
 
-@import './abstract/mixins.scss';
+@import "./abstract/mixins.scss";
+@import "./abstract/variables.scss";
+@import "./abstract/animations.scss";
 
-@import './layout/nav.scss';
+@import "./layout/newNav.scss";
+@import "./layout/servicesNav.scss";
+@import "./layout/book/media-coverage.scss";
 
-@import './pages/home.scss';
-@import './pages/profile.scss';
-@import './pages/contact.scss';
-@import './pages/articles.scss';
-@import './pages/updatedDC.scss';
-@import './pages/gallery.scss';
-@import './pages/book.scss';
+@import "./pages/home.scss";
+@import "./pages/profile.scss";
+@import "./pages/contact.scss";
+@import "./pages/gallery.scss";
+@import "./pages/articles.scss";
+@import "./pages/book.scss";
+@import "./pages/footer.scss";
+@import "./pages/splash.scss";
+@import "./pages/campaigns.scss";
+
+@import "./components/tiltedCard.scss";
+@import "./components/scrollReveal.scss";
 
 @import "./base/base.scss";
 @import "./base/images.scss";
+

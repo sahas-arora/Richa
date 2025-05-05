@@ -1,6 +1,5 @@
 import { ImageWithBorder } from "../../components/Image";
 import { services } from "../../data/services";
-import "../../sass/layout/servicesNav.scss";
 
 export const NavServices = ({ currentTab, setCurrentTab }: { currentTab: string, setCurrentTab: React.Dispatch<React.SetStateAction<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclass" | "Panels & Speaking Engagements">> }) => {
     const names = services.map(s => s.name);

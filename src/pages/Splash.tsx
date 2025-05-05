@@ -1,5 +1,4 @@
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import "../sass/pages/splash.scss";
 
 export const Splash = ({ onFinish }: { onFinish: Dispatch<SetStateAction<boolean>> }) => {
   const [mounted, setMounted] = useState(false);

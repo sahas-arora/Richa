@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import "../sass/main.scss";
 import { gsap } from "gsap";
-import "../sass/main.scss";
 import { motion } from "framer-motion";
 
+import '../sass/pages/home.scss';
 
 // Import all images as a map
 const imagesMap: Record<string, { default: string }> = import.meta.glob(

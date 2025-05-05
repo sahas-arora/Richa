@@ -3,7 +3,6 @@ import { FC, useEffect } from "react";
 import insta from "../assets/images/icons/insta.svg";
 import linkedIn from "../assets/images/icons/linkedIn.svg";
 
-import "../sass/pages/footer.scss";
 
 type FooterNewProps = {
   footerWidth: string | number;
