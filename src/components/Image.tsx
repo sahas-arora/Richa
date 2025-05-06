@@ -1,69 +1,236 @@
-import { FC, useEffect } from "react";
+import React, { FC, ReactNode, useMemo } from "react";
 
-import '../sass/base/images.scss';
-
-type ImgBorderProps = {
+type ContentWithBorderProps = {
   borderWidth: string | number;
   borderHeight: string | number;
   borderRadius: string | number;
   borderThickness?: string | number;
-  borderColor?: string | number;
+  borderColor?: string;
   imageMargin?: string | number;
-  children?: React.ReactNode;
+  children?: ReactNode;
   disableBorder?: boolean;
   style?: React.CSSProperties;
   className?: string;
-  ref?: any;
 };
 
-export const ImageWithBorder: FC<ImgBorderProps> = ({
+// Convert any CSS unit (%, rem, em, vh, vw, px) to pixels
+const convertToPx = (value: string | number, property = "height"): number => {
+  if (typeof value === "number") return value;
+  const temp = document.createElement("div");
+  temp.style.position = "absolute";
+  temp.style.visibility = "hidden";
+  temp.style[property as any] = value;
+  document.body.appendChild(temp);
+  const pixels = parseFloat(getComputedStyle(temp)[property as any]);
+  document.body.removeChild(temp);
+  return pixels;
+};
+
+export const ContentWithBorder: FC<ContentWithBorderProps> = ({
   borderWidth,
   borderHeight,
   borderRadius,
+  borderThickness = "1px",
+  borderColor = "bisque",
+  imageMargin = "20px",
   children,
   disableBorder = false,
   style,
   className = "",
-  ref,
-}: ImgBorderProps): JSX.Element => {
-  const circleArray = Array.from({ length: 4 }, (_, i) => i + 1);
+}) => {
+  const circleArray = [1, 2, 3, 4];
+  const bgColor = "#141414";
 
-  useEffect(() => {
-    if (disableBorder) {
-      // disable outer border
-      document.documentElement.style.setProperty("--border-thickness", "0px");
-      document.documentElement.style.setProperty("--image-margin", "0px");
-      document.documentElement.style.setProperty("--border-color", "red"); // same as pg background
-    }
+  const {
+    pxBorderWidth,
+    pxBorderHeight,
+    pxBorderRadius,
+    pxBorderThickness,
+    pxImageMargin,
+  } = useMemo(
+    () => ({
+      pxBorderWidth: convertToPx(borderWidth, "width"),
+      pxBorderHeight: convertToPx(borderHeight, "height"),
+      pxBorderRadius: convertToPx(borderRadius),
+      pxBorderThickness: disableBorder ? 0 : convertToPx(borderThickness),
+      pxImageMargin: disableBorder ? 0 : convertToPx(imageMargin),
+    }),
+    [
+      borderWidth,
+      borderHeight,
+      borderRadius,
+      borderThickness,
+      imageMargin,
+      disableBorder,
+    ]
+  );
 
-    // set required height and width
-    document.documentElement.style.setProperty(
-      "--border-width",
-      borderWidth as string
-    );
-    document.documentElement.style.setProperty(
-      "--border-height",
-      borderHeight as string
-    );
-    document.documentElement.style.setProperty(
-      "--border-radius",
-      borderRadius as string
-    );
-  }, []);
+  const makeCircleStyle = (
+    top: number,
+    left: number,
+    backgroundColor: string,
+    zIndex: number,
+    clipPath?: string
+  ) => ({
+    position: "absolute" as const,
+    boxSizing: "border-box" as const,
+    height: pxBorderRadius,
+    width: pxBorderRadius,
+    borderRadius: "50%",
+    backgroundColor,
+    top,
+    left,
+    zIndex,
+    clipPath,
+  });
 
   return (
-    <div className={`border ${className}`} style={style ?? {}} ref={ref}>
-      {circleArray.map((item) => (
-        <div className={`circle${item}`} />
-      ))}
+    <div
+      className={`border ${className}`}
+      style={{
+        backgroundColor: borderColor,
+        height: pxBorderHeight,
+        width: pxBorderWidth,
+        position: "relative",
+        padding: pxBorderThickness,
+        boxSizing: "border-box",
+        ...style,
+      }}
+    >
+      {/* Outer Circles */}
+      {circleArray.map((item) => {
+        let top = 0;
+        let left = 0;
+        switch (item) {
+          case 1:
+            top = -pxBorderRadius / 2;
+            left = -pxBorderRadius / 2;
+            break;
+          case 2:
+            top = -pxBorderRadius / 2;
+            left = pxBorderWidth - pxBorderRadius / 2;
+            break;
+          case 3:
+            top = pxBorderHeight - pxBorderRadius / 2;
+            left = pxBorderWidth - pxBorderRadius / 2;
+            break;
+          case 4:
+            top = pxBorderHeight - pxBorderRadius / 2;
+            left = -pxBorderRadius / 2;
+            break;
+        }
+        return (
+          <div
+            key={`circle-${item}`}
+            className={`circle${item}`}
+            style={makeCircleStyle(top, left, bgColor, 4)}
+          />
+        );
+      })}
 
-      <div className="inner-border">
-        {circleArray.map((item) => (
-          <>
-            <div className={`inner-circle${item}`} />
-            <div className={`image-circle${item}`} />
-          </>
-        ))}
+      {/* Inner Border */}
+      <div
+        className="inner-border"
+        style={{
+          backgroundColor: bgColor,
+          height: "100%",
+          width: "100%",
+          position: "relative",
+          zIndex: 1,
+          padding: pxImageMargin,
+          boxSizing: "border-box",
+        }}
+      >
+        {/* Inner Circles */}
+        {circleArray.map((item) => {
+          let top = 0;
+          let left = 0;
+          let clipPath = "";
+
+          switch (item) {
+            case 1:
+              top = -pxBorderRadius / 2;
+              left = -pxBorderRadius / 2;
+              clipPath = "polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%)";
+              break;
+            case 2:
+              top = -pxBorderRadius / 2;
+              left = pxBorderWidth - pxBorderRadius / 2 - 2 * pxBorderThickness;
+              clipPath = "polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%)";
+              break;
+            case 3:
+              top = pxBorderHeight - pxBorderRadius / 2 - 2 * pxBorderThickness;
+              left = pxBorderWidth - pxBorderRadius / 2 - 2 * pxBorderThickness;
+              clipPath = "polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%)";
+              break;
+            case 4:
+              top = pxBorderHeight - pxBorderRadius / 2 - 2 * pxBorderThickness;
+              left = -pxBorderRadius / 2;
+              clipPath = "polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%)";
+              break;
+          }
+
+          return (
+            <div
+              key={`inner-circle-${item}`}
+              className={`inner-circle${item}`}
+              style={makeCircleStyle(top, left, borderColor, 3, clipPath)}
+            />
+          );
+        })}
+
+        {/* Image Circles */}
+        {circleArray.map((item) => {
+          let top = 0;
+          let left = 0;
+          let clipPath = "";
+
+          switch (item) {
+            case 1:
+              top = -pxBorderRadius / 2;
+              left = -pxBorderRadius / 2;
+              clipPath = "polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%)";
+              break;
+            case 2:
+              top = -pxBorderRadius / 2;
+              left =
+                pxBorderWidth -
+                pxBorderRadius / 2 -
+                2 * pxBorderThickness -
+                2 * pxImageMargin;
+              clipPath = "polygon(0% 50%, 50% 50%, 50% 100%, 0% 100%)";
+              break;
+            case 3:
+              top =
+                pxBorderHeight -
+                pxBorderRadius / 2 -
+                2 * pxBorderThickness -
+                2 * pxImageMargin;
+              left =
+                pxBorderWidth -
+                pxBorderRadius / 2 -
+                2 * pxBorderThickness -
+                2 * pxImageMargin;
+              clipPath = "polygon(0% 0%, 50% 0%, 50% 50%, 0% 50%)";
+              break;
+            case 4:
+              top =
+                pxBorderHeight -
+                pxBorderRadius / 2 -
+                2 * pxBorderThickness -
+                2 * pxImageMargin;
+              left = -pxBorderRadius / 2;
+              clipPath = "polygon(50% 0%, 100% 0%, 100% 50%, 50% 50%)";
+              break;
+          }
+
+          return (
+            <div
+              className={`image-circle${item}`}
+              style={makeCircleStyle(top, left, bgColor, 2, clipPath)}
+            />
+          );
+        })}
 
         {children}
       </div>
