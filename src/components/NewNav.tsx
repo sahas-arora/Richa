@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import insta from "../assets/images/icons/insta.svg";
 import linkedIn from "../assets/images/icons/linkedIn.svg";
 
+import "../sass/layout/newNav.scss";
+
 export const NewNaV = () => {
     const [isOpen, setIsOpen] = useState(false);
     const toggleMenu = () => setIsOpen(!isOpen);

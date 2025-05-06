@@ -1,5 +1,8 @@
 import { useEffect, useRef } from "react";
 import ScrollReveal from "../../components/ScrollReveal";
+import img1 from "../../assets/images/profile/enthu.jpg";
+import img2 from "../../assets/images/profile/enthu2.jpg";
+import "../../sass/pages/profile.scss";
 
 export const ProfileDesc = () => {
   const richaDescRef = useRef<HTMLDivElement>(null);
@@ -10,7 +13,7 @@ export const ProfileDesc = () => {
 
     const handleScroll = () => {
       const img1 = document.querySelector(
-        ".profile--richaDesc--img.img1"
+        ".img1"
       ) as HTMLElement | null;
 
       const imageHeight = img1?.offsetHeight as number;
@@ -18,22 +21,37 @@ export const ProfileDesc = () => {
       // modulus by image heigth so that for next image value starts from 0
       const imageScroll = el.scrollTop % imageHeight;
 
-      const zoom = imageScroll / 150 + 100;
+      const zoom = imageScroll / 1000;
+      console.log("zoom !!: ", zoom / 100);
 
       if (img1) {
-        img1.style.backgroundSize = `${zoom}%`;
+        img1.style.transform = `
+        translate3d(0px, 0px, 0px) 
+        scale3d(${zoom}, ${zoom}, ${zoom}) 
+        rotateX(0deg) 
+        rotateY(0deg) 
+        rotateZ(0deg) 
+        skew(0deg, 0deg)
+      `;
+        // img1.style.scale = `${zoom}$`
       }
 
       // start second image zoom when first image is out of view
-      if (el.scrollTop > imageHeight) {
-        const img2 = document.querySelector(
-          ".profile--richaDesc--img.img2"
-        ) as HTMLElement | null;
+      // if (el.scrollTop > imageHeight) {
+      //   const img2 = document.querySelector(
+      //     ".img2"
+      //   ) as HTMLElement | null;
 
-        if (img2) {
-          img2.style.backgroundSize = `${zoom}%`;
-        }
-      }
+      //   const imageHeight2 = img2?.offsetHeight as number;
+      //   const imageScroll2 = el.scrollTop % imageHeight2 + 1000;
+
+      //   const zoom2 = imageScroll2 / 100 + 100;
+
+
+      //   if (img2) {
+      //     img2.style.backgroundSize = `${zoom2}%`;
+      //   }
+      // }
     };
 
     el.addEventListener("scroll", handleScroll);
@@ -51,8 +69,6 @@ export const ProfileDesc = () => {
           enableBlur={true}
           baseRotation={0}
           blurStrength={4}
-        // textClassName="campaigns-richa--p"
-        // addMarginVertical={"200px"}
         >
           Richa began her career in the travel and tourism industry, spending
           over two decades as a second-generation entrepreneur, in one of Asia's
@@ -64,12 +80,16 @@ export const ProfileDesc = () => {
           few.
         </ScrollReveal>
         <br />
-        <p>
-        </p>
+
       </div>
-      <div className="profile--richaDesc--img img1"></div>
-      <div className="profile--richaDesc--img img2"></div>
-      <div className="profile--richaDesc--img img3" style={{ maxHeight: "50vh" }}></div>
+      <div className="profile--richaDesc--img">
+        <img src={img1} className="img1" />
+      </div>
+      <div className="profile--richaDesc--img">
+        <img src={img2} className="img2" />
+
+      </div>
+      {/* <div className="profile--richaDesc--img img3" style={{ maxHeight: "50vh" }}></div> */}
     </div>
   );
 };

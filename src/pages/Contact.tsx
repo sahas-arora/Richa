@@ -2,13 +2,20 @@ import contact_1 from "../assets/images/contact/contact_1.png";
 import contact_2 from "../assets/images/contact/contact_2.png";
 import TiltedCard from "../components/TiltedCard";
 import AnimatedContent from "../components/AnimatedContent";
+import { SplitText } from "../components/SplitText";
 
 export const Contact = () => {
   return (
     <div className="contact-container">
       <div className="contact-bg" />
       <div className="contact-form">
-        <h1 className="contact-header">CONTACT</h1>
+        <SplitText
+          text="CONTACT"
+          className="contact-header"
+        />
+        {/* <h1 className="contact-header">
+          CONTACT
+        </h1> */}
         <AnimatedContent
           initialOpacity={0}
           distance={10}

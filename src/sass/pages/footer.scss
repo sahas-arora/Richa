@@ -186,7 +186,8 @@
     &--email {
       @include verticallyCenter;
       color: $color-darkish-grey;
-      font-family: AzMLight;
+      font-family: AzSRegular;
+      font-size: 1.2rem;
     }
 
     &--name {
@@ -195,12 +196,14 @@
       flex-direction: column;
       gap: 0px;
       align-items: center;
+      margin-right: 2rem;
 
       &--fname {
         display: flex;
         color: #c9b083;
         font-size: 4rem;
         font-family: "AcademyEngraved";
+        // margin-right: 1.5rem;
       }
 
       &--lname {

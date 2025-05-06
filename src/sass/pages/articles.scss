@@ -11,9 +11,14 @@
   &-heading {
     font-size: clamp(3rem, 5vw, 6rem);
     font-weight: lighter;
-    color: $color-gold;
-    margin-bottom: 1rem;
     position: relative;
+    align-self: flex-start;
+    
+    span {
+      color: $color-gold;
+      font-family: AcademyEngraved;
+      
+    }
 
     &:hover::after {
       transform: scaleX(1);
@@ -59,7 +64,7 @@
   justify-content: space-between;
   width: 100%;
   flex-wrap: wrap;
-  margin: 2rem 0 6rem 0;
+  margin: 3.5rem 0 6rem 0;
   gap: 2rem;
 
   .article-column {
@@ -72,6 +77,7 @@
     transition: all 0.3s ease;
     border-radius: 8px;
     padding: 0px 30px;
+  
 
     &:hover {
       border-radius: 8px;
