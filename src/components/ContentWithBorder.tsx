@@ -226,6 +226,7 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
 
           return (
             <div
+              key={`image-circle-${item}`}
               className={`image-circle${item}`}
               style={makeCircleStyle(top, left, bgColor, 2, clipPath)}
             />
