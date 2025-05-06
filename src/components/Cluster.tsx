@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
+const imagesMap: Record<string, { default: string }> = import.meta.glob(
+  "../assets/images/campaigns/introPhotos/DC_*.png",
+  { eager: true }
+);
+
+const images = Object.values(imagesMap).map((mod) => mod.default);
+
 const Cluster = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const hasUnlocked = useRef(false);
@@ -65,11 +72,54 @@ const Cluster = () => {
 
   const translationSpeed = animationProgress * 700;
 
+  const getElementStyle = (index: number) => {
+    let style = {
+      transform: "unset",
+      backgroundImage: "unset",
+    };
+
+    switch (index) {
+      case 1:
+        return {
+          ...style,
+          transform: `translateX(-${translationSpeed}px)`,
+          backgroundImage: `url(${images[index - 1]})`,
+        };
+      case 2:
+        return {
+          ...style,
+          transform: `translateY(-${translationSpeed}px)`,
+          backgroundImage: `url(${images[index - 1]})`,
+        };
+      case 3:
+        return {
+          ...style,
+          transform: `translateY(${translationSpeed}px)`,
+          backgroundImage: `url(${images[index - 1]})`,
+        };
+      case 4:
+        return {
+          ...style,
+          transform: `translate(${translationSpeed}px, -${translationSpeed}px)`,
+          backgroundImage: `url(${images[index - 1]})`,
+        };
+      case 5:
+        return {
+          ...style,
+          transform: `translateX(${translationSpeed}px)`,
+          backgroundImage: `url(${images[index - 1]})`,
+        };
+    }
+  };
+
+  const imageArray = [1, 2, 3, 4, 5];
+
   return (
     <>
       {isFixed && spacerHeight && (
         <div
-          style={{ height: spacerHeight, marginTop: scrollProgress + 1 }}
+          // style={{ height: spacerHeight, marginTop: scrollProgress + 1 }}
+          style={{ height: spacerHeight + animationDistance }}
         ></div>
       )}
       <div
@@ -83,46 +133,17 @@ const Cluster = () => {
       >
         <div className="cluster">
           <div className="cluster--items">
-            <div
-              className="cluster--items--img1"
-              style={{
-                transform: `translateX(-${translationSpeed}px)`,
-                opacity: `${1 - animationProgress}`,
-                filter: `blur(${scrollProgress / 100}px)`,
-              }}
-            ></div>
-            <div
-              className="cluster--items--img2"
-              style={{
-                transform: `translateY(-${translationSpeed}px)`,
-                opacity: `${1 - animationProgress}`,
-                filter: `blur(${scrollProgress / 100}px)`,
-              }}
-            ></div>
-            <div
-              className="cluster--items--img3"
-              style={{
-                transform: `translateY(${translationSpeed}px)`,
-                opacity: `${1 - animationProgress}`,
-                filter: `blur(${scrollProgress / 100}px)`,
-              }}
-            ></div>
-            <div
-              className="cluster--items--img4"
-              style={{
-                transform: `translate(${translationSpeed}px, -${translationSpeed}px)`,
-                opacity: `${1 - animationProgress}`,
-                filter: `blur(${scrollProgress / 100}px)`,
-              }}
-            ></div>
-            <div
-              className="cluster--items--img5"
-              style={{
-                transform: `translateX(${translationSpeed}px)`,
-                opacity: `${1 - animationProgress}`,
-                filter: `blur(${scrollProgress / 100}px)`,
-              }}
-            ></div>
+            {imageArray.map((index) => (
+              <div
+                key={`cluster--items--img${index}`}
+                className={`cluster--items--img${index}`}
+                style={{
+                  ...getElementStyle(index),
+                  opacity: `${1 - animationProgress}`,
+                  filter: `blur(${scrollProgress / 100}px)`,
+                }}
+              />
+            ))}
             <div
               className="cluster--items--reveal"
               style={{
