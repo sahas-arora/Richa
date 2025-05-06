@@ -27,7 +27,7 @@
     position: relative;
     height: 70vh;
     width: 100vw;
-    background-image: url("../../assets/images/profile_contact_intro.png");
+    background-image: url("../assets/images/profile_contact_intro.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -90,14 +90,14 @@
 
     .img1 {
       margin-top: -330px;
-      background-image: url("../../assets/images/profile/enthu.jpg");
+      background-image: url("../assets/images/profile/enthu.jpg");
     }
     .img2 {
-      background-image: url("../../assets/images/profile/enthu2.jpg");
+      background-image: url("../assets/images/profile/enthu2.jpg");
       background-position: 0% 40%;
     }
     .img3 {
-      background-image: url("../../assets/images/profile/enthu.jpg");
+      background-image: url("../assets/images/profile/enthu.jpg");
     }
 
     &--content {
