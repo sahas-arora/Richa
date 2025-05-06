@@ -1,21 +1,19 @@
 @mixin clusterItem {
   position: absolute;
-  background-image: url("../assets/images/campaigns/introPhotos/DC_1.png");
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 .cluster {
+  z-index:10;
+  padding-bottom: 50px;
   &--items {
     position: relative;
-    height: 90vh;
+    height: 80vh;
     width: 90vw;
-    border: 1px solid yellow;
     overflow: hidden;
     margin: 0 auto;
 
-    // all images are centered, apply left, top,
-    // bottom and right with respect to center
     &--img1 {
       @include clusterItem();
       width: 45%;

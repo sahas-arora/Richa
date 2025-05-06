@@ -1,4 +1,5 @@
 import richa from "../../assets/images/profile/richa.jpg";
+import Cluster from "../../components/Cluster";
 import ScrollReveal from "../../components/ScrollReveal";
 
 import ProfileDesc from "./ProfileDesc";
@@ -30,14 +31,16 @@ export const Profile = (): React.JSX.Element => {
         blurStrength={4}
         textClassName="campaigns-richa--p"
         addMarginVertical={"200px"}
-      > A connoisseur of gems and jewellery (and given her tourism background),
+      >
+        A connoisseur of gems and jewellery (and given her tourism background),
         Richa started curating and executing 'Gem Journeys' to mines,
         manufacturing hubs, artist studios, and museums in 2014. The objective:
         to learn and become a more discerning collector. The success of her
         first trip led to more with gem-enthusiasts from around the world who
         joined her adventures.
       </ScrollReveal>
-      <div className="profile--journeyCollage">
+      <Cluster />
+      {/* <div className="profile--journeyCollage">
         {images.map((img, i) => (
           <img
             key={i}
@@ -46,7 +49,7 @@ export const Profile = (): React.JSX.Element => {
             className={`profile--journeyCollage--${i + 1}`}
           />
         ))}
-      </div>
+      </div> */}
       <div className="profile--jouneryTitle">
         <p>AND THE</p>
         <p> JOURNEY BEGAN</p>
@@ -58,7 +61,8 @@ export const Profile = (): React.JSX.Element => {
         blurStrength={4}
         textClassName="campaigns-richa--p"
         addMarginVertical={"200px"}
-      >        Laterally, she began researching jewelry design history, enrolled in a
+      >
+        Laterally, she began researching jewelry design history, enrolled in a
         GIA course, documenting her bespoke experiences and learnings on
         Instagram in 2017. Her efforts led to organic, content driven growth,
         fetching high scores on social media audits, and a curated audience of
@@ -98,9 +102,9 @@ export const Profile = (): React.JSX.Element => {
         Africa. The Book - No Stone Unturned: the hunt for African gems - was
         published in June 2024 and is available for purchase globally via online
         retailers like Amazon, Barnes & Noble, WH Smith, Kinokuniya Books, Take
-        A Lot, to name a few. Her efforts led to organic, content driven
-        growth, fetching high scores on social media audits, and a significant,
-        engaged audience.
+        A Lot, to name a few. Her efforts led to organic, content driven growth,
+        fetching high scores on social media audits, and a significant, engaged
+        audience.
       </ScrollReveal>
     </div>
   );
