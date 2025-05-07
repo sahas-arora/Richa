@@ -1,5 +1,5 @@
 import richa from "../../assets/images/profile/richa.jpg";
-import Cluster from "../../components/NewCluster";
+import Cluster from "../../components/Cluster";
 import ScrollReveal from "../../components/ScrollReveal";
 
 import ProfileDesc from "./ProfileDesc";

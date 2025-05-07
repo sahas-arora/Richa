@@ -6,161 +6,212 @@ const imagesMap: Record<string, { default: string }> = import.meta.glob(
   { eager: true }
 );
 const defaultImages = Object.values(imagesMap).map((mod) => mod.default);
+const imageArray = [1, 2, 3, 4, 5];
 
 interface ClusterProps {
   images?: string[];
-  lockOffset?: string; // Now accepts CSS values like "10px", "5rem", "20vh"
   height?: string;
   width?: string;
+  // the amount of scroll pixels we want to run the animation for
+  animationDuration?: number;
+  // distance from top of screen indicating when to lock the cluster on the screen.
+  // if cluster height is not 100vh, lockOffset should be equal to = 100vh - height/2;  see campiang header for example
+  lockOffset?: string; // e.g., "10vh", "12rem", "100vw", "50px"
   revealContent?: React.ReactNode;
 }
 
 const Cluster: FC<ClusterProps> = ({
   images = defaultImages,
-  lockOffset = "0px",
   height = "100vh",
-  width = "100vw",
+  width = "90vw",
+  lockOffset = "0px",
+  animationDuration = 800,
   revealContent,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const hasUnlocked = useRef(false);
+  const placeholderRef = useRef<HTMLDivElement | null>(null);
+  const [locked, setLocked] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [initHeight, setHeight] = useState(0);
+  const scrollDirectionRef = useRef("down");
+  const lastScrollY = useRef(window.scrollY);
+  const canLockAgain = useRef(true);
 
-  const [isFixed, setIsFixed] = useState(false);
-  const [scrollStart, setScrollStart] = useState<number | null>(null);
-  const [animationProgress, setAnimationProgress] = useState(0);
-  const [spacerHeight, setSpacerHeight] = useState<number | null>(null);
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
-  const [lockOffsetPx, setLockOffsetPx] = useState<number>(0);
+  const parseOffset = (offset: string): number => {
+    if (offset.endsWith("vh")) {
+      return (parseFloat(offset) / 100) * window.innerHeight;
+    }
+    if (offset.endsWith("vw")) {
+      return (parseFloat(offset) / 100) * window.innerWidth;
+    }
+    if (offset.endsWith("rem")) {
+      const rem = parseFloat(
+        getComputedStyle(document.documentElement).fontSize
+      );
+      return parseFloat(offset) * rem;
+    }
+    if (offset.endsWith("px")) {
+      return parseFloat(offset);
+    }
+    return 0;
+  };
 
-  const [initWidth, setInitWidth] = useState<number>(0);
+  const lockOffsetPx = parseOffset(lockOffset);
 
-  const animationDistance = 700;
+  const lockScroll = () => {
+    if (containerRef.current) {
+      const h = containerRef.current.offsetHeight;
+      setHeight(h);
+      document.body.style.overflow = "hidden";
+      containerRef.current.style.right = "16px";
+      containerRef.current.style.width = "calc(100% - 16px)";
+      setLocked(true);
+      canLockAgain.current = false;
+    }
+  };
 
-  const convertToPixels = (value: string): number => {
-    const el = document.createElement("div");
-    el.style.position = "absolute";
-    el.style.visibility = "hidden";
-    el.style.height = value;
-    document.body.appendChild(el);
-    const pixels = el.getBoundingClientRect().height;
-    document.body.removeChild(el);
-    return pixels;
+  const unlockScroll = () => {
+    if (containerRef.current) {
+      document.body.style.overflow = "auto";
+      containerRef.current.style.right = "0px";
+      containerRef.current.style.width = "100%";
+      setLocked(false);
+      canLockAgain.current = true;
+
+      if (placeholderRef.current) {
+        const rect = placeholderRef.current.getBoundingClientRect();
+        if (Math.abs(rect.top) > 5) {
+          window.scrollBy(0, rect.top - lockOffsetPx);
+        }
+      }
+    }
   };
 
   useEffect(() => {
-    if (containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect();
-      setInitWidth(rect.width);
-    }
+    const updateDirection = () => {
+      const y = window.scrollY;
+      if (y !== lastScrollY.current) {
+        scrollDirectionRef.current = y > lastScrollY.current ? "down" : "up";
+        lastScrollY.current = y;
+      }
+    };
+
+    window.addEventListener("scroll", updateDirection);
+    return () => window.removeEventListener("scroll", updateDirection);
   }, []);
 
   useEffect(() => {
-    setLockOffsetPx(convertToPixels(lockOffset));
-  }, [lockOffset]);
-
-  useEffect(() => {
     const onScroll = () => {
-      if (!containerRef.current || hasUnlocked.current) return;
+      if (containerRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        const dir = scrollDirectionRef.current;
 
-      const rect = containerRef.current.getBoundingClientRect();
-      const topY = rect.top;
-
-      if (!isFixed && topY <= lockOffsetPx) {
-        const scrollY = window.scrollY;
-
-        setIsFixed(true);
-        setSpacerHeight(rect.height);
-        setScrollStart(scrollY);
-        return;
-      }
-
-      if (isFixed && scrollStart !== null) {
-        const scrolled = window.scrollY - scrollStart;
-        setScrollProgress(scrolled);
-
-        if (scrolled < 0) {
-          setIsFixed(false);
-        }
-
-        if (scrolled > 0) {
-          const progress = Math.min(scrolled / animationDistance, 1);
-          setAnimationProgress(progress);
-
-          if (scrolled >= animationDistance) {
-            requestAnimationFrame(() => {
-              setIsFixed(false);
-              hasUnlocked.current = true;
-              setScrollStart(null);
-
-              window.scrollTo({
-                top: scrollStart,
-                behavior: "instant",
-              });
-            });
+        if (!locked) {
+          if (dir === "down" && rect.top > lockOffsetPx + 10) {
+            canLockAgain.current = true;
+          } else if (dir === "up" && rect.bottom < window.innerHeight - 10) {
+            canLockAgain.current = true;
           }
         }
+
+        if (locked || !canLockAgain.current) return;
+
+        // Scroll down to trigger forward animation
+        if (
+          dir === "down" &&
+          rect.top <= lockOffsetPx &&
+          rect.bottom > 0 &&
+          progress < animationDuration
+        ) {
+          lockScroll();
+        }
+
+        // Scroll up to trigger reverse animation
+        if (
+          dir === "up" &&
+          rect.top >= lockOffsetPx - 20 &&
+          rect.top <= lockOffsetPx + 50 &&
+          progress > 0
+        ) {
+          lockScroll();
+        }
       }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isFixed, scrollStart, lockOffsetPx]);
+  }, [locked, progress, lockOffsetPx]);
 
-  const translationSpeed = animationProgress * 700;
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      if (!locked) return;
+
+      e.preventDefault();
+      const dir = e.deltaY > 0 ? "down" : "up";
+
+      setProgress((prev) => {
+        const next =
+          dir === "down"
+            ? Math.min(prev + 10, animationDuration)
+            : Math.max(prev - 10, 0);
+
+        if (
+          (dir === "down" && next >= animationDuration) ||
+          (dir === "up" && next <= 0)
+        ) {
+          unlockScroll();
+        }
+
+        return next;
+      });
+    };
+
+    if (locked) {
+      window.addEventListener("wheel", handleWheel, { passive: false });
+    }
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+    };
+  }, [locked]);
 
   const getElementStyle = (index: number) => {
-    const baseStyle = {
-      transform: "unset",
-      backgroundImage: "unset",
-    };
+    const translationSpeed = progress;
 
     switch (index) {
       case 1:
-        return {
-          ...baseStyle,
-          transform: `translateX(-${translationSpeed}px)`,
-        };
+        return { transform: `translateX(-${translationSpeed}px)` };
       case 2:
-        return {
-          ...baseStyle,
-          transform: `translateY(-${translationSpeed}px)`,
-        };
+        return { transform: `translateY(-${translationSpeed}px)` };
       case 3:
-        return {
-          ...baseStyle,
-          transform: `translateY(${translationSpeed}px)`,
-        };
+        return { transform: `translateY(${translationSpeed}px)` };
       case 4:
         return {
-          ...baseStyle,
           transform: `translate(${translationSpeed}px, -${translationSpeed}px)`,
         };
       case 5:
-        return {
-          ...baseStyle,
-          transform: `translateX(${translationSpeed}px)`,
-        };
+        return { transform: `translateX(${translationSpeed}px)` };
       default:
-        return baseStyle;
+        return {};
     }
   };
 
-  const imageArray = [1, 2, 3, 4, 5];
-
   return (
     <>
-      {isFixed && spacerHeight && (
-        <div style={{ height: spacerHeight + animationDistance }} />
-      )}
+      {locked && <div ref={placeholderRef} style={{ height: initHeight }} />}
       <div
-        ref={containerRef}
         className="cluster"
+        ref={containerRef}
         style={{
-          position: isFixed ? "fixed" : "relative",
-          top: isFixed ? `${lockOffsetPx}px` : "0",
-          zIndex: 10,
+          position: locked ? "fixed" : "relative",
+          top: locked ? `${lockOffset}` : "auto",
           height,
-          width: isFixed ? initWidth : width,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          color: "white",
+          fontSize: "2rem",
+          zIndex: 999,
         }}
       >
         <div className="cluster--items" style={{ height, width }}>
@@ -170,9 +221,7 @@ const Cluster: FC<ClusterProps> = ({
               key={`cluster--items--img${index}`}
               style={{
                 ...getElementStyle(index),
-                opacity: `${1 - animationProgress}`,
-                filter: `blur(${scrollProgress / 100}px)`,
-                display: animationProgress === 1 ? "none" : "inherit",
+                display: progress / animationDuration == 1 ? "none" : "inherit",
               }}
             >
               <AnimatedContent
@@ -190,16 +239,18 @@ const Cluster: FC<ClusterProps> = ({
               </AnimatedContent>
             </div>
           ))}
-          <div
-            className="cluster--items--reveal"
-            style={{
-              transform: `translate(-50%, -50%) scale(${animationProgress})`,
-              left: "50%",
-              top: "50%",
-            }}
-          >
-            {revealContent}
-          </div>
+          {revealContent ? (
+            <div
+              className="cluster--items--reveal"
+              style={{
+                transform: `translate(-50%, -50%) scale(${progress / animationDuration})`,
+                left: "50%",
+                top: "50%",
+              }}
+            >
+              {revealContent}
+            </div>
+          ) : null}
         </div>
       </div>
     </>
