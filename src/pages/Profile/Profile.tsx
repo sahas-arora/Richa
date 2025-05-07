@@ -39,17 +39,7 @@ export const Profile = (): React.JSX.Element => {
         first trip led to more with gem-enthusiasts from around the world who
         joined her adventures.
       </ScrollReveal>
-      <Cluster />
-      {/* <div className="profile--journeyCollage">
-        {images.map((img, i) => (
-          <img
-            key={i}
-            src={img}
-            alt={`journey_${i + 1}`}
-            className={`profile--journeyCollage--${i + 1}`}
-          />
-        ))}
-      </div> */}
+      <Cluster images={images}/>
       <div className="profile--jouneryTitle">
         <p>AND THE</p>
         <p> JOURNEY BEGAN</p>
