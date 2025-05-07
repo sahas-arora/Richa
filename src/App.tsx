@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Home } from "./pages/Home";
 import { Splash } from "./pages/Splash";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -14,11 +14,19 @@ import { Book } from "./pages/book/Book";
 import { Services } from "./pages/services/Services";
 import FooterNew from "./components/FooterNew";
 
-import './sass/main.scss';
+import "./sass/main.scss";
 import TestCluster from "./components/TestCluster";
 
 const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <BrowserRouter>

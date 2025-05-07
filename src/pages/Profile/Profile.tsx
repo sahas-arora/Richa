@@ -39,7 +39,9 @@ export const Profile = (): React.JSX.Element => {
         first trip led to more with gem-enthusiasts from around the world who
         joined her adventures.
       </ScrollReveal>
-      <Cluster images={images}/>
+      <div style={{ width: "80vw", margin: "0 auto" }}>
+        <Cluster images={images} lockOffset="15vh" width="80vw" height="70vh" />
+      </div>
       <div className="profile--jouneryTitle">
         <p>AND THE</p>
         <p> JOURNEY BEGAN</p>
