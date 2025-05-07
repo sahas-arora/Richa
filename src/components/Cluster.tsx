@@ -1,13 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { FC, useEffect, useRef, useState } from "react";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../assets/images/campaigns/introPhotos/DC_*.png",
   { eager: true }
 );
+const defaultImages = Object.values(imagesMap).map((mod) => mod.default);
 
-const images = Object.values(imagesMap).map((mod) => mod.default);
+interface ClusterProps {
+  images?: string[];
+}
 
-const Cluster = () => {
+const Cluster: FC<ClusterProps> = ({ images = defaultImages }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const hasUnlocked = useRef(false);
 
