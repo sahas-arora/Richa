@@ -1,4 +1,4 @@
-import Cluster from "./Cluster";
+import Cluster from "./NewCluster";
 
 const TestCluster = () => (
   <div>

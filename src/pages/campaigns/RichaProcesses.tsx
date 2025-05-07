@@ -1,4 +1,4 @@
-import Cluster from "../../components/Cluster";
+import Cluster from "../../components/NewCluster";
 import { ContentWithBorder } from "../../components/ContentWithBorder";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
@@ -38,7 +38,6 @@ export const RichaProcesses = () => {
         images={images}
         height="60vh"
         lockOffset="20vh"
-        width="100%"
         revealContent={
           <ContentWithBorder
             borderWidth="80vw"
