@@ -15,7 +15,6 @@ import { Services } from "./pages/services/Services";
 import FooterNew from "./components/FooterNew";
 
 import "./sass/main.scss";
-import TestCluster from "./components/TestCluster";
 
 const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
@@ -57,7 +56,6 @@ const App = (): JSX.Element => {
         <Route path="/book" element={<Book />} />
         <Route path="/services" element={<Services />} />
         <Route path="/campaigns" element={<DigitalCampaigns />} />
-        <Route path="/cluster" element={<TestCluster />} />
       </Routes>
       <FooterNew />
     </BrowserRouter>
