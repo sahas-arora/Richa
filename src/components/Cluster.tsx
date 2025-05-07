@@ -20,8 +20,6 @@ interface ClusterProps {
   revealContent?: React.ReactNode;
 }
 
-const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-
 const Cluster: FC<ClusterProps> = ({
   images = defaultImages,
   height = "100vh",
@@ -65,8 +63,6 @@ const Cluster: FC<ClusterProps> = ({
       const h = containerRef.current.offsetHeight;
       setHeight(h);
       document.body.style.overflow = "hidden";
-      containerRef.current.style.right = `${scrollbarWidth}px`;
-      containerRef.current.style.width = `calc(100% - ${scrollbarWidth}px)`;
       setLocked(true);
       canLockAgain.current = false;
     }
