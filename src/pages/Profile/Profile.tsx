@@ -1,17 +1,13 @@
 import "../../sass/pages/profile.scss";
 import richa from "../../assets/images/profile/richa.jpg";
-import Cluster from "../../components/Cluster";
 import ScrollReveal from "../../components/ScrollReveal";
 
 import ProfileDesc from "./ProfileDesc";
 import { InstaRow } from "../campaigns/InstaRow";
-import richa_grid from "../../assets/images/profile/profile_journey_banner.png";
 import AnimatedContent from "../../components/AnimatedContent";
 // import GridDistortion from "../../components/GridDistortion";
 import GradientText from "../../components/GradientText";
 import { SplitText } from "../../components/SplitText";
-import GridDistortion from "../../components/GridDistortion";
-import richa_intro from "../../assets/images/profile_contact_intro.png"
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/profile/collage/*.png",
@@ -22,22 +18,12 @@ const images = Object.values(imagesMap).map((mod) => mod.default);
 export const Profile = (): React.JSX.Element => {
   return (
     <div className="profile">
-      <GridDistortion
-        imageSrc={richa_intro}
-        grid={100}
-        mouse={0.04}
-        strength={0.8}
-        relaxation={0.8}
-        className="profile--heading-container"
-      />
-      {/* <div className="profile--heading-container"> */}
-      <SplitText
-        text="PROFILE"
-        className="profile--heading-container-text"
-      // textAlign="center"
-      // delay={0.2}
-      />
-      {/* </div> */}
+      <div className="profile--heading-container">
+        <SplitText
+          text="PROFILE"
+          className="profile--heading-container-text"
+        />
+      </div>
       <AnimatedContent
         config={
           {
@@ -55,7 +41,6 @@ export const Profile = (): React.JSX.Element => {
         animationSpeed={2}
         className="profile--richaEnthusiast">
         From A Travel
-        <br />
         Enthusiast
         <br />
         to A Gemstone Storyteller
@@ -66,7 +51,7 @@ export const Profile = (): React.JSX.Element => {
         baseRotation={0}
         blurStrength={4}
         textClassName="campaigns-richa--p"
-        addMargin={"100px 0"}
+        addMargin={"50px 0"}
       >
         A connoisseur of gems and jewellery (and given her tourism background),
         Richa started curating and executing 'Gem Journeys' to mines,
@@ -75,18 +60,15 @@ export const Profile = (): React.JSX.Element => {
         first trip led to more with gem-enthusiasts from around the world who
         joined her adventures.
       </ScrollReveal>
+
       <div className="profile--journeyCollage">
         {images.map((img, i) => (
-          // <AnimatedContent
-          //   className="profile--journeyCollage--${i + 1}"
-          // >
           <img
             key={i}
             src={img}
             alt={`journey_${i + 1}`}
             className={`profile--journeyCollage--${i + 1}`}
           />
-          // </AnimatedContent>
         ))}
       </div>
       <GradientText
@@ -115,14 +97,6 @@ export const Profile = (): React.JSX.Element => {
       </ScrollReveal>
 
       <div className="profile--journey-container">
-        {/* <GridDistortion
-          imageSrc={richa_grid}
-          grid={100}
-          mouse={1}
-          strength={1}
-          relaxation={0.9}
-        /> */}
-
         <InstaRow
           style={{ position: "absolute", bottom: "-50%", left: "5%", margin: "6.5rem auto", justifyContent: "space-between", width: "90%" }}
           imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
@@ -130,10 +104,10 @@ export const Profile = (): React.JSX.Element => {
 
       <GradientText
         animationSpeed={2}
-        className="profile--researchTitle">
-        <p>Research-led</p>
-        <p>Writing, Education</p>
-        <p>& Storytelling</p>
+        className="profile--researchTitle"
+      >
+        <p>Research-led Writing,</p>
+        <p>Education & Storytelling</p>
       </GradientText>
 
       <div className="profile--outro">
@@ -155,7 +129,6 @@ export const Profile = (): React.JSX.Element => {
           growth, fetching high scores on social media audits, and a significant,
           engaged audience.
         </ScrollReveal>
-
       </div>
     </div>
   );

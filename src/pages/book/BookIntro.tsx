@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import book_intro from "../../assets/images/book/intro/book_intro.png";
-import richa_cutout_dc from "../../assets/images/campaigns/richa_cutout_dc.jpg";
+import richa_cutout_dc from "../../assets/images/campaigns/richa_cutout.png";
+import ScrollReveal from "../../components/ScrollReveal";
+import GradientText from "../../components/GradientText";
+import AnimatedContent from "../../components/AnimatedContent";
+import book_intro_updated from "../../assets/images/book/intro/book_intro_updated.png"
 
 export const BookIntro = () => {
   const [isInView, setIsInView] = useState(false);
@@ -60,32 +64,56 @@ export const BookIntro = () => {
 
   return (
     <div className="book-intro">
-      <h2 style={{ width: "75%" }}>NO STONE UNTURNED: </h2>
-      <h2 style={{ width: "75%" }}>THE HUNT FOR AFRICAN GEMS</h2>
-      <div className="book-intro--image">
-        <img src={book_intro} />
-        {/* <div className="book-intro--image--subimage">
-          <img src={richa_cutout_dc} />
-        </div> */}
-      </div>
+      <GradientText
+        animationSpeed={2}
+      >
+        NO STONE UNTURNED:
+      </GradientText>
+      <GradientText
+        animationSpeed={2}
+      >
+        THE HUNT FOR AFRICAN GEMS
+      </GradientText>
 
-      <div style={{ display: "flex" }} className="book-intro--p">
-        <p>
-          Richa Goyal Sikri is a digital storyteller with a sharp marketing
-          acumen and a deep-rooted passion for the gem and jewellery industry.
-          Armed with a Bachelor's degree in Commerce, an MBA, and specialized
-          training from the Gemological Institute of America (GIA), she combines
-          business strategy with captivating storytelling to craft impactful
-          digital campaigns.
-        </p>
-        <div
-          ref={paraRef}
-          id="book-intro--p__overlay"
-          className="book-intro--p__overlay"
-          style={{ transform: `translateY(${transformY / 6}px)` }}
-        />
-        <div className="book-intro-image-container" />
-      </div>
+      <AnimatedContent className="book-intro--image"
+        config={
+          {
+            tension: 40,
+            friction: 25
+          }
+        }
+      >
+        <img style={{ pading: "0", width: "100vw", }} src={book_intro_updated} />
+        <div className="book-intro--image--subimage">
+          <AnimatedContent config={{
+            tension: 40,
+            friction: 25
+          }}
+            delay={500}
+          >
+            <img src={richa_cutout_dc} />
+          </AnimatedContent>
+        </div>
+      </AnimatedContent>
+
+      {/* <div style={{ display: "flex" }} className="book-intro--p"> */}
+      {/* <ScrollReveal
+        baseOpacity={0.1}
+        enableBlur={true}
+        baseRotation={0}
+        blurStrength={4}
+        textClassName="book-intro--p"
+      // addMargin={"50px 0 120px 0"}
+      >
+        Richa Goyal Sikri is a digital storyteller with a sharp marketing
+        acumen and a deep-rooted passion for the gem and jewellery industry.
+        Armed with a Bachelor's degree in Commerce, an MBA, and specialized
+        training from the Gemological Institute of America (GIA), she combines
+        business strategy with captivating storytelling to craft impactful
+        digital campaigns.
+      </ScrollReveal> */}
+      <div className="book-intro-image-container" />
+      {/* </div> */}
     </div>
   );
 };

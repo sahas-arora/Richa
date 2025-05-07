@@ -11,30 +11,35 @@
 .book-intro {
   display: flex;
   flex-direction: column;
-
-  h2 {
+  width: 100vw;
+  padding: 3rem 10rem;
+  height: 100%;
+  
+  &-h2 {
     margin: 0 auto;
     letter-spacing: 0.3rem;
     line-height: 6rem;
     font-family: AzSLight;
     font-size: 5rem;
-    width: 70%;
+    width: 75%;
     text-align: center;
-    background: linear-gradient(#c9b083 0%, #635741 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    // background: linear-gradient(#c9b083 0%, #635741 100%);
+    // background-clip: text;
+    // -webkit-background-clip: text;
+    // color: transparent;
+    // -webkit-text-fill-color: transparent;
   }
 
   img {
-    height: 60vh;
-    border: 1px solid red;
-    padding: 3rem 10rem;
+    margin-top: -10rem;
+    // width: 100%;
+    // height: 0vh;
+    // height: 60vh;
   }
   
   &--image {
     margin-top: 50px;
+    padding: 3rem 10rem;
     position: relative;
     display: flex;
     justify-content: center;
@@ -42,25 +47,26 @@
     &--subimage {
       background-color: transparent;
       position: absolute;
-      left: 70%;
-      top: 80%;
+      // left: 70%;
+      height: 70vh;
+      width: 28vw;
+      bottom: -40%;
+      right: 0;
       z-index: 2;
       padding: 0;
 
       img {
-        width: 35vw;
-        height: 50vh;
-        border: 1px solid red;
+        width: 100%;
+        height: 100%;
+        background-color: transparent;
       }
     }
   }
 
   &--p {
-    position: relative;
-    width: 70%;
-    margin: 0 auto;
+    width: 60%;
 
-    p {
+    h2 {
       color: #cccccc;
       font-size: 1.8rem;
       font-family: Inter;
@@ -77,20 +83,6 @@
       background-color: transparent;
     }
 
-    &__overlay {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 100%;
-      background: linear-gradient(to bottom, transparent 0%, #141414 30%);
-    }
-
-    .book-intro-image-container {
-      height: 100%;
-      width: 40%;
-      position: relative;
-      // border: 1px solid red;
-    }
+ 
   }
 }

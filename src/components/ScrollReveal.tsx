@@ -99,7 +99,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
                 {
                     ease: "none",
                     filter: "blur(0px)",
-                    stagger: 0.05,
+                    stagger: 0.1,
                     scrollTrigger: {
                         trigger: el,
                         scroller,

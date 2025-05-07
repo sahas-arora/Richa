@@ -147,7 +147,7 @@ const Cluster: FC<ClusterProps> = ({ images = defaultImages }) => {
                 }}
               />
             ))}
-            <div
+            {/* <div
               className="cluster--items--reveal"
               style={{
                 transform: `translate(-50%, -50%) scale(${animationProgress})`,
@@ -156,7 +156,7 @@ const Cluster: FC<ClusterProps> = ({ images = defaultImages }) => {
               }}
             >
               HAAELLLO
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

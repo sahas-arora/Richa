@@ -117,25 +117,26 @@ export const ProfileDesc = () => {
 
   return (
     <div className="profile--richaDesc" ref={richaDescRef}>
-      <div className="profile--richaDesc--content">
-        <ScrollReveal
-          baseOpacity={0.1}
-          enableBlur={true}
-          baseRotation={0}
-          blurStrength={4}
-        >
-          Richa began her career in the travel and tourism industry, spending
-          over two decades as a second-generation entrepreneur, in one of Asia's
-          largest companies in aviation, and luxury travel, STIC Travel Group.
-          An MBA with a specialisation in marketing, her work involved
-          conceptualising and executing business plans for brands STIC
-          exclusively managed in India, like Virgin Atlantic Airways, Holland
-          America Cruises, United Airlines, Wyndham Hotels & Resorts to name a
-          few.
-        </ScrollReveal>
-        <br />
+      {/* <div className="profile--richaDesc--content"> */}
+      <ScrollReveal
+        baseOpacity={0.1}
+        enableBlur={true}
+        baseRotation={0}
+        blurStrength={4}
+        containerClassName="profile--richaDesc--content"
+      >
+        Richa began her career in the travel and tourism industry, spending
+        over two decades as a second-generation entrepreneur, in one of Asia's
+        largest companies in aviation, and luxury travel, STIC Travel Group.
+        An MBA with a specialisation in marketing, her work involved
+        conceptualising and executing business plans for brands STIC
+        exclusively managed in India, like Virgin Atlantic Airways, Holland
+        America Cruises, United Airlines, Wyndham Hotels & Resorts to name a
+        few.
+      </ScrollReveal>
+      <br />
 
-      </div>
+      {/* </div> */}
       <div className="profile--richaDesc--img">
         <img src={img1} className="img1" />
       </div>

@@ -1,0 +1,21 @@
+.blur-bottom {
+    position: relative;
+    background-image: url('../../assets/images/profile_contact_intro.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 80vh; /* or whatever */
+    width: 100vw;
+    overflow: hidden;
+  }
+  
+  .blur-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px; /* the height of the blur area */
+    background: linear-gradient(to bottom, transparent 0%, #141414 100%);
+    pointer-events: none;
+  }
