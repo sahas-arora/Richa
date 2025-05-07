@@ -20,7 +20,10 @@ export const ArticleColumn = ({ article, articleKey }) => {
             textAlign: 'center',
             height: '100%',
             fontFamily: 'AzSLight',
-            color: '#808080'
+            color: '#C9B083',
+            borderBottom: '1px solid #C9B083',
+            // textDecoration: 'underline',
+            transition: "0.1s all ease-in",
           }}
         >
           {" "}

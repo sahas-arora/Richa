@@ -10,6 +10,7 @@ const FooterNew = () => {
         borderWidth="85vw"
         borderRadius="20px"
         imageMargin="0px"
+        borderThickness={"0.5px"}
       >
         <div className="footer--content">
           <div className="footer--content--email">INFO@RICHA.COM</div>

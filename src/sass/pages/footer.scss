@@ -41,8 +41,8 @@
     &--email {
       @include verticallyCenter;
       color: $color-darkish-grey;
-      font-family: AzMLight;
-    }
+      font-family: AzSRegular;
+      font-size: 1.2rem;    }
 
     &--name {
       @include verticallyCenter;
@@ -50,6 +50,8 @@
       flex-direction: column;
       gap: 0px;
       align-items: center;
+      margin-right: 2rem;
+
 
       &--fname {
         display: flex;
