@@ -1,4 +1,4 @@
-import Cluster from "../../components/NewCluster";
+import Cluster from "../../components/Cluster";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/campaigns/introPhotos/DC_*.png",

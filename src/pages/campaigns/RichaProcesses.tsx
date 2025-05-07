@@ -1,4 +1,4 @@
-import Cluster from "../../components/NewCluster";
+import Cluster from "../../components/Cluster";
 import { ContentWithBorder } from "../../components/ContentWithBorder";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
