@@ -16,33 +16,3 @@
 .splash.visible {
   display: flex;
 }
-
-.text-container {
-  display: flex;
-  position: relative;
-  color: $color-gold;
-  font-family: AcademyEngraved;
-  font-size: 5vw;
-}
-
-.overlay {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #141414d5;
-  animation: illuminate 1s ease-in-out forwards;
-}
-
-@keyframes illuminate {
-  0% {
-    left: 0;
-  }
-  50% {
-    left: 50%;
-  }
-  100% {
-    left: 100%;
-  }
-}

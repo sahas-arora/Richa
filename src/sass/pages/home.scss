@@ -22,6 +22,7 @@
   padding: 2rem;
   background-color: transparent;
   border-radius: 1rem;
+  width: 100vw;
 
   h1 {
     font-size: clamp(3rem, 5vw, 6rem);
@@ -45,18 +46,36 @@
   }
 }
 
-.image-grid {
-  position: absolute;
-  top: 0;
-  left: 0;
+.text-container {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  position: relative;
+  justify-content: center;
+  color: $color-gold;
+  font-family: AcademyEngraved;
+  font-size: 5vw;
 }
 
-.image-wrapper {
-  opacity: 0;
-  transform: scale(1.2);
-  transition: none; // GSAP handles all animations
-  will-change: transform, opacity;
+.overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #141414d5;
+  animation: illuminate 1.3s ease-in-out 1.1s forwards;
+  transform: scale(1.4);
+}
+
+@keyframes illuminate {
+  0% {
+    left: 0;
+  }
+  50% {
+    left: 50%;
+  }
+  100% {
+    left: 120%;
+    display: none;
+    visibility: hidden;
+  }
 }
