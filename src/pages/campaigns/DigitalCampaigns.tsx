@@ -1,5 +1,5 @@
 import CampaignHeader from "./CampaignHeader";
-import RichaIntro from "./RichaIntro";
+import { RichaIntro } from "./RichaIntro";
 
 import { InstaRow } from "./InstaRow";
 import { RichaProcesses } from "./RichaProcesses";
@@ -10,37 +10,31 @@ export const DigitalCampaigns = () => {
   return (
     <div className="campaings-container">
       <CampaignHeader />
-      <RichaIntro />
+      {/* <RichaIntro /> */}
 
       <ScrollReveal
         baseOpacity={0.1}
         enableBlur={true}
-        baseRotation={3}
+        baseRotation={0}
         blurStrength={4}
-        textClassName="campaigns-richa--p"
+        containerClassName="campaigns-intro--p"
+        textClassName="campaigns-intro--p-h2"
+        addMargin={"-3rem 10rem"}
       >
-        Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen
-        and a deep-rooted passion for the gem and jewellery industry. Armed with
-        a Bachelor's degree in Commerce, an MBA, and specialized training from
-        the Gemological Institute of America (GIA), she combines business
-        strategy with captivating storytelling to craft impactful digital
-        campaigns.
+        Richa Goyal Sikri is a digital storyteller with a sharp marketing
+        acumen and a deep-rooted passion for the gem and jewellery industry.
+        Armed with a Bachelor's degree in Commerce, an MBA, and specialized
+        training from the Gemological Institute of America (GIA), she combines
+        business strategy with captivating storytelling to craft impactful
+        digital campaigns.
       </ScrollReveal>
-
-      <AnimatedContent
-        distance={200}
-        direction="vertical"
-        reverse={false}
-        config={{ tension: 80, friction: 20 }}
-        initialOpacity={0.2}
-        animateOpacity
-        scale={1.1}
-        threshold={0.2}
-      >
-        <InstaRow />
-      </AnimatedContent>
+      <InstaRow
+        style={{ margin: "10.5rem auto", justifyContent: "space-between", width: "90%" }}
+        imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
       <RichaProcesses />
-      <InstaRow />
+      <InstaRow
+        style={{ margin: "6.5rem auto", justifyContent: "space-between", width: "90%" }}
+        imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
     </div>
   );
 };

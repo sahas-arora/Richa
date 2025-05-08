@@ -11,6 +11,7 @@ export const Splash = ({ onFinish }: { onFinish: Dispatch<SetStateAction<boolean
     return () => clearTimeout(timer);
   }, [onFinish]);
 
+
   return (
     <div className={`splash ${mounted ? "visible" : ""}`}>
       <div className="text-container">

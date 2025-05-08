@@ -19,28 +19,28 @@
       width: 45%;
 
       left: 0%;
-      top: 30%;
-      z-index: 1;
+      top: 20%;
+      z-index: 2;
     }
     &--img2 {
-      width: 540px;
+      width: 30vw;
       @include clusterItem();
-      top: 0;
+      top: -12%;
       left: 20%;
-      z-index: 2;
+      z-index: 1;
     }
     &--img3 {
       width: 585px;
       @include clusterItem();
-      bottom: 0;
-      left: 25%;
+      bottom: -10%;
+      left: 30%;
       z-index: 3;
     }
     &--img4 {
       width: 15%;
       @include clusterItem();
       left: 45%;
-      top: 25%;
+      top: 20%;
       z-index: 5;
     }
     &--img5 {
@@ -49,12 +49,13 @@
       height: 50%;
 
       right: 0%;
-      top: 20%;
+      top: 30%;
       z-index: 4;
     }
 
     &--reveal {
       position: absolute;
+    
     }
   }
 }

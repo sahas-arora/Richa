@@ -3,6 +3,9 @@ import linkedIn from "../assets/images/icons/linkedIn.svg";
 import { ContentWithBorder } from "./ContentWithBorder";
 
 const FooterNew = () => {
+
+  if (window.location.pathname === "/") return null;
+
   return (
     <footer className="footer">
       <ContentWithBorder

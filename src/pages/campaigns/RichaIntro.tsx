@@ -1,15 +1,120 @@
-import richa_cutout_dc from "../../assets/images/campaigns/richa_cutout_dc.jpg";
+import { useEffect, useRef, useState } from "react";
+import book_intro from "../../assets/images/book/intro/book_intro.png";
+import richa_cutout_dc from "../../assets/images/campaigns/richa_campaings_cutout.png";
 import ScrollReveal from "../../components/ScrollReveal";
+import GradientText from "../../components/GradientText";
+import AnimatedContent from "../../components/AnimatedContent";
+import campaigns_intro from "../../assets/images/campaigns/campaigns_intro.png"
 
-const RichaIntro = () => {
+
+
+export const RichaIntro = () => {
+  const [isInView, setIsInView] = useState(false);
+  const [transformY, setTransformY] = useState(0);
+  const paraRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsInView(entry.isIntersecting); // Update if element is in view
+        });
+      },
+      {
+        threshold: 0.5, // Trigger when 1% of the element is in view
+      }
+    );
+
+    if (paraRef.current) {
+      observer.observe(paraRef.current as Element);
+    }
+
+    // Cleanup observer on component unmount
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (isInView && paraRef.current) {
+        const boxPosition = paraRef.current.getBoundingClientRect();
+        const scrollPosition = window.scrollY;
+
+        const diff = scrollPosition - boxPosition.top;
+
+        if (diff > 0) {
+          setTransformY(diff);
+        }
+        if (diff > 700) {
+          // remove overlay if all text is visible
+          paraRef.current.style.visibility = "hidden";
+        } else {
+          paraRef.current.style.visibility = "visible";
+        }
+      }
+    };
+
+    // Add scroll event listener
+    window.addEventListener("scroll", onScroll);
+
+    // Cleanup scroll event listener on component unmount
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isInView]);
 
   return (
-    <div className="campaigns-richa">
-      <h2>DIGITAL CAMPAIGNS BY </h2>
-      <h2>RICHA GOYAL SIKRI</h2>
-      <img src={richa_cutout_dc} />
+    <div className="campaigns-intro">
+      <GradientText
+        animationSpeed={2}
+      >
+        DIGITAL CAMPAIGN
+      </GradientText>
+      <GradientText
+        animationSpeed={2}
+      >
+        BY RICHA GOYAL SIKRI
+      </GradientText>
+
+      <AnimatedContent className="campaigns-intro--image"
+        config={
+          {
+            tension: 40,
+            friction: 25
+          }
+        }
+      >
+        <img style={{ width: "90vw", }} src={campaigns_intro} />
+        <div className="campaigns-intro--image--subimage">
+          <AnimatedContent config={{
+            tension: 40,
+            friction: 25
+          }}
+            delay={3000}
+          >
+            <img src={richa_cutout_dc} />
+          </AnimatedContent>
+        </div>
+      </AnimatedContent>
+
+      {/* <div style={{ display: "flex" }} className="book-intro--p"> */}
+      {/* <ScrollReveal
+        baseOpacity={0.1}
+        enableBlur={true}
+        baseRotation={0}
+        blurStrength={4}
+        textClassName="book-intro--p"
+      // addMargin={"50px 0 120px 0"}
+      >
+        Richa Goyal Sikri is a digital storyteller with a sharp marketing
+        acumen and a deep-rooted passion for the gem and jewellery industry.
+        Armed with a Bachelor's degree in Commerce, an MBA, and specialized
+        training from the Gemological Institute of America (GIA), she combines
+        business strategy with captivating storytelling to craft impactful
+        digital campaigns.
+      </ScrollReveal> */}
+      {/* </div> */}
     </div>
   );
 };
-
-export default RichaIntro;

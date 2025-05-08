@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from "react";
+import { FC, useCallback, useEffect, useRef, useState } from "react";
 import AnimatedContent from "./AnimatedContent";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
@@ -13,6 +13,8 @@ interface ClusterProps {
   height?: string;
   width?: string;
   revealContent?: React.ReactNode;
+  top?: string;
+  left?: string;
 }
 
 const Cluster: FC<ClusterProps> = ({
@@ -21,9 +23,12 @@ const Cluster: FC<ClusterProps> = ({
   height = "100vh",
   width = "100vw",
   revealContent,
+  top,
+  left
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const hasUnlocked = useRef(false);
+  const scrollYRef = useRef<number>(0);
 
   const [isFixed, setIsFixed] = useState(false);
   const [scrollStart, setScrollStart] = useState<number | null>(null);
@@ -36,7 +41,7 @@ const Cluster: FC<ClusterProps> = ({
 
   const animationDistance = 700;
 
-  const convertToPixels = (value: string): number => {
+  const convertToPixels = useCallback((value: string): number => {
     const el = document.createElement("div");
     el.style.position = "absolute";
     el.style.visibility = "hidden";
@@ -45,7 +50,7 @@ const Cluster: FC<ClusterProps> = ({
     const pixels = el.getBoundingClientRect().height;
     document.body.removeChild(el);
     return pixels;
-  };
+  }, []);
 
   useEffect(() => {
     if (containerRef.current) {
@@ -56,7 +61,8 @@ const Cluster: FC<ClusterProps> = ({
 
   useEffect(() => {
     setLockOffsetPx(convertToPixels(lockOffset));
-  }, [lockOffset]);
+  }, [convertToPixels, lockOffset]);
+
 
   useEffect(() => {
     const onScroll = () => {
@@ -64,47 +70,55 @@ const Cluster: FC<ClusterProps> = ({
 
       const rect = containerRef.current.getBoundingClientRect();
       const topY = rect.top;
+      const scrollY = window.scrollY;
+      const prevScrollY = scrollYRef.current;
 
       if (!isFixed && topY <= lockOffsetPx) {
-        const scrollY = window.scrollY;
-
         setIsFixed(true);
         setSpacerHeight(rect.height);
         setScrollStart(scrollY);
+        scrollYRef.current = scrollY;
         return;
       }
 
       if (isFixed && scrollStart !== null) {
-        const scrolled = window.scrollY - scrollStart;
+        const scrolled = scrollY - scrollStart;
         setScrollProgress(scrolled);
+        const progress = Math.max(0, Math.min(scrolled / animationDistance, 1));
+        setAnimationProgress(progress);
 
-        if (scrolled < 0) {
+        console.log("isFixed:", isFixed, "scrollProgress:", scrollProgress, "animationProgress:", animationProgress);
+
+        if (scrollY < prevScrollY && scrolled > 0) {
+          // Scrolling up after the fixed state was applied
+          console.log("Scrolling up - isFixed:", isFixed, "scrollProgress:", scrollProgress, "animationProgress:", animationProgress);
           setIsFixed(false);
-        }
-
-        if (scrolled > 0) {
-          const progress = Math.min(scrolled / animationDistance, 1);
-          setAnimationProgress(progress);
-
-          if (scrolled >= animationDistance) {
-            requestAnimationFrame(() => {
-              setIsFixed(false);
-              hasUnlocked.current = true;
-              setScrollStart(null);
-
-              window.scrollTo({
-                top: scrollStart,
-                behavior: "instant",
-              });
+          setScrollStart(null);
+          setScrollProgress(0);
+          setAnimationProgress(0);
+          setSpacerHeight(null);
+        } else if (scrolled >= animationDistance) {
+          requestAnimationFrame(() => {
+            setIsFixed(false);
+            hasUnlocked.current = true;
+            setScrollStart(null);
+            setScrollProgress(animationDistance);
+            setAnimationProgress(1);
+            setSpacerHeight(null);
+            window.scrollTo({
+              top: scrollStart + animationDistance,
+              behavior: "instant",
             });
-          }
+          });
         }
       }
+
+      scrollYRef.current = scrollY;
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isFixed, scrollStart, lockOffsetPx]);
+  }, [isFixed, scrollStart, lockOffsetPx, animationDistance, scrollProgress, animationProgress]);
 
   const translationSpeed = animationProgress * 700;
 
@@ -147,6 +161,8 @@ const Cluster: FC<ClusterProps> = ({
 
   const imageArray = [1, 2, 3, 4, 5];
 
+  console.log("Animarion profess: ", animationProgress);
+
   return (
     <>
       {isFixed && spacerHeight && (
@@ -172,7 +188,7 @@ const Cluster: FC<ClusterProps> = ({
                 ...getElementStyle(index),
                 opacity: `${1 - animationProgress}`,
                 filter: `blur(${scrollProgress / 100}px)`,
-                display: animationProgress === 1 ? "none" : "inherit",
+                visibility: animationProgress === 1 ? "hidden" : "visible",
               }}
             >
               <AnimatedContent
@@ -194,8 +210,8 @@ const Cluster: FC<ClusterProps> = ({
             className="cluster--items--reveal"
             style={{
               transform: `translate(-50%, -50%) scale(${animationProgress})`,
-              left: "50%",
-              top: "50%",
+              left: left ? left : "50%",
+              top: top ? top : "50%",
             }}
           >
             {revealContent}
