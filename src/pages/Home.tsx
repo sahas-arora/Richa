@@ -5,7 +5,7 @@ import ImageTrail from "../components/ImageTrail";
 
 // Import all images as a map
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../assets/images/landing/Home_Richa-*.png",
+  "../assets/images/landing/compressed/Home_Richa-*.webp",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
