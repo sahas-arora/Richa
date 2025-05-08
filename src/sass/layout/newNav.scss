@@ -89,7 +89,7 @@
                 cursor: pointer;
 
                 &:hover {
-                    color: darken($color-gold, 5%) ;
+                    color: color.adjust($color-gold, $lightness: -5%);
                 }
 
             }
