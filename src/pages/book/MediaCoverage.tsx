@@ -15,7 +15,7 @@ export const MediaCoverage = () => {
       <div className="media-coverage-articles-container">
         <div className="articles-row">
           {mediaCoverageArticles.articles.slice(0, 8).map((article, index) => {
-            return <ArticleColumn article={article} key={index} />;
+            return <div className="article-column"><ArticleColumn article={article} key={index} /></div>;
           })}
         </div>
       </div>

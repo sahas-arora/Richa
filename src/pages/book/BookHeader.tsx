@@ -13,6 +13,7 @@ export const BookHeader = () => {
         images={images}
         height="80vh"
         lockOffset="10vh"
+        width="80vw"
         revealContent={
           <div className="campaigns-header--revealContent">THE BOOK</div>
         }
