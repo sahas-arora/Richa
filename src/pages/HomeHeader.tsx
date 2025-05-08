@@ -1,0 +1,77 @@
+import AnimatedContent from "../components/AnimatedContent";
+
+const HomeHeader = ({ isSplash = false }) => {
+  return (
+    <div className="intro-container">
+      <div className="text-container">
+        {isSplash ? (
+          <>
+            <h1>
+              <AnimatedContent
+                distance={0}
+                config={{ tension: 100, friction: 20 }}
+                // increase scale on initial load
+                scale={0}
+                toScale={1.3}
+              >
+                RICHA GOYAL SIKRI
+              </AnimatedContent>
+            </h1>
+            <div className="overlay"></div>
+          </>
+        ) : (
+          <h1>
+            <AnimatedContent
+              distance={0}
+              config={{ tension: 100, friction: 20 }}
+              initialOpacity={1}
+              // come back to original scale when spalsh screen is removed
+              scale={1.3}
+              toScale={1}
+            >
+              RICHA GOYAL SIKRI
+            </AnimatedContent>
+          </h1>
+        )}
+      </div>
+      <p
+        className="intro-container-sub-heading"
+        style={{ opacity: isSplash ? 0 : 1 }}
+      >
+        <AnimatedContent
+          distance={20}
+          direction="vertical"
+          reverse={false}
+          config={{ tension: 80, friction: 20 }}
+          initialOpacity={0}
+          animateOpacity
+          scale={1}
+          threshold={0.2}
+        >
+          Journalist, Gemologist, Author, Digital Storyteller
+        </AnimatedContent>
+      </p>
+      <p
+        className="intro-container-sub-heading-sub"
+        style={{ opacity: isSplash ? 0 : 1 }}
+      >
+        <AnimatedContent
+          distance={20}
+          direction="vertical"
+          reverse={false}
+          config={{ tension: 80, friction: 20 }}
+          initialOpacity={0}
+          animateOpacity
+          scale={1}
+          threshold={0.2}
+          delay={500}
+        >
+          Specialising in Gemstones, Diamonds, Vintage and Contemporary
+          Jewellery.
+        </AnimatedContent>
+      </p>
+    </div>
+  );
+};
+
+export default HomeHeader;
