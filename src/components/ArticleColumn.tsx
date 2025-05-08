@@ -2,43 +2,33 @@ import { useMemo, useState } from "react";
 import { ContentWithBorder } from "./ContentWithBorder";
 import { motion } from "framer-motion";
 
-export const ArticleColumn = ({ article, articleKey }) => {
+export const ArticleColumn = ({ article }) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
   const renderReadMore = useMemo(() => {
-    return isHovering ? (
+    return (
       <ContentWithBorder
         borderHeight="25px"
         borderWidth="100px"
         borderRadius="8px"
         imageMargin="0px"
+        {...(isHovering ? {} : { disableBorder: true, borderColor: "#141414" })}
       >
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            textAlign: 'center',
-            height: '100%',
-            fontFamily: 'AzSLight',
-            color: '#808080'
+            textAlign: "center",
+            height: "100%",
+            fontFamily: "AzSLight",
+            color: "#808080",
+            marginLeft: isHovering ? "0" : "-30px",
+            transition: "margin .2s ease-in-out",
           }}
         >
-          {" "}
           READ MORE
         </div>
       </ContentWithBorder>
-    ) : (
-      <p
-        style={{
-          textDecoration: "none",
-          color: "#cccccc",
-          marginTop: "0",
-          fontSize: "1rem",
-          transition: "0.1s all ease-in",
-        }}
-      >
-        READ MORE
-      </p>
     );
   }, [isHovering]);
 

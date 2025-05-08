@@ -71,8 +71,7 @@ const Cluster: FC<ClusterProps> = ({
   const unlockScroll = () => {
     if (containerRef.current) {
       document.body.style.overflow = "auto";
-      containerRef.current.style.right = "0px";
-      containerRef.current.style.width = "100%";
+      // containerRef.current.style.width = "100%";
       setLocked(false);
       canLockAgain.current = true;
 
@@ -203,6 +202,7 @@ const Cluster: FC<ClusterProps> = ({
         style={{
           position: locked ? "fixed" : "relative",
           top: locked ? `${lockOffset}` : "auto",
+          width: '100%',
           height,
           display: "flex",
           justifyContent: "center",

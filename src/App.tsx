@@ -57,7 +57,7 @@ const App = (): JSX.Element => {
         <Route path="/services" element={<Services />} />
         <Route path="/campaigns" element={<DigitalCampaigns />} />
       </Routes>
-      <FooterNew />
+      {!showSplash ?<FooterNew /> : null }
     </BrowserRouter>
   );
 };
