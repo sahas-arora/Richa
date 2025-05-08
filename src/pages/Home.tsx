@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { gsap } from "gsap";
 import { motion } from "framer-motion";
 
-import '../sass/pages/home.scss';
+import "../sass/pages/home.scss";
+import ImageTrail from "../components/ImageTrail";
 
 // Import all images as a map
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
@@ -12,160 +11,27 @@ const imagesMap: Record<string, { default: string }> = import.meta.glob(
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
 export const Home = (): JSX.Element => {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [activeRow, setActiveRow] = useState(0);
-  const cursorPos = useRef({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-    return () => setIsVisible(false);
-  }, []);
-
-  // 1. Scroll-based row activation (trail effect)
-  const activateRow = useCallback((rowIndex: number) => {
-    const grid = gridRef.current;
-    if (!grid) return;
-
-    const allImages = Array.from(
-      grid.querySelectorAll<HTMLElement>(".image-wrapper")
-    );
-    const columns = 5;
-    const rowImages = allImages.filter(
-      (_, i) => Math.floor(i / columns) === rowIndex
-    );
-
-    rowImages.forEach((img, i) => {
-      gsap.killTweensOf(img);
-      gsap.to(img, {
-        opacity: 0.8,
-        scale: 1.05,
-        duration: 0.2,
-        delay: i * 0.1,
-        onComplete: () => {
-          gsap.to(img, {
-            opacity: 0,
-            scale: 0.9,
-            duration: 0.3,
-            delay: 0.3,
-          });
-        },
-      });
-    });
-  }, []);
-
-  // 2. Cursor hover effects
-  const handleCursorMove = useCallback((e: MouseEvent) => {
-    cursorPos.current = { x: e.clientX, y: e.clientY };
-    const imgs =
-      gridRef.current?.querySelectorAll<HTMLElement>(".image-wrapper");
-    if (!imgs) return;
-
-    imgs.forEach((img) => {
-      const rect = img.getBoundingClientRect();
-      const dx = cursorPos.current.x - rect.left - rect.width / 2;
-      const dy = cursorPos.current.y - rect.top - rect.height / 2;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      // Only activate if not already showing from scroll
-      if (distance < 100 && img.style.opacity !== "0.8") {
-        gsap.killTweensOf(img);
-        gsap.to(img, {
-          opacity: 0.6,
-          scale: 1.1,
-          duration: 0.2,
-          onComplete: () => {
-            gsap.to(img, {
-              opacity: 0,
-              scale: 0.9,
-              duration: 0.4,
-              delay: 0.2,
-            });
-          },
-        });
-      }
-    });
-  }, []);
-
-  useEffect(() => {
-    // Scroll handler
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const rowHeight = 150;
-      setActiveRow(Math.floor(scrollY / rowHeight));
-    };
-
-    // Event listeners
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("mousemove", handleCursorMove);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("mousemove", handleCursorMove);
-    };
-  }, [handleCursorMove]);
-
-  useEffect(() => {
-    activateRow(activeRow);
-  }, [activeRow, activateRow]);
-
-  const renderImages = useMemo(() => {
-    return Array.from({ length: 145 }).map((_, i) => (
-      <div
-        style={{ transform: `rotate(${(i % 4) * 5 - 10}deg)` }}
-        className="image-wrapper"
-        key={i}
-      >
-        <img src={images[i % images.length]} style={{ height: "25vh" }} />
-      </div>
-    ));
-  }, []);
-
   return (
     <div className="container">
-      <motion.div className="main-content">
-        <div className="image-grid" ref={gridRef}>
-          {renderImages}
-        </div>
-        <motion.div
-          initial={{ opacity: 0, z: 500 }}
-          animate={{
-            opacity: isVisible ? 1 : 0,
-
-            z: 200,
-          }}
-          transition={{
-            duration: 0.5,
-            ease: [0.16, 1, 0.3, 1], // Custom easing curve for smoothness
-          }}
-          className="intro-container"
-        >
-          <motion.h1
+      <div className="main-content">
+        <ImageTrail items={images} variant={2}>
+          <motion.div
+            className="intro-container"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
           >
-            RICHA GOYAL SIKRI
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="intro-container-sub-heading"
-          >
-            Journalist, Gemologist, Author, Digital Storyteller
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="intro-container-sub-heading-sub"
-          >
-            Specialising in Gemstones, Diamonds, Vintage and Contemporary
-            Jewellery.
-          </motion.p>
-        </motion.div>
-      </motion.div>
+            <h1>RICHA GOYAL SIKRI</h1>
+            <p className="intro-container-sub-heading">
+              Journalist, Gemologist, Author, Digital Storyteller
+            </p>
+            <p className="intro-container-sub-heading-sub">
+              Specialising in Gemstones, Diamonds, Vintage and Contemporary
+              Jewellery.
+            </p>
+          </motion.div>
+        </ImageTrail>
+      </div>
     </div>
   );
 };
