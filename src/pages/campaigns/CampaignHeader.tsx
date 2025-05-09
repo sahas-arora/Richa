@@ -49,13 +49,13 @@ const CampaignHeader = () => {
           },
         ]}
         images={images}
-        imageStyl
+        // imageStyl
         height="100vh"
         headingStyle={{
           fontSize: "7rem"
         }}
         lockOffset="0"
-        animationDuration={600}
+        animationDuration={100}
         revealContent={
           <RichaIntro />
         }

@@ -15,11 +15,7 @@ export const BookHeader = () => {
         heading={"THE BOOK"}
         images={images}
         height="100vh"
-        // headingStyle={{
-        //   top: '40%',
-        //   left: '80%',
-        //   overflow: "hidden"
-        // }}
+
         lockOffset="0vh"
         imageStyles={[
           {
