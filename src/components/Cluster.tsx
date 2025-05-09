@@ -1,5 +1,6 @@
-import { FC, useEffect, useRef, useState } from "react";
+import { FC, useCallback, useEffect, useRef, useState } from "react";
 import AnimatedContent from "./AnimatedContent";
+import { SplitText } from "./SplitText";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../assets/images/campaigns/introPhotos/DC_*.png",
@@ -18,6 +19,20 @@ interface ClusterProps {
   // if cluster height is not 100vh, lockOffset should be equal to = 100vh - height/2;  see campiang header for example
   lockOffset?: string; // e.g., "10vh", "12rem", "100vw", "50px"
   revealContent?: React.ReactNode;
+  heading?: string;
+  clusterStyle?: React.CSSProperties;
+  imageStyles?: [
+    React.CSSProperties,
+    React.CSSProperties,
+    React.CSSProperties,
+    React.CSSProperties,
+    React.CSSProperties,
+  ];
+  headingStyle?: React.CSSProperties;
+  revealTop?: string;
+  revealBottom?: string;
+  revealLeft?: string;
+  revealRight?: string;
 }
 
 const Cluster: FC<ClusterProps> = ({
@@ -27,6 +42,14 @@ const Cluster: FC<ClusterProps> = ({
   lockOffset = "0px",
   animationDuration = 800,
   revealContent,
+  heading,
+  imageStyles = [],
+  clusterStyle,
+  headingStyle,
+  revealBottom,
+  revealLeft,
+  revealRight,
+  revealTop
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const placeholderRef = useRef<HTMLDivElement | null>(null);
@@ -68,7 +91,7 @@ const Cluster: FC<ClusterProps> = ({
     }
   };
 
-  const unlockScroll = () => {
+  const unlockScroll = useCallback(() => {
     if (containerRef.current) {
       document.body.style.overflow = "auto";
       containerRef.current.style.right = "0px";
@@ -83,7 +106,7 @@ const Cluster: FC<ClusterProps> = ({
         }
       }
     }
-  };
+  }, [lockOffsetPx]);
 
   useEffect(() => {
     const updateDirection = () => {
@@ -138,7 +161,7 @@ const Cluster: FC<ClusterProps> = ({
 
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
-  }, [locked, progress, lockOffsetPx]);
+  }, [locked, progress, lockOffsetPx, animationDuration]);
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
@@ -171,7 +194,7 @@ const Cluster: FC<ClusterProps> = ({
     return () => {
       window.removeEventListener("wheel", handleWheel);
     };
-  }, [locked]);
+  }, [animationDuration, locked, unlockScroll]);
 
   const getElementStyle = (index: number) => {
     const translationSpeed = progress;
@@ -194,6 +217,8 @@ const Cluster: FC<ClusterProps> = ({
     }
   };
 
+  console.log("Locked ? ", locked);
+
   return (
     <>
       {locked && <div ref={placeholderRef} style={{ height: initHeight }} />}
@@ -201,6 +226,7 @@ const Cluster: FC<ClusterProps> = ({
         className="cluster"
         ref={containerRef}
         style={{
+          ...clusterStyle,
           position: locked ? "fixed" : "relative",
           top: locked ? `${lockOffset}` : "auto",
           height,
@@ -210,15 +236,19 @@ const Cluster: FC<ClusterProps> = ({
           color: "white",
           fontSize: "2rem",
           zIndex: 999,
+          width: width,
+          margin: '0 auto'
         }}
       >
         <div className="cluster--items" style={{ height, width }}>
-          {imageArray.map((index) => (
-            <div
+          {imageArray.map((index) => {
+            const customStyle = imageStyles[index - 1] || {};
+            return (<div
               className={`cluster--items--img${index}`}
               key={`cluster--items--img${index}`}
               style={{
                 ...getElementStyle(index),
+                ...customStyle,
                 display: progress / animationDuration == 1 ? "none" : "inherit",
               }}
             >
@@ -226,7 +256,7 @@ const Cluster: FC<ClusterProps> = ({
                 distance={0}
                 direction="horizontal"
                 reverse={false}
-                config={{ tension: 80, friction: 20 }}
+                config={{ tension: 60, friction: 20 }}
                 initialOpacity={0.2}
                 animateOpacity
                 scale={0}
@@ -236,14 +266,30 @@ const Cluster: FC<ClusterProps> = ({
                 <img src={images[index - 1]} style={{ width: "100%" }} />
               </AnimatedContent>
             </div>
-          ))}
+            );
+          })}
+          {!locked && heading && (
+            <div
+              style={{
+                ...(headingStyle ? headingStyle : {}),
+                display: progress / animationDuration === 1 ? "none" : "block",
+              }}
+              className="cluster--items--heading--container"
+            >
+              <SplitText
+                text={heading}
+                textAlign="center"
+                className="cluster--items--heading--container--heading"
+              />
+            </div>
+          )}
           {revealContent ? (
             <div
               className="cluster--items--reveal"
               style={{
                 transform: `translate(-50%, -50%) scale(${progress / animationDuration})`,
-                left: "50%",
-                top: "50%",
+                left: revealLeft ? revealLeft : "50%",
+                top: revealTop ? revealTop : "20%",
               }}
             >
               {revealContent}

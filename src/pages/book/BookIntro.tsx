@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import book_intro from "../../assets/images/book/intro/book_intro.png";
-import richa_cutout_dc from "../../assets/images/campaigns/richa_cutout_dc.jpg";
+import GradientText from "../../components/GradientText";
+import AnimatedContent from "../../components/AnimatedContent";
 
 export const BookIntro = () => {
   const [isInView, setIsInView] = useState(false);
@@ -59,33 +60,18 @@ export const BookIntro = () => {
   }, [isInView]);
 
   return (
-    <div className="book-intro">
-      <h2 style={{ width: "75%" }}>NO STONE UNTURNED: </h2>
-      <h2 style={{ width: "75%" }}>THE HUNT FOR AFRICAN GEMS</h2>
-      <div className="book-intro--image">
-        <img src={book_intro} />
-        {/* <div className="book-intro--image--subimage">
-          <img src={richa_cutout_dc} />
-        </div> */}
-      </div>
+    <div className="campaigns-intro">
 
-      <div style={{ display: "flex" }} className="book-intro--p">
-        <p>
-          Richa Goyal Sikri is a digital storyteller with a sharp marketing
-          acumen and a deep-rooted passion for the gem and jewellery industry.
-          Armed with a Bachelor's degree in Commerce, an MBA, and specialized
-          training from the Gemological Institute of America (GIA), she combines
-          business strategy with captivating storytelling to craft impactful
-          digital campaigns.
-        </p>
-        <div
-          ref={paraRef}
-          id="book-intro--p__overlay"
-          className="book-intro--p__overlay"
-          style={{ transform: `translateY(${transformY / 6}px)` }}
-        />
-        <div className="book-intro-image-container" />
-      </div>
+      <AnimatedContent className="campaigns-intro--image"
+        config={
+          {
+            tension: 40,
+            friction: 25
+          }
+        }
+      >
+        <img style={{ width: "100vw", height: "100vh", padding: "0 2rem 0 2rem" }} src={book_intro} />
+      </AnimatedContent>
     </div>
   );
 };

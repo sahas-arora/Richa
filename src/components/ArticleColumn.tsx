@@ -1,46 +1,16 @@
 import { useMemo, useState } from "react";
 import { ContentWithBorder } from "./ContentWithBorder";
 import { motion } from "framer-motion";
+import { HoveredButton } from "./HoveredButton";
 
 export const ArticleColumn = ({ article, articleKey }) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
   const renderReadMore = useMemo(() => {
-    return isHovering ? (
-      <ContentWithBorder
-        borderHeight="25px"
-        borderWidth="100px"
-        borderRadius="8px"
-        imageMargin="0px"
-      >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            textAlign: 'center',
-            height: '100%',
-            fontFamily: 'AzSLight',
-            color: '#808080'
-          }}
-        >
-          {" "}
-          READ MORE
-        </div>
-      </ContentWithBorder>
-    ) : (
-      <p
-        style={{
-          textDecoration: "none",
-          color: "#cccccc",
-          marginTop: "0",
-          fontSize: "1rem",
-          transition: "0.1s all ease-in",
-        }}
-      >
-        READ MORE
-      </p>
-    );
-  }, [isHovering]);
+    return <HoveredButton borderWidth="120px" text="Read More" customStyle={{
+      color: "#C9B083",
+      fontSize: "1.3rem"
+    }} />
+  }, []);
 
   return (
     <>

@@ -53,7 +53,10 @@ const App = (): JSX.Element => {
             </ReactLenis>
           }
         />
-        <Route path="/book" element={<Book />} />
+        <Route path="/book" element={
+          <Book />
+        }
+        />
         <Route path="/services" element={<Services />} />
         <Route path="/campaigns" element={<DigitalCampaigns />} />
       </Routes>

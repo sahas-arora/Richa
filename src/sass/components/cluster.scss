@@ -18,7 +18,7 @@
     &--img1 {
       @include clusterItem();
       width: 45%;
-
+      
       left: 0%;
       top: 30%;
       z-index: 1;
@@ -56,6 +56,23 @@
 
     &--reveal {
       position: absolute;
+    }
+
+    &--heading--container {
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      height: 30vh;
+      width: 40%;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+
+      &--heading {
+        font-size: 7rem;
+
+      }
     }
   }
 }
