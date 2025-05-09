@@ -106,7 +106,7 @@ export const SplitText: React.FC<SplitTextProps> = ({
                                         ...springs[index],
                                         display: "inline-block",
                                         willChange: "transform, opacity",
-                                        fontFamily: "AcademyEngraved",
+                                        fontFamily: customStyles?.fontFamily ? customStyles.fontFamily : "AcademyEngraved",
                                         color: "#C9B083"
                                     } as unknown as Record<string, SpringValue | string | number>
                                 }

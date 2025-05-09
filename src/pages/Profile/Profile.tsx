@@ -63,10 +63,10 @@ export const Profile = (): React.JSX.Element => {
       </ScrollReveal>
 
 
-      <div style={{ width: "80vw", margin: "10vh auto" }} className="profile--">
-        <Cluster clusterStyle={{}} images={images} lockOffset="0vh" width="80vw" height="100vh"
+      <div style={{ width: "100vw", margin: "10vh auto" }}>
+        <Cluster clusterStyle={{}} revealStyle={{}} images={images} lockOffset="0vh" width="90vw" height="100vh"
           revealContent={
-            <>
+            <div style={{}}>
               <GradientText
                 animationSpeed={2}
                 style={{ width: "100%", marginTop: "50vh" }}
@@ -74,29 +74,29 @@ export const Profile = (): React.JSX.Element => {
                 <p>AND THE</p>
                 <p> JOURNEY BEGAN</p>
               </GradientText>
-              <ScrollReveal
-                baseOpacity={0.1}
-                enableBlur={true}
-                baseRotation={0}
-                blurStrength={4}
-                textClassName="campaigns-richa--p"
-                addMargin={"100px 0 0px 0"}
-              >
-                Laterally, she began researching jewelry design history, enrolled in a
-                GIA course, documenting her bespoke experiences and learnings on
-                Instagram in 2017. Her efforts led to organic, content driven growth,
-                fetching high scores on social media audits, and a curated audience of
-                ~64,800 on Insta. Her style of education via storytelling garnered
-                interest, and engagement for content creation with key press and
-                industry stakeholders. Notable ones include, Gemfields, Robb Report, Art
-                Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald
-                Symposium (Colombia), Natural Diamond Council.
-              </ScrollReveal>
-            </>
+            </div>
           }
-
         />
       </div>
+      <ScrollReveal
+        baseOpacity={0.1}
+        enableBlur={true}
+        baseRotation={0}
+        blurStrength={4}
+        textClassName="campaigns-richa--p"
+        addMargin={"-200px 0 0px 0"}
+        containerClassName="gradient-container"
+      >
+        Laterally, she began researching jewelry design history, enrolled in a
+        GIA course, documenting her bespoke experiences and learnings on
+        Instagram in 2017. Her efforts led to organic, content driven growth,
+        fetching high scores on social media audits, and a curated audience of
+        ~64,800 on Insta. Her style of education via storytelling garnered
+        interest, and engagement for content creation with key press and
+        industry stakeholders. Notable ones include, Gemfields, Robb Report, Art
+        Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald
+        Symposium (Colombia), Natural Diamond Council.
+      </ScrollReveal>
 
       <div className="profile--journey-container">
         <InstaRow

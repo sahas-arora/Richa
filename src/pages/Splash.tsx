@@ -1,22 +1,9 @@
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import HomeHeader from "./HomeHeader";
 
-export const Splash = ({ onFinish }: { onFinish: Dispatch<SetStateAction<boolean>> }) => {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const timer = setTimeout(() => {
-      onFinish(false);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, [onFinish]);
-
+export const Splash = ({ showSplash }: { showSplash: boolean }) => {
   return (
-    <div className={`splash ${mounted ? "visible" : ""}`}>
-      <div className="text-container">
-        RICHA GOYAL SIKRI
-        <div className="overlay"></div>
-      </div>
+    <div className={`splash ${showSplash ? "visible" : ""}`}>
+      <HomeHeader isSplash />
     </div>
   );
 };

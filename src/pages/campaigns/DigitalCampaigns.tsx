@@ -15,12 +15,12 @@ export const DigitalCampaigns = () => {
         <div className="campaigns-container-intro-info-container-p1">
           <GradientText
             animationSpeed={2}
-            style={{ margin: "5rem auto" }}
+            style={{ margin: "5rem auto", letterSpacing: "0.1rem" }}
           >
             DIGITAL CAMPAIGN
           </GradientText>
           <GradientText
-            style={{ margin: "-4.5rem auto 0 auto" }}
+            style={{ margin: "-4.5rem auto 0 auto", letterSpacing: "0.1rem" }}
 
             animationSpeed={2}
           >
@@ -31,11 +31,8 @@ export const DigitalCampaigns = () => {
             enableBlur={true}
             baseRotation={0}
             blurStrength={4}
-          // containerClassName="campaigns-intro--p"
-          // textClassName="campaigns-intro--p-h2"
-          // addMargin={"2rem 10rem"}
-          >
 
+          >
             Richa Goyal Sikri is a digital storyteller with a sharp marketing
             acumen and a deep-rooted passion for the gem and jewellery industry.
             Armed with a Bachelor's degree in Commerce, an MBA, and specialized
@@ -51,7 +48,7 @@ export const DigitalCampaigns = () => {
             tension: 40,
             friction: 25
           }}
-          delay={2000}
+          delay={1000}
         >
           <img src={richa_cutout_dc} className="campaigns-container-intro-info-container-p2-img" />
         </AnimatedContent>

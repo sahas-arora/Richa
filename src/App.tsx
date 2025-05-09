@@ -20,11 +20,20 @@ const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
+    // scroll to top on page reload
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-
     window.scrollTo(0, 0);
+
+    // unset showSplash to make footer visible
+    const timer = setTimeout(() => {
+      setShowSplash(false);
+      // should be >= 1.3 + 1.1 = 2.4s (from animation: illuminate 1.3s ease-in-out 1.1s forwards;)
+      // as loading animation starts after 1 sec and takes 
+    }, 2400);
+
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -33,7 +42,7 @@ const App = (): JSX.Element => {
       <Routes>
         <Route
           path="/"
-          element={showSplash ? <Splash onFinish={setShowSplash} /> : <Home />}
+          element={showSplash ? <Splash showSplash={showSplash} /> : <Home />}
         />
         <Route path="/profile" element={<Profile />} />
         <Route path="/contact" element={<Contact />} />
@@ -53,14 +62,11 @@ const App = (): JSX.Element => {
             </ReactLenis>
           }
         />
-        <Route path="/book" element={
-          <Book />
-        }
-        />
+        <Route path="/book" element={<Book />} />
         <Route path="/services" element={<Services />} />
         <Route path="/campaigns" element={<DigitalCampaigns />} />
       </Routes>
-      <FooterNew />
+      {!showSplash ? <FooterNew /> : null}
     </BrowserRouter>
   );
 };

@@ -1,9 +1,8 @@
 import Cluster from "../../components/Cluster";
-import GradientText from "../../components/GradientText";
 import { HoveredButton } from "../../components/HoveredButton";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../../assets/images/campaigns/processes/*.svg",
+  "../../assets/images/campaigns/processes/*.png",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
@@ -29,7 +28,7 @@ export const RichaProcesses = () => {
 
         }}
         revealLeft="50%"
-        revealTop="30%"
+        revealTop="50%"
         animationDuration={600}
         imageStyles={[
           {
@@ -43,22 +42,18 @@ export const RichaProcesses = () => {
             left: '15%',
             zIndex: 1,
             width: '36.5vw',
-
-
           },
           {
             bottom: '0',
             left: '30%',
             zIndex: 3,
             width: '37.5vw'
-
           },
           {
             left: '45%',
             top: '7.5%',
             zIndex: 5,
             width: "12vw"
-
           },
           {
             height: '50%',
@@ -66,19 +61,28 @@ export const RichaProcesses = () => {
             top: '40%',
             zIndex: 1,
             width: '40vw',
-
           },
         ]}
+        heading="Richa's process includes six steps"
+        headingDelay={50}
+        changeHeadingFont={true}
+        headingAnimationSpeed={500}
+        headingContainerStyle={{
+          fontSize: "2rem",
+          top: "40%",
+          left: "77.5%",
+          width: "30%",
+          lineHeight: "3rem",
+          textAlign: "center",
+        }}
+        headingStyle={{
+          fontSize: "3rem",
+          letterSpacing: "0.1rem",
+          textAlign: "center",
+          fontFamily: "inter"
+        }}
         revealContent={
-          <div style={{ alignItems: "center", textAlign: "center" }}>
-            <GradientText
-              animationSpeed={2}
-              className="profile--researchTitle"
-            >
-              RICHA'S PROCESS
-              <br />
-              INCLUDES SIX STEPS:
-            </GradientText>
+          <div style={{ alignItems: "center", textAlign: "center", maxHeight: "40vh" }}>
             <div className="process-text">
               <ul className="process-steps">
                 {steps.map((step, index) => (
@@ -90,8 +94,8 @@ export const RichaProcesses = () => {
                   <HoveredButton
                     text="Let's Talk"
                     borderWidth="8vw"
-                    borderHeight="4vh"
-                    customStyle={{ textAlign: "center", alignSelf: "center", fontSize: "1.5rem", color: "#C9B083", width: "100%", margin: "0 auto" }}
+                    borderHeight="3.5vh"
+                    customStyle={{ textAlign: "center", alignSelf: "center", fontSize: "1.5rem", color: "#C9B083", width: "100%", margin: "0 auto", }}
                     textStyle={{ fontSize: "1.5rem", color: "#C9B083", }}
                   />
                 </div>

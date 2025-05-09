@@ -94,21 +94,45 @@ export const Contact = () => {
               </div>
             </div>
             <div className="contact-sections-right">
-              <TiltedCard
-                showTooltip={false}
-                scaleOnHover={1.1}
-                imageSrc={contact_1}
-                imageWidth={"100%"}
-              />
+              <AnimatedContent
+                distance={0}
+                direction="horizontal"
+                reverse={false}
+                config={{ tension: 60, friction: 20 }}
+                initialOpacity={0.2}
+                animateOpacity
+                scale={0}
+                threshold={0.2}
+                delay={50}
+              >
+                <TiltedCard
+                  showTooltip={false}
+                  scaleOnHover={1.1}
+                  imageSrc={contact_1}
+                  imageWidth={"100%"}
+                />
+              </AnimatedContent>
+              <AnimatedContent
+                distance={0}
+                direction="horizontal"
+                reverse={false}
+                config={{ tension: 60, friction: 20 }}
+                initialOpacity={0.2}
+                animateOpacity
+                scale={0}
+                threshold={0.2}
+                delay={100}
+              >
+                <TiltedCard
+                  showTooltip={false}
+                  scaleOnHover={1.1}
+                  imageSrc={contact_2}
+                  imageWidth={"100%"}
+                  top={"-4rem"}
+                  left={"-4rem"}
+                />
+              </AnimatedContent>
 
-              <TiltedCard
-                showTooltip={false}
-                scaleOnHover={1.1}
-                imageSrc={contact_2}
-                imageWidth={"100%"}
-                top={"-4rem"}
-                left={"-4rem"}
-              />
             </div>
           </div>
         </AnimatedContent>

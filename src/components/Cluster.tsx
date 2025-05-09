@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from "react";
+import React, { FC, useCallback, useEffect, useRef, useState } from "react";
 import AnimatedContent from "./AnimatedContent";
 import { SplitText } from "./SplitText";
 
@@ -28,11 +28,16 @@ interface ClusterProps {
     React.CSSProperties,
     React.CSSProperties,
   ];
-  headingStyle?: React.CSSProperties;
+  headingContainerStyle?: React.CSSProperties;
   revealTop?: string;
   revealBottom?: string;
   revealLeft?: string;
   revealRight?: string;
+  revealStyle?: React.CSSProperties;
+  headingStyle?: React.CSSProperties;
+  headingDelay?: number;
+  changeHeadingFont?: boolean;
+  headingAnimationSpeed?: number;
 }
 
 const Cluster: FC<ClusterProps> = ({
@@ -49,7 +54,12 @@ const Cluster: FC<ClusterProps> = ({
   revealBottom,
   revealLeft,
   revealRight,
-  revealTop
+  revealTop,
+  revealStyle,
+  headingContainerStyle,
+  headingDelay = 100,
+  changeHeadingFont,
+  headingAnimationSpeed
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const placeholderRef = useRef<HTMLDivElement | null>(null);
@@ -217,8 +227,6 @@ const Cluster: FC<ClusterProps> = ({
     }
   };
 
-  console.log("Locked ? ", locked);
-
   return (
     <>
       {locked && <div ref={placeholderRef} style={{ height: initHeight }} />}
@@ -227,6 +235,7 @@ const Cluster: FC<ClusterProps> = ({
         ref={containerRef}
         style={{
           ...clusterStyle,
+          width: progress ? "100vw" : "100%",
           position: locked ? "fixed" : "relative",
           top: locked ? `${lockOffset}` : "auto",
           height,
@@ -236,7 +245,6 @@ const Cluster: FC<ClusterProps> = ({
           color: "white",
           fontSize: "2rem",
           zIndex: 999,
-          width: width,
           margin: '0 auto'
         }}
       >
@@ -271,12 +279,14 @@ const Cluster: FC<ClusterProps> = ({
           {!locked && heading && (
             <div
               style={{
-                ...(headingStyle ? headingStyle : {}),
+                ...(headingContainerStyle ? headingContainerStyle : {}),
                 display: progress / animationDuration === 1 ? "none" : "block",
               }}
               className="cluster--items--heading--container"
             >
               <SplitText
+                delay={headingDelay}
+                customStyles={headingStyle}
                 text={heading}
                 textAlign="center"
                 className="cluster--items--heading--container--heading"
@@ -287,6 +297,7 @@ const Cluster: FC<ClusterProps> = ({
             <div
               className="cluster--items--reveal"
               style={{
+                ...revealStyle,
                 transform: `translate(-50%, -50%) scale(${progress / animationDuration})`,
                 left: revealLeft ? revealLeft : "50%",
                 top: revealTop ? revealTop : "20%",

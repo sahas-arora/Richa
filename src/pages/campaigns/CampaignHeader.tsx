@@ -2,7 +2,7 @@ import Cluster from "../../components/Cluster";
 import { RichaIntro } from "./RichaIntro";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../../assets/images/campaigns/introPhotos/*.svg",
+  "../../assets/images/campaigns/introPhotos/*.png",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
@@ -51,6 +51,9 @@ const CampaignHeader = () => {
         images={images}
         imageStyl
         height="100vh"
+        headingStyle={{
+          fontSize: "7rem"
+        }}
         lockOffset="0"
         animationDuration={600}
         revealContent={

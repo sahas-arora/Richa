@@ -28,7 +28,7 @@ export const Gallery = () => {
         duration: 0.3,
         ease: "power1.out",
         borderWidth: isActive ? "2px" : "1px", // Control border separately
-        borderStyle: "solid",
+        borderStyle: "solid", height: "50%"
       });
     },
     []
@@ -158,7 +158,6 @@ export const Gallery = () => {
                     flex: 1,
                     width: "50%",
                     objectFit: "contain",
-                    scale: 0.8,
                   }}
                 />
                 {/* {images[index + 1] && (
