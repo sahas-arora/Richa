@@ -178,7 +178,7 @@
       transition: background 0.3s ease;
 
       &:hover {
-        color: darken($color-gold, 10%);
+        color: color.adjust($color-gold, $lightness: -10%);
       }
     }
   }

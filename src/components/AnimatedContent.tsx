@@ -11,6 +11,7 @@ interface AnimatedContentProps {
     initialOpacity?: number;
     animateOpacity?: boolean;
     scale?: number;
+    toScale?: number;
     threshold?: number;
     delay?: number;
     className?: string;
@@ -25,6 +26,7 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
     initialOpacity = 0,
     animateOpacity = true,
     scale = 1,
+    toScale = 1,
     threshold = 0.1,
     delay = 0,
     className
@@ -66,7 +68,7 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
         },
         to: inView
             ? {
-                transform: `translate${directions[direction]}(0px) scale(1)`,
+                transform: `translate${directions[direction]}(0px) scale(${toScale})`,
                 opacity: 1,
             }
             : undefined,
