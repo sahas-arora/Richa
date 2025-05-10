@@ -17,15 +17,6 @@ import img4 from "../assets/images/services/pne_outro/4.png";
 
 const pneOutroImages = [img1, img2, img3, img4]
 
-
-
-
-const imagesMap: Record<string, { default: string }> = import.meta.glob(
-    "../../assets/images/services/creativeWritingSubContent/*.png",
-    { eager: true }
-);
-const images = Object.values(imagesMap).map((mod) => mod.default);
-
 const diamondArticles = articles.filter(
     (category) => category.name === "Diamonds"
 )[0];

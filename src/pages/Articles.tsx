@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { articles } from "../data/articles";
 
 import { ArticleColumn } from "../components/ArticleColumn";
@@ -86,7 +86,7 @@ export const Articles = (): JSX.Element => {
                         whileHover={{ translateY: "-1rem" }}
                         style={{ padding: i % 4 === 0 ? "0" : "0px 20px" }}
                       >
-                        <ArticleColumn article={article} articleKey={i} />
+                        <ArticleColumn article={article} />
                       </motion.div>
                     );
                   })}
@@ -114,7 +114,7 @@ export const Articles = (): JSX.Element => {
                             whileHover={{ translateY: "-1rem" }}
                             style={{ padding: i % 4 === 0 ? "0" : "0px 20px" }}
                           >
-                            <ArticleColumn article={article} articleKey={i} />
+                            <ArticleColumn article={article} />
                           </motion.div>
                         );
                       })}
@@ -160,7 +160,7 @@ export const Articles = (): JSX.Element => {
       />
 
       <div className="articles-column-container">
-        <AnimatePresence>{renderArticles}</AnimatePresence>
+        {renderArticles}
       </div>
     </motion.div>
   );

@@ -28,7 +28,7 @@ const HomeHeader = ({ isSplash = false }) => {
                             config={{ tension: 90, friction: 20 }}
                             initialOpacity={1}
                             // come back to original scale when spalsh screen is removed
-                            scale={1}
+                            scale={1.3}
                             toScale={1}
                             className="header-colour-1"
 

@@ -30,7 +30,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         </ScrollReveal>
                         <HoveredButton text="Let's Collaborate" borderWidth="14rem" borderHeight="3rem" customStyle={{ backgroundColor: "transparent", fontSize: "1.5rem", color: "#C9B083" }} textStyle={{ fontSize: "2rem", color: "#C9B083" }} />
                     </AnimatedContent>
-                    <div style={{ height: "55vh", width: "100vw", display: "flex", justifyContent: "space-between", margin: "0 auto" }}>
+                    <div style={{ height: "55vh", width: "100vw", display: "flex", justifyContent: "space-between", margin: "0 auto", zIndex: -1 }}>
                         {images.map((imgg, index) => {
                             console.log("images : ", imgg);
                             return (
@@ -52,7 +52,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         })}
 
                     </div>
-                    <div className="profile--journey-container" style={{ backgroundImage: currentService.backgroundImage, overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: "120vh", marginTop: "-11rem", backgroundPositionY: -140, backgroundSize: "cover", width: '100vw' }} />
+                    <div className="profile--journey-container" style={{ backgroundImage: currentService.backgroundImage, overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: "120vh", marginTop: "-5rem", backgroundPositionY: -140, backgroundSize: "cover", width: '100vw' }} />
 
                 </AnimatedContent>
 
