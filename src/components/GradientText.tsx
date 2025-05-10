@@ -1,4 +1,4 @@
-import "./GradientText.css";
+import "../sass/components/gradientText.scss";
 import React, { ReactNode } from "react";
 
 interface GradientTextProps {
@@ -7,22 +7,26 @@ interface GradientTextProps {
     colors?: string[];
     animationSpeed?: number;
     showBorder?: boolean;
+    style?: React.CSSProperties;
 }
 
 export default function GradientText({
     children,
     className = "",
-    colors = ["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"], // Default colors
+    colors = ["#C9B083", "#635741"], // Default colors
     animationSpeed = 8, // Default animation speed in seconds
     showBorder = false, // Default overlay visibility
+    style
 }: GradientTextProps) {
     const gradientStyle = {
         backgroundImage: `linear-gradient(to right, ${colors.join(", ")})`,
         animationDuration: `${animationSpeed}s`,
+        backgroundColor: "transparent"
+
     };
 
     return (
-        <div className={`animated-gradient-text ${className}`}>
+        <div style={style ? style : {}} className={`animated-gradient-text ${className}`}>
             {showBorder && <div className="gradient-overlay" style={gradientStyle}></div>}
             <div className="text-content" style={gradientStyle}>{children}</div>
         </div>

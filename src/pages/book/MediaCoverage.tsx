@@ -1,5 +1,12 @@
 import { articles } from "../../data/articles";
 import { ArticleColumn } from "../../components/ArticleColumn";
+import GradientText from "../../components/GradientText";
+import AnimatedContent from "../../components/AnimatedContent";
+import { motion } from "framer-motion";
+
+import "../../sass/pages/articles.scss";
+import "../../sass/pages/profile.scss";
+import "../../sass/layout/book/media-coverage.scss";
 
 
 export const MediaCoverage = () => {
@@ -7,18 +14,69 @@ export const MediaCoverage = () => {
     (category) => category.name === "No Stone Unturned"
   )[0];
 
-  console.log("Media ", mediaCoverageArticles);
-
   return (
-    <div className="media-coverage-container">
-      <h1>MEDIA COVERAGE</h1>
+    <AnimatedContent className="media-coverage-container"
+      initialOpacity={0}
+      distance={10}
+      delay={0}
+      direction="vertical"
+      reverse={false}
+      config={{ tension: 80, friction: 30 }}
+      animateOpacity
+      scale={1}
+      threshold={0.2}
+    >
+      <GradientText
+        animationSpeed={2}
+        className="profile--researchTitle"
+        style={{ margin: "10rem auto 4rem auto" }}
+      >
+        MEDIA COVERAGE
+      </GradientText>
       <div className="media-coverage-articles-container">
-        <div className="articles-row">
-          {mediaCoverageArticles.articles.slice(0, 8).map((article, index) => {
-            return <div className="article-column"><ArticleColumn article={article} key={index} /></div>;
-          })}
-        </div>
+        <AnimatedContent>
+          <div className="articles-row">
+
+            {mediaCoverageArticles.articles.slice(0, 4).map((article, index) => {
+              return (
+                <motion.div
+                  key={article.id}
+                  className="article-column"
+                  initial={{ opacity: 0, y: 0 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.02, delay: 0.05 }}
+                  whileHover={{ translateY: "-1rem" }}
+                >
+                  <ArticleColumn article={article} key={index} />
+                </motion.div>
+              )
+            })}
+          </div>
+
+        </AnimatedContent>
+
+        <AnimatedContent>
+
+          <div className="articles-row">
+            {mediaCoverageArticles.articles.slice(4, 8).map((article, index) => {
+              return (
+                // <AnimatedContent className="article-column">
+                <motion.div
+                  key={article.id}
+                  className="article-column"
+                  initial={{ opacity: 0, y: 0 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.02, delay: 0.05 }}
+                  whileHover={{ translateY: "-1rem" }}
+                  style={{ marginTop: "-2rem" }}
+                >
+                  <ArticleColumn article={article} key={index} />
+                </motion.div>
+              )
+            })}
+          </div>
+        </AnimatedContent>
       </div>
-    </div>
+    </AnimatedContent>
   );
 };

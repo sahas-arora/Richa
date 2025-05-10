@@ -1,16 +1,18 @@
 .services-nav {
-    // border: 1px solid red;
-    width: 80vw;
-    margin: 0 auto;
+    width: 100vw;
+    margin: 0rem auto 0 auto;
+    align-items: center;
     background-color: transparent;
     display: flex;
-    justify-content: space-between;
-text-align: center;
+    justify-content: space-around;
     p {
         font-size: 1.4rem;
-        flex: 0.2;
+        padding: 1rem 0;
+                flex: 1;
         align-self: center;
+        cursor: pointer;
         a {
+            cursor: pointer;
             text-decoration: none;
             color: white;
         }

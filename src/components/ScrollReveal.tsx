@@ -15,7 +15,8 @@ interface ScrollRevealProps {
     textClassName?: string;
     rotationEnd?: string;
     wordAnimationEnd?: string;
-    addMarginVertical?: string;
+    addMargin?: string;
+    textMargin?: string;
 }
 
 const ScrollReveal: React.FC<ScrollRevealProps> = ({
@@ -23,13 +24,14 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
     scrollContainerRef,
     enableBlur = true,
     baseOpacity = 0.1,
-    baseRotation = 3,
+    baseRotation = 0,
     blurStrength = 4,
     containerClassName = "",
     textClassName = "",
     rotationEnd = "bottom bottom",
     wordAnimationEnd = "bottom bottom",
-    addMarginVertical
+    addMargin,
+    textMargin
 }) => {
     const containerRef = useRef<HTMLHeadingElement>(null);
 
@@ -125,8 +127,8 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
     ]);
 
     return (
-        <h2 style={addMarginVertical ? { margin: "200px 0" } : {}} ref={containerRef} className={`scroll-reveal ${containerClassName}`}>
-            <p className={`scroll-reveal-text ${textClassName}`}>{splitText}</p>
+        <h2 style={addMargin ? { margin: `${addMargin}` } : {}} ref={containerRef} className={`scroll-reveal ${containerClassName}`}>
+            <p style={{ margin: textMargin ? textMargin : "0 auto" }} className={`scroll-reveal-text ${textClassName}`}>{splitText}</p>
         </h2>
     );
 };

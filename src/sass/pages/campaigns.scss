@@ -4,6 +4,42 @@
   display: flex;
   flex-direction: column;
   width: 100vw;
+
+  &-intro-info-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 10rem;
+    margin-top: 5rem;
+    
+    
+    &-p1{
+      flex: 0.6;
+      text-align: justify;
+    }
+
+    &-p2 {
+      flex: 0.4;
+      position: relative;
+      display: flex;
+      justify-content: flex-start;
+      z-index: 1000;
+      &-img {
+        position: absolute;
+        width: 30vw;
+        height: 80vh;
+        bottom: 0%;
+      }
+      &::after {
+        content: "";
+        height: 10vh;
+        bottom: 0;
+        width: 100%;
+        position: absolute;
+        background: linear-gradient(transparent, #141414);
+      }
+    }
+  }
 }
 
 .campaigns-header {
@@ -12,8 +48,6 @@
   display: flex;
   flex-direction: column;
   background-color: $color-background;
-  padding: 10vh 0;
-
   &--revealContent {
     font-family: "AcademyEngraved";
     font-size: 10rem;
@@ -80,6 +114,7 @@
   width: 80%;
   border-bottom: 1px solid #808080;
   margin: 8rem auto;
+  z-index: 100;
   // border: 1px solid red;
   .dc-insta-image {
     height: 25vh;
@@ -95,7 +130,6 @@
   justify-content: space-between;
   background-color: #141414;
   position: relative;
-  padding-bottom: 10%;
   gap: 30px;
 
   h2 {
@@ -115,6 +149,8 @@
     color: $color-gold;
     font-size: 2.8rem;
     font-weight: 400;
+    margin-bottom: 5rem;
+    // min-height: 45vh;
 
     .process-steps {
       list-style: none;
@@ -123,8 +159,8 @@
 
       li {
         color: $color-lightish-grey;
-        font-family: "Inter";
-        font-size: 2.2rem;
+        font-family: "AzSRegular";
+        font-size: 2.5rem;
         margin-bottom: 1.5rem;
         font-weight: 100;
       }

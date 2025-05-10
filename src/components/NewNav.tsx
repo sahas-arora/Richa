@@ -28,18 +28,8 @@ export const NewNaV = () => {
                             </a>
                         </p>
                         <p>
-                            <a href="/services">
-                                Services
-                            </a>
-                        </p>
-                        <p>
-                            <a href="/book">
-                                The Book
-                            </a>
-                        </p>
-                        <p>
-                            <a href="/campaigns">
-                                Digital Campaigns
+                            <a href="/profile">
+                                Profile
                             </a>
                         </p>
                         <p>
@@ -48,8 +38,18 @@ export const NewNaV = () => {
                             </a>
                         </p>
                         <p>
-                            <a href="/profile">
-                                Profile
+                            <a href="/services">
+                                Services
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/campaigns">
+                                Digital Campaigns
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/book">
+                                The Book
                             </a>
                         </p>
                         <p>

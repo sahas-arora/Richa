@@ -15,6 +15,19 @@
   position: relative;
 }
 
+.header-colour-1 {
+  color: $color-gold;
+  background: linear-gradient(to bottom, transparent 0%, #141414 30%);
+}
+
+.header-colour-2 {
+  color: $color-lightish-grey;
+}
+
+.header-colour-3 {
+  color: $color-darkish-grey;
+}
+
 .intro-container {
   position: relative;
   z-index: 10;

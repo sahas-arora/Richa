@@ -2,13 +2,32 @@ import contact_1 from "../assets/images/contact/contact_1.png";
 import contact_2 from "../assets/images/contact/contact_2.png";
 import TiltedCard from "../components/TiltedCard";
 import AnimatedContent from "../components/AnimatedContent";
+import { SplitText } from "../components/SplitText";
+import { HoveredButton } from "../components/HoveredButton";
 
 export const Contact = () => {
   return (
     <div className="contact-container">
-      <div className="contact-bg" />
+      <AnimatedContent
+        initialOpacity={0}
+        distance={25}
+        delay={0}
+        direction="horizontal"
+        reverse={false}
+        config={{ tension: 80, friction: 30 }}
+        animateOpacity
+        scale={1}
+        threshold={0.2}
+        className="contact-bg">
+        {/* <div className="contact-bg" /> */}
+
+      </AnimatedContent>
       <div className="contact-form">
-        <h1 className="contact-header">CONTACT</h1>
+        <SplitText
+          text={"CONTACT"}
+          className="contact-header"
+          textAlign={"center"}
+        />
         <AnimatedContent
           initialOpacity={0}
           distance={10}
@@ -53,25 +72,67 @@ export const Contact = () => {
                 <span>I want to protect my data by signing an NDA</span>
               </div>
 
-              <button>SEND MESSAGE</button>
+              <div style={{ paddingTop: "2rem" }}>
+                <HoveredButton
+                  textStyle={{
+                    fontSize: "1.4rem",
+                    color: "#C9B083",
+                    transition: "all 0.4s ease",
+                  }}
+                  text="Send Message"
+                  borderWidth="12vw"
+                  borderHeight="2rem"
+                  customStyle={{
+                    transition: "all 0.4s ease",
+                    fontSize: "1.4rem",
+                    textAlign: "center",
+                    alignItems: "center",
+                    color: "#C9B083",
+                  }}
+                />
+
+              </div>
             </div>
             <div className="contact-sections-right">
-              <TiltedCard
-                showTooltip={false}
-                scaleOnHover={1.1}
-                imageSrc={contact_1}
-                imageWidth={"100%"}
-              />
-              {/* <img src={contact_1} className="contact-sections-right-img2" /> */}
-              <TiltedCard
-                showTooltip={false}
-                scaleOnHover={1.1}
-                imageSrc={contact_2}
-                imageWidth={"100%"}
-                top={"-4rem"}
-                left={"-4rem"}
-              />
-              {/* <img className="contact-sections-right-img1" src={contact_2} /> */}
+              <AnimatedContent
+                distance={0}
+                direction="horizontal"
+                reverse={false}
+                config={{ tension: 60, friction: 20 }}
+                initialOpacity={0.2}
+                animateOpacity
+                scale={0}
+                threshold={0.2}
+                delay={50}
+              >
+                <TiltedCard
+                  showTooltip={false}
+                  scaleOnHover={1.1}
+                  imageSrc={contact_1}
+                  imageWidth={"100%"}
+                />
+              </AnimatedContent>
+              <AnimatedContent
+                distance={0}
+                direction="horizontal"
+                reverse={false}
+                config={{ tension: 60, friction: 20 }}
+                initialOpacity={0.2}
+                animateOpacity
+                scale={0}
+                threshold={0.2}
+                delay={100}
+              >
+                <TiltedCard
+                  showTooltip={false}
+                  scaleOnHover={1.1}
+                  imageSrc={contact_2}
+                  imageWidth={"100%"}
+                  top={"-4rem"}
+                  left={"-4rem"}
+                />
+              </AnimatedContent>
+
             </div>
           </div>
         </AnimatedContent>

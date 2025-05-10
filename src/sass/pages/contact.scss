@@ -7,27 +7,36 @@
 }
 
 .contact-bg {
+  margin-top: 0;
   width: 100vw;
-  height: 80vh;
-  position: fixed;
-  background-image: url("../assets/images/contact/contact_intro.png");
+  height: 100vh;
+  // position: fixed;
+  background-image: url("../assets/images/contact/contact_intro_updated.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  &::after {
+    content: "";
+    height: 10vh;
+    bottom: 0;
+    width: 100%;
+    position: absolute;
+    background: linear-gradient(transparent, #141414);
+  }
 }
 
 .contact-header {
   text-align: center;
-  margin: 30px 0;
   font-size: 7rem;
   font-weight: lighter;
 }
 
 .contact-form {
   z-index: 1;
-  margin-top: 30vh;
+  margin-top: -15rem;
+  margin-bottom: 5rem;
   // padding and margin total 100vh to show more of the gradient
-  padding-top: 35vh;
+  // padding-top: 42vh;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -42,12 +51,13 @@
   background-color: transparent;
   display: flex;
   width: 100%;
-  margin: 0rem auto 10rem auto;
+  margin: 0rem auto ;
+  max-height: 82vh;
 
   &-left {
     background-color: transparent;
     flex: 0.6;
-    padding: 4rem 8rem;
+    padding: 6rem 8rem;
     display: flex;
     flex-direction: column;
     gap: 10px;

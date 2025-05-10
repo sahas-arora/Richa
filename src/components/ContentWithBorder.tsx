@@ -11,6 +11,7 @@ type ContentWithBorderProps = {
   disableBorder?: boolean;
   style?: React.CSSProperties;
   className?: string;
+  onMouseLeave?: () => void;
 };
 
 // Convert any CSS unit (%, rem, em, vh, vw, px) to pixels
@@ -37,6 +38,7 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
   disableBorder = false,
   style,
   className = "",
+  onMouseLeave,
 }) => {
   const circleArray = [1, 2, 3, 4];
   const bgColor = "#141414";
@@ -94,8 +96,11 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
         position: "relative",
         padding: pxBorderThickness,
         boxSizing: "border-box",
+        transition: "all 0.4s ease",
+
         ...style,
       }}
+      onMouseLeave={onMouseLeave}
     >
       {/* Outer Circles */}
       {circleArray.map((item) => {
@@ -139,6 +144,7 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
           zIndex: 1,
           padding: pxImageMargin,
           boxSizing: "border-box",
+          transition: "all 0.4s ease",
         }}
       >
         {/* Inner Circles */}

@@ -32,10 +32,10 @@
 .gallery {
   position: relative;
   display: flex;
-  width: 85%;
+  width: 100%;
   z-index: 1;
-  padding: 5em 2em;
-  justify-content: space-between;
+  // padding: 5em 2em;
+  // justify-content: space-between;
 }
 
 .minimap {
@@ -43,12 +43,12 @@
   top: 0;
   width: 10%;
   height: 100vh;
-  padding: 0;
+  padding: 0 4rem;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   overflow-y: auto;
-  flex: 1;
+  // flex: 1;
   scrollbar-color: $color-gold;
 
   img {
@@ -60,7 +60,7 @@
 
 .gallerymap {
   position: relative;
-  width: 80%;
+  width: 100%;
   // height: 100vh;
   overflow-y: auto;
   scroll-behavior: smooth;
@@ -70,20 +70,24 @@
 .img {
   position: relative;
   overflow: hidden;
-  margin: 50px auto;
+  margin: 50px 2rem 0 0; 
   padding: 5rem 0;
   display: flex;
   justify-content: space-between;
-  width: auto;
+  width: 85%;
   height: 100%;
-  scale: (0.8);
+
+  &:first-child {
+    margin-top: 10rem;
+  }
+  // scale: (0.8);
 }
 
 .img-thumbnail {
   position: relative;
   margin-top: 5px;
-  width: 10rem;
-  height: auto;
+  width: 2.5rem;
+  height: 4rem;
   border-radius: 10px;
   overflow: hidden;
   opacity: 0.5;
@@ -96,5 +100,6 @@
 
 
 .images {
-  width: 80vw;
+  // margin: 0;
+  width: 100vw;
 }

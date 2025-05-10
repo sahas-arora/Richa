@@ -31,7 +31,7 @@ const App = (): JSX.Element => {
       setShowSplash(false);
       // should be >= 1.3 + 1.1 = 2.4s (from animation: illuminate 1.3s ease-in-out 1.1s forwards;)
       // as loading animation starts after 1 sec and takes 
-    }, 2400);
+    }, 1700);
 
     return () => clearTimeout(timer);
   }, []);
@@ -66,7 +66,7 @@ const App = (): JSX.Element => {
         <Route path="/services" element={<Services />} />
         <Route path="/campaigns" element={<DigitalCampaigns />} />
       </Routes>
-      {!showSplash ?<FooterNew /> : null }
+      {!showSplash ? <FooterNew /> : null}
     </BrowserRouter>
   );
 };

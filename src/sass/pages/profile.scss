@@ -1,3 +1,4 @@
+
 @mixin textColorGradient($from, $to) {
   background: linear-gradient($from, $to);
   -webkit-background-clip: text;
@@ -16,16 +17,22 @@
   font-weight: 100;
 }
 
+.gradient-container {
+  width: 100vw;
+}
+
 .profile {
   width: 100vw;
   display: flex;
   flex-direction: column;
   gap: 10px;
 
-  &--heading {
+
+
+  &--heading-container {
     position: relative;
-    height: 70vh;
-    width: 100%;
+    height: 80vh;
+    width: 100vw;
     background-image: url("../assets/images/profile_contact_intro.png");
     background-size: cover;
     background-position: center;
@@ -34,7 +41,7 @@
     flex-direction: column;
     justify-content: flex-end;
 
-    h1 {
+      &-text {
       text-align: center;
       z-index: 2;
       font-size: 5rem;
@@ -42,7 +49,7 @@
 
     &::after {
       content: "";
-      height: 25vh;
+      height: 10vh;
       bottom: 0;
       width: 100%;
       position: absolute;
@@ -54,7 +61,7 @@
     text-align: center;
     margin-top: -70px;
     font-family: "Inter";
-    font-size: 5rem;
+    font-size: 4rem;
     z-index: 2;
     @include textColorGradient(#c9b083, #635741);
   }
@@ -62,16 +69,23 @@
   &--richaDesc {
     margin: -30px auto 0px;
     line-height: 3rem;
-    max-height: 100vh;
+    // max-height: 80vh;
     width: 90vw;
     position: relative;
-    overflow: scroll;
+    // overflow: scroll;
+
+    // border: 1px solid red;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
     &--img {
       background-size: cover;
-      height: 60vh;
+      height: 100vh;
       width: 100%;
       position: relative;
+      transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
 
       &::before {
         content: "";
@@ -83,15 +97,26 @@
         background-color: #141414;
         opacity: 0.85;
       }
+
+    
     }
 
     .img1 {
-      margin-top: -330px;
-      background-image: url("../assets/images/profile/enthu.jpg");
+      overflow: hidden;
+      // margin-top: -330px;
+      height: 100vh;
+      width: 100%;
+      will-change: transform;
+      // transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
+      transform-style: preserve-3d;
     }
     .img2 {
-      background-image: url("../assets/images/profile/enthu2.jpg");
       background-position: 0% 40%;
+      height: 100%;
+      width: 100%;
+      will-change: transform;
+      transform-style: preserve-3d;
+
     }
     .img3 {
       background-image: url("../assets/images/profile/enthu.jpg");
@@ -118,11 +143,10 @@
     z-index: 2;
     text-align: center;
     font-family: "Inter";
-    font-size: 3.5rem;
+    font-size: 3rem;
     text-transform: uppercase;
-    width: 30%;
-    margin: -60px auto 0;
-    @include textColorGradient(#c9b083, #635741);
+    margin: 2rem auto 0;
+    // @include textColorGradient(#c9b083, #635741);
   }
 
   &--richaEnthusiastDesc {
@@ -130,16 +154,19 @@
     text-align: justify;
   }
 
-  &--jouneryTitle {
+  &--journeyTitle {
     z-index: 2;
     text-align: center;
     width: 30%;
-    margin: 60px auto 0;
+    margin: 8rem auto 0;
     @include textColorGradient(#c9b083, #635741);
-
+    font-size: 3rem;
+    font-family: "Inter";
+    text-transform: uppercase;
+    
     p {
+      font-size: 3rem;
       font-family: "Inter";
-      font-size: 3.5rem;
       text-transform: uppercase;
     }
   }
@@ -152,13 +179,13 @@
   &--researchTitle {
     z-index: 2;
     text-align: center;
-    width: 30%;
-    margin: 60px auto 0;
+    width: 100%;
+    margin: 50vh auto 0;
     @include textColorGradient(#c9b083, #635741);
 
     p {
       font-family: "Inter";
-      font-size: 3.5rem;
+      font-size: 3rem;
       text-transform: uppercase;
       // text-align: justify
     }
@@ -177,6 +204,16 @@
     img {
       height: 400px;
       width: auto;
+      // border: 1px solid red;
+    }
+
+    &::after {
+      content: '';
+      height: 10vh;
+      bottom: 0%;
+      width: 100%;
+      position: absolute;
+      background: linear-gradient(transparent, #141414);
     }
   }
 
@@ -220,4 +257,37 @@
       top: 25%;
     }
   }
+
+  &--journey-container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    object-fit: fill;
+    background-image: url("../assets/images/profile/profile_journey_banner.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-position-y: top;
+    border-bottom: transparent;
+    z-index: -1;
+
+    &::after {
+      content: "";
+      height: 20vh;
+      bottom: 0%;
+      width: 100%;
+      position: absolute;
+      background: linear-gradient(transparent, #141414);
+    }
+  }
+
+  &--outro {
+    height: 80vh;
+    width: 100vw;
+    margin: 4rem 0;
+    position: relative;
+    background-image: url("../assets/images/profile/profile_research_banner.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;  }
 }
