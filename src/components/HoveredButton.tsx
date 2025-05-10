@@ -35,6 +35,7 @@ export const HoveredButton = ({
             borderRadius={borderRadius}
             imageMargin={imageMargin}
             onMouseLeave={onMouseLeave}
+            style={{ marginTop: "2rem" }}
         >
             <div
                 style={{
@@ -45,6 +46,7 @@ export const HoveredButton = ({
                     textAlign: 'center',
                     height: '100%',
                     fontFamily: 'AzSLight',
+
                     // color: '#808080'
                 }}
             >
@@ -57,7 +59,7 @@ export const HoveredButton = ({
             ...textStyle,
             textDecoration: "none",
             // color: "#cccccc",
-            marginTop: "0",
+            marginTop: "2rem",
             // fontSize: "1rem",
             transition: "0.1s all ease-in",
         }}

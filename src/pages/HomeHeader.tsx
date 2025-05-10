@@ -25,10 +25,10 @@ const HomeHeader = ({ isSplash = false }) => {
                     <h1>
                         <AnimatedContent
                             distance={0}
-                            config={{ tension: 120, friction: 20 }}
+                            config={{ tension: 90, friction: 20 }}
                             initialOpacity={1}
                             // come back to original scale when spalsh screen is removed
-                            scale={1.3}
+                            scale={1}
                             toScale={1}
                             className="header-colour-1"
 

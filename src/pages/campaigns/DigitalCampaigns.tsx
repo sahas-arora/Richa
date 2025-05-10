@@ -59,7 +59,7 @@ export const DigitalCampaigns = () => {
         imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
       <RichaProcesses />
       <InstaRow
-        style={{ margin: "2.5rem auto", justifyContent: "space-between", width: "90%" }}
+        style={{ margin: "-2rem auto 1.5rem auto", justifyContent: "space-between", width: "90%" }}
         imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
     </div>
   );

@@ -1,8 +1,4 @@
-import { useState } from "react";
 import Cluster from "../../components/Cluster";
-import { NavServices } from "./NavServices";
-import { ServiceContent } from "./ServiceContent";
-import ScrollReveal from "../../components/ScrollReveal";
 import GradientText from "../../components/GradientText";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
@@ -21,6 +17,7 @@ export const ServicesHeader = () => {
         width="100vw"
         lockOffset="0vh"
         heading="SERVICES"
+
         headingContainerStyle={{
           top: "65%",
           left: "57.5%",
@@ -69,13 +66,12 @@ export const ServicesHeader = () => {
           },
         ]}
         revealStyle={{
-          marginTop: "10vh"
+          marginTop: "30vh"
 
         }}
 
         revealContent={
           <>
-
             <GradientText
               className="services-header-gradient-text"
               animationSpeed={2}

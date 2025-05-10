@@ -502,7 +502,7 @@ const Cluster: FC<ClusterProps> = ({
 
   const revealSpring = useSpring({
     transform: `translate(-50%, -50%) scale(${progress / animationDuration})`,
-    config: { tension: 80, friction: 30 },
+    config: { tension: 80, friction: 30, velocity: 1 },
   });
 
   return (

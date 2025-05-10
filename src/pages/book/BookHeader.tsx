@@ -15,7 +15,13 @@ export const BookHeader = () => {
         heading={"THE BOOK"}
         images={images}
         height="100vh"
-
+        headingContainerStyle={{
+          left: "55%",
+          top: "65%"
+        }}
+        headingStyle={{
+          fontSize: "7rem",
+        }}
         lockOffset="0vh"
         imageStyles={[
           {

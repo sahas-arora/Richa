@@ -55,7 +55,6 @@ const CampaignHeader = () => {
           fontSize: "7rem"
         }}
         lockOffset="0"
-        animationDuration={100}
         revealContent={
           <RichaIntro />
         }

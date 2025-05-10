@@ -72,7 +72,7 @@
     // max-height: 80vh;
     width: 90vw;
     position: relative;
-    overflow: scroll;
+    // overflow: scroll;
 
     // border: 1px solid red;
 
@@ -97,6 +97,8 @@
         background-color: #141414;
         opacity: 0.85;
       }
+
+    
     }
 
     .img1 {
@@ -202,6 +204,16 @@
     img {
       height: 400px;
       width: auto;
+      // border: 1px solid red;
+    }
+
+    &::after {
+      content: '';
+      height: 10vh;
+      bottom: 0%;
+      width: 100%;
+      position: absolute;
+      background: linear-gradient(transparent, #141414);
     }
   }
 
@@ -255,12 +267,14 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-position-y: top;
     border-bottom: transparent;
+    z-index: -1;
 
     &::after {
       content: "";
-      height: 10vh;
-      bottom: 0;
+      height: 20vh;
+      bottom: 0%;
       width: 100%;
       position: absolute;
       background: linear-gradient(transparent, #141414);

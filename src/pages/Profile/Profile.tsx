@@ -36,7 +36,7 @@ export const Profile = (): React.JSX.Element => {
         <img src={richa} />
       </AnimatedContent>
       <GradientText
-        animationSpeed={2} className="profile--richaName">RICHA GOYAL SIKRI</GradientText>
+        animationSpeed={2} style={{ alignSelf: "center", marginTop: "0rem" }} className="profile--richaName">RICHA GOYAL SIKRI</GradientText>
       <ProfileDesc />
       <GradientText
         animationSpeed={2}
@@ -84,7 +84,8 @@ export const Profile = (): React.JSX.Element => {
         baseRotation={0}
         blurStrength={4}
         textClassName="campaigns-richa--p"
-        addMargin={"-200px 0 0px 0"}
+        textMargin="-300px auto"
+        // addMargin={"-200px 0 0px 0"}
         containerClassName="gradient-container"
       >
         Laterally, she began researching jewelry design history, enrolled in a
@@ -98,9 +99,9 @@ export const Profile = (): React.JSX.Element => {
         Symposium (Colombia), Natural Diamond Council.
       </ScrollReveal>
 
-      <div className="profile--journey-container">
+      <div className="profile--journey-container" style={{ backgroundPosition: "center" }}>
         <InstaRow
-          style={{ position: "absolute", bottom: "-50%", left: "5%", margin: "6.5rem auto", justifyContent: "space-between", width: "90%" }}
+          style={{ position: "absolute", bottom: "-30%", left: "5%", margin: "6.5rem auto", justifyContent: "space-between", width: "90%" }}
           imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
       </div>
 

@@ -5,11 +5,10 @@ import { NavServices } from "./NavServices";
 
 export const Services = () => {
     const [currentTab, setCurrentTab] = useState<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclass" | "Panels & Speaking Engagements">("Digital Campaigns");
-    console.log("current tab : ", currentTab);
     return (
         <div className="services-container">
             <ServicesHeader />
-            <NavServices setCurrentTab={setCurrentTab} />
+            <NavServices setCurrentTab={setCurrentTab} currentTab={currentTab} />
             <ServiceContent currentTab={currentTab} />
         </div>
     )

@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../../assets/images/gallery/gallery_*.png",
+  "../../assets/images/gallery/Richa_Gallery-*.png",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
@@ -23,12 +23,12 @@ export const Gallery = () => {
       gsap.to(thumbnail, {
         borderColor: isActive ? "#fff" : "transparent", // Use transparent instead of red
         opacity: isActive ? 1 : 0.5,
-        scale: isActive ? 1.3 : 1,
+        scale: isActive ? 1.6 : 1,
         zIndex: isActive ? 10000 : 1,
         duration: 0.3,
         ease: "power1.out",
         borderWidth: isActive ? "2px" : "1px", // Control border separately
-        borderStyle: "solid", height: "50%"
+        borderStyle: "solid", height: "100%"
       });
     },
     []

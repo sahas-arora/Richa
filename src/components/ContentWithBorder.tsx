@@ -38,7 +38,7 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
   disableBorder = false,
   style,
   className = "",
-  onMouseLeave
+  onMouseLeave,
 }) => {
   const circleArray = [1, 2, 3, 4];
   const bgColor = "#141414";

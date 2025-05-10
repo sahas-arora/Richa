@@ -1,5 +1,3 @@
-import { motion } from "framer-motion";
-
 import "../sass/pages/home.scss";
 import ImageTrail from "../components/ImageTrail";
 import HomeHeader from "./HomeHeader";

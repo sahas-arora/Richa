@@ -28,6 +28,8 @@ export const MediaCoverage = () => {
     >
       <GradientText
         animationSpeed={2}
+        className="profile--researchTitle"
+        style={{ margin: "10rem auto 4rem auto" }}
       >
         MEDIA COVERAGE
       </GradientText>

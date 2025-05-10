@@ -76,13 +76,17 @@
   justify-content: space-between;
   width: 85%;
   height: 100%;
+
+  &:first-child {
+    margin-top: 10rem;
+  }
   // scale: (0.8);
 }
 
 .img-thumbnail {
   position: relative;
   margin-top: 5px;
-  width: 3.5rem;
+  width: 2.5rem;
   height: 4rem;
   border-radius: 10px;
   overflow: hidden;

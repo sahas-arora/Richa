@@ -43,7 +43,8 @@
     &--email {
       @include verticallyCenter;
       color: $color-darkish-grey;
-      font-family: AzMLight;
+      font-family: AzSLight;
+      font-size: 1.5rem;
     }
 
     &--name {
@@ -53,11 +54,13 @@
       gap: 0px;
       align-items: center;
 
+
       &--fname {
         display: flex;
         color: #c9b083;
         font-size: 4rem;
         font-family: "AcademyEngraved";
+        margin-right: 0.5rem;
       }
 
       &--lname {
@@ -66,6 +69,7 @@
         font-size: 0.9rem;
         margin-top: -15px;
         letter-spacing: 1.5px;
+        margin-right: 0.5rem;
       }
     }
 
@@ -74,7 +78,7 @@
 
       &--items {
         display: flex;
-        gap: 15px;
+        gap: 10px;
       }
     }
   }
