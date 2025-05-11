@@ -58,7 +58,8 @@ const HomeHeader = ({ isSplash = false }) => {
             </p>
             <p
                 className="intro-container-sub-heading-sub"
-                style={{ opacity: isSplash ? 0 : 1 }}
+                style={{ opacity: isSplash ? 0 : 1, width: "30%" }}
+
             >
                 <AnimatedContent
                     distance={20}
@@ -72,8 +73,9 @@ const HomeHeader = ({ isSplash = false }) => {
                     delay={500}
                     className="header-colour-3"
                 >
-                    Specialising in Gemstones, Diamonds, Vintage and Contemporary
-                    Jewellery.
+                    Specialising in Gemstones, Diamonds, Vintage
+                    <br />
+                    and Contemporary Jewellery.
                 </AnimatedContent>
             </p>
         </div>

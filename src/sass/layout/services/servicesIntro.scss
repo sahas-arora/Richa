@@ -1,5 +1,49 @@
+.services-intro-reveal-text {
+    margin: 0 auto;    
+
+}
+
+
+
+
+
 .services-header-gradient-text {
-    font-size: 3rem;
+    position: relative;
+
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    &-text-class {
+        margin: 0 auto;
+        font-size: 1.8rem;
+        font-family: Inter;
+        letter-spacing: 0.2rem;
+        margin: -10px auto;
+        
+        .word {
+            font-family: AzSLight;
+            font-weight: 1000;
+            color: $color-gold;
+    
+        }
+    }
+
+
+    div {
+      background-color: transparent;
+    }
+
+    &__overlay {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(to bottom, transparent 0%, #141414 30%);
+    }
 }
 
 .service-content-intro-text-container {

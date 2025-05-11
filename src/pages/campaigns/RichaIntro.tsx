@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import richa_cutout_dc from "../../assets/images/campaigns/richa_campaings_cutout.png";
 import GradientText from "../../components/GradientText";
 import AnimatedContent from "../../components/AnimatedContent";
-import campaigns_intro from "../../assets/images/campaigns/campaigns_intro_updated.png"
+import campaigns_intro from "../../assets/images/campaigns/campaigns_intro_latest.png"
 
 
 

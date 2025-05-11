@@ -1,3 +1,5 @@
+//@ts-ignore
+
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 

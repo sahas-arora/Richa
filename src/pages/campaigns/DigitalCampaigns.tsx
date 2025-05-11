@@ -12,16 +12,17 @@ export const DigitalCampaigns = () => {
     <div className="campaings-container">
       <CampaignHeader />
       <div className="campaigns-container-intro-info-container">
-        <div className="campaigns-container-intro-info-container-p1">
+        <div className="campaigns-container-intro-info-container-p1" >
           <GradientText
             animationSpeed={2}
+            // style={{ margin: "5.5rem auto 0 auto" }}
             style={{ margin: "5rem auto", letterSpacing: "0.1rem" }}
           >
             DIGITAL CAMPAIGN
           </GradientText>
           <GradientText
             style={{ margin: "-4.5rem auto 0 auto", letterSpacing: "0.1rem" }}
-
+            // style={{ margin: "0 auto" }}
             animationSpeed={2}
           >
             BY RICHA GOYAL SIKRI
@@ -31,7 +32,9 @@ export const DigitalCampaigns = () => {
             enableBlur={true}
             baseRotation={0}
             blurStrength={4}
-
+            textClassName="campaigns-richa--p"
+            textMargin="2rem 0"
+            textStyle={{ width: "100%" }}
           >
             Richa Goyal Sikri is a digital storyteller with a sharp marketing
             acumen and a deep-rooted passion for the gem and jewellery industry.
@@ -55,12 +58,15 @@ export const DigitalCampaigns = () => {
       </div>
 
       <InstaRow
-        style={{ margin: "10.5rem auto", justifyContent: "space-between", width: "90%" }}
-        imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
+        imageStyle={{ marginBottom: "5rem" }}
+        viewAll
+        style={{ margin: "5.5rem auto", justifyContent: "space-between", width: "90%" }}
+      />
       <RichaProcesses />
       <InstaRow
-        style={{ margin: "-2rem auto 1.5rem auto", justifyContent: "space-between", width: "90%" }}
-        imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
+        imageStyle={{ margin: "2rem 0" }}
+        style={{ margin: "0rem auto 1.5rem auto", justifyContent: "space-between", width: "90%" }}
+      />
     </div>
   );
 };

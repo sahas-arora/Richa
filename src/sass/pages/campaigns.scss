@@ -16,6 +16,9 @@
     &-p1{
       flex: 0.6;
       text-align: justify;
+      .campaigns-richa--p {
+        width: 100%;
+      }
     }
 
     &-p2 {
@@ -24,16 +27,20 @@
       display: flex;
       justify-content: flex-start;
       z-index: 1000;
+
+
+
       &-img {
         position: absolute;
-        width: 30vw;
+        width: 36vw;
         height: 80vh;
-        bottom: 0%;
+        bottom: 10%;
+        left: -10%;
       }
       &::after {
         content: "";
-        height: 10vh;
-        bottom: 0;
+        height: 15vh;
+        bottom: 10%;
         width: 100%;
         position: absolute;
         background: linear-gradient(transparent, #141414);
@@ -86,7 +93,7 @@
     font-size: 1.8rem;
     font-family: Inter;
     text-align: justify;
-    width: 60%;
+    width: 100%;
     margin: -12rem auto 0; // top right/left bottom
     letter-spacing: 0.2rem;
     line-height: 4rem;
@@ -107,18 +114,86 @@
   }
 }
 
+
+
+
+.insta-row-1 {
+  width: 90%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.insta-row-1-gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.insta-gallery-row-item {
+  width: 16rem;
+  height: 16rem;
+  overflow: hidden;
+  flex: 0 0 auto;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+}
+
+.view-all-button {
+  margin-top: 2rem;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  background-color: #c9b083;
+  color: #141414;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#c9b083, 5%);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
 .dc-insta-row-1,
 .dc-insta-row-2 {
+  // display: flex;
+  // justify-content: center;
+  // flex-wrap: wrap;
+  // width: 80%;
+  // border-bottom: 1px solid #808080;
+  // margin: 8rem auto;
+  // z-index: 100;
+  position: relative;
   display: flex;
   justify-content: center;
-  width: 80%;
+  flex-wrap: wrap;
+  width: 70%;
+  margin: 0 auto;
   border-bottom: 1px solid #808080;
-  margin: 8rem auto;
   z-index: 100;
+
   // border: 1px solid red;
   .dc-insta-image {
-    height: 25vh;
-    width: 16rem;
+    // flex: 1;
+    height: 35vh;
+    width: 20rem;
     padding: 2rem;
     margin-bottom: 8rem;
   }

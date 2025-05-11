@@ -10,7 +10,6 @@ export const Articles = (): JSX.Element => {
   const [expandedCategories, setExpandedCategories] = useState<
     Record<number, boolean>
   >({});
-  const [isHovering, setIsHovering] = useState<boolean>(false);
 
   const toggleCategory = (categoryId: number) => {
     setExpandedCategories((prev) => {

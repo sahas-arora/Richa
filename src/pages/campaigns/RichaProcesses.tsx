@@ -82,7 +82,7 @@ export const RichaProcesses = () => {
           fontFamily: "inter"
         }}
         revealContent={
-          <div style={{ alignItems: "center", textAlign: "center", maxHeight: "40vh" }}>
+          <div style={{ alignItems: "center", textAlign: "center", minHeight: "55vh", maxWidth: "65vw" }}>
             <div className="process-text">
               <ul className="process-steps">
                 {steps.map((step, index) => (
@@ -90,16 +90,20 @@ export const RichaProcesses = () => {
                     {index + 1}. {step}
                   </li>
                 ))}
-                <div style={{ width: "100%", margin: "2rem auto", display: "flex", justifyContent: "center" }}>
-                  <HoveredButton
-                    text="Let's Talk"
-                    borderWidth="8vw"
-                    borderHeight="3.5vh"
-                    customStyle={{ textAlign: "center", alignSelf: "center", fontSize: "1.5rem", color: "#C9B083", width: "100%", margin: "0 auto", }}
-                    textStyle={{ fontSize: "1.5rem", color: "#C9B083", }}
-                  />
-                </div>
               </ul>
+              <div style={{ width: "100%", margin: "0 auto", display: "flex", justifyContent: "center" }}>
+                <HoveredButton
+                  text="LET'S TALK"
+                  borderWidth="14rem"
+                  borderHeight="3rem"
+                  customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083" }}
+                  textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
+                  buttonStyle={{
+                    marginTop: "2rem"
+                  }}
+                />
+
+              </div>
             </div>
           </div>
         }
