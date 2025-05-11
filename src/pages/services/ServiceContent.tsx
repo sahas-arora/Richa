@@ -52,7 +52,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         })}
 
                     </div>
-                    <div className="profile--journey-container" style={{ backgroundImage: currentService.backgroundImage, overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: "120vh", marginTop: "-5rem", backgroundPositionY: -140, backgroundSize: "cover", width: '100vw' }} />
+                    <div className="profile--journey-container" style={{ overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: "120vh", marginTop: "-5rem", backgroundPositionY: -140, backgroundSize: "cover", width: '100vw' }} />
 
                 </AnimatedContent>
 

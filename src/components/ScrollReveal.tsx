@@ -17,7 +17,6 @@ interface ScrollRevealProps {
     wordAnimationEnd?: string;
     addMargin?: string;
     textMargin?: string;
-    children?: ReactNode;
     textStyle?: React.CSSProperties;
 }
 
@@ -153,7 +152,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
     addMargin,
     textMargin,
     textStyle
-}) => {
+}: ScrollRevealProps) => {
     const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {

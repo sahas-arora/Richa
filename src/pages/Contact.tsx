@@ -74,13 +74,13 @@ export const Contact = () => {
 
               <div style={{ paddingTop: "2rem" }}>
                 <HoveredButton
-                  onClick={() => {
-                    navigate("/book")
-                    window.scrollTo({
-                      top: 0,
-                      behavior: "instant"
-                    });
-                  }}
+                  // onClick={() => {
+                  //   navigate("/book")
+                  //   window.scrollTo({
+                  //     top: 0,
+                  //     behavior: "instant"
+                  //   });
+                  // }}
                   text="SEND MESSAGE"
                   borderWidth="14rem"
                   borderHeight="3rem"

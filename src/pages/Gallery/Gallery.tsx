@@ -41,7 +41,7 @@ export const Gallery = () => {
     const minimap = minimapRef.current;
 
     if (gallerymap && minimap) {
-      const galleryHeight = gallerymap.scrollHeight - gallerymap.clientHeight;
+      // const galleryHeight = gallerymap.scrollHeight - gallerymap.clientHeight;
       const minimapHeight = minimap.scrollHeight - minimap.clientHeight;
 
       ScrollTrigger.create({

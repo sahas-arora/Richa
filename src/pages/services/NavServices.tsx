@@ -5,7 +5,11 @@ export const NavServices = ({
   currentTab,
   setCurrentTab,
 }: {
-  currentTab: string;
+  currentTab: "Digital Campaigns"
+  | "Articles"
+  | "Creative Writing"
+  | "Masterclass"
+  | "Panels & Speaking Engagements";
   setCurrentTab: React.Dispatch<
     React.SetStateAction<
       | "Digital Campaigns"
@@ -35,7 +39,7 @@ export const NavServices = ({
         }}>
           {names.map((service, index) => {
             return (
-              <p style={{}} onClick={() => setCurrentTab(service)} key={index}>
+              <p style={{}} onClick={() => setCurrentTab(service as typeof currentTab)} key={index}>
                 <a
                   style={{
                     color: currentTab === service ? "#C9B083" : "inherit",

@@ -1,19 +1,10 @@
-import { useMemo, useState } from "react";
 import { ContentWithBorder } from "./ContentWithBorder";
 import { motion } from "framer-motion";
 import { HoveredButton } from "./HoveredButton";
 
-export const ArticleColumn = ({ article }) => {
-  const renderReadMore = useMemo(() => {
-    return (
-      <HoveredButton borderWidth="120px" borderHeight="30px" text="Read More" customStyle={{
-        color: "#C9B083",
-        fontSize: "1.3rem",
-        // marginTop: "2rem"
-      }} />
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const ArticleColumn = ({ article }: { article: any }) => {
 
-    )
-  }, []);
   return (
     <>
       <ContentWithBorder
