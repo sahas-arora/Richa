@@ -3,7 +3,7 @@ import { useRef, useEffect, useState, ReactNode } from "react";
 import { useSpring, animated, SpringConfig } from "@react-spring/web";
 
 interface AnimatedContentProps {
-    children: ReactNode;
+    children?: ReactNode;
     distance?: number;
     direction?: "vertical" | "horizontal";
     reverse?: boolean;
@@ -30,7 +30,7 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
     threshold = 0.1,
     delay = 0,
     className
-}) => {
+}: AnimatedContentProps) => {
     const [inView, setInView] = useState(false);
     const ref = useRef<HTMLDivElement | null>(null);
 

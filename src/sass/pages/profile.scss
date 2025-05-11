@@ -67,22 +67,20 @@
   }
 
   &--richaDesc {
-    margin: -30px auto 0px;
+    margin: -5rem auto 0 auto;
     line-height: 3rem;
     // max-height: 80vh;
     width: 90vw;
     position: relative;
     // overflow: scroll;
 
-    // border: 1px solid red;
-
     &::-webkit-scrollbar {
       display: none;
     }
 
     &--img {
-      background-size: cover;
-      height: 100vh;
+      object-fit: cover;
+      height: 100%;
       width: 100%;
       position: relative;
       transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
@@ -95,48 +93,66 @@
         right: 0;
         position: absolute;
         background-color: #141414;
-        opacity: 0.85;
+        opacity: 1;
       }
-
     
     }
 
     .img1 {
       overflow: hidden;
+      object-fit: contain;
       // margin-top: -330px;
-      height: 100vh;
+      height: 100%;
       width: 100%;
       will-change: transform;
       // transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
       transform-style: preserve-3d;
     }
     .img2 {
-      background-position: 0% 40%;
+      background-position: 0% 100%;
       height: 100%;
       width: 100%;
       will-change: transform;
       transform-style: preserve-3d;
+      object-fit: contain;
+      margin-top: -1rem;
+      // padding-top: -30vh;
 
     }
-    .img3 {
-      background-image: url("../assets/images/profile/enthu.jpg");
-    }
 
-    &--content {
-      position: sticky;
-      top: 25%;
-      left: 0;
-      z-index: 2;
-      padding: 5% 10%;
-      // border: 1px solid red;
+    &--content-wrapper {
+      position: relative;
 
-      p {
-        color: #cdcccc;
-        font-family: "Inter";
-        letter-spacing: 1px;
-        text-align: justify;
+      .profile--richaDesc--content{
+        position: sticky;
+        top: 25%;
+        z-index: 2;
+        padding: 5% 10%;
+        
+        p {
+          color: #cdcccc;
+          font-family: "Inter";
+          letter-spacing: 1px;
+          text-align: justify;
+        }
       }
     }
+  
+    // &--content {
+    //   position: sticky;
+    //   border: 1px solid red;
+    //   top: 25%;
+    //   z-index: 2;
+    //   padding: 5% 10%;
+    //   p {
+    //     color: #cdcccc;
+    //     font-family: "Inter";
+    //     letter-spacing: 1px;
+    //     text-align: justify;
+    //   }
+    // }
+  
+
   }
 
   &--richaEnthusiast {
@@ -145,7 +161,7 @@
     font-family: "Inter";
     font-size: 3rem;
     text-transform: uppercase;
-    margin: 2rem auto 0;
+    margin: 4rem auto 0;
     // @include textColorGradient(#c9b083, #635741);
   }
 
@@ -209,7 +225,7 @@
 
     &::after {
       content: '';
-      height: 10vh;
+      height: 20vh;
       bottom: 0%;
       width: 100%;
       position: absolute;
@@ -258,18 +274,28 @@
     }
   }
 
+
+
   &--journey-container {
+    margin-top: 2rem;
     width: 100%;
     height: 100vh;
     position: relative;
-    object-fit: fill;
-    background-image: url("../assets/images/profile/profile_journey_banner.jpg");
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
-    background-position-y: top;
-    border-bottom: transparent;
-    z-index: -1;
+    margin-bottom: 10vh;
+    // z-index: -100;
+    background-image: url("../assets/images/profile/profile_journey_banner_updated.png");
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      height: 20vh;
+      width: 100%;
+      background: linear-gradient(#141414, transparent); // fade into background
+      z-index: 1;
+    }
+
 
     &::after {
       content: "";
@@ -281,10 +307,33 @@
     }
   }
 
+
+  &--journey-container--without-initial-gradient {
+    margin-top: 2rem;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 10vh;
+    // z-index: -100;
+    background-image: url("../assets/images/profile/profile_journey_banner_updated.png");
+
+    &::after {
+      content: "";
+      height: 20vh;
+      bottom: 0%;
+      width: 100%;
+      position: absolute;
+      background: linear-gradient(transparent, #141414);
+    }
+  }
+
+
   &--outro {
     height: 80vh;
     width: 100vw;
-    margin: 4rem 0;
+    margin: 4rem 0 0 0;
     position: relative;
     background-image: url("../assets/images/profile/profile_research_banner.png");
     background-size: contain;

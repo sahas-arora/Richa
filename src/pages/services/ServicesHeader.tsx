@@ -1,5 +1,7 @@
+import AnimatedContent from "../../components/AnimatedContent";
 import Cluster from "../../components/Cluster";
-import GradientText from "../../components/GradientText";
+import service_reveal_img from "../../assets/images/services/services_reveal_banner.png";
+
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/services/serviceIntro/*.png",
@@ -17,7 +19,8 @@ export const ServicesHeader = () => {
         width="100vw"
         lockOffset="0vh"
         heading="SERVICES"
-
+        revealTop="10%"
+        revealBottom="0"
         headingContainerStyle={{
           top: "65%",
           left: "57.5%",
@@ -71,43 +74,17 @@ export const ServicesHeader = () => {
         }}
 
         revealContent={
-          <>
-            <GradientText
-              className="services-header-gradient-text"
-              animationSpeed={2}
-              style={{ margin: "3rem auto", letterSpacing: "0.1rem" }}
-            >
-              DIGITAL CAMPAIGNS
-            </GradientText>
-            <GradientText
-              className="services-header-gradient-text"
-              animationSpeed={2}
-              style={{ margin: "3rem auto", letterSpacing: "0.1rem" }}
-            >
-              ARTICLES
-            </GradientText>
-            <GradientText
-              className="services-header-gradient-text"
-              animationSpeed={2}
-              style={{ margin: "3rem auto", letterSpacing: "0.1rem" }}
-            >
-              CREATIVE WRITING
-            </GradientText>
-            <GradientText
-              className="services-header-gradient-text"
-              animationSpeed={2}
-              style={{ margin: "3rem auto", letterSpacing: "0.1rem" }}
-            >
-              MASTERCLASSES
-            </GradientText>
-            <GradientText
-              className="services-header-gradient-text"
-              animationSpeed={2}
-              style={{ margin: "3rem auto", letterSpacing: "0.1rem" }}
-            >
-              PANELS & SPEAKING ENGAGEMENT
-            </GradientText>
-          </>
+          <AnimatedContent className="campaigns-intro--image"
+            config={
+              {
+                tension: 40,
+                friction: 25
+              }
+            }
+          >
+            <img style={{ width: "100vw", height: "100vh", padding: "0 2rem 0 2rem" }} src={service_reveal_img} />
+
+          </AnimatedContent>
         }
       />
     </div>

@@ -28,7 +28,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         <ScrollReveal textMargin={"0"} textClassName="service-content-intro-text-container-text">
                             {currentService.text}
                         </ScrollReveal>
-                        <HoveredButton text="Let's Collaborate" borderWidth="14rem" borderHeight="3rem" customStyle={{ backgroundColor: "transparent", fontSize: "1.5rem", color: "#C9B083" }} textStyle={{ fontSize: "2rem", color: "#C9B083" }} />
+                        <HoveredButton text="LET'S COLLABORATE" borderWidth="14rem" borderHeight="3rem" customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083" }} textStyle={{ fontSize: "1.2rem", color: "#C9B083" }} />
                     </AnimatedContent>
                     <div style={{ height: "55vh", width: "100vw", display: "flex", justifyContent: "space-between", margin: "0 auto", zIndex: -1 }}>
                         {images.map((imgg, index) => {
@@ -52,7 +52,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         })}
 
                     </div>
-                    <div className="profile--journey-container" style={{ backgroundImage: currentService.backgroundImage, overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: "120vh", marginTop: "-5rem", backgroundPositionY: -140, backgroundSize: "cover", width: '100vw' }} />
+                    <div className="profile--journey-container" style={{ overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: "120vh", marginTop: "-5rem", backgroundPositionY: -140, backgroundSize: "cover", width: '100vw' }} />
 
                 </AnimatedContent>
 
@@ -60,15 +60,17 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
         } else {
 
             return (
-                <div className="profile--journey-container" style={{ alignContent: "end", marginBottom: currentService.name === "Articles" ? "30rem" : "20rem", zIndex: currentService.name === "Creative Writing" ? 0 : 200, overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: currentService.name === "Digital Campaigns" ? "120vh" : "120vh", marginTop: "2rem", backgroundPositionY: currentService.name === "Articles" ? 150 : 100, backgroundSize: "cover", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                <div className="profile--journey-container--without-initial-gradient" style={{ alignContent: "end", marginBottom: "35rem", zIndex: currentService.name === "Creative Writing" ? 0 : 200, overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: currentService.name === "Digital Campaigns" ? "140vh" : "120vh", marginTop: "2rem", backgroundPositionY: currentService.name === "Articles" ? 150 : 100, backgroundSize: "cover", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                     <AnimatedContent className="service-content-intro-text-container">
                         <h2>{currentService.name.toUpperCase()}</h2>
                         <ScrollReveal containerClassName="service-content-intro-text-container-text" textMargin={"0"} textClassName="service-content-intro-text-container-text">
                             {currentService.text}
                         </ScrollReveal>
 
-                        <div style={{ height: "10rem" }}>
-                            <HoveredButton text="Let's Collaborate" borderWidth="14rem" borderHeight="3rem" customStyle={{ backgroundColor: "transparent", fontSize: "1.5rem", color: "#C9B083" }} textStyle={{ fontSize: "1.5rem", color: "#C9B083" }} />
+                        <div style={{
+                            height: "10rem", width: "18rem", cursor: "pointer"
+                        }}>
+                            <HoveredButton text="LET'S COLLABORATE" borderWidth="18rem" borderHeight="3rem" customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083" }} textStyle={{ fontSize: "1.3rem", color: "#C9B083" }} />
 
                         </div>
                     </AnimatedContent>

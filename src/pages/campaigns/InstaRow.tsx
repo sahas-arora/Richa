@@ -1,10 +1,11 @@
-import React, { CSSProperties, useMemo } from "react";
+import { CSSProperties, useMemo } from "react";
 
 import instaImage_1 from "../../assets/images/campaigns/instaReels/dc_instaReel-1.png";
 import instaImage_2 from "../../assets/images/campaigns/instaReels/dc_instaReel-2.png";
 import instaImage_3 from "../../assets/images/campaigns/instaReels/dc_instaReel-3.png";
 import instaImage_4 from "../../assets/images/campaigns/instaReels/dc_instaReel-4.png";
 import AnimatedContent from "../../components/AnimatedContent";
+import { HoveredButton } from "../../components/HoveredButton";
 
 const instaImages = [instaImage_1, instaImage_2, instaImage_3, instaImage_4];
 
@@ -13,11 +14,13 @@ const instaImages = [instaImage_1, instaImage_2, instaImage_3, instaImage_4];
 export const InstaRow = ({
   style,
   imageStyle,
-  images
+  images,
+  viewAll
 }: {
   style?: CSSProperties;
   imageStyle?: CSSProperties;
   images?: string[]
+  viewAll?: boolean;
 }) => {
 
 
@@ -54,6 +57,17 @@ export const InstaRow = ({
   return (
     <div className="dc-insta-row-1" style={style ?? {}}>
       {renderImageRow}
+      {viewAll && <div
+        style={{
+          position: "absolute",
+          width: "10vw",
+          bottom: "4%",
+          left: "0%",
+          cursor: "pointer"
+        }}
+      >
+        <HoveredButton borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083" }} />
+      </div>}
     </div>
   );
 };

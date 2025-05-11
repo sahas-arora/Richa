@@ -10,7 +10,6 @@ export const Articles = (): JSX.Element => {
   const [expandedCategories, setExpandedCategories] = useState<
     Record<number, boolean>
   >({});
-  const [isHovering, setIsHovering] = useState<boolean>(false);
 
   const toggleCategory = (categoryId: number) => {
     setExpandedCategories((prev) => {
@@ -134,8 +133,8 @@ export const Articles = (): JSX.Element => {
                   transition: { type: "spring", stiffness: 400 },
                 }}
                 whileTap={{ scale: 0.95 }}
-                onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}
+              // onMouseEnter={() => setIsHovering(true)}
+              // onMouseLeave={() => setIsHovering(false)}
               >
                 {expandedCategories[category.id] ? "VIEW LESS" : "VIEW ALL"}
               </motion.p>

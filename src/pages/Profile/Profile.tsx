@@ -9,6 +9,9 @@ import AnimatedContent from "../../components/AnimatedContent";
 import GradientText from "../../components/GradientText";
 import { SplitText } from "../../components/SplitText";
 import Cluster from "../../components/Cluster";
+import journey_began_img from "../../assets/images/profile/richa_journey_img.png";
+import { HoveredButton } from "../../components/HoveredButton";
+import { useNavigate } from "react-router-dom";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/profile/collage/*.png",
@@ -17,6 +20,9 @@ const imagesMap: Record<string, { default: string }> = import.meta.glob(
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
 export const Profile = (): React.JSX.Element => {
+
+  const navigate = useNavigate();
+
   return (
     <div className="profile">
       <div className="profile--heading-container">
@@ -36,7 +42,7 @@ export const Profile = (): React.JSX.Element => {
         <img src={richa} />
       </AnimatedContent>
       <GradientText
-        animationSpeed={2} style={{ alignSelf: "center", marginTop: "0rem" }} className="profile--richaName">RICHA GOYAL SIKRI</GradientText>
+        animationSpeed={2} style={{ alignSelf: "center", marginTop: "-5rem" }} className="profile--richaName">RICHA GOYAL SIKRI</GradientText>
       <ProfileDesc />
       <GradientText
         animationSpeed={2}
@@ -52,7 +58,7 @@ export const Profile = (): React.JSX.Element => {
         baseRotation={0}
         blurStrength={4}
         textClassName="campaigns-richa--p"
-        addMargin={"50px 0"}
+        addMargin={"15rem 15vw"}
       >
         A connoisseur of gems and jewellery (and given her tourism background),
         Richa started curating and executing 'Gem Journeys' to mines,
@@ -62,31 +68,36 @@ export const Profile = (): React.JSX.Element => {
         joined her adventures.
       </ScrollReveal>
 
+      <Cluster
+        clusterStyle={{}}
+        revealStyle={{}}
+        images={images}
+        revealTop="60%"
+        revealLeft="50%"
+        lockOffset="0vh" width="90vw" height="100vh"
+        revealContent={
+          <div style={{ position: "relative", backgroundImage: `url(${journey_began_img})`, height: "90vh", width: "90vw", backgroundSize: "contain", backgroundRepeat: "no-repeat" }}>
+            <GradientText
+              animationSpeed={2}
+              style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", top: "30%", left: "50%", transform: "translate(-50%, -50%)" }}
+              className="profile--journeyTitle">
+              <p>AND THE</p>
+              <p> JOURNEY BEGAN</p>
+            </GradientText>
+          </div>
+        }
+      />
 
-      <div style={{ width: "100vw", margin: "10vh auto" }}>
-        <Cluster clusterStyle={{}} revealStyle={{}} images={images} lockOffset="0vh" width="90vw" height="100vh"
-          revealContent={
-            <div style={{}}>
-              <GradientText
-                animationSpeed={2}
-                style={{ width: "100%", marginTop: "50vh" }}
-                className="profile--journeyTitle">
-                <p>AND THE</p>
-                <p> JOURNEY BEGAN</p>
-              </GradientText>
-            </div>
-          }
-        />
-      </div>
+
       <ScrollReveal
         baseOpacity={0.1}
         enableBlur={true}
         baseRotation={0}
         blurStrength={4}
         textClassName="campaigns-richa--p"
-        textMargin="-300px auto"
-        // addMargin={"-200px 0 0px 0"}
+        textMargin="1rem auto 0 auto"
         containerClassName="gradient-container"
+        textStyle={{ zIndex: 1 }}
       >
         Laterally, she began researching jewelry design history, enrolled in a
         GIA course, documenting her bespoke experiences and learnings on
@@ -99,10 +110,18 @@ export const Profile = (): React.JSX.Element => {
         Symposium (Colombia), Natural Diamond Council.
       </ScrollReveal>
 
-      <div className="profile--journey-container" style={{ backgroundPosition: "center" }}>
+      <div className="profile--journey-container" style={{ backgroundPosition: "center", zIndex: 0 }}>
+        <GradientText
+          animationSpeed={2}
+          style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", top: "80%", left: "50%", transform: "translate(-50%, -50%)" }}
+          className="profile--journeyTitle">
+          <p>DISCOVER</p>
+          <p>DIGITAL CAMPAIGNS</p>
+        </GradientText>
         <InstaRow
-          style={{ position: "absolute", bottom: "-30%", left: "5%", margin: "6.5rem auto", justifyContent: "space-between", width: "90%" }}
-          imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />
+          viewAll
+          style={{ position: "absolute", bottom: "-60%", left: "5%", margin: "6.5rem auto", justifyContent: "space-between", width: "90%" }}
+          imageStyle={{ marginBottom: "7rem ", height: "inherit", padding: 0 }} />
       </div>
 
       <GradientText
@@ -120,7 +139,7 @@ export const Profile = (): React.JSX.Element => {
           baseRotation={0}
           blurStrength={4}
           textClassName="campaigns-richa--p"
-          addMargin={"100px"}
+          addMargin={"18rem 15vw"}
         >
           In 2020, Richa was commissioned by coloured gemstone mining and
           marketing firm, Gemfields to research and write a collection of 24 short
@@ -133,6 +152,29 @@ export const Profile = (): React.JSX.Element => {
           engaged audience.
         </ScrollReveal>
       </div>
+
+
+      <div style={{ width: "90%", margin: "1rem auto 5rem auto", display: "flex", justifyContent: "flex-start", minHeight: "8vh", borderBottom: "1px solid #808080" }}>
+        <HoveredButton
+          onClick={() => {
+            navigate("/book")
+            window.scrollTo({
+              top: 0,
+              behavior: "instant"
+            });
+          }}
+          text="THE BOOK"
+          borderWidth="14rem"
+          borderHeight="3rem"
+          customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083", }}
+          textStyle={{ fontSize: "1.2rem", color: "#C9B083", height: "3rem", marginBottom: 0 }}
+          buttonStyle={{
+            marginTop: "2rem",
+          }}
+        />
+
+      </div>
+
     </div>
   );
 };

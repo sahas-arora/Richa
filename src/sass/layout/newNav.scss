@@ -10,23 +10,31 @@
   position: fixed;
   top: 3%;
   right: 40px;
-  width: 48px;
-  height: 48px;
-  background-color: transparent;
+  width: 45px;
+  height: 45px;
+  background-color: #141414;
   border-radius: 50%;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+  box-shadow: 0 14px 18px rgba(0,0,0,0.6);
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
   z-index: 1100;
+  border: 1px solid #C9B083;
+
+  &:hover {
+    background-color: $color-gold;
+    border: 1px solid transparent;
+    // color: #141414;
+
+  }
 }
 
 .hamburger {
-  font-size: 22px;
-  color: $color-gold;
+  font-size: 24px;
   line-height: 0.6;
   margin-bottom: 0.2rem;
+  color: $color-gold;
 }
 
 .close {

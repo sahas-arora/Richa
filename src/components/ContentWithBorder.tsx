@@ -20,8 +20,10 @@ const convertToPx = (value: string | number, property = "height"): number => {
   const temp = document.createElement("div");
   temp.style.position = "absolute";
   temp.style.visibility = "hidden";
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   temp.style[property as any] = value;
   document.body.appendChild(temp);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const pixels = parseFloat(getComputedStyle(temp)[property as any]);
   document.body.removeChild(temp);
   return pixels;
@@ -234,7 +236,7 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
             <div
               key={`image-circle-${item}`}
               className={`image-circle${item}`}
-              style={makeCircleStyle(top, left, bgColor, 2, clipPath)}
+              style={makeCircleStyle(top, left, "transparent", 2, clipPath)}
             />
           );
         })}

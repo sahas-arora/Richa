@@ -74,20 +74,20 @@ export const Contact = () => {
 
               <div style={{ paddingTop: "2rem" }}>
                 <HoveredButton
-                  textStyle={{
-                    fontSize: "1.4rem",
-                    color: "#C9B083",
-                    transition: "all 0.4s ease",
-                  }}
-                  text="Send Message"
-                  borderWidth="12vw"
-                  borderHeight="2rem"
-                  customStyle={{
-                    transition: "all 0.4s ease",
-                    fontSize: "1.4rem",
-                    textAlign: "center",
-                    alignItems: "center",
-                    color: "#C9B083",
+                  // onClick={() => {
+                  //   navigate("/book")
+                  //   window.scrollTo({
+                  //     top: 0,
+                  //     behavior: "instant"
+                  //   });
+                  // }}
+                  text="SEND MESSAGE"
+                  borderWidth="14rem"
+                  borderHeight="3rem"
+                  customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083", }}
+                  textStyle={{ fontSize: "1.2rem", color: "#C9B083", height: "3rem", marginBottom: 0 }}
+                  buttonStyle={{
+                    marginTop: "2rem",
                   }}
                 />
 
