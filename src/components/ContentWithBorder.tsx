@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { FC, ReactNode, useMemo } from "react";
 
 type ContentWithBorderProps = {
@@ -23,7 +24,6 @@ const convertToPx = (value: string | number, property = "height"): number => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   temp.style[property as any] = value;
   document.body.appendChild(temp);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const pixels = parseFloat(getComputedStyle(temp)[property as any]);
   document.body.removeChild(temp);
   return pixels;

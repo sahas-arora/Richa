@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import "../../sass/pages/articles.scss";
 import "../../sass/pages/profile.scss";
 import "../../sass/layout/book/media-coverage.scss";
+import { HoveredButton } from "../../components/HoveredButton";
 
 
 export const MediaCoverage = () => {
@@ -53,11 +54,11 @@ export const MediaCoverage = () => {
             })}
           </div>
 
+
         </AnimatedContent>
 
         <AnimatedContent>
-
-          <div className="articles-row">
+          <div className="articles-row" style={{ marginBottom: "-1rem" }}>
             {mediaCoverageArticles.articles.slice(4, 8).map((article, index) => {
               return (
                 // <AnimatedContent className="article-column">
@@ -68,7 +69,7 @@ export const MediaCoverage = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.02, delay: 0.05 }}
                   whileHover={{ translateY: "-1rem" }}
-                  style={{ marginTop: "-2rem" }}
+                  style={{ marginTop: "-2rem", paddingLeft: index % 4 === 0 && 0 }}
                 >
                   <ArticleColumn article={article} key={index} />
                 </motion.div>
@@ -76,6 +77,15 @@ export const MediaCoverage = () => {
             })}
           </div>
         </AnimatedContent>
+
+        <div style={{
+          marginBottom: "2rem",
+          height: "4rem"
+        }}>
+          <HoveredButton buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
+
+        </div>
+
       </div>
     </AnimatedContent>
   );

@@ -7,7 +7,7 @@ export const BookIntro = () => {
   return (
     <div className="campaigns-intro">
 
-      <AnimatedContent className="campaigns-intro--image"
+      <AnimatedContent className="campaigns-intro--image book-intro-img"
         config={
           {
             tension: 40,
@@ -15,7 +15,8 @@ export const BookIntro = () => {
           }
         }
       >
-        <img style={{ width: "100vw", height: "100vh", padding: "0 2rem 0 2rem" }} src={book_intro} />
+        <div style={{ position: "relative", backgroundImage: `url(${book_intro})`, height: "90vh", width: "90vw", backgroundSize: "contain", backgroundRepeat: "no-repeat" }}>
+        </div>
       </AnimatedContent>
     </div>
   );

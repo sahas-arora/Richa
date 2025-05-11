@@ -46,15 +46,6 @@
       z-index: 2;
       font-size: 5rem;
     }
-
-    &::after {
-      content: "";
-      height: 10vh;
-      bottom: 0;
-      width: 100%;
-      position: absolute;
-      background: linear-gradient(transparent, #141414);
-    }
   }
 
   &--richaName {

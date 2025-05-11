@@ -1,6 +1,6 @@
 import { BookHeader } from "./BookHeader";
 import { MediaCoverage } from "./MediaCoverage";
-import book_outro from "../../assets/images/book/intro/book_outro.png";
+import book_outro from "../../assets/images/book/intro/book_outro_updated.png";
 import ScrollReveal from "../../components/ScrollReveal";
 import GradientText from "../../components/GradientText";
 import AnimatedContent from "../../components/AnimatedContent";
@@ -10,71 +10,66 @@ import { HoveredButton } from "../../components/HoveredButton";
 
 export const Book = () => {
     return (
-        <div className="book-container">
+        <div className="campaigns-container">
             <BookHeader />
-            <div className="campaigns-container-intro-info-container">
-                <div className="campaigns-container-intro-info-container-p1">
+            <AnimatedContent delay={1500} className="campaigns-container-intro-info-container">
+                <div className="campaigns-container-intro-info-container-p1" style={{ marginTop: "-1REM" }} >
                     <GradientText
                         animationSpeed={2}
-                        style={{ margin: "5rem auto" }}
+                        // style={{ margin: "5.5rem auto 0 auto" }}
+                        style={{ margin: "-4rem auto", letterSpacing: "0.1rem", zIndex: 100 }}
                     >
-                        DIGITAL CAMPAIGN
+                        NO STONE UNTURNED:
                     </GradientText>
                     <GradientText
-                        style={{ margin: "-4.5rem auto 0 auto" }}
-
+                        style={{ margin: "4rem auto 0 auto", letterSpacing: "0.1rem" }}
+                        // style={{ margin: "0 auto" }}
                         animationSpeed={2}
                     >
-                        BY RICHA GOYAL SIKRI
+                        THE HUNT FOR AFRICAN GEMS
                     </GradientText>
                     <ScrollReveal
                         baseOpacity={0.1}
                         enableBlur={true}
                         baseRotation={0}
                         blurStrength={4}
+                        textClassName="campaigns-richa--p"
+                        textMargin="2rem 0"
+                        textStyle={{ width: "100%" }}
                     >
-                        Richa Goyal Sikri is a digital storyteller with a sharp marketing
-                        acumen and a deep-rooted passion for the gem and jewellery industry.
-                        Armed with a Bachelor's degree in Commerce, an MBA, and specialized
-                        training from the Gemological Institute of America (GIA), she combines
-                        business strategy with captivating storytelling to craft impactful
-                        digital campaigns.
+                        Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewelry industry. Armed with a Bachelor’s degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns.
                     </ScrollReveal>
 
                 </div>
                 <AnimatedContent
-                    className="campaigns-container-intro-info-container-p2"
+                    className="campaigns-container-intro-info-container-p2 book-richa-cutout"
                     config={{
                         tension: 40,
                         friction: 25
                     }}
+                    delay={1000}
                 >
-                    <img src={richa_cutout_dc} className="campaigns-container-intro-info-container-p2-img" />
+                    <img src={richa_cutout_dc} style={{ width: "30vw", height: "80vh", bottom: "-3%" }} className="campaigns-container-intro-info-container-p2-img" />
                 </AnimatedContent>
-            </div>
+            </AnimatedContent>
+
             <MediaCoverage />
 
             <AnimatedContent className="book-container-outro-container">
                 <img src={book_outro} className="book-container-outro-container-img" />
-                <div style={{ height: "6rem" }}>
-                    <HoveredButton
-                        borderHeight="2.5rem"
-                        borderWidth="10vw"
-                        borderRadius="1rem"
-                        textStyle={{
-                            fontSize: "2rem", color: "#C9B083",
-                        }} text={"BUY NOW"} customStyle={{
-                            position: "absolute",
-                            backgroundColor: "transparent",
-                            top: "0%",
-                            fontSize: "2rem",
-                            width: "100%",
-                            color: "#C9B083"
-                        }}
-                    />
+            </AnimatedContent>
+
+            <div style={{ width: "90%", margin: "1rem auto 5rem auto", display: "flex", justifyContent: "flex-start", minHeight: "8vh", borderBottom: "1px solid #808080" }}>
+
+                <div style={{
+                    marginBottom: "2rem",
+                    height: "4rem"
+                }}>
+                    <HoveredButton buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="BUY NOW" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
 
                 </div>
-            </AnimatedContent>
+
+            </div>
         </div>
     )
 }

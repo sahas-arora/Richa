@@ -10,8 +10,8 @@
     flex-direction: row;
     justify-content: space-between;
     padding: 0 10rem;
-    margin-top: 5rem;
-    
+  margin-top: 3rem;
+  z-index: 100;
     
     &-p1{
       flex: 0.6;
@@ -32,10 +32,10 @@
 
       &-img {
         position: absolute;
-        width: 36vw;
-        height: 80vh;
+        width: 32vw;
+        height: 70vh;
         bottom: 10%;
-        left: -10%;
+        left: 5%;
       }
       &::after {
         content: "";

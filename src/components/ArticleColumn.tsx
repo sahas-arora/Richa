@@ -1,8 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ContentWithBorder } from "./ContentWithBorder";
 import { motion } from "framer-motion";
 import { HoveredButton } from "./HoveredButton";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ArticleColumn = ({ article }: { article: any }) => {
 
   return (
