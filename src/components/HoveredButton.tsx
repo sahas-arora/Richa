@@ -42,14 +42,7 @@ export const HoveredButton = ({
             <motion.div
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
-
                 onClick={onClick}
-                // whileHover={{
-                //     transition: { duration: 0.02 },
-                // }}
-                // key="hovered"
-                // initial={{ opacity: 0, scale: 0.95 }
-                // }
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}

@@ -22,6 +22,7 @@ const BookHeader = () => {
         headingStyle={{
           fontSize: "7rem",
         }}
+        revealTop="40%"
         lockOffset="0vh"
         imageStyles={[
           {

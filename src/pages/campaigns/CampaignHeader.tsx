@@ -13,6 +13,8 @@ const CampaignHeader = () => {
       <Cluster
         width="100vw"
         heading={"CAMPAIGNS"}
+        revealTop="45%"
+        revealBottom="0"
         imageStyles={[
           {
             left: '0%',
@@ -54,7 +56,6 @@ const CampaignHeader = () => {
         headingStyle={{
           fontSize: "7rem"
         }}
-        revealTop="15%"
         lockOffset="0"
         revealContent={
           <RichaIntro />

@@ -16,12 +16,12 @@ export const DigitalCampaigns = () => {
           <GradientText
             animationSpeed={2}
             // style={{ margin: "5.5rem auto 0 auto" }}
-            style={{ margin: "5rem auto", letterSpacing: "0.1rem" }}
+            style={{ padding: "5rem auto", letterSpacing: "0.1rem", margin: "0 auto" }}
           >
             DIGITAL CAMPAIGN
           </GradientText>
           <GradientText
-            style={{ margin: "-4.5rem auto 0 auto", letterSpacing: "0.1rem" }}
+            style={{ padding: "-4.5rem auto", letterSpacing: "0.1rem", margin: "0 auto" }}
             // style={{ margin: "0 auto" }}
             animationSpeed={2}
           >
