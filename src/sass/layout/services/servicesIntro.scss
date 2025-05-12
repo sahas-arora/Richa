@@ -29,19 +29,19 @@
 
 .services-header-gradient-text {
     position: relative;
-
+    
     text-align: center;
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     
     &-text-class {
         // margin: 0 auto;
         font-size: 1.8rem;
         font-family: Inter;
         letter-spacing: 0.2rem;
-        margin: -15px auto;
+        margin: 4px auto;
         
         .word {
             font-family: AzSLight;
@@ -102,6 +102,9 @@
     width: 90vw;
     z-index: 1;
     margin: 0 auto 0 auto;
-    padding-top: 50vh;
-  
+    padding-top: 55vh;
+
+    .article-column {
+    }
+
 }

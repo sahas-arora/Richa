@@ -54,6 +54,7 @@ const CampaignHeader = () => {
         headingStyle={{
           fontSize: "7rem"
         }}
+        revealTop="15%"
         lockOffset="0"
         revealContent={
           <RichaIntro />

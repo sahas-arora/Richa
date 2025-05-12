@@ -140,6 +140,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
             {renderServiceData}
             {(currentService.name !== "Masterclasses") ? (
                 <div style={{ minHeight: currentService.name === "Creative Writing" && "20vh" }} className="push-footer-down"></div>
-            ) : null}        </div>
+            ) : null}
+        </div>
     );
 };

@@ -1,8 +1,10 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ServicesHeader } from "./ServicesHeader"
 import { ServiceContent } from "./ServiceContent";
 import { NavServices } from "./NavServices";
 import ScrollReveal from "../../components/ScrollReveal";
+
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export const Services = () => {
     const [currentTab, setCurrentTab] = useState<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclasses" | "Panels & Speaking Engagements">("Digital Campaigns");
@@ -16,12 +18,16 @@ export const Services = () => {
             window.scrollTo({ top, behavior: "smooth" });
         }
     };
+    useEffect(() => {
+        ScrollTrigger.refresh(true);
+    }, [currentTab]);
+
 
 
     return (
         <div className="services-container">
             <ServicesHeader />
-            <div style={{ height: "60vh", marginBottom: "4rem", display: "flex", justifyContent: "center", flexDirection: "column" }}>
+            <div style={{ height: "60vh", display: "flex", justifyContent: "center", flexDirection: "column", paddingBottom: "2rem" }}>
 
                 <ScrollReveal
                     baseOpacity={0.1}
@@ -77,7 +83,7 @@ export const Services = () => {
                     containerClassName="services-header-gradient-text"
                     textClassName="services-header-gradient-text-text-class">
 
-                    PANELS & SPEAKING ENGAGEMENT
+                    PANELS AND SPEAKING ENGAGEMENT
 
 
                 </ScrollReveal>

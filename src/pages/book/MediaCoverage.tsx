@@ -18,8 +18,10 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
   const diamondArticles = articles.filter((category) => category.name === "Diamonds")[0];
 
   if (renderArticleService) {
-    return <div className="media-coverage-articles-container" style={{ borderBottom: "1px solid #cccccc" }}>
-      <AnimatedContent>
+    return <div style={{ borderBottom: "1px solid #cccccc" }}>
+
+
+      <AnimatedContent className="media-coverage-articles-container">
         <div className="articles-row" style={{ marginBottom: "1rem" }}>
           {diamondArticles.articles.slice(0, 4).map((article, index) => {
             return (
@@ -41,16 +43,17 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
       </AnimatedContent>
 
       <div style={{
-        marginTop: "2rem",
-        marginBottom: "2rem",
+
         height: "4rem",
-        padding: "0px 30px"
+        width: "10vw",
+        padding: "4.5rem 0"
       }}>
-        <HoveredButton buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
+        <HoveredButton borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083" }} />
 
       </div>
-
     </div>
+
+
   }
 
   return (
@@ -120,7 +123,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
           marginBottom: "2rem",
           height: "4rem",
         }}>
-          <HoveredButton buttonStyle={{ marginTop: "2rem", border: "1px solid red" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
+          <HoveredButton buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
 
         </div>
 

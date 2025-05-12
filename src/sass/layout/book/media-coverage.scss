@@ -21,7 +21,6 @@
         -webkit-background-clip: text;
         color: transparent;
         -webkit-text-fill-color: transparent;
-        border: 1px solid red;
     }
     // margin: 2rem 0 6rem 0;
 }
@@ -30,5 +29,10 @@
     display: flex;
     width: 90vw;
     flex-wrap: wrap;
+
+    h4 {
+        padding-top: 1rem;
+    }
+   
     // padding: 0px 10rem;
 }

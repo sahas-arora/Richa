@@ -74,18 +74,29 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
     left: number,
     backgroundColor: string,
     zIndex: number,
-    clipPath?: string
-  ) => ({
-    position: "absolute" as const,
-    boxSizing: "border-box" as const,
+    clipPath?: string,
+    transparentCircle = false
+  ): React.CSSProperties => ({
+    position: "absolute",
+    boxSizing: "border-box",
     height: pxBorderRadius,
     width: pxBorderRadius,
     borderRadius: "50%",
-    backgroundColor,
+    backgroundColor: transparentCircle ? "#000" : backgroundColor,
+    mixBlendMode: transparentCircle ? "destination-out" : "normal",
+    pointerEvents: "none", // Make them non-interactive
+    // position: "absolute",
+    // boxSizing: "border-box",
+    // height: pxBorderRadius,
+    // width: pxBorderRadius,
+    // borderRadius: "50%",
+    // backgroundColor: backgroundColor, // now can be transparent
     top,
     left,
     zIndex,
     clipPath,
+    // backdropFilter: backgroundColor === "transparent" ? "blur(0px)" : undefined,
+    // WebkitBackdropFilter: backgroundColor === "transparent" ? "blur(0px)" : undefined,
   });
 
   return (
@@ -99,7 +110,6 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
         padding: pxBorderThickness,
         boxSizing: "border-box",
         transition: "all 0.4s ease",
-
         ...style,
       }}
       onMouseLeave={onMouseLeave}

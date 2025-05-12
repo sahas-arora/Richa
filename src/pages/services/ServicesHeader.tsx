@@ -1,6 +1,6 @@
 import AnimatedContent from "../../components/AnimatedContent";
 import Cluster from "../../components/Cluster";
-import service_reveal_img from "../../assets/images/services/services_reveal_banner.png";
+import service_reveal_img from "../../assets/images/services/service_reveal.png";
 
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
@@ -19,12 +19,12 @@ export const ServicesHeader = () => {
         width="100vw"
         lockOffset="0vh"
         heading="SERVICES"
-        revealTop="15%"
+        revealTop="10%"
         revealBottom="0"
         headingContainerStyle={{
           top: "65%",
-          left: "57.5%",
-          // transform: "translate(-50%, -50%)"
+          left: "55%",
+          transform: "translate(-50%, -50%)"
         }}
         headingStyle={{
           fontSize: "7rem"
@@ -82,7 +82,7 @@ export const ServicesHeader = () => {
               }
             }
           >
-            <img style={{ width: "100vw", height: "90vh", padding: "0 10rem", objectFit: "contain" }} src={service_reveal_img} />
+            <img style={{ height: "100vh", width: "100vw", objectFit: "contain", padding: "2rem 0" }} src={service_reveal_img} />
 
           </AnimatedContent>
         }
