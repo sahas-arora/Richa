@@ -5,6 +5,8 @@ import { NavServices } from "./NavServices";
 import ScrollReveal from "../../components/ScrollReveal";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "gsap";
+
 
 export const Services = () => {
     const [currentTab, setCurrentTab] = useState<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclasses" | "Panels & Speaking Engagements">("Digital Campaigns");
@@ -18,7 +20,14 @@ export const Services = () => {
             window.scrollTo({ top, behavior: "smooth" });
         }
     };
+
     useEffect(() => {
+        gsap.registerPlugin(ScrollTrigger);
+    }, []);
+
+
+    useEffect(() => {
+        console.log("Resfren", currentTab)
         ScrollTrigger.refresh(true);
     }, [currentTab]);
 

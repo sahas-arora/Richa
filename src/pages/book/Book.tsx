@@ -15,16 +15,16 @@ export const Book = () => {
         <div className="campaigns-container">
             <BookHeader />
             <AnimatedContent delay={0} className="campaigns-container-intro-info-container">
-                <div className="campaigns-container-intro-info-container-p1" style={{ marginTop: "-1REM" }} >
+                <div className="campaigns-container-intro-info-container-p1" style={{}} >
                     <GradientText
                         animationSpeed={2}
                         // style={{ margin: "5.5rem auto 0 auto" }}
-                        style={{ margin: "-4rem auto", letterSpacing: "0.1rem", zIndex: 100 }}
+                        style={{ padding: "4rem auto", margin: "0 auto", letterSpacing: "0.1rem", zIndex: 100 }}
                     >
                         NO STONE UNTURNED:
                     </GradientText>
                     <GradientText
-                        style={{ margin: "4rem auto 0 auto", letterSpacing: "0.1rem" }}
+                        style={{ margin: "0 auto", paddingTop: "1rem", letterSpacing: "0.1rem" }}
                         // style={{ margin: "0 auto" }}
                         animationSpeed={2}
                     >
@@ -51,7 +51,7 @@ export const Book = () => {
                     }}
                     delay={0}
                 >
-                    <img src={richa_cutout_dc} style={{ width: "30vw", height: "80vh", bottom: "-3%" }} className="campaigns-container-intro-info-container-p2-img" />
+                    <img src={richa_cutout_dc} style={{ width: "30vw", height: "75vh", bottom: "-3%" }} className="campaigns-container-intro-info-container-p2-img" />
                 </AnimatedContent>
             </AnimatedContent>
 

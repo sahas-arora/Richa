@@ -16,12 +16,12 @@ export const DigitalCampaigns = () => {
           <GradientText
             animationSpeed={2}
             // style={{ margin: "5.5rem auto 0 auto" }}
-            style={{ padding: "5rem auto", letterSpacing: "0.1rem", margin: "0 auto" }}
+            style={{ padding: "4rem auto", margin: "0 auto", letterSpacing: "0.1rem", zIndex: 100 }}
           >
             DIGITAL CAMPAIGN
           </GradientText>
           <GradientText
-            style={{ padding: "-4.5rem auto", letterSpacing: "0.1rem", margin: "0 auto" }}
+            style={{ margin: "0 auto", paddingTop: "1rem", letterSpacing: "0.1rem" }}
             // style={{ margin: "0 auto" }}
             animationSpeed={2}
           >
@@ -51,7 +51,7 @@ export const DigitalCampaigns = () => {
             tension: 40,
             friction: 25
           }}
-          delay={1000}
+          delay={100}
         >
           <img src={richa_cutout_dc} className="campaigns-container-intro-info-container-p2-img" />
         </AnimatedContent>
