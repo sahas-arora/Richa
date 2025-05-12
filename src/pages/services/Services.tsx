@@ -5,7 +5,7 @@ import { NavServices } from "./NavServices";
 import ScrollReveal from "../../components/ScrollReveal";
 
 export const Services = () => {
-    const [currentTab, setCurrentTab] = useState<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclass" | "Panels & Speaking Engagements">("Digital Campaigns");
+    const [currentTab, setCurrentTab] = useState<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclasses" | "Panels & Speaking Engagements">("Digital Campaigns");
     const navRef = useRef<HTMLDivElement>(null);
 
 
