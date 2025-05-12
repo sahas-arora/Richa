@@ -8,14 +8,14 @@ export const NavServices = ({
   currentTab: "Digital Campaigns"
   | "Articles"
   | "Creative Writing"
-  | "Masterclass"
+  | "Masterclasses"
   | "Panels & Speaking Engagements";
   setCurrentTab: React.Dispatch<
     React.SetStateAction<
       | "Digital Campaigns"
       | "Articles"
       | "Creative Writing"
-      | "Masterclass"
+      | "Masterclasses"
       | "Panels & Speaking Engagements"
     >
   >;

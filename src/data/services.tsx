@@ -53,7 +53,7 @@ export const services = [
     },
     {
         id: 4,
-        name: "Masterclass",
+        name: "Masterclasses",
         text: "Richa shares her unparalleled gem and jewellery knowledge through masterclasses. Tailored for industry aficionados, her sessions illuminate gemmology and luxury jewellery design, backed by decades of expertise.",
         backgroundImage: master_bg,
         subContent: ""
@@ -63,6 +63,9 @@ export const services = [
         name: "Panels & Speaking Engagements",
         text: "Richa Goyal Sikri is a revered figure on the speaking circuit, known for her insightful moderation of panels and enriching discussions at prestigious industry events worldwide.",
         backgroundImage: pne_bg,
-        subContent: (<InstaRow images={pneOutroImages} style={{ margin: "38.5rem auto 0 auto", zIndex: 100, justifyContent: "space-between", width: "90%" }} imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />)
+        subContent: (<InstaRow images={pneOutroImages} style={{
+            margin: "50rem auto 0 auto",
+            zIndex: 100, justifyContent: "space-between", width: "90%"
+        }} imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />)
     }
 ]

@@ -1,3 +1,16 @@
+.service-content-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; // Ensure at least full height
+    padding-bottom: 8rem;
+}
+
+.push-footer-down {
+    // min-height: 100vh;
+    height: 20vh;
+  }
+
+
 .services-intro-reveal-text {
     margin: 0 auto;    
 
@@ -18,7 +31,7 @@
         font-size: 1.8rem;
         font-family: Inter;
         letter-spacing: 0.2rem;
-        margin: -15px auto;
+        margin: -10px auto;
         
         .word {
             font-family: AzSLight;
@@ -60,7 +73,7 @@
 .creative-writing-section {
     width: 100vw;
     // height: 80vh;
-    margin: 5rem auto;
+    margin: 5rem auto -10rem auto;
     
     &-p1 {
         width: 80vw;
