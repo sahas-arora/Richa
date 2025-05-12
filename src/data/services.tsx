@@ -29,10 +29,13 @@ export const services = [
         text: "Richa Goyal Sikri elevates digital storytelling in the gem and jewellery industry. With three decades of expertise, her campaigns on Instagram and LinkedIn captivate and educate, blending meticulous research with genuine narratives.",
         backgroundImage: dc_bg,
         subContent: (
-            <InstaRow viewAll style={{
-                paddingTop: "70vh",
-                justifyContent: "space-between", width: "90%"
-            }} imageStyle={{ marginBottom: "7rem ", height: "inherit", padding: 0 }} />
+            <InstaRow viewAll
+                buttonBottom="2%"
+                style={{
+                    paddingTop: "70vh",
+                    justifyContent: "space-between", width: "90%",
+                    marginTop: "1rem",
+                }} imageStyle={{ marginBottom: "7rem ", height: "inherit", padding: 0 }} />
         )
     },
     {

@@ -16,13 +16,15 @@ export const InstaRow = ({
   imageStyle,
   images,
   viewAll,
-  onViewAllClick
+  onViewAllClick,
+  buttonBottom
 }: {
   style?: CSSProperties;
   imageStyle?: CSSProperties;
   images?: string[]
   viewAll?: boolean;
   onViewAllClick?: () => void;
+  buttonBottom?: string;
 }) => {
 
 
@@ -63,7 +65,7 @@ export const InstaRow = ({
         style={{
           position: "absolute",
           width: "10vw",
-          bottom: "5%",
+          bottom: buttonBottom ? buttonBottom : "5%",
           left: "0%",
           cursor: "pointer"
         }}

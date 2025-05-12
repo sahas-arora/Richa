@@ -82,7 +82,7 @@ export const ServicesHeader = () => {
               }
             }
           >
-            <img style={{ width: "90vw", height: "90vh", padding: "0 2rem 0 2rem" }} src={service_reveal_img} />
+            <img style={{ width: "100vw", height: "90vh", padding: "0 10rem", objectFit: "contain" }} src={service_reveal_img} />
 
           </AnimatedContent>
         }
