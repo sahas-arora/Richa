@@ -12,6 +12,8 @@ import Cluster from "../../components/Cluster";
 import journey_began_img from "../../assets/images/profile/richa_goyal_sikri_journey_img.png";
 import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
+import diamond from "../../assets/images/profile/richa_goyal_diamond.png";
+import journeyBegan from "../../assets/images/profile/richa_goyal_sikri_journey_img.png"
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/profile/collage/*.png",
@@ -75,39 +77,31 @@ export const Profile = (): React.JSX.Element => {
         clusterStyle={{
         }}
         revealStyle={{
-          top: "0"
+          top: "10%"
         }}
         images={images}
-        revealTop="60%"
+        revealTop="50%"
         width="80vw"
-        height="70vh"
+        height="100vh"
         revealContent={
-          // <div style={{ position: "relative", border: "1px solid red", backgroundImage: `url(${journey_began_img})`, height: "90vh", width: "90vw", backgroundSize: "cover", backgroundRepeat: "no-repeat" }}>
-
-          <AnimatedContent className="campaigns-intro--image"
-            config={
-              {
-                tension: 40,
-                friction: 25
-              }
-            }
-          >
-            <img style={{ height: "100vh", width: "100vw", objectFit: "contain", padding: "2rem 0" }} src={journey_began_img} />
+          <div className="profile--outro" style={{ backgroundImage: `url(${journeyBegan})` }}>
 
             <GradientText
               animationSpeed={2}
-              style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
+              style={{ backgroundRepeat: "no-repeat", position: "absolute", top: "40%", left: "50%", transform: "translate(-50%, -50%)" }}
               className="profile--journeyTitle">
               <p>AND THE</p>
               <p> JOURNEY BEGAN</p>
             </GradientText>
-          </AnimatedContent>
+          </div>
 
-          // </div>
         }
       />
-      <div style={{ height: "45vh" }} />
-      <div style={{ display: "flex", justifyContent: "center", padding: "6rem 0" }}>
+
+
+
+
+      <div style={{ display: "flex", justifyContent: "center", padding: "20rem 0 10rem 0" }}>
         <ScrollReveal
           baseOpacity={0.1}
           enableBlur={true}
@@ -128,28 +122,36 @@ export const Profile = (): React.JSX.Element => {
           Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald
           Symposium (Colombia), Natural Diamond Council.
         </ScrollReveal>
-
       </div>
 
-      <div className="profile--journey-container">
+      <div style={{ width: "100vw" }}>
+
+        <div className="profile--outro" style={{ backgroundImage: `url(${diamond})` }}>
+
+        </div>
+      </div>
+
+      <div style={{ width: "100vw", textAlign: "center" }}>
         <GradientText
           animationSpeed={2}
-          style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", bottom: "-15%", left: "50%", transform: "translate(-50%, -50%)" }}
+          style={{ width: "100%", backgroundRepeat: "no-repeat", textAlign: "center", padding: "3rem 0 4rem 0", marginTop: "-1rem" }}
           className="profile--journeyTitle">
           <p>LATEST DIGITAL CAMPAIGNS</p>
         </GradientText>
         <InstaRow
           onViewAllClick={() => window.open("https://www.instagram.com/richagoyalsikri?igsh=MXdxMXNiMDgwMHZzbg==")}
           viewAll
-          style={{ position: "absolute", bottom: "-60%", left: "5%", margin: "0 auto", justifyContent: "space-between", width: "90%" }}
+          style={{ width: "90%", justifyContent: "space-between" }}
+          // style={{ position: "absolute", bottom: "-60%", left: "5%", margin: "0 auto", justifyContent: "space-between", width: "90%" }}
           imageStyle={{ marginBottom: "7rem", height: "inherit" }} />
+
       </div>
 
-      <div style={{ height: "65vh" }} />
 
       <GradientText
         animationSpeed={2}
         className="profile--researchTitle"
+        style={{ padding: "2rem" }}
       >
         <p>Research-led Writing,</p>
         <p>Education & Storytelling</p>
