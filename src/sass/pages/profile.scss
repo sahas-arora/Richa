@@ -34,7 +34,7 @@
   &--heading-container {
     position: relative;
     height: 80vh;
-    padding-bottom: 5rem; // <-- add this
+    padding-bottom: 0rem; // <-- add this
 
 
     @include respond(desktop) {
@@ -56,7 +56,7 @@
       font-family: AcademyEngraved;
       z-index: 2;
       font-size: 5rem;
-      margin-bottom: 15rem; // <-- add this to move heading up
+      margin-bottom: 12.5rem; // <-- add this to move heading up
 
     }
 
@@ -239,7 +239,7 @@
       z-index: 1;
       height: 400px;
       width: auto;
-      margin-top: -32rem; // <-- pull image slightly up
+      margin-top: -25rem; // <-- pull image slightly up
 
       // border: 1px solid red;
     }

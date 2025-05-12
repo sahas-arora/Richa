@@ -116,7 +116,7 @@ export const Profile = (): React.JSX.Element => {
           animationSpeed={2}
           style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", bottom: "-10%", left: "50%", transform: "translate(-50%, -50%)" }}
           className="profile--journeyTitle">
-          <p>DISCOVER</p>
+          <p>LATEST</p>
           <p>DIGITAL CAMPAIGNS</p>
         </GradientText>
         <InstaRow

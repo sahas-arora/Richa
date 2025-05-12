@@ -95,7 +95,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         backgroundImage: `url(${currentService.backgroundImage})`,
                         height: currentService.name === "Digital Campaigns" ? "140vh" : "125vh",
                         marginTop: "2rem",
-                        backgroundPositionY: currentService.name === "Articles" ? 150 : 100,
+                        backgroundPositionY: currentService.name === "Articles" ? 100 : 100,
                         backgroundSize: "cover",
                         display: "flex",
                         flexDirection: "column",
@@ -138,8 +138,8 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
     return (
         <div className="service-content-container">
             {renderServiceData}
-            {(currentService.name !== "Creative Writing" && currentService.name !== "Masterclasses") ? (
-                <div className="push-footer-down"></div>
+            {(currentService.name !== "Masterclasses") ? (
+                <div style={{ minHeight: currentService.name === "Creative Writing" && "20vh" }} className="push-footer-down"></div>
             ) : null}        </div>
     );
 };

@@ -2,20 +2,23 @@
     position: relative;
     width: 100%;
     min-height: 100vh; // Ensure at least full height
-    padding-bottom: 8rem;
+    // padding-bottom: 8rem;
 }
 
 .push-footer-down {
     // min-height: 100vh;
-    height: 20vh;
+    min-height: 30vh;
     
-    @include respond(tab-port) {
-        height: 30vh;
-    }
+    // @include respond(tab-port) {
+    //     height: 45vh;
+    //     border: 1px solid red;
+    // }
+    
+    // @include respond(desktop) {
+    //     border: 1px solid red;
+    // }
 
-    @include respond(tab-port) {
-        height: 25vh;
-    }
+ 
   }
 
 
@@ -98,17 +101,7 @@
 .services-articles-container {
     width: 90vw;
     z-index: 1;
-    margin: 30vh auto 0 auto;
-    &::before {
-        content: "";
-        position: absolute;
-        bottom: 0%;
-        left: 0;
-        height: 10vh;
-        width: 100vw;
-        background-color: rgba(20,20, 20, 1);
-        background: linear-gradient(#141414, #141414); // fade into background
-        z-index: -1;
-
-    }
+    margin: 0 auto 0 auto;
+    padding-top: 50vh;
+  
 }
