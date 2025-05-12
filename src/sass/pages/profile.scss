@@ -34,11 +34,11 @@
   &--heading-container {
     position: relative;
     height: 80vh;
-    padding-bottom: 4rem; // <-- add this
+    padding-bottom: 10rem; // <-- add this
 
 
     @include respond(desktop) {
-      height: 100vh;
+      height: 130vh;
     }
 
     width: 100vw;
@@ -54,7 +54,7 @@
       text-align: center;
       z-index: 2;
       font-size: 5rem;
-      margin-bottom: 2rem; // <-- add this to move heading up
+      margin-bottom: 10rem; // <-- add this to move heading up
 
     }
 
@@ -233,7 +233,7 @@
       z-index: 1;
       height: 400px;
       width: auto;
-      margin-top: -11rem; // <-- pull image slightly up
+      margin-top: -32rem; // <-- pull image slightly up
 
       // border: 1px solid red;
     }

@@ -1,5 +1,5 @@
 import "../../sass/pages/profile.scss";
-import richa from "../../assets/images/profile/richa.jpg";
+import richa from "../../assets/images/profile/richa_profile.png";
 import ScrollReveal from "../../components/ScrollReveal";
 
 import ProfileDesc from "./ProfileDesc";
@@ -96,7 +96,7 @@ export const Profile = (): React.JSX.Element => {
         baseRotation={0}
         blurStrength={4}
         textClassName="campaigns-richa--p"
-        textMargin="3rem auto 0 auto"
+        textMargin="5rem auto 0 auto"
         containerClassName="gradient-container"
         textStyle={{ zIndex: 1 }}
       >
@@ -123,7 +123,7 @@ export const Profile = (): React.JSX.Element => {
           onViewAllClick={() => window.open("https://www.instagram.com/richagoyalsikri?igsh=MXdxMXNiMDgwMHZzbg==")}
           viewAll
           style={{ position: "absolute", bottom: "-60%", left: "5%", margin: "0 auto", justifyContent: "space-between", width: "90%" }}
-          imageStyle={{ marginBottom: "7rem ", height: "inherit", padding: 0 }} />
+          imageStyle={{ marginBottom: "7rem", height: "inherit" }} />
       </div>
 
       <div style={{ height: "50vh" }} />
@@ -143,7 +143,7 @@ export const Profile = (): React.JSX.Element => {
           baseRotation={0}
           blurStrength={4}
           textClassName="campaigns-richa--p"
-          addMargin={"16.5rem 15vw"}
+          addMargin={"16rem 15vw"}
         >
           In 2020, Richa was commissioned by coloured gemstone mining and
           marketing firm, Gemfields to research and write a collection of 24 short
@@ -173,7 +173,7 @@ export const Profile = (): React.JSX.Element => {
           customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083", }}
           textStyle={{ fontSize: "1.2rem", color: "#C9B083", height: "3rem", marginBottom: 0 }}
           buttonStyle={{
-            marginTop: "2rem",
+            // marginTop: "2rem",
           }}
         />
 
