@@ -9,7 +9,6 @@ import AnimatedContent from "../../components/AnimatedContent";
 import GradientText from "../../components/GradientText";
 import { SplitText } from "../../components/SplitText";
 import Cluster from "../../components/Cluster";
-import journey_began_img from "../../assets/images/profile/richa_goyal_sikri_journey_img.png";
 import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
 import diamond from "../../assets/images/profile/richa_goyal_diamond.png";
