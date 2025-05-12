@@ -2,8 +2,14 @@
 import { ContentWithBorder } from "./ContentWithBorder";
 import { motion } from "framer-motion";
 import { HoveredButton } from "./HoveredButton";
+import { useCallback } from "react";
 
 export const ArticleColumn = ({ article, img }: { article: any; img?: string }) => {
+
+  const onReadMoreClick = useCallback(() => {
+    return window.open(article.link)
+  }, [article.link]);
+
 
   if (img) {
     return (
@@ -65,6 +71,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string }) 
         <div
         >
           <HoveredButton
+            onClick={onReadMoreClick}
             borderWidth="120px"
             borderHeight="30px"
             text="Read More"

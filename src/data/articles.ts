@@ -76,104 +76,105 @@ export const articles = [
   {
     id: 1,
     name: "Diamonds",
-    articles: [
-      {
-        id: "ndc_surat",
-        publisher: "Natural Diamond Council",
-        label: "Surat - An agora of diamonds",
-        text: "Discover Surat's transformation into a global diamond hub, merging heritage and tech in a thriving industry.",
-        link: "#",
-        img: surat
-      },
-      {
-        id: "rapaport_1",
-        publisher: "Rapaport Magazine",
-        label: "What the diamond trade can learn from the synthetic gem market",
-        text: "Exploring how natural diamonds can adapt strategies from the synthetic gem market's evolution.",
-        link: "#",
-        img: rapaport_1
-      },
-      {
-        id: "rapaport_2",
-        publisher: "Rapaport Magazine",
-        label: "Elusive Rainbow: Fancy Colour Diamonds",
-        text: "The rare beauty and increasing popularity of naturally colored diamonds in the global market.",
-        link: "#",
-        img: rapaport_2
-      },
-      {
-        id: "harpers_bazaar",
-        publisher: "Harper's Bazaar",
-        label: "Vintage Jewellery - The new moderns",
-        text: "How vintage diamond jewellery styles are being reinterpreted for contemporary audiences.",
-        link: "#",
-        img: harper
-      },
-      {
-        id: "",
-        publisher: "Natural Diamond Council",
-        label: "The Indore Pears",
-        text: "",
-        link: "#",
-        img: indore
-      },
-      {
-        id: "ndc_cutting",
-        publisher: "Natural Diamond Council",
-        label: "Reliving the past: diamond cutting",
-        text: "The art and evolution of diamond cutting techniques through history.",
-        link: "#",
-        img: harper
-      },
-      {
-        id: "rapaport_3",
-        publisher: "Rapaport Magazine",
-        label: "India in Focus",
-        text: "India's growing influence and innovation in the global diamond industry.",
-        link: "#",
-        img: india
-      },
-      {
-        id: "ndc_golconda",
-        publisher: "Natural Diamond Council",
-        label: "Epic Diamonds - Golconda",
-        text: "The legendary Golconda diamonds and their enduring legacy in gemology.",
-        link: "#",
-        img: golconda
-      },
-      {
-        id: "ndc_dragon",
-        publisher: "Natural Diamond Council",
-        label: "House of Dragon",
-        text: "Exploring dragon-inspired diamond jewellery designs through the ages.",
-        link: "#",
-        img: house_of_dragon
-      },
-      {
-        id: "robb_singapore",
-        publisher: "Robb Report Singapore",
-        label: "Argyle Diamond Mir",
-        text: "The final chapter of Australia's iconic Argyle diamond mine and its impact.",
-        link: "#",
-        img: argyle
-      },
-      {
-        id: "ndc_althani",
-        publisher: "Natural Diamond Council",
-        label: "Al-Thani Collection",
-        text: "A glimpse into one of the world's most prestigious diamond collections.",
-        link: "#",
-        img: al_thani
-      },
-      {
-        id: "ndc_portraits",
-        publisher: "Natural Diamond Council",
-        label: "Portraits & Paperweights",
-        text: "How diamonds have been used in unexpected artistic applications throughout history.",
-        link: "#",
-        img: port_and_paper
-      }
-    ]
+    articles:
+      [
+        {
+          id: "ndc_surat",
+          publisher: "Natural Diamond Council",
+          label: "Surat - An agora of diamonds",
+          text: "Discover Surat's transformation into a global diamond hub, merging heritage and tech in a thriving industry.",
+          link: "https://www.naturaldiamonds.com/responsible/surat-an-agora-of-diamonds/",
+          img: surat
+        },
+        {
+          id: "rapaport_1",
+          publisher: "Rapaport Magazine",
+          label: "What the diamond trade can learn from the synthetic gem market",
+          text: "Exploring how natural diamonds can adapt strategies from the synthetic gem market's evolution.",
+          link: "https://rapaport.com/magazine-article/what-the-diamond-trade-can-learn-from-the-synthetic-gem-market/",
+          img: rapaport_1
+        },
+        {
+          id: "rapaport_2",
+          publisher: "Rapaport Magazine",
+          label: "Elusive Rainbow: Fancy Colour Diamonds",
+          text: "The rare beauty and increasing popularity of naturally colored diamonds in the global market.",
+          link: "https://rapaport.com/magazine-article/elusive-rainbow-why-do-fancy-shapes-make-colors-pop/",
+          img: rapaport_2
+        },
+        {
+          id: "harpers_bazaar",
+          publisher: "Harper's Bazaar",
+          label: "Vintage Jewellery - The new moderns",
+          text: "How vintage diamond jewellery styles are being reinterpreted for contemporary audiences.",
+          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/vintage-diamond-fine-and-high-jewellery-collections/",
+          img: harper
+        },
+        {
+          id: "ndc_indore",
+          publisher: "Natural Diamond Council",
+          label: "The Indore Pears",
+          text: "",
+          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/the-story-of-an-iconic-pair-of-beautifully-matched-natural-diamonds/",
+          img: indore
+        },
+        {
+          id: "ndc_cutting",
+          publisher: "Natural Diamond Council",
+          label: "Reliving the past: diamond cutting",
+          text: "The art and evolution of diamond cutting techniques through history.",
+          link: "https://rapaport.com/magazine-article/reliving-the-past/",
+          img: harper
+        },
+        {
+          id: "rapaport_3",
+          publisher: "Rapaport Magazine",
+          label: "India in Focus",
+          text: "India's growing influence and innovation in the global diamond industry.",
+          link: "https://rapaport.com/magazine-article/india-in-focus/",
+          img: india
+        },
+        {
+          id: "ndc_golconda",
+          publisher: "Natural Diamond Council",
+          label: "Epic Diamonds - Golconda",
+          text: "The legendary Golconda diamonds and their enduring legacy in gemology.",
+          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/portraits-and-paperweights-jewels-of-nizamshyderabad/",
+          img: golconda
+        },
+        {
+          id: "ndc_dragon",
+          publisher: "Natural Diamond Council",
+          label: "House of Dragon",
+          text: "Exploring dragon-inspired diamond jewellery designs through the ages.",
+          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/game-of-thrones-natural-diamonds-dragons-and-the-legacy-of-faberge/",
+          img: house_of_dragon
+        },
+        {
+          id: "robb_singapore",
+          publisher: "Robb Report Singapore",
+          label: "Argyle Diamond Mine",
+          text: "The final chapter of Australia's iconic Argyle diamond mine and its impact.",
+          link: "https://www.robbreport.com.sg/rio-tintos-argyle-diamond-mine-has-finally-closed-finally-allowing-the-land-to-rest-and-take-a-breather/",
+          img: argyle
+        },
+        {
+          id: "ndc_althani",
+          publisher: "Natural Diamond Council",
+          label: "Al-Thani Collection",
+          text: "A glimpse into one of the world's most prestigious diamond collections.",
+          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/the-al-thani-collection-of-royal-gems-and-jewels/",
+          img: al_thani
+        },
+        {
+          id: "ndc_portraits",
+          publisher: "Natural Diamond Council",
+          label: "Portraits & Paperweights",
+          text: "How diamonds have been used in unexpected artistic applications throughout history.",
+          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/portraits-and-paperweights-jewels-of-nizamshyderabad/",
+          img: port_and_paper
+        }
+      ]
   },
   {
     id: 2,
