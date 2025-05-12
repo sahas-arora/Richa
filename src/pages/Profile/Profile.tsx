@@ -89,29 +89,31 @@ export const Profile = (): React.JSX.Element => {
         }
       />
 
+      <div style={{ display: "flex", justifyContent: "center", marginBottom: "-6rem" }}>
+        <ScrollReveal
+          baseOpacity={0.1}
+          enableBlur={true}
+          baseRotation={0}
+          blurStrength={4}
+          textClassName="campaigns-richa--p"
+          // textMargin="5rem auto 2rem auto"
+          containerClassName="gradient-container"
+          textStyle={{ zIndex: 1, width: "75%", padding: "18vh 0" }}
+        >
+          Laterally, she began researching jewelry design history, enrolled in a
+          GIA course, documenting her bespoke experiences and learnings on
+          Instagram in 2017. Her efforts led to organic, content driven growth,
+          fetching high scores on social media audits, and a curated audience of
+          ~64,800 on Insta. Her style of education via storytelling garnered
+          interest, and engagement for content creation with key press and
+          industry stakeholders. Notable ones include, Gemfields, Robb Report, Art
+          Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald
+          Symposium (Colombia), Natural Diamond Council.
+        </ScrollReveal>
 
-      <ScrollReveal
-        baseOpacity={0.1}
-        enableBlur={true}
-        baseRotation={0}
-        blurStrength={4}
-        textClassName="campaigns-richa--p"
-        textMargin="5rem auto 2rem auto"
-        containerClassName="gradient-container"
-        textStyle={{ zIndex: 1 }}
-      >
-        Laterally, she began researching jewelry design history, enrolled in a
-        GIA course, documenting her bespoke experiences and learnings on
-        Instagram in 2017. Her efforts led to organic, content driven growth,
-        fetching high scores on social media audits, and a curated audience of
-        ~64,800 on Insta. Her style of education via storytelling garnered
-        interest, and engagement for content creation with key press and
-        industry stakeholders. Notable ones include, Gemfields, Robb Report, Art
-        Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald
-        Symposium (Colombia), Natural Diamond Council.
-      </ScrollReveal>
+      </div>
 
-      <div className="profile--journey-container" style={{ backgroundPosition: "center", zIndex: 0, marginTop: 0 }}>
+      <div className="profile--journey-container" style={{ backgroundPositionY: "-20rem" }}>
         <GradientText
           animationSpeed={2}
           style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", bottom: "-10%", left: "50%", transform: "translate(-50%, -50%)" }}
@@ -143,7 +145,11 @@ export const Profile = (): React.JSX.Element => {
           baseRotation={0}
           blurStrength={4}
           textClassName="campaigns-richa--p"
-          addMargin={"16rem 15vw"}
+          textStyle={{
+            paddingTop: "30vh",
+            width: "80%"
+          }}
+        // addMargin={"16rem 15vw"}
         >
           In 2020, Richa was commissioned by coloured gemstone mining and
           marketing firm, Gemfields to research and write a collection of 24 short
@@ -172,13 +178,11 @@ export const Profile = (): React.JSX.Element => {
           borderHeight="3rem"
           customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083", }}
           textStyle={{ fontSize: "1.2rem", color: "#C9B083", height: "3rem", marginBottom: 0 }}
-          buttonStyle={{
-            // marginTop: "2rem",
-          }}
+
         />
 
       </div>
 
-    </div>
+    </div >
   );
 };

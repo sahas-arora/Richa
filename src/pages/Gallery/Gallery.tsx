@@ -44,6 +44,10 @@ export const Gallery = () => {
       const minimapVisibleHeight = minimap.clientHeight;
       const previewScrollHeight = preview.scrollHeight - minimapVisibleHeight;
 
+      // Set initial position for the minimap to match the first image
+      preview.scrollTop = 0;
+
+      // Sync the minimap scroll with the gallery scroll
       ScrollTrigger.create({
         trigger: gallerymap,
         start: "top top",
@@ -129,7 +133,7 @@ export const Gallery = () => {
           <div className="gallery-header">
             <h1 className="gallery-heading">GALLERY</h1>
             <h2 className="gallery-subheading">
-              Jounalist, Gemoloigist, Author, Digital Storyteller
+              Journalist, Gemologist, Author, Digital Storyteller
             </h2>
             <h3 className="gallery-sub-subheading">
               From museum rarities to modern marvels — explore Richa's lens on the world of jewellery.

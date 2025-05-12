@@ -22,13 +22,13 @@
         color: transparent;
         -webkit-text-fill-color: transparent;
     }
-    // margin: 2rem 0 6rem 0;
 }
 
 .media-coverage-articles-container {
     display: flex;
     width: 90vw;
     flex-wrap: wrap;
+    margin: 0 auto;
 
     h4 {
         padding-top: 1rem;

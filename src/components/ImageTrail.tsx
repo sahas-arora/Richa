@@ -69,7 +69,7 @@ class ImageTrailVariant2 {
     this.zIndexVal = 1;
     this.activeImagesCount = 0;
     this.isIdle = true;
-    this.threshold = 80;
+    this.threshold = 70;
 
     this.mousePos = { x: 0, y: 0 };
     this.lastMousePos = { x: 0, y: 0 };
@@ -101,15 +101,14 @@ class ImageTrailVariant2 {
 
     container.addEventListener("mousemove", handlePointerMove);
     container.addEventListener("touchmove", handlePointerMove);
-
     container.addEventListener("mousemove", initRender);
     container.addEventListener("touchmove", initRender);
   }
 
   render() {
     const distance = getMouseDistance(this.mousePos, this.lastMousePos);
-    this.cacheMousePos.x = lerp(this.cacheMousePos.x, this.mousePos.x, 0.1);
-    this.cacheMousePos.y = lerp(this.cacheMousePos.y, this.mousePos.y, 0.1);
+    this.cacheMousePos.x = lerp(this.cacheMousePos.x, this.mousePos.x, 0.075);
+    this.cacheMousePos.y = lerp(this.cacheMousePos.y, this.mousePos.y, 0.075);
 
     if (distance > this.threshold) {
       this.showNextImage();
@@ -138,14 +137,14 @@ class ImageTrailVariant2 {
         img.DOM.el,
         {
           opacity: 1,
-          scale: 0,
+          scale: 0.4,
           zIndex: this.zIndexVal,
           x: this.cacheMousePos.x - img.rect.width / 2,
           y: this.cacheMousePos.y - img.rect.height / 2,
         },
         {
-          duration: 0.4,
-          ease: "power1",
+          duration: 0.35,
+          ease: "power1.out",
           scale: 1,
           x: this.mousePos.x - img.rect.width / 2,
           y: this.mousePos.y - img.rect.height / 2,
@@ -155,12 +154,12 @@ class ImageTrailVariant2 {
       .fromTo(
         img.DOM.inner,
         {
-          scale: 2.8,
-          filter: "brightness(250%)",
+          scale: 1.8,
+          filter: "brightness(200%)",
         },
         {
-          duration: 0.4,
-          ease: "power1",
+          duration: 0.35,
+          ease: "power1.out",
           scale: 1,
           filter: "brightness(100%)",
         },
@@ -169,12 +168,12 @@ class ImageTrailVariant2 {
       .to(
         img.DOM.el,
         {
-          duration: 0.4,
-          ease: "power2",
+          duration: 0.3,
+          ease: "power2.inOut",
           opacity: 0,
           scale: 0.2,
         },
-        0.45
+        0.4
       );
   }
 

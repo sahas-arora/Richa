@@ -19,8 +19,6 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
 
   if (renderArticleService) {
     return <div style={{ borderBottom: "1px solid #cccccc" }}>
-
-
       <AnimatedContent className="media-coverage-articles-container">
         <div className="articles-row" style={{ marginBottom: "1rem" }}>
           {diamondArticles.articles.slice(0, 4).map((article, index) => {
@@ -77,7 +75,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
       </GradientText>
       <div className="media-coverage-articles-container">
         <AnimatedContent>
-          <div className="articles-row">
+          <div className="articles-row" style={{ width: "90vw" }}>
 
             {mediaCoverageArticles.articles.slice(0, 4).map((article, index) => {
               return (
@@ -88,6 +86,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.02, delay: 0.05 }}
                   whileHover={{ translateY: "-1rem" }}
+
                 >
                   <ArticleColumn article={article} key={index} />
                 </motion.div>
@@ -99,7 +98,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
         </AnimatedContent>
 
         <AnimatedContent>
-          <div className="articles-row" style={{ marginBottom: "-1rem" }}>
+          <div className="articles-row" style={{ width: "90vw" }}>
             {mediaCoverageArticles.articles.slice(4, 8).map((article, index) => {
               return (
                 // <AnimatedContent className="article-column">
