@@ -34,7 +34,7 @@
     &--img3 {
       width: 450px;
       @include clusterItem();
-      bottom: 0;
+      bottom: -10%;
       left: 30%;
       z-index: 3;
     }
