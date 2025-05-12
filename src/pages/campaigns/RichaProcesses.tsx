@@ -25,7 +25,7 @@ export const RichaProcesses = () => {
         width="90vw"
         clusterStyle={{
           margin: '0 auto',
-
+          padding: "10rem 0",
         }}
         revealLeft="50%"
         revealTop="50%"

@@ -14,7 +14,7 @@ export const RichaIntro = () => {
         }
       }
     >
-      <img style={{ width: "100vw", height: "90vh", padding: "2rem" }} src={campaigns_intro} />
+      <img style={{ height: "100vh", width: "100vw", objectFit: "contain", padding: "2rem 0" }} src={campaigns_intro} />
     </AnimatedContent>
   );
 };

@@ -15,25 +15,18 @@ export const DigitalCampaigns = () => {
         <div className="campaigns-container-intro-info-container-p1" >
           <GradientText
             animationSpeed={2}
-            // style={{ margin: "5.5rem auto 0 auto" }}
-            style={{ padding: "4rem auto", margin: "0 auto", letterSpacing: "0.1rem", zIndex: 100 }}
+            style={{ padding: "0rem auto", margin: "-6rem auto 2rem auto", letterSpacing: "0.1rem", zIndex: 100 }}
           >
-            DIGITAL CAMPAIGN
+            DIGITAL CAMPAIGN BY RICHA GOYAL SIKRI
           </GradientText>
-          <GradientText
-            style={{ margin: "0 auto", paddingTop: "1rem", letterSpacing: "0.1rem" }}
-            // style={{ margin: "0 auto" }}
-            animationSpeed={2}
-          >
-            BY RICHA GOYAL SIKRI
-          </GradientText>
+
           <ScrollReveal
             baseOpacity={0.1}
             enableBlur={true}
             baseRotation={0}
             blurStrength={4}
             textClassName="campaigns-richa--p"
-            textMargin="2rem 0"
+            textMargin="1rem 0"
             textStyle={{ width: "100%" }}
           >
             Richa Goyal Sikri is a digital storyteller with a sharp marketing
@@ -45,23 +38,19 @@ export const DigitalCampaigns = () => {
           </ScrollReveal>
 
         </div>
-        <AnimatedContent
-          className="campaigns-container-intro-info-container-p2"
-          config={{
-            tension: 40,
-            friction: 25
-          }}
-          delay={100}
-        >
-          <img src={richa_cutout_dc} className="campaigns-container-intro-info-container-p2-img" />
-        </AnimatedContent>
+
       </div>
 
-      <InstaRow
-        imageStyle={{ marginBottom: "5rem" }}
-        viewAll
-        style={{ margin: "5.5rem auto", justifyContent: "space-between", width: "90%" }}
-      />
+      <div style={{ marginTop: "-5rem" }}>
+        <InstaRow
+          viewAll
+          style={{
+            // margin: "-4rem auto", 
+            justifyContent: "space-between", width: "90%"
+          }}
+        />
+      </div>
+      <div style={{ height: "10vh" }} />
       <RichaProcesses />
       <InstaRow
         imageStyle={{ margin: "2rem 0" }}

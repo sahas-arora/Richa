@@ -13,7 +13,7 @@ const CampaignHeader = () => {
       <Cluster
         width="100vw"
         heading={"CAMPAIGNS"}
-        revealTop="45%"
+        revealTop="40%"
         revealBottom="0"
         imageStyles={[
           {

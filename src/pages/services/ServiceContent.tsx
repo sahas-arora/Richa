@@ -42,7 +42,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         </div>
                     </AnimatedContent>
 
-                    <div style={{ height: "55vh", width: "100vw", display: "flex", justifyContent: "space-between", margin: "0 auto", border: "1px solid red" }}>
+                    <div style={{ height: "55vh", width: "100vw", display: "flex", justifyContent: "space-between", margin: "0 auto" }}>
                         {images.map((_, index) => (
                             <AnimatedContent
                                 className="cw-image"
