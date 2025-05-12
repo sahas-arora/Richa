@@ -3,7 +3,7 @@ import { ContentWithBorder } from "./ContentWithBorder";
 import { motion } from "framer-motion";
 import { HoveredButton } from "./HoveredButton";
 
-export const ArticleColumn = ({ article, img }: { article: any; img: string }) => {
+export const ArticleColumn = ({ article, img }: { article: any; img?: string }) => {
 
   if (img) {
     return (
