@@ -83,7 +83,6 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
     width: pxBorderRadius,
     borderRadius: "50%",
     backgroundColor: transparentCircle ? "#000" : backgroundColor,
-    mixBlendMode: transparentCircle ? "destination-out" : "normal",
     pointerEvents: "none", // Make them non-interactive
     // position: "absolute",
     // boxSizing: "border-box",
