@@ -63,7 +63,7 @@ export const InstaRow = ({
         style={{
           position: "absolute",
           width: "10vw",
-          bottom: "4%",
+          bottom: "5%",
           left: "0%",
           cursor: "pointer"
         }}

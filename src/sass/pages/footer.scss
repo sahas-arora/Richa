@@ -79,6 +79,19 @@
       &--items {
         display: flex;
         gap: 10px;
+
+          img {
+            transition: transform 0.3s ease, filter 0.3s ease;
+      
+            &:hover {
+              cursor: pointer;
+              transform: translateY(-0.5rem);
+              // fill: #C9B083;
+  
+              filter: brightness(1) sepia(0.6)  hue-rotate(-20deg) saturate(1) contrast(0.95);
+            }
+          
+        }
       }
     }
   }
