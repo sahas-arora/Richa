@@ -51,10 +51,12 @@
     justify-content: flex-end;
 
       &-text {
+        color: #c9b083;
       text-align: center;
+      font-family: AcademyEngraved;
       z-index: 2;
       font-size: 5rem;
-      margin-bottom: 7rem; // <-- add this to move heading up
+      margin-bottom: 15rem; // <-- add this to move heading up
 
     }
 
@@ -237,7 +239,7 @@
       z-index: 1;
       height: 400px;
       width: auto;
-      margin-top: -20rem; // <-- pull image slightly up
+      margin-top: -32rem; // <-- pull image slightly up
 
       // border: 1px solid red;
     }

@@ -8,12 +8,19 @@
 .push-footer-down {
     // min-height: 100vh;
     height: 20vh;
+    
+    @include respond(tab-port) {
+        height: 30vh;
+    }
+
+    @include respond(tab-port) {
+        height: 25vh;
+    }
   }
 
 
 .services-intro-reveal-text {
     margin: 0 auto;    
-
 }
 
 
@@ -31,7 +38,7 @@
         font-size: 1.8rem;
         font-family: Inter;
         letter-spacing: 0.2rem;
-        margin: -10px auto;
+        margin: -15px auto;
         
         .word {
             font-family: AzSLight;
@@ -91,7 +98,7 @@
 .services-articles-container {
     width: 90vw;
     z-index: 1;
-    margin: 25vh auto 0 auto;
+    margin: 30vh auto 0 auto;
     &::before {
         content: "";
         position: absolute;

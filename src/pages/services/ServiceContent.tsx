@@ -138,7 +138,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
     return (
         <div className="service-content-container">
             {renderServiceData}
-            {currentService.name !== "Creative Writing" && currentService.name !== "Masterclasses" && <div className="push-footer-down"></div>}
+            {currentService.name !== "Creative Writing" || currentService.name !== "Masterclasses" ? <div className="push-footer-down"></div> : null}
         </div>
     );
 };

@@ -154,8 +154,9 @@ const Cluster: FC<ClusterProps> = ({
       const dir = e.deltaY > 0 ? "down" : "up";
       setProgress((prev) => {
         const next = dir === "down"
-          ? Math.min(prev + 10, animationDuration)
-          : Math.max(prev - 10, 0);
+          ? Math.min(prev + 20, animationDuration)
+          : Math.max(prev - 20, 0);
+
         if ((dir === "down" && next >= animationDuration) || (dir === "up" && next <= 0)) {
           unlockScroll();
         }
@@ -168,9 +169,10 @@ const Cluster: FC<ClusterProps> = ({
   }, [locked, animationDuration, unlockScroll]);
 
   const revealSpring = useSpring({
-    transform: `translate(-50%, -50%) scale(${progress / animationDuration})`,
+    opacity: progress / animationDuration,
     config: { tension: 180, friction: 40, precision: 0.01 },
     immediate: progress < 5 || progress >= animationDuration,
+
   });
 
   const getElementStyle = (index: number) => {
@@ -259,6 +261,8 @@ const Cluster: FC<ClusterProps> = ({
                 ...revealSpring,
                 left: revealLeft || "50%",
                 top: revealTop || "20%",
+                transform: "translate(-50%, -50%)", // just for centering
+
               }}
             >
               {revealContent}

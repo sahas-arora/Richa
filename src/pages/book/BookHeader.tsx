@@ -1,3 +1,4 @@
+import React from "react";
 import Cluster from "../../components/Cluster";
 import { BookIntro } from "./BookIntro";
 
@@ -7,7 +8,7 @@ const imagesMap: Record<string, { default: string }> = import.meta.glob(
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
-export const BookHeader = () => {
+const BookHeader = () => {
   return (
     <div className="campaigns-header">
       <Cluster
@@ -69,3 +70,5 @@ export const BookHeader = () => {
     </div>
   );
 };
+
+export default BookHeader;

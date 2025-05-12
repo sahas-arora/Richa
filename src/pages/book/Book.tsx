@@ -1,4 +1,4 @@
-import { BookHeader } from "./BookHeader";
+import BookHeader from "./BookHeader";
 import { MediaCoverage } from "./MediaCoverage";
 import book_outro from "../../assets/images/book/intro/book_outro_updated.png";
 import ScrollReveal from "../../components/ScrollReveal";
@@ -9,10 +9,12 @@ import { HoveredButton } from "../../components/HoveredButton";
 
 
 export const Book = () => {
+
+
     return (
         <div className="campaigns-container">
             <BookHeader />
-            <AnimatedContent delay={1500} className="campaigns-container-intro-info-container">
+            <AnimatedContent delay={0} className="campaigns-container-intro-info-container">
                 <div className="campaigns-container-intro-info-container-p1" style={{ marginTop: "-1REM" }} >
                     <GradientText
                         animationSpeed={2}
@@ -47,7 +49,7 @@ export const Book = () => {
                         tension: 40,
                         friction: 25
                     }}
-                    delay={1000}
+                    delay={0}
                 >
                     <img src={richa_cutout_dc} style={{ width: "30vw", height: "80vh", bottom: "-3%" }} className="campaigns-container-intro-info-container-p2-img" />
                 </AnimatedContent>

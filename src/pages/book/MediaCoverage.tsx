@@ -18,7 +18,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
   const diamondArticles = articles.filter((category) => category.name === "Diamonds")[0];
 
   if (renderArticleService) {
-    return <div className="media-coverage-articles-container" style={{ marginTop: "20rem", borderBottom: "1px solid #cccccc" }}>
+    return <div className="media-coverage-articles-container" style={{ marginTop: "25rem", borderBottom: "1px solid #cccccc" }}>
       <AnimatedContent>
         <div className="articles-row" style={{ marginBottom: "1rem" }}>
           {diamondArticles.articles.slice(0, 4).map((article, index) => {
