@@ -13,17 +13,22 @@ export const ServicesHeader = () => {
 
   return (
     <div className="campaigns-header">
+      <div style={{ height: "5vh" }} />
+
       <Cluster
         images={images}
+        width="80vw"
         height="100vh"
-        width="100vw"
         lockOffset="0vh"
         heading="SERVICES"
-        revealTop="10%"
+        revealTop="40%"
         revealBottom="0"
+        revealStyle={{
+          top: "10%"
+        }}
         headingContainerStyle={{
-          top: "65%",
-          left: "55%",
+          top: "55%",
+          left: "50%",
           transform: "translate(-50%, -50%)"
         }}
         headingStyle={{
@@ -31,28 +36,25 @@ export const ServicesHeader = () => {
         }}
         imageStyles={[
           {
-            left: '0%',
-            top: '45%',
-            zIndex: 2,
-            width: '35vw',
+            left: "-5%",
+            width: "30vw"
           },
           {
             top: '0',
             left: '15%',
             zIndex: 1,
-            width: '30vw'
 
           },
           {
-            bottom: '0%',
-            left: '25%',
+            bottom: '10%',
+            left: '30%',
             zIndex: 3,
-            width: '60vw',
+            width: "30vw"
             // height: '0vh'
 
           },
           {
-            left: '39%',
+            left: '45%',
             top: '15%',
             zIndex: 4,
             opacity: 1
@@ -60,18 +62,15 @@ export const ServicesHeader = () => {
 
           },
           {
-            width: '34vw',
             right: '0%',
             top: '20%',
-            zIndex: 3,
+            zIndex: 2,
+            width: "30vw"
             // height: '10vh'
 
           },
         ]}
-        revealStyle={{
-          marginTop: "30vh"
 
-        }}
 
         revealContent={
           <AnimatedContent className="campaigns-intro--image"
@@ -87,6 +86,8 @@ export const ServicesHeader = () => {
           </AnimatedContent>
         }
       />
+      <div style={{ height: "5vh" }} />
+
     </div>
   );
 };

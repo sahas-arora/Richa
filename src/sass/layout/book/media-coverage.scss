@@ -4,7 +4,7 @@
     flex-direction: column;
     justify-content: space-between;
     margin: 0 auto;
-    width: 90vw;
+    width: 80vw;
     gap: 0rem;
     border-bottom: 1px solid #ccc;;
 
@@ -26,12 +26,19 @@
 
 .media-coverage-articles-container {
     display: flex;
-    width: 90vw;
+    width: 80vw;
     flex-wrap: wrap;
     margin: 0 auto;
 
     h4 {
         padding-top: 1rem;
+    }
+
+
+    .article-info-container {
+        h3 {
+            // width: 65%;
+        }
     }
    
     // padding: 0px 10rem;

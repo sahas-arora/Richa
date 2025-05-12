@@ -133,10 +133,10 @@ export const Gallery = () => {
           <div className="gallery-header">
             <h1 className="gallery-heading">GALLERY</h1>
             <h2 className="gallery-subheading">
-              Journalist, Gemologist, Author, Digital Storyteller
+              From museum rarities to modern marvels —
             </h2>
             <h3 className="gallery-sub-subheading">
-              From museum rarities to modern marvels — explore Richa's lens on the world of jewellery.
+              explore Richa's lens on the world of jewellery.
             </h3>
           </div>
           <div className="images">

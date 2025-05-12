@@ -25,7 +25,7 @@
       z-index: 1;
     }
     &--img2 {
-      width: 540px;
+      width: 450px;
       @include clusterItem();
       top: 0;
       left: 20%;
@@ -34,7 +34,7 @@
     &--img3 {
       width: 450px;
       @include clusterItem();
-      bottom: -30%;
+      bottom: 5%;
       left: 30%;
       z-index: 3;
     }

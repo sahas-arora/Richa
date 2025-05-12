@@ -36,7 +36,7 @@ export const Services = () => {
     return (
         <div className="services-container">
             <ServicesHeader />
-            <div style={{ height: "60vh", display: "flex", justifyContent: "center", flexDirection: "column", paddingBottom: "2rem" }}>
+            <div style={{ height: "50vh", display: "flex", justifyContent: "center", flexDirection: "column", paddingBottom: "4rem" }}>
 
                 <ScrollReveal
                     baseOpacity={0.1}

@@ -5,13 +5,17 @@
 
 .gallery-header {
   text-align: center;
-  height: 80vh;
+  height: 100vh;
+  width: 80vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 .gallery-heading {
   font-family: "AcademyEngraved";
+  margin: 1rem auto 0 auto;
+  padding-bottom: 1rem;
+
   font-size: 7rem;
   font-weight: lighter;
   color: #c9b083;
@@ -19,32 +23,38 @@
 
 .gallery-subheading {
   font-size: clamp(1rem, 2vw, 2rem);
-  color: #808080;
+  color: #cccccc;
+  width: 60%;
+  margin: -1rem auto;
+
 }
 .gallery-sub-subheading {
-  font-size: 1rem;
+  font-size: 1.5rem;
   color: #808080;
-  margin: 1rem auto;
-  width: 30%;
+  margin: 1.5rem auto;
 }
 
 .gallery {
   position: relative;
   display: flex;
-  width: 100%;
+  width: 100vw;
+  // border: 1px solid red;
 }
 
 .minimap {
+  flex: 0.1;
   position: sticky;
   top: 0;
-  width: 20%; /* Increased width for a bigger minimap */
-  height: 140vh; /* Full height to match the gallery */
+  // width: 20vw; /* Increased width for a bigger minimap */
+  height: 100%; /* Full height to match the gallery */
   padding: 0 2rem; /* Adjust padding for better fit */
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  overflow-y: auto;
+  // overflow-y: auto;
   scrollbar-color: #c9b083;
+  overflow-y: scroll;
+
 
   .preview {
     display: flex;
@@ -52,66 +62,39 @@
     justify-content: start;
     height: 100%;
     width: 100%;
-    border: 1px solid red;
   }
 
   img {
-    height: 200px;
-    width: 300px;
-    // width: 200px; /* Increased image size */
-    // height: 200px; /* Increased thumbnail height */
-    // object-fit: cover;
+    height: 50px;
+    // width: 25vw;
   }
 }
 
-// .minimap {
-//   position: sticky;
-//   top: 0;
-//   width: 10%;
-//   height: 100vh;
-//   padding: 0 4rem;
-//   display: flex;
-//   justify-content: flex-start;
-//   align-items: center;
-//   overflow-y: auto;
-//   scrollbar-color: #c9b083;
-
-//   .preview {
-//     display: flex;
-//     flex-direction: column;
-//     justify-content: start;
-//     height: 100%;
-//   }
-
-//   img {
-//     width: 100px;
-//     height: 25px;
-//     object-fit: cover;
-//   }
-// }
-
 .gallerymap {
+  flex: 0.9;
   position: relative;
-  width: 100%;
   overflow-y: auto;
   scroll-behavior: smooth;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 .img {
   position: relative;
-  margin: 50px 2rem 0 0;
-  padding: 5rem 0;
+  padding: 10rem 0;
   display: flex;
-  justify-content: space-between;
-  width: 85%;
+  justify-content: space-around;
+  width: 100%;
 }
 
 .img-thumbnail {
   flex: 1;
   position: relative;
+  object-position: center;
   margin-top: 5px;
-  width: 2.5rem;
-  height: 4rem;
+  width: 5rem;
+  height: 1rem;
   overflow: hidden;
   opacity: 0.5;
   transition: border-color 0.3s ease;
@@ -121,5 +104,5 @@
 }
 
 .images {
-  width: 90vw;
+  width: 100%;
 }

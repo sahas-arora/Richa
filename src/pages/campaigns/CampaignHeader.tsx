@@ -10,57 +10,115 @@ const images = Object.values(imagesMap).map((mod) => mod.default);
 const CampaignHeader = () => {
   return (
     <div className="campaigns-header">
+      <div style={{ height: "10vh" }} />
       <Cluster
-        width="100vw"
-        heading={"CAMPAIGNS"}
-        revealTop="40%"
-        revealBottom="0"
+        lockOffset="0vh"
+        clusterStyle={{
+        }}
+        revealStyle={{
+          top: "10%"
+        }}
         imageStyles={[
           {
-            left: '0%',
-            top: '35%',
-            zIndex: 2,
-            width: '37.5vw',
+            left: "-5%",
+            width: "30vw"
           },
           {
-            top: '0',
+            top: '-5%',
             left: '15%',
-            zIndex: 1
+            zIndex: 1,
 
           },
           {
-            bottom: '0',
-            left: '35%',
+            bottom: '14%',
+            left: '30%',
             zIndex: 3,
-            width: '32.5vw'
+            width: "27.5vw"
+            // height: '0vh'
 
           },
           {
             left: '45%',
             top: '15%',
-            zIndex: 5,
-            width: "12vw"
+            zIndex: 4,
+            opacity: 1
+            // width: "12.5vw"
 
           },
           {
-            height: '50%',
-            right: ' 0%',
-            top: '47.5%',
-            zIndex: 4,
+            right: '0%',
+            top: '20%',
+            zIndex: 2,
+            width: "30vw"
+            // height: '10vh'
 
           },
         ]}
+        heading="CAMPAIGNS"
         images={images}
-        // imageStyl
+        revealTop="50%"
+        width="80vw"
         height="100vh"
-        headingStyle={{
-          fontSize: "7rem"
-        }}
-        lockOffset="0"
         revealContent={
           <RichaIntro />
+
         }
+        headingStyle={{
+          fontSize: "7rem",
+        }}
+        headingContainerStyle={{
+          left: "50%",
+          top: "50%"
+        }}
       />
+      {/* <Cluster
+        revealTop="50%"
+        width="100vw"
+        height="100vh"
+        heading={"THE BOOK"}
+        images={images}
+        revealTop="50%"
+        lockOffset="0vh"
+        imageStyles={[
+          {
+            left: '0%',
+            top: '45%',
+            zIndex: 2,
+          },
+          {
+            top: '0',
+            left: '15%',
+            zIndex: 1,
+
+          },
+          {
+            bottom: '0%',
+            left: '25%',
+            zIndex: 3,
+            // height: '0vh'
+
+          },
+          {
+            left: '39%',
+            top: '15%',
+            zIndex: 4,
+            opacity: 1
+            // width: "12.5vw"
+
+          },
+          {
+            right: '0%',
+            top: '20%',
+            zIndex: 2,
+            // height: '10vh'
+
+          },
+        ]}
+        revealContent={
+          <BookIntro />
+        }
+      /> */}
+
     </div>
   );
 };
