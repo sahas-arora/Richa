@@ -3,8 +3,6 @@ import { InstaRow } from "./InstaRow";
 import { RichaProcesses } from "./RichaProcesses";
 import ScrollReveal from "../../components/ScrollReveal";
 import GradientText from "../../components/GradientText";
-import AnimatedContent from "../../components/AnimatedContent";
-import richa_cutout_dc from "../../assets/images/campaigns/richa_campaings_cutout.png";
 
 
 export const DigitalCampaigns = () => {
@@ -36,7 +34,6 @@ export const DigitalCampaigns = () => {
             business strategy with captivating storytelling to craft impactful
             digital campaigns.
           </ScrollReveal>
-
         </div>
 
       </div>

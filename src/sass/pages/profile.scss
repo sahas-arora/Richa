@@ -239,7 +239,7 @@
       z-index: 1;
       height: 400px;
       width: auto;
-      margin-top: -25rem; // <-- pull image slightly up
+      margin-top: -27.5rem; // <-- pull image slightly up
 
       // border: 1px solid red;
     }
@@ -251,6 +251,7 @@
       width: 100%;
       position: absolute;
       background: linear-gradient(transparent, #141414);
+      z-index: 2;
     }
   }
 
@@ -299,16 +300,17 @@
 
   &--journey-container {
     margin-top: 2rem;
-    width: 100vw;
+    width: 95vw;
     height: 100vh;
+    margin: 0 auto;
     position: relative;
 
-    // background-size: contain;
+    background-size: contain;
     background-repeat: no-repeat;
     // background-position: top;
-    margin-bottom: 10vh;
+    // margin-bottom: 10vh;
     // z-index: -100;
-    background-image: url("../assets/images/profile/profile_journey_banner.png");
+    background-image: url("../assets/images/profile/richa_goyal_diamond.png");
 
     &::after {
       content: "";
@@ -346,7 +348,7 @@
 
   &--outro {
     height: 100vh;
-    width: 90vw;
+    width: 95vw;
     padding: 2rem 0;
     position: relative;
     background-image: url("../assets/images/profile/richa_goyal_sikri_profile_outro.png");

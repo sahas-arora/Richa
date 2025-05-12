@@ -9,7 +9,7 @@ import AnimatedContent from "../../components/AnimatedContent";
 import GradientText from "../../components/GradientText";
 import { SplitText } from "../../components/SplitText";
 import Cluster from "../../components/Cluster";
-import journey_began_img from "../../assets/images/profile/richa_journey_img.png";
+import journey_began_img from "../../assets/images/profile/richa_goyal_sikri_journey_img.png";
 import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
 
@@ -33,12 +33,14 @@ export const Profile = (): React.JSX.Element => {
 
       </div>
       <AnimatedContent
+        delay={0}
         config={
           {
-            tension: 40,
-            friction: 25
+            tension: 60,
+            friction: 20
           }
         }
+        distance={50}
         className="profile--richaImg">
         <img src={richa} />
       </AnimatedContent>
@@ -70,26 +72,42 @@ export const Profile = (): React.JSX.Element => {
       </ScrollReveal>
 
       <Cluster
-        clusterStyle={{}}
-        revealStyle={{}}
+        clusterStyle={{
+        }}
+        revealStyle={{
+          top: "0"
+        }}
         images={images}
         revealTop="60%"
-        revealLeft="50%"
-        lockOffset="0vh" width="90vw" height="100vh"
+        width="80vw"
+        height="70vh"
         revealContent={
-          <div style={{ position: "relative", backgroundImage: `url(${journey_began_img})`, height: "90vh", width: "90vw", backgroundSize: "contain", backgroundRepeat: "no-repeat" }}>
+          // <div style={{ position: "relative", border: "1px solid red", backgroundImage: `url(${journey_began_img})`, height: "90vh", width: "90vw", backgroundSize: "cover", backgroundRepeat: "no-repeat" }}>
+
+          <AnimatedContent className="campaigns-intro--image"
+            config={
+              {
+                tension: 40,
+                friction: 25
+              }
+            }
+          >
+            <img style={{ height: "100vh", width: "100vw", objectFit: "contain", padding: "2rem 0" }} src={journey_began_img} />
+
             <GradientText
               animationSpeed={2}
-              style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", top: "30%", left: "50%", transform: "translate(-50%, -50%)" }}
+              style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)" }}
               className="profile--journeyTitle">
               <p>AND THE</p>
               <p> JOURNEY BEGAN</p>
             </GradientText>
-          </div>
+          </AnimatedContent>
+
+          // </div>
         }
       />
-
-      <div style={{ display: "flex", justifyContent: "center", marginBottom: "-6rem" }}>
+      <div style={{ height: "45vh" }} />
+      <div style={{ display: "flex", justifyContent: "center", padding: "6rem 0" }}>
         <ScrollReveal
           baseOpacity={0.1}
           enableBlur={true}
@@ -98,7 +116,7 @@ export const Profile = (): React.JSX.Element => {
           textClassName="campaigns-richa--p"
           // textMargin="5rem auto 2rem auto"
           containerClassName="gradient-container"
-          textStyle={{ zIndex: 1, width: "75%", padding: "18vh 0" }}
+          textStyle={{ zIndex: 1, width: "75%", }}
         >
           Laterally, she began researching jewelry design history, enrolled in a
           GIA course, documenting her bespoke experiences and learnings on
@@ -113,13 +131,12 @@ export const Profile = (): React.JSX.Element => {
 
       </div>
 
-      <div className="profile--journey-container" style={{ backgroundPositionY: "-20rem" }}>
+      <div className="profile--journey-container">
         <GradientText
           animationSpeed={2}
-          style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", bottom: "-10%", left: "50%", transform: "translate(-50%, -50%)" }}
+          style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", bottom: "-15%", left: "50%", transform: "translate(-50%, -50%)" }}
           className="profile--journeyTitle">
-          <p>LATEST</p>
-          <p>DIGITAL CAMPAIGNS</p>
+          <p>LATEST DIGITAL CAMPAIGNS</p>
         </GradientText>
         <InstaRow
           onViewAllClick={() => window.open("https://www.instagram.com/richagoyalsikri?igsh=MXdxMXNiMDgwMHZzbg==")}
@@ -128,7 +145,7 @@ export const Profile = (): React.JSX.Element => {
           imageStyle={{ marginBottom: "7rem", height: "inherit" }} />
       </div>
 
-      <div style={{ height: "50vh" }} />
+      <div style={{ height: "65vh" }} />
 
       <GradientText
         animationSpeed={2}
@@ -138,29 +155,32 @@ export const Profile = (): React.JSX.Element => {
         <p>Education & Storytelling</p>
       </GradientText>
 
-      <div className="profile--outro">
-        <ScrollReveal
-          baseOpacity={0.1}
-          enableBlur={true}
-          baseRotation={0}
-          blurStrength={4}
-          textClassName="campaigns-richa--p"
-          textStyle={{
-            paddingTop: "30vh",
-            width: "80%"
-          }}
-        // addMargin={"16rem 15vw"}
-        >
-          In 2020, Richa was commissioned by coloured gemstone mining and
-          marketing firm, Gemfields to research and write a collection of 24 short
-          adventure stories based on actual events related to coloured stones from
-          Africa. The Book - No Stone Unturned: the hunt for African gems - was
-          published in June 2024 and is available for purchase globally via online
-          retailers like Amazon, Barnes & Noble, WH Smith, Kinokuniya Books, Take
-          A Lot, to name a few. Her efforts led to organic, content driven
-          growth, fetching high scores on social media audits, and a significant,
-          engaged audience.
-        </ScrollReveal>
+      <div style={{ width: "100vw" }}>
+
+        <div className="profile--outro">
+          <ScrollReveal
+            baseOpacity={0.1}
+            enableBlur={true}
+            baseRotation={0}
+            blurStrength={4}
+            textClassName="campaigns-richa--p"
+            textStyle={{
+              paddingTop: "42.5vh",
+              width: "80%"
+            }}
+          // addMargin={"16rem 15vw"}
+          >
+            In 2020, Richa was commissioned by coloured gemstone mining and
+            marketing firm, Gemfields to research and write a collection of 24 short
+            adventure stories based on actual events related to coloured stones from
+            Africa. The Book - No Stone Unturned: the hunt for African gems - was
+            published in June 2024 and is available for purchase globally via online
+            retailers like Amazon, Barnes & Noble, WH Smith, Kinokuniya Books, Take
+            A Lot, to name a few. Her efforts led to organic, content driven
+            growth, fetching high scores on social media audits, and a significant,
+            engaged audience.
+          </ScrollReveal>
+        </div>
       </div>
 
 
