@@ -1,4 +1,3 @@
-import React from "react";
 import Cluster from "../../components/Cluster";
 import { BookIntro } from "./BookIntro";
 
