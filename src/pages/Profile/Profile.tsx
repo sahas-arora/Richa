@@ -43,7 +43,7 @@ export const Profile = (): React.JSX.Element => {
         <img src={richa} />
       </AnimatedContent>
       <GradientText
-        animationSpeed={2} style={{ alignSelf: "center", marginTop: "-5rem" }} className="profile--richaName">RICHA GOYAL SIKRI</GradientText>
+        animationSpeed={2} style={{ alignSelf: "center", marginTop: "-3rem" }} className="profile--richaName">RICHA GOYAL SIKRI</GradientText>
       <ProfileDesc />
       <GradientText
         animationSpeed={2}
@@ -96,7 +96,7 @@ export const Profile = (): React.JSX.Element => {
         baseRotation={0}
         blurStrength={4}
         textClassName="campaigns-richa--p"
-        textMargin="5rem auto 0 auto"
+        textMargin="5rem auto 2rem auto"
         containerClassName="gradient-container"
         textStyle={{ zIndex: 1 }}
       >

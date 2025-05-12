@@ -22,6 +22,7 @@ export const NavServices = ({
 }) => {
   const names = services.map((s) => s.name);
 
+
   return (
     <div className="services-nav">
       <ContentWithBorder
@@ -30,7 +31,6 @@ export const NavServices = ({
         borderRadius="20px"
       >
         <div style={{
-
           display: "flex",
           alignItems: "center",
           justifyContent: "space-evenly",
@@ -39,7 +39,7 @@ export const NavServices = ({
         }}>
           {names.map((service, index) => {
             return (
-              <p style={{}} onClick={() => setCurrentTab(service as typeof currentTab)} key={index}>
+              <p onClick={() => setCurrentTab(service as typeof currentTab)} key={index}>
                 <a
                   style={{
                     color: currentTab === service ? "#C9B083" : "inherit",

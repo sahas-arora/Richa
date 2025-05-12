@@ -4,9 +4,6 @@
 }
 
 
-
-
-
 .services-header-gradient-text {
     position: relative;
 
@@ -17,11 +14,11 @@
     justify-content: center;
     
     &-text-class {
-        margin: 0 auto;
+        // margin: 0 auto;
         font-size: 1.8rem;
         font-family: Inter;
         letter-spacing: 0.2rem;
-        margin: -10px auto;
+        margin: -15px auto;
         
         .word {
             font-family: AzSLight;
@@ -74,5 +71,24 @@
     .cw-image {
         display: flex;
         flex: 1;
+    }
+}
+
+
+.services-articles-container {
+    width: 90vw;
+    z-index: 1;
+    margin: 25vh auto 0 auto;
+    &::before {
+        content: "";
+        position: absolute;
+        bottom: 0%;
+        left: 0;
+        height: 10vh;
+        width: 100vw;
+        background-color: rgba(20,20, 20, 1);
+        background: linear-gradient(#141414, #141414); // fade into background
+        z-index: -1;
+
     }
 }

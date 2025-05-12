@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ServicesHeader } from "./ServicesHeader"
 import { ServiceContent } from "./ServiceContent";
 import { NavServices } from "./NavServices";
@@ -6,6 +6,18 @@ import ScrollReveal from "../../components/ScrollReveal";
 
 export const Services = () => {
     const [currentTab, setCurrentTab] = useState<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclass" | "Panels & Speaking Engagements">("Digital Campaigns");
+    const navRef = useRef<HTMLDivElement>(null);
+
+
+    const handleTabChange = (tab: typeof currentTab) => {
+        setCurrentTab(tab);
+        if (navRef.current) {
+            const top = navRef.current.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top, behavior: "smooth" });
+        }
+    };
+
+
     return (
         <div className="services-container">
             <ServicesHeader />
@@ -68,12 +80,11 @@ export const Services = () => {
                     PANELS & SPEAKING ENGAGEMENT
 
 
-
                 </ScrollReveal>
             </div>
 
-            <div style={{ position: "relative" }}>
-                <NavServices setCurrentTab={setCurrentTab} currentTab={currentTab} />
+            <div style={{ position: "relative" }} ref={navRef}>
+                <NavServices setCurrentTab={handleTabChange} currentTab={currentTab} />
                 <ServiceContent currentTab={currentTab} />
 
             </div>

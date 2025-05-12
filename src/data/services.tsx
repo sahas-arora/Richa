@@ -9,9 +9,18 @@ import img1 from "../assets/images/services/pne_outro/1.png";
 import img2 from "../assets/images/services/pne_outro/2.png";
 import img3 from "../assets/images/services/pne_outro/3.png";
 import img4 from "../assets/images/services/pne_outro/4.png";
+
+import article_1 from "../assets/images/services/articles/service_article_1.png"
+import article_2 from "../assets/images/services/articles/service_article_2.png"
+import article_3 from "../assets/images/services/articles/service_article_3.png"
+import article_4 from "../assets/images/services/articles/service_article_4.png"
+
 import { MediaCoverage } from "../pages/book/MediaCoverage";
+import AnimatedContent from "../components/AnimatedContent";
+
 
 const pneOutroImages = [img1, img2, img3, img4]
+const articleImages = [article_1, article_2, article_3, article_4]
 
 export const services = [
     {
@@ -29,8 +38,9 @@ export const services = [
         text: "An acclaimed journalist and gemologist, Richa crafts articles that delve deep into the world of gems and jewellery. Her works, featured in leading publications, combine expertise with eloquence to captivate readers.",
         backgroundImage: articles_bg,
         subContent: (
-            <MediaCoverage renderArticleService />
-
+            <AnimatedContent className="services-articles-container">
+                <MediaCoverage renderArticleService images={articleImages} />
+            </AnimatedContent>
         )
     },
     {

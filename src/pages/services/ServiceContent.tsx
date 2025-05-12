@@ -10,12 +10,20 @@ const imagesMap: Record<string, { default: string }> = import.meta.glob(
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
-
-
-
-
 export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
     const currentService = useMemo(() => services.filter(service => service.name === currentTab)[0], [currentTab]);
+
+
+    const serviceContentMarginBottom = useMemo(() => {
+        return {
+            "Digital Campaigns": "32.5rem",
+            "Articles": "30rem",
+            "Creative Writing": "0rem",
+            "Masterclass": "10rem",
+            "Panels & Speaking Engagements": "20rem",
+        }[currentService.name];
+    }, [currentService.name]);
+
     const renderServiceData = useMemo(() => {
         if (!currentService) return;
 
@@ -58,7 +66,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         })}
 
                     </div>
-                    <div className="profile--journey-container" style={{ overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: "120vh", marginTop: "-5rem", backgroundRepeat: "no-repeat", backgroundPositionY: -140, backgroundSize: "cover", width: '100vw' }} />
+                    <div className="profile--journey-container" style={{ overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: "110vh", marginTop: "-10rem", backgroundRepeat: "no-repeat", backgroundPositionY: -140, backgroundSize: "cover", width: '100vw' }} />
 
                 </AnimatedContent>
 
@@ -66,7 +74,12 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
         } else {
 
             return (
-                <div className="profile--journey-container--without-initial-gradient" style={{ backgroundRepeat: "no-repeat", alignContent: "end", marginBottom: currentService.name !== "Masterclass" && "35rem", zIndex: currentService.name === "Creative Writing" ? 0 : 200, overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: currentService.name === "Digital Campaigns" ? "140vh" : "130vh", marginTop: "2rem", backgroundPositionY: currentService.name === "Articles" ? 150 : 100, backgroundSize: "cover", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                <div className="profile--journey-container--without-initial-gradient" style={{
+                    backgroundRepeat: "no-repeat", alignContent: "end",
+                    marginBottom: serviceContentMarginBottom,
+                    //  marginBottom: currentService.name !== "Masterclass" ? "30rem" : "10rem", 
+                    zIndex: currentService.name === "Creative Writing" ? 0 : 200, overflow: "visible", backgroundImage: `url(${currentService.backgroundImage})`, height: currentService.name === "Digital Campaigns" ? "140vh" : "125vh", marginTop: "2rem", backgroundPositionY: currentService.name === "Articles" ? 150 : 100, backgroundSize: "cover", display: "flex", flexDirection: "column", justifyContent: "space-between"
+                }}>
                     <AnimatedContent className="service-content-intro-text-container">
                         <h2>{currentService.name.toUpperCase()}</h2>
                         <ScrollReveal containerClassName="service-content-intro-text-container-text" textMargin={"0"} textClassName="service-content-intro-text-container-text">
@@ -86,7 +99,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                 </div>
             )
         }
-    }, [currentService]);
+    }, [currentService, serviceContentMarginBottom]);
 
     return (
         <div className="service-content-container">

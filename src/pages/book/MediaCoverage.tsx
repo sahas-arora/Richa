@@ -10,7 +10,7 @@ import "../../sass/layout/book/media-coverage.scss";
 import { HoveredButton } from "../../components/HoveredButton";
 
 
-export const MediaCoverage = ({ renderArticleService }: { renderArticleService?: boolean }) => {
+export const MediaCoverage = ({ renderArticleService, images }: { renderArticleService?: boolean; images?: string[] }) => {
   const mediaCoverageArticles = articles.filter(
     (category) => category.name === "No Stone Unturned"
   )[0];
@@ -18,10 +18,9 @@ export const MediaCoverage = ({ renderArticleService }: { renderArticleService?:
   const diamondArticles = articles.filter((category) => category.name === "Diamonds")[0];
 
   if (renderArticleService) {
-    return <div className="media-coverage-articles-container" style={{ marginTop: "20rem" }}>
+    return <div className="media-coverage-articles-container" style={{ marginTop: "20rem", borderBottom: "1px solid #cccccc" }}>
       <AnimatedContent>
-        <div className="articles-row">
-
+        <div className="articles-row" style={{ marginBottom: "1rem" }}>
           {diamondArticles.articles.slice(0, 4).map((article, index) => {
             return (
               <motion.div
@@ -32,7 +31,7 @@ export const MediaCoverage = ({ renderArticleService }: { renderArticleService?:
                 transition={{ duration: 0.02, delay: 0.05 }}
                 whileHover={{ translateY: "-1rem" }}
               >
-                <ArticleColumn article={article} key={index} />
+                <ArticleColumn article={article} key={index} img={images[index]} />
               </motion.div>
             )
           })}
@@ -42,8 +41,10 @@ export const MediaCoverage = ({ renderArticleService }: { renderArticleService?:
       </AnimatedContent>
 
       <div style={{
+        marginTop: "2rem",
         marginBottom: "2rem",
-        height: "4rem"
+        height: "4rem",
+        padding: "0px 30px"
       }}>
         <HoveredButton buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
 
@@ -117,9 +118,9 @@ export const MediaCoverage = ({ renderArticleService }: { renderArticleService?:
 
         <div style={{
           marginBottom: "2rem",
-          height: "4rem"
+          height: "4rem",
         }}>
-          <HoveredButton buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
+          <HoveredButton buttonStyle={{ marginTop: "2rem", border: "1px solid red" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
 
         </div>
 

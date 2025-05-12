@@ -3,7 +3,41 @@ import { ContentWithBorder } from "./ContentWithBorder";
 import { motion } from "framer-motion";
 import { HoveredButton } from "./HoveredButton";
 
-export const ArticleColumn = ({ article }: { article: any }) => {
+export const ArticleColumn = ({ article, img }: { article: any; img: string }) => {
+
+  if (img) {
+    return (
+      <div style={{ height: "25vh" }}>
+        <div className="article-image">
+          <img src={img} />
+        </div>
+        <h4>{article.publisher}</h4>
+        <motion.div
+          className="article-info-container"
+          whileHover={{
+            transition: { duration: 0.02 }
+          }}
+        >
+          <h3 style={{ width: "100%" }}>{article.label}</h3>
+          <div
+          >
+            <HoveredButton
+              borderWidth="120px"
+              borderHeight="30px"
+              text="Read More"
+              customStyle={{
+                color: "#C9B083",
+                fontSize: "1.3rem",
+              }}
+              buttonStyle={{
+                marginTop: "2rem"
+              }}
+            />
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <>
