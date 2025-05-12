@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../../assets/images/gallery/Richa_Gallery-*.png",
+  "../../assets/images/gallery/*.png",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
@@ -11,9 +11,7 @@ const images = Object.values(imagesMap).map((mod) => mod.default);
 export const Gallery = () => {
   const imageRefs = useRef<HTMLDivElement[]>([]);
   const thumbnailRefs = useRef<HTMLDivElement[]>([]);
-  const [activeThumbnail, setActiveThumbnail] = useState<HTMLDivElement | null>(
-    null
-  );
+  const [activeThumbnail, setActiveThumbnail] = useState<HTMLDivElement | null>(null);
   const minimapRef = useRef<HTMLDivElement>(null);
   const gallerymapRef = useRef<HTMLDivElement>(null);
 
@@ -21,14 +19,15 @@ export const Gallery = () => {
     (thumbnail: HTMLDivElement | null, isActive: boolean) => {
       if (!thumbnail) return;
       gsap.to(thumbnail, {
-        borderColor: isActive ? "#fff" : "transparent", // Use transparent instead of red
+        borderColor: isActive ? "#fff" : "transparent",
         opacity: isActive ? 1 : 0.5,
-        scale: isActive ? 1.6 : 1,
+        scale: isActive ? 1.2 : 1,
         zIndex: isActive ? 10000 : 1,
         duration: 0.3,
         ease: "power1.out",
-        borderWidth: isActive ? "2px" : "1px", // Control border separately
-        borderStyle: "solid", height: "100%"
+        borderWidth: isActive ? "2px" : "1px",
+        borderStyle: "solid",
+        height: "100%",
       });
     },
     []
@@ -41,18 +40,20 @@ export const Gallery = () => {
     const minimap = minimapRef.current;
 
     if (gallerymap && minimap) {
-      // const galleryHeight = gallerymap.scrollHeight - gallerymap.clientHeight;
-      const minimapHeight = minimap.scrollHeight - minimap.clientHeight;
+      const preview = minimap.querySelector(".preview") as HTMLDivElement;
+      const minimapVisibleHeight = minimap.clientHeight;
+      const previewScrollHeight = preview.scrollHeight - minimapVisibleHeight;
 
       ScrollTrigger.create({
         trigger: gallerymap,
         start: "top top",
         end: "bottom bottom",
+        scrub: true,
         onUpdate: (self) => {
-          const progress = self.progress;
-          minimap.scrollTo({
-            top: progress * minimapHeight,
-            behavior: "auto",
+          gsap.to(preview, {
+            scrollTop: self.progress * previewScrollHeight,
+            duration: 0.4,
+            ease: "power3.out",
           });
         },
       });
@@ -66,7 +67,6 @@ export const Gallery = () => {
         start: "top center",
         end: "bottom center",
         onToggle: (self) => {
-          console.log("scroll toggle?");
           if (self.isActive) {
             if (activeThumbnail && activeThumbnail !== thumbnailDiv) {
               animateThumbnail(activeThumbnail, false);
@@ -85,11 +85,6 @@ export const Gallery = () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
   }, [activeThumbnail, animateThumbnail]);
-
-  //   const getRandomLeft = () => {
-  //     const values = [-15, -7.5, 0, 7.5, 15];
-  //     return values[Math.floor(Math.random() * values.length)] + "px";
-  //   };
 
   const handleClick = useCallback(
     (index: number) => {
@@ -137,8 +132,7 @@ export const Gallery = () => {
               Jounalist, Gemoloigist, Author, Digital Storyteller
             </h2>
             <h3 className="gallery-sub-subheading">
-              Specializig in Gemstones, Diamonds, Vintage and Contenporary
-              Jewellery
+              From museum rarities to modern marvels — explore Richa's lens on the world of jewellery.
             </h3>
           </div>
           <div className="images">
@@ -146,7 +140,6 @@ export const Gallery = () => {
               <div
                 key={`img-${index}`}
                 className="img"
-                // style={{ backgroundImage: `url(${image})`, objectFit: "contain", objectPosition: "center", backgroundRepeat: "no-repeat", width: "100%" }}
                 ref={(el) => {
                   if (el) imageRefs.current[index] = el;
                 }}
@@ -160,24 +153,6 @@ export const Gallery = () => {
                     objectFit: "contain",
                   }}
                 />
-                {/* {images[index + 1] && (
-                  <img
-                    src={images[index + 1]}
-                    style={{
-                      height: "702px",
-                      flex: 1,
-                      width: "50%",
-                      objectFit: "contain",
-                      scale: 0.8
-                      // opacity: 0.5, // Optional visual tweak
-                      // position: "absolute", // If overlaying
-                      // top: 0,
-                      // left: 0,
-                    }}
-                    className="next-image-preview"
-                    alt="next"
-                  />
-                )} */}
               </div>
             ))}
           </div>

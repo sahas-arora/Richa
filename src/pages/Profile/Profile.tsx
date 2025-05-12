@@ -30,6 +30,7 @@ export const Profile = (): React.JSX.Element => {
           text="PROFILE"
           className="profile--heading-container-text"
         />
+
       </div>
       <AnimatedContent
         config={
@@ -95,7 +96,7 @@ export const Profile = (): React.JSX.Element => {
         baseRotation={0}
         blurStrength={4}
         textClassName="campaigns-richa--p"
-        textMargin="1rem auto 0 auto"
+        textMargin="3rem auto 0 auto"
         containerClassName="gradient-container"
         textStyle={{ zIndex: 1 }}
       >
@@ -110,19 +111,22 @@ export const Profile = (): React.JSX.Element => {
         Symposium (Colombia), Natural Diamond Council.
       </ScrollReveal>
 
-      <div className="profile--journey-container" style={{ backgroundPosition: "center", zIndex: 0 }}>
+      <div className="profile--journey-container" style={{ backgroundPosition: "center", zIndex: 0, marginTop: 0 }}>
         <GradientText
           animationSpeed={2}
-          style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", top: "80%", left: "50%", transform: "translate(-50%, -50%)" }}
+          style={{ width: "90%", backgroundRepeat: "no-repeat", position: "absolute", bottom: "-10%", left: "50%", transform: "translate(-50%, -50%)" }}
           className="profile--journeyTitle">
           <p>DISCOVER</p>
           <p>DIGITAL CAMPAIGNS</p>
         </GradientText>
         <InstaRow
+          onViewAllClick={() => window.open("https://www.instagram.com/richagoyalsikri?igsh=MXdxMXNiMDgwMHZzbg==")}
           viewAll
-          style={{ position: "absolute", bottom: "-60%", left: "5%", margin: "6.5rem auto", justifyContent: "space-between", width: "90%" }}
+          style={{ position: "absolute", bottom: "-60%", left: "5%", margin: "0 auto", justifyContent: "space-between", width: "90%" }}
           imageStyle={{ marginBottom: "7rem ", height: "inherit", padding: 0 }} />
       </div>
+
+      <div style={{ height: "50vh" }} />
 
       <GradientText
         animationSpeed={2}
@@ -139,7 +143,7 @@ export const Profile = (): React.JSX.Element => {
           baseRotation={0}
           blurStrength={4}
           textClassName="campaigns-richa--p"
-          addMargin={"18rem 15vw"}
+          addMargin={"16.5rem 15vw"}
         >
           In 2020, Richa was commissioned by coloured gemstone mining and
           marketing firm, Gemfields to research and write a collection of 24 short

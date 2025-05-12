@@ -36,6 +36,16 @@
     z-index: 300;
     height: 11vh;
     display: flex;
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 0%;
+      height: 20vh;
+      width: 100%;
+      background: #141414; // fade into background
+      z-index: 0;
+    }
     // justify-content: center;
     
     .border {

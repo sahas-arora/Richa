@@ -15,12 +15,14 @@ export const InstaRow = ({
   style,
   imageStyle,
   images,
-  viewAll
+  viewAll,
+  onViewAllClick
 }: {
   style?: CSSProperties;
   imageStyle?: CSSProperties;
   images?: string[]
   viewAll?: boolean;
+  onViewAllClick?: () => void;
 }) => {
 
 
@@ -66,7 +68,7 @@ export const InstaRow = ({
           cursor: "pointer"
         }}
       >
-        <HoveredButton borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083" }} />
+        <HoveredButton onClick={onViewAllClick} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083" }} />
       </div>}
     </div>
   );

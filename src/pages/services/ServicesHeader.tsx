@@ -19,7 +19,7 @@ export const ServicesHeader = () => {
         width="100vw"
         lockOffset="0vh"
         heading="SERVICES"
-        revealTop="10%"
+        revealTop="15%"
         revealBottom="0"
         headingContainerStyle={{
           top: "65%",
@@ -82,7 +82,7 @@ export const ServicesHeader = () => {
               }
             }
           >
-            <img style={{ width: "100vw", height: "100vh", padding: "0 2rem 0 2rem" }} src={service_reveal_img} />
+            <img style={{ width: "90vw", height: "90vh", padding: "0 2rem 0 2rem" }} src={service_reveal_img} />
 
           </AnimatedContent>
         }

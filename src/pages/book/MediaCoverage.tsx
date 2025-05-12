@@ -10,10 +10,47 @@ import "../../sass/layout/book/media-coverage.scss";
 import { HoveredButton } from "../../components/HoveredButton";
 
 
-export const MediaCoverage = () => {
+export const MediaCoverage = ({ renderArticleService }: { renderArticleService?: boolean }) => {
   const mediaCoverageArticles = articles.filter(
     (category) => category.name === "No Stone Unturned"
   )[0];
+
+  const diamondArticles = articles.filter((category) => category.name === "Diamonds")[0];
+
+  if (renderArticleService) {
+    return <div className="media-coverage-articles-container" style={{ marginTop: "20rem" }}>
+      <AnimatedContent>
+        <div className="articles-row">
+
+          {diamondArticles.articles.slice(0, 4).map((article, index) => {
+            return (
+              <motion.div
+                key={article.id}
+                className="article-column"
+                initial={{ opacity: 0, y: 0 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.02, delay: 0.05 }}
+                whileHover={{ translateY: "-1rem" }}
+              >
+                <ArticleColumn article={article} key={index} />
+              </motion.div>
+            )
+          })}
+        </div>
+
+
+      </AnimatedContent>
+
+      <div style={{
+        marginBottom: "2rem",
+        height: "4rem"
+      }}>
+        <HoveredButton buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
+
+      </div>
+
+    </div>
+  }
 
   return (
     <AnimatedContent className="media-coverage-container"

@@ -61,6 +61,8 @@
   transform: translateY(0);
 }
 
+
+
 .nav-sub-container {
     display: flex;
     justify-content: space-between;
@@ -71,10 +73,32 @@
 
 
     .p1 {
-        display: flex;
-        justify-content: space-between;
-        width: 4%;        
+      display: flex;
+      justify-content: space-between;
+      width: 4%;
+
+      .social-icon {
+        path {
+          transition: fill 0.3s ease;
+        }
+     
+      }
+    
+      a {
+        transition: all 0.3s ease;
+        img {
+          transition: transform 0.3s ease, filter 0.3s ease;
+    
+          &:hover {
+            transform: translateY(-0.5rem);
+            // fill: #C9B083;
+
+            filter: brightness(1) sepia(0.6)  hue-rotate(-20deg) saturate(1) contrast(0.95);
+          }
+        }
+      }
     }
+    
 
     .p2 {
         display: flex;
@@ -97,7 +121,8 @@
                 cursor: pointer;
 
                 &:hover {
-                    color: color.adjust($color-gold, $lightness: -5%);
+                  transform: translateY(-0.5rem);
+                  color: color.adjust($color-gold, $lightness: 10%);
                 }
 
             }

@@ -77,7 +77,9 @@ export const HoveredButton = ({
 
                         }}
                     >
-                        {text}
+                        <a>
+                            {text}
+                        </a>
                     </div>
                 </ContentWithBorder>
             </motion.div >

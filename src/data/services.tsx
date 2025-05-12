@@ -4,23 +4,14 @@ import cw_bg from "../assets/images/services/backgrounds/creativeWriting.png";
 import master_bg from "../assets/images/services/backgrounds/masterclass.png";
 import pne_bg from "../assets/images/services/backgrounds/pne.png";
 import { InstaRow } from "../pages/campaigns/InstaRow";
-import AnimatedContent from "../components/AnimatedContent";
-import { motion } from "framer-motion";
-import { ArticleColumn } from "../components/ArticleColumn";
-import { articles } from "../data/articles";
-
 
 import img1 from "../assets/images/services/pne_outro/1.png";
 import img2 from "../assets/images/services/pne_outro/2.png";
 import img3 from "../assets/images/services/pne_outro/3.png";
 import img4 from "../assets/images/services/pne_outro/4.png";
+import { MediaCoverage } from "../pages/book/MediaCoverage";
 
 const pneOutroImages = [img1, img2, img3, img4]
-
-const diamondArticles = articles.filter(
-    (category) => category.name === "Diamonds"
-)[0];
-
 
 export const services = [
     {
@@ -38,28 +29,8 @@ export const services = [
         text: "An acclaimed journalist and gemologist, Richa crafts articles that delve deep into the world of gems and jewellery. Her works, featured in leading publications, combine expertise with eloquence to captivate readers.",
         backgroundImage: articles_bg,
         subContent: (
-            <div className="media-coverage-articles-container" style={{ zIndex: 1, marginTop: "60vh" }}>
-                <AnimatedContent>
-                    <div className="articles-row">
+            <MediaCoverage renderArticleService />
 
-                        {diamondArticles.articles.slice(0, 4).map((article, index) => {
-                            return (
-                                <motion.div
-                                    key={article.id}
-                                    className="article-column"
-                                    initial={{ opacity: 0, y: 0 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ duration: 0.02, delay: 0.05 }}
-                                    whileHover={{ translateY: "-1rem" }}
-                                >
-                                    <ArticleColumn article={article} key={index} />
-                                </motion.div>
-                            )
-                        })}
-                    </div>
-
-                </AnimatedContent>
-            </div>
         )
     },
     {
