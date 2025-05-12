@@ -38,19 +38,19 @@
   width: 100vw;
 
   h1 {
-    font-size: clamp(3rem, 5vw, 6rem);
+    font-size: clamp(3rem, 5vw, 5.5rem);
     background-color: transparent;
   }
 
   &-sub-heading {
-    font-size: clamp(1rem, 2vw, 2rem);
+    font-size: clamp(1rem, 2vw, 1.85rem);
     background-color: transparent;
     color: $color-darkish-grey;
     text-align: center;
   }
 
   &-sub-heading-sub {
-    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    font-size: clamp(1rem, 1.5vw, 1.45rem);
     background-color: transparent;
     width: 70%;
     margin: 1rem auto;
