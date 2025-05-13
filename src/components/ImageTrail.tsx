@@ -182,8 +182,8 @@ class ImageTrailVariant2 {
     this.isIdle = false;
   }
   onImageDeactivated() {
-    this.activeImagesCount--;
-    if (this.activeImagesCount === 0) this.isIdle = true;
+    // this.activeImagesCount--;
+    // if (this.activeImagesCount === 0) this.isIdle = true;
   }
 }
 
