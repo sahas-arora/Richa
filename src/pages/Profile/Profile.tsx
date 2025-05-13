@@ -188,7 +188,7 @@ export const Profile = (): React.JSX.Element => {
         borderWidth="100vw"
         borderRadius="5em"
         borderHeight="90vh"
-        borderColor="red"
+        borderColor="#141414"
         borderThickness="0px"
       >
         <div
