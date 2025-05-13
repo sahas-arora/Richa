@@ -13,6 +13,7 @@ import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
 import diamond from "../../assets/images/profile/richa_goyal_diamond.png";
 import journeyBegan from "../../assets/images/profile/richa_goyal_sikri_journey_img.png";
+import richa_profile_outro from "../../assets/images/profile/richa_goyal_sikri_profile_outro.png";
 import { ContentWithBorder } from "../../components/ContentWithBorder";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
@@ -154,7 +155,7 @@ export const Profile = (): React.JSX.Element => {
             backgroundRepeat: "no-repeat",
             textAlign: "center",
             padding: "3rem 0 4rem 0",
-            marginTop: "-1rem",
+            marginTop: "0.5rem",
           }}
           className="profile--journeyTitle"
         >
@@ -182,46 +183,44 @@ export const Profile = (): React.JSX.Element => {
         <p>Education & Storytelling</p>
       </GradientText>
 
-      <div style={{ width: "100vw" }}>
-        <ContentWithBorder
-          imageMargin="0px"
-          borderWidth="95vw"
-          borderRadius="5em"
-          borderHeight="90vh"
-          borderColor="#141414"
-          borderThickness="0px"
+      <ContentWithBorder
+        imageMargin="0px"
+        borderWidth="100vw"
+        borderRadius="5em"
+        borderHeight="90vh"
+        borderColor="red"
+        borderThickness="0px"
+      >
+        <div
+          className="profile--outro"
+          style={{ backgroundImage: `url(${richa_profile_outro})` }}
         >
-          <div
-            className="profile--outro"
-            style={{ backgroundImage: `url(${journeyBegan})` }}
+          <ScrollReveal
+            baseOpacity={0.1}
+            enableBlur={true}
+            baseRotation={0}
+            blurStrength={4}
+            textClassName="campaigns-richa--p"
+            textStyle={{
+              paddingTop: "35.5vh",
+              width: "80%",
+            }}
+          // addMargin={"16rem 15vw"}
           >
-            <ScrollReveal
-              baseOpacity={0.1}
-              enableBlur={true}
-              baseRotation={0}
-              blurStrength={4}
-              textClassName="campaigns-richa--p"
-              textStyle={{
-                paddingTop: "42.5vh",
-                width: "80%",
-              }}
-            // addMargin={"16rem 15vw"}
-            >
-              In 2020, Richa was commissioned by coloured gemstone mining and
-              marketing firm, Gemfields to research and write a collection of 24
-              short adventure stories based on actual events related to coloured
-              stones from Africa. The Book - No Stone Unturned: the hunt for
-              African gems - was published in June 2024 and is available for
-              purchase globally via online retailers like Amazon, Barnes & Noble,
-              WH Smith, Kinokuniya Books, Take A Lot, to name a few. Her efforts
-              led to organic, content driven growth, fetching high scores on
-              social media audits, and a significant, engaged audience.
-            </ScrollReveal>
-          </div>
+            In 2020, Richa was commissioned by coloured gemstone mining and
+            marketing firm, Gemfields to research and write a collection of 24
+            short adventure stories based on actual events related to coloured
+            stones from Africa. The Book - No Stone Unturned: the hunt for
+            African gems - was published in June 2024 and is available for
+            purchase globally via online retailers like Amazon, Barnes & Noble,
+            WH Smith, Kinokuniya Books, Take A Lot, to name a few. Her efforts
+            led to organic, content driven growth, fetching high scores on
+            social media audits, and a significant, engaged audience.
+          </ScrollReveal>
+        </div>
 
-        </ContentWithBorder>
+      </ContentWithBorder>
 
-      </div >
 
       <div style={{ width: "90%", margin: "1rem auto 5rem auto", display: "flex", justifyContent: "flex-start", minHeight: "8vh", borderBottom: "1px solid #808080" }}>
         <HoveredButton
@@ -235,11 +234,6 @@ export const Profile = (): React.JSX.Element => {
           text="THE BOOK"
           borderWidth="14rem"
           borderHeight="3rem"
-          customStyle={{
-            backgroundColor: "transparent",
-            fontSize: "1.2rem",
-            color: "#C9B083",
-          }}
           textStyle={{
             fontSize: "1.2rem",
             color: "#C9B083",

@@ -46,19 +46,19 @@ export const HoveredButton = ({
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            textAlign: "center",
+            textAlign: isHovering ? "center" : "left",
             height: "100%",
             fontFamily: "AzSLight",
-            color: "#808080",
+            color: "#c9b083",
             marginLeft: isHovering ? "0" : `-${leftDistance}`,
-            transition: "margin .2s ease-in-out",
+            transition: "all .2s ease-in-out",
           }}
         >
           {text}
         </div>
       </ContentWithBorder>
     );
-  }, [isHovering]);
+  }, [borderHeight, borderRadius, borderWidth, imageMargin, isHovering, leftDistance, text, textStyle]);
 
   return (
     <div
