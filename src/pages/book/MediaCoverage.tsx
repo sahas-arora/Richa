@@ -121,7 +121,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
           marginBottom: "2rem",
           height: "4rem",
         }}>
-          <HoveredButton buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
+          <HoveredButton initialTextPosition="left" buttonStyle={{ marginTop: "2rem" }} borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083", marginBottom: "2rem" }} />
 
         </div>
 

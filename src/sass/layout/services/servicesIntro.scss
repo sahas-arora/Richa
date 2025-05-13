@@ -67,16 +67,16 @@
 }
 
 .service-content-intro-text-container {
-    margin: 3rem auto;
-    min-height: 30vh;
+    margin: 0.5rem auto;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: space-between;
     width: 80vw;
+    min-height: 28vh;
     text-align: justify;
 
     &-text {
-        margin: 0;
+        // margin-top: 5rem;
     }
 }
 
