@@ -36,6 +36,8 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string }) 
                 color: "#C9B083",
                 fontSize: "1.3rem",
               }}
+              initialTextPosition="center"
+              initialTextColor="#cccccc"
               buttonStyle={{
                 marginTop: "2rem"
               }}
@@ -77,12 +79,11 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string }) 
             borderHeight="30px"
             text="Read More"
             leftDistance="62px"
+            initialTextPosition="center"
+            initialTextColor={"#cccccc"}
             customStyle={{
-              color: "#C9B083",
+              // color: "#C9B083",
               fontSize: "1.3rem",
-            }}
-            buttonStyle={{
-              marginTop: "2rem"
             }}
           />
         </div>

@@ -1,4 +1,4 @@
-import { CSSProperties, useMemo, useState } from "react";
+import React, { CSSProperties, useMemo, useState } from "react";
 import { ContentWithBorder } from "./ContentWithBorder";
 
 import "../sass/components/hoverbutton.scss";
@@ -15,6 +15,8 @@ interface HoveredButtonProps {
   animationSpeed?: number;
   onClick?: () => void;
   buttonStyle?: React.CSSProperties;
+  initialTextPosition?: React.CSSProperties['textAlign'];
+  initialTextColor?: string;
 }
 
 export const HoveredButton = ({
@@ -27,9 +29,12 @@ export const HoveredButton = ({
   leftDistance = "0px",
   textStyle,
   onClick,
+  initialTextPosition = "left",
+  initialTextColor
   // buttonStyle
 }: HoveredButtonProps) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
+
 
   const renderButton = useMemo(() => {
     return (
@@ -46,19 +51,19 @@ export const HoveredButton = ({
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            textAlign: "center",
+            textAlign: isHovering ? "center" : initialTextPosition,
             height: "100%",
             fontFamily: "AzSLight",
-            color: "#808080",
+            color: initialTextColor && !isHovering ? "#cccccc" : "#c9b083",
             marginLeft: isHovering ? "0" : `-${leftDistance}`,
-            transition: "margin .2s ease-in-out",
+            transition: "all .2s ease-in-out",
           }}
         >
           {text}
         </div>
       </ContentWithBorder>
     );
-  }, [isHovering]);
+  }, [borderHeight, borderRadius, borderWidth, imageMargin, initialTextColor, initialTextPosition, isHovering, leftDistance, text, textStyle]);
 
   return (
     <div

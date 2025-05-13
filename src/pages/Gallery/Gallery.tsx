@@ -41,15 +41,11 @@ export const Gallery = () => {
 
     if (gallerymap && minimap) {
       const preview = minimap.querySelector(".preview") as HTMLDivElement;
-      const galleryHeight = gallerymap.scrollHeight;
-      const viewportHeight = window.innerHeight;
-      const scrollableHeight = galleryHeight - viewportHeight;
       const previewHeight = preview.scrollHeight;
       const previewVisibleHeight = minimap.clientHeight;
       const previewScrollableHeight = previewHeight - previewVisibleHeight;
 
       // Calculate the ratio between gallery scroll and minimap scroll
-      const scrollRatio = previewScrollableHeight / scrollableHeight;
 
       // Sync the minimap scroll with the gallery scroll
       ScrollTrigger.create({

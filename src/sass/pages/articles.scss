@@ -97,6 +97,8 @@
 
     .article-info-container {
       padding: 1rem 0;
+      width: 80%;
+
       // transition: all 0.3s ease;
 
       p,
@@ -106,7 +108,7 @@
       }
 
       h3 {
-        width: 65%;
+        width: 100%;
         color: $color-gold;
         font-weight: 400;
         line-height: 1.4;

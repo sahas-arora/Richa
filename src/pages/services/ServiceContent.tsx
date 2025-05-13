@@ -26,18 +26,18 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         </ScrollReveal>
 
                         <div style={{
-                            marginBottom: "2rem",
-                            height: "4rem",
+                            marginTop: "-2.5rem",
+                            // marginTop: "-1rem",
+                            // height: "4rem",
                             width: "15%",
                         }}>
                             <HoveredButton
-                                buttonStyle={{ marginTop: "2rem" }}
                                 borderRadius="1rem"
                                 text="LET'S COLLABORATE"
-                                customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
-                                borderHeight="4vh"
-                                borderWidth="10.5vw"
-                                textStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
+                                customStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
+                                borderHeight="5vh"
+                                borderWidth="16vw"
+                                textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
                             />
                         </div>
                     </AnimatedContent>
@@ -113,18 +113,18 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         </ScrollReveal>
 
                         <div style={{
-                            marginBottom: "2rem",
-                            height: "4rem",
+                            marginTop: "-2.5rem",
+                            // marginTop: "-1rem",
+                            // height: "4rem",
                             width: "15%",
                         }}>
                             <HoveredButton
-                                buttonStyle={{ marginTop: "2rem" }}
                                 borderRadius="1rem"
                                 text="LET'S COLLABORATE"
-                                customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
-                                borderHeight="4vh"
-                                borderWidth="10.5vw"
-                                textStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
+                                customStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
+                                borderHeight="5vh"
+                                borderWidth="16vw"
+                                textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
                             />
                         </div>
                     </AnimatedContent>
