@@ -172,23 +172,21 @@ export const Profile = (): React.JSX.Element => {
         <p>Education & Storytelling</p>
       </GradientText>
 
-      <div style={{ width: "100vw" }}>
-        <ContentWithBorder
-          imageMargin="0px"
-          borderWidth="95vw"
-          borderRadius="5em"
-          borderHeight="90vh"
-          borderColor="#141414"
-          borderThickness="0px"
-        >
-          <div
-            className="profile--outro"
-            style={{ backgroundImage: `url(${journeyBegan})` }}
-          />
+      <ContentWithBorder
+        imageMargin="0px"
+        borderWidth="95vw"
+        borderRadius="5em"
+        borderHeight="90vh"
+        borderColor="#141414"
+        borderThickness="0px"
+      >
+        <div
+          className="profile--outro"
+          style={{ backgroundImage: `url(${journeyBegan})` }}
+        />
 
-        </ContentWithBorder>
+      </ContentWithBorder>
 
-      </div>
 
       <div style={{ width: "90%", margin: "1rem auto 5rem auto", display: "flex", justifyContent: "flex-start", minHeight: "8vh", borderBottom: "1px solid #808080" }}>
         <HoveredButton
