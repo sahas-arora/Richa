@@ -89,6 +89,7 @@ export const Contact = () => {
                   buttonStyle={{
                     marginTop: "2rem",
                   }}
+                  leftDistance="60px"
                 />
 
               </div>

@@ -30,6 +30,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string }) 
             <HoveredButton
               borderWidth="120px"
               borderHeight="30px"
+              leftDistance="62px"
               text="Read More"
               customStyle={{
                 color: "#C9B083",
@@ -75,6 +76,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string }) 
             borderWidth="120px"
             borderHeight="30px"
             text="Read More"
+            leftDistance="62px"
             customStyle={{
               color: "#C9B083",
               fontSize: "1.3rem",

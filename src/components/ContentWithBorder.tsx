@@ -7,6 +7,7 @@ type ContentWithBorderProps = {
   borderRadius: string | number;
   borderThickness?: string | number;
   borderColor?: string;
+  backgroundColor?: string;
   imageMargin?: string | number;
   children?: ReactNode;
   disableBorder?: boolean;
@@ -36,6 +37,7 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
   borderThickness = "1px",
   borderColor = "bisque",
   imageMargin = "20px",
+  backgroundColor = "#141414",
   children,
   disableBorder = false,
   style,
@@ -43,7 +45,6 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
   onMouseLeave,
 }) => {
   const circleArray = [1, 2, 3, 4];
-  const bgColor = "#141414";
 
   const {
     pxBorderWidth,
@@ -139,7 +140,7 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
           <div
             key={`circle-${item}`}
             className={`circle${item}`}
-            style={makeCircleStyle(top, left, bgColor, 4)}
+            style={makeCircleStyle(top, left, backgroundColor, 4)}
           />
         );
       })}
@@ -148,7 +149,7 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
       <div
         className="inner-border"
         style={{
-          backgroundColor: bgColor,
+          backgroundColor: backgroundColor,
           height: "100%",
           width: "100%",
           position: "relative",
