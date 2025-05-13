@@ -80,7 +80,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string }) 
             text="Read More"
             leftDistance="62px"
             initialTextPosition="center"
-            initalTextColor={"#cccccc"}
+            initialTextColor={"#cccccc"}
             customStyle={{
               // color: "#C9B083",
               fontSize: "1.3rem",

@@ -15,7 +15,7 @@ interface HoveredButtonProps {
   animationSpeed?: number;
   onClick?: () => void;
   buttonStyle?: React.CSSProperties;
-  initialTextPosition?: string;
+  initialTextPosition?: React.CSSProperties['textAlign'];
   initialTextColor?: string;
 }
 
@@ -35,6 +35,7 @@ export const HoveredButton = ({
 }: HoveredButtonProps) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
 
+
   const renderButton = useMemo(() => {
     return (
       <ContentWithBorder
@@ -53,7 +54,7 @@ export const HoveredButton = ({
             textAlign: isHovering ? "center" : initialTextPosition,
             height: "100%",
             fontFamily: "AzSLight",
-            color: initialTextColor && !isHovering ? "Red" : "#c9b083",
+            color: initialTextColor && !isHovering ? "#cccccc" : "#c9b083",
             marginLeft: isHovering ? "0" : `-${leftDistance}`,
             transition: "all .2s ease-in-out",
           }}
