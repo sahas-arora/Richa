@@ -45,6 +45,7 @@ export const DigitalCampaigns = () => {
             // margin: "-4rem auto", 
             justifyContent: "space-between", width: "90%"
           }}
+          imageStyle={{ height: "inherit" }}
         />
       </div>
       <div style={{ height: "10vh" }} />
@@ -52,7 +53,7 @@ export const DigitalCampaigns = () => {
 
       <div style={{ height: "20vh" }} />
       <InstaRow
-        imageStyle={{ margin: "2rem 0" }}
+        imageStyle={{ margin: "2rem 0", height: "inherit" }}
         style={{ margin: "0rem auto 1.5rem auto", justifyContent: "space-between", width: "90%" }}
       />
     </div>
