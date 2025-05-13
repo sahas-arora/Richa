@@ -46,7 +46,7 @@
   position: sticky;
   top: 0;
   // width: 20vw; /* Increased width for a bigger minimap */
-  height: 100%; /* Full height to match the gallery */
+  height: 100vh; /* Full height to match the gallery */
   padding: 0 2rem; /* Adjust padding for better fit */
   display: flex;
   justify-content: flex-start;
@@ -62,12 +62,27 @@
     justify-content: start;
     height: 100%;
     width: 100%;
+
+    .img-thumbnail {
+      flex: 1;
+      position: relative;
+      object-position: center;
+      margin-top: 5px;
+      width: 5rem;
+      height: 15rem;
+      // overflow: hidden;
+      opacity: 0.5;
+      transition: border-color 0.3s ease;
+      &:hover {
+        cursor: pointer;
+      }
+      img {
+        height: 100px;
+        // width: 15vw;
+      }
+    }
   }
 
-  img {
-    height: 50px;
-    // width: 25vw;
-  }
 }
 
 .gallerymap {
@@ -88,20 +103,7 @@
   width: 100%;
 }
 
-.img-thumbnail {
-  flex: 1;
-  position: relative;
-  object-position: center;
-  margin-top: 5px;
-  width: 5rem;
-  height: 1rem;
-  overflow: hidden;
-  opacity: 0.5;
-  transition: border-color 0.3s ease;
-  &:hover {
-    cursor: pointer;
-  }
-}
+
 
 .images {
   width: 100%;

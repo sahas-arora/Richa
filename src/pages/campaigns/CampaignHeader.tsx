@@ -12,6 +12,7 @@ const CampaignHeader = () => {
     <div className="campaigns-header">
       <div style={{ height: "10vh" }} />
       <Cluster
+
         lockOffset="0vh"
         clusterStyle={{
         }}
@@ -31,9 +32,9 @@ const CampaignHeader = () => {
           },
           {
             bottom: '14%',
-            left: '30%',
+            left: '32%',
             zIndex: 3,
-            width: "27.5vw"
+            // width: "27.5vw"
             // height: '0vh'
 
           },
@@ -71,53 +72,7 @@ const CampaignHeader = () => {
           top: "50%"
         }}
       />
-      {/* <Cluster
-        revealTop="50%"
-        width="100vw"
-        height="100vh"
-        heading={"THE BOOK"}
-        images={images}
-        revealTop="50%"
-        lockOffset="0vh"
-        imageStyles={[
-          {
-            left: '0%',
-            top: '45%',
-            zIndex: 2,
-          },
-          {
-            top: '0',
-            left: '15%',
-            zIndex: 1,
 
-          },
-          {
-            bottom: '0%',
-            left: '25%',
-            zIndex: 3,
-            // height: '0vh'
-
-          },
-          {
-            left: '39%',
-            top: '15%',
-            zIndex: 4,
-            opacity: 1
-            // width: "12.5vw"
-
-          },
-          {
-            right: '0%',
-            top: '20%',
-            zIndex: 2,
-            // height: '10vh'
-
-          },
-        ]}
-        revealContent={
-          <BookIntro />
-        }
-      /> */}
 
     </div>
   );

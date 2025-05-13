@@ -41,11 +41,15 @@ export const Gallery = () => {
 
     if (gallerymap && minimap) {
       const preview = minimap.querySelector(".preview") as HTMLDivElement;
-      const minimapVisibleHeight = minimap.clientHeight;
-      const previewScrollHeight = preview.scrollHeight - minimapVisibleHeight;
+      const galleryHeight = gallerymap.scrollHeight;
+      const viewportHeight = window.innerHeight;
+      const scrollableHeight = galleryHeight - viewportHeight;
+      const previewHeight = preview.scrollHeight;
+      const previewVisibleHeight = minimap.clientHeight;
+      const previewScrollableHeight = previewHeight - previewVisibleHeight;
 
-      // Set initial position for the minimap to match the first image
-      preview.scrollTop = 0;
+      // Calculate the ratio between gallery scroll and minimap scroll
+      const scrollRatio = previewScrollableHeight / scrollableHeight;
 
       // Sync the minimap scroll with the gallery scroll
       ScrollTrigger.create({
@@ -54,8 +58,10 @@ export const Gallery = () => {
         end: "bottom bottom",
         scrub: true,
         onUpdate: (self) => {
+          const progress = self.progress;
+          const previewScrollTop = progress * previewScrollableHeight;
           gsap.to(preview, {
-            scrollTop: self.progress * previewScrollHeight,
+            y: -previewScrollTop,
             duration: 0.4,
             ease: "power3.out",
           });
