@@ -68,10 +68,10 @@
 
 .service-content-intro-text-container {
     margin: 3rem auto;
-    min-height: 40vh;
+    min-height: 30vh;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    justify-content: flex-start;
     width: 80vw;
     text-align: justify;
 
@@ -103,9 +103,5 @@
     z-index: 1;
     margin: 0 auto 0 auto;
     padding-top: 55vh;
-
     
-}
-.article-row {
-    border: 1px solid red;
 }

@@ -124,9 +124,7 @@ export const Profile = (): React.JSX.Element => {
       </div>
 
       <div style={{ width: "100vw" }}>
-
         <div className="profile--outro" style={{ backgroundImage: `url(${diamond})` }}>
-
         </div>
       </div>
 
@@ -143,7 +141,6 @@ export const Profile = (): React.JSX.Element => {
           style={{ width: "90%", justifyContent: "space-between" }}
           // style={{ position: "absolute", bottom: "-60%", left: "5%", margin: "0 auto", justifyContent: "space-between", width: "90%" }}
           imageStyle={{ marginBottom: "7rem", height: "inherit" }} />
-
       </div>
 
 
