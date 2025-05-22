@@ -30,7 +30,6 @@ export const services = [
         backgroundImage: dc_bg,
         subContent: (
             <InstaRow viewAll
-                buttonBottom="2%"
                 style={{
                     paddingTop: "70vh",
                     justifyContent: "space-between", width: "90%",
