@@ -44,7 +44,11 @@ const App = (): JSX.Element => {
           path="/"
           element={showSplash ? <Splash showSplash={showSplash} /> : <Home />}
         />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/profile" element={
+          <ReactLenis root>
+            <Profile />
+          </ReactLenis>
+        } />
         <Route path="/contact" element={<Contact />} />
         <Route
           path="/articles"
@@ -62,9 +66,17 @@ const App = (): JSX.Element => {
             </ReactLenis>
           }
         />
-        <Route path="/book" element={<Book />} />
+        <Route path="/book" element={
+          <ReactLenis root>
+            <Book />
+          </ReactLenis>
+        } />
         <Route path="/services" element={<Services />} />
-        <Route path="/campaigns" element={<DigitalCampaigns />} />
+        <Route path="/campaigns" element={
+          <ReactLenis root>
+            <DigitalCampaigns />
+          </ReactLenis>
+        } />
       </Routes>
       {!showSplash ? <FooterNew /> : null}
     </BrowserRouter>

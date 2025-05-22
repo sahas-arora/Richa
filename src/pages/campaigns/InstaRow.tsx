@@ -7,7 +7,7 @@ import instaImage_4 from "../../assets/images/campaigns/instaReels/dc_instaReel-
 import AnimatedContent from "../../components/AnimatedContent";
 import { HoveredButton } from "../../components/HoveredButton";
 
-const instaImages = [instaImage_1, instaImage_2, instaImage_3, instaImage_4];
+const instaImages = [instaImage_1, instaImage_2, instaImage_3, instaImage_4, instaImage_1];
 
 
 
@@ -31,8 +31,8 @@ export const InstaRow = ({
   const renderImageRow = useMemo(() => {
     return images ? images.map((img, i) => (
       <AnimatedContent
-        delay={i * 500}
-        reverse={i % 2 === 0}
+        delay={0}
+        distance={0}
       >
         <img
           key={i}
@@ -44,8 +44,8 @@ export const InstaRow = ({
       </AnimatedContent>
     )) : instaImages.map((img, i) => (
       <AnimatedContent
-        delay={i * 500}
-        reverse={i % 2 === 0}
+        delay={0}
+        distance={0}
       >
         <img
           key={i}

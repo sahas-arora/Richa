@@ -1,5 +1,4 @@
 import Cluster from "../../components/Cluster";
-import { RichaIntro } from "./RichaIntro";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/campaigns/introPhotos/*.png",
@@ -60,10 +59,6 @@ const CampaignHeader = () => {
         revealTop="50%"
         width="80vw"
         height="100vh"
-        revealContent={
-          <RichaIntro />
-
-        }
         headingStyle={{
           fontSize: "7rem",
         }}

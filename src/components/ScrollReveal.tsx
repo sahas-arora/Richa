@@ -68,7 +68,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
         // Animate word opacity
         gsap.fromTo(
             wordElements,
-            { opacity: baseOpacity, willChange: "opacity" },
+            { opacity: 1, willChange: "opacity" },
             {
                 opacity: 1,
                 ease: "none",

@@ -1,6 +1,4 @@
-import AnimatedContent from "../../components/AnimatedContent";
 import Cluster from "../../components/Cluster";
-import service_reveal_img from "../../assets/images/services/service_reveal.png";
 
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
@@ -70,21 +68,6 @@ export const ServicesHeader = () => {
 
           },
         ]}
-
-
-        revealContent={
-          <AnimatedContent className="campaigns-intro--image"
-            config={
-              {
-                tension: 40,
-                friction: 25
-              }
-            }
-          >
-            <img style={{ height: "100vh", width: "100vw", objectFit: "contain", padding: "2rem 0" }} src={service_reveal_img} />
-
-          </AnimatedContent>
-        }
       />
       <div style={{ height: "5vh" }} />
 

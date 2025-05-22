@@ -4,11 +4,16 @@ x::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  cursor: url('../../assets/images/Cursor.png');
 }
+
 body {
   background-color: #141414;
+  cursor: url('../assets/images/Cursor.png') !important;
 }
+
 html {
+  cursor: url('../../assets/images/Cursor.png');
   //This defines what 1rem is. 62.5% of 16px
 
   font-size: 62.5%; //1 rem = 10px, 10/16 = 62.5%
