@@ -133,16 +133,12 @@
 
 .dc-insta-row-1,
 .dc-insta-row-2 {
-  // display: flex;
-  // justify-content: center;
-  // flex-wrap: wrap;
-  // width: 80%;
-  // border-bottom: 1px solid #808080;
-  // margin: 8rem auto;
-  // z-index: 100;
+
   position: relative;
   display: flex;
   justify-content: center;
+  flex-direction: column;
+
   flex-wrap: wrap;
   width: 70%;
   margin: 0 auto;
@@ -155,7 +151,7 @@
     height: 35vh;
     width: 18rem;
     padding: 1rem;
-    margin-bottom: 8rem;
+    // margin-bottom: 8rem;
   }
 }
 

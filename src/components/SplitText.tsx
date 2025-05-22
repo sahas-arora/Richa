@@ -82,7 +82,7 @@ export const SplitText: React.FC<SplitTextProps> = ({
             style={{
                 ...customStyles,
                 textAlign: textAlign,
-                overflow: "hidden",
+                overflow: "visible",
                 display: "inline",
                 whiteSpace: "normal",
                 wordWrap: "break-word",

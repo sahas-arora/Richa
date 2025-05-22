@@ -49,7 +49,8 @@ const CampaignHeader = () => {
             right: '0%',
             top: '20%',
             zIndex: 2,
-            width: "30vw"
+            width: "45rem"
+            // width: "30vw"
             // height: '10vh'
 
           },
@@ -61,6 +62,7 @@ const CampaignHeader = () => {
         height="100vh"
         headingStyle={{
           fontSize: "7rem",
+          zIndex: 100000
         }}
         headingContainerStyle={{
           left: "50%",

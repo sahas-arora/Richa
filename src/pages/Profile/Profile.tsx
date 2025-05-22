@@ -98,7 +98,7 @@ export const Profile = (): React.JSX.Element => {
             baseRotation={0}
             blurStrength={4}
             textClassName="campaigns-richa--p"
-            addMargin="0rem 0 15rem 0"
+            addMargin="10rem 0 15rem 0"
             containerClassName="profile--richaDesc--content"
           >
             <GradientText style={{
@@ -135,7 +135,7 @@ export const Profile = (): React.JSX.Element => {
             baseRotation={0}
             blurStrength={4}
             textClassName="campaigns-richa--p"
-            addMargin="0rem 0 15rem 0"
+            addMargin="10rem 0 15rem 0"
             containerClassName="profile--richaDesc--content"
           >
             <GradientText style={{

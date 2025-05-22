@@ -56,7 +56,7 @@ export const HoveredButton = ({
             fontFamily: "AzSLight",
             color: initialTextColor && !isHovering ? "#cccccc" : "#c9b083",
             marginLeft: isHovering ? "0" : `-${leftDistance}`,
-            transition: "all .2s ease-in-out",
+            transition: "all 0.05s ease",
           }}
         >
           {text}

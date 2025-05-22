@@ -60,14 +60,14 @@ export const InstaRow = ({
 
   return (
     <div className="dc-insta-row-1" style={style ?? {}}>
-      {renderImageRow}
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        {renderImageRow}
+      </div>
       {viewAll && <div
         style={{
-          position: "absolute",
           width: "10vw",
-          bottom: buttonBottom ? buttonBottom : "5%",
-          left: "0%",
-          cursor: "pointer"
+          cursor: "pointer",
+          margin: "1rem 0"
         }}
       >
         <HoveredButton onClick={onViewAllClick} borderRadius="1rem" text="VIEW ALL"

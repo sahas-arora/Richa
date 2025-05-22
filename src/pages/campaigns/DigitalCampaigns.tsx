@@ -103,6 +103,7 @@ export const DigitalCampaigns = () => {
 
       <div style={{ height: "20vh" }} />
       <InstaRow
+        viewAll
         imageStyle={{ margin: "2rem 0", height: "inherit" }}
         style={{ margin: "0rem auto 1.5rem auto", justifyContent: "space-between", width: "90%" }}
       />
