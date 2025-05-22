@@ -17,14 +17,12 @@ export const InstaRow = ({
   images,
   viewAll,
   onViewAllClick,
-  buttonBottom
 }: {
   style?: CSSProperties;
   imageStyle?: CSSProperties;
   images?: string[]
   viewAll?: boolean;
   onViewAllClick?: () => void;
-  buttonBottom?: string;
 }) => {
 
 
