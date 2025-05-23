@@ -6,7 +6,7 @@
 .gallery-header {
   text-align: center;
   height: 100vh;
-  width: 80vw;
+  width: 85vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -37,7 +37,7 @@
 .gallery {
   position: relative;
   display: flex;
-  width: 100vw;
+  // width: 80vw;
 }
 
 .minimap {
@@ -52,6 +52,7 @@
   align-items: center;
   scrollbar-color: #c9b083;
   overflow-y: scroll;
+  // border: 1px solid green;
 
 
   .preview {
@@ -82,13 +83,13 @@
 }
 
 .gallerymap {
-  flex: 0.9;
+  flex: 0.85;
   position: relative;
   overflow-y: auto;
   scroll-behavior: smooth;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  // width: 80%;
 }
 
 .img {

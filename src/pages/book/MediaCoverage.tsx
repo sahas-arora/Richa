@@ -51,7 +51,6 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
         padding: "4.5rem 0"
       }}>
         <HoveredButton borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083" }} />
-
       </div>
     </div>
 
@@ -79,7 +78,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
       </GradientText>
       <div className="media-coverage-articles-container">
         <AnimatedContent>
-          <div className="articles-row" style={{ width: "80vw" }}>
+          <div className="articles-row" style={{ width: "90vw" }}>
 
             {mediaCoverageArticles.articles.slice(0, 4).map((article, index) => {
               return (
@@ -101,7 +100,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
         </AnimatedContent>
 
         <AnimatedContent>
-          <div className="articles-row" style={{ width: "80vw" }}>
+          <div className="articles-row" style={{ width: "90vw" }}>
             {mediaCoverageArticles.articles.slice(4, 8).map((article, index) => {
               return (
                 // <AnimatedContent className="article-column">

@@ -31,10 +31,10 @@ export const RichaProcesses = () => {
             width: '30.5vw',
           },
           {
-            bottom: '-25%',
+            bottom: '-27.5%',
             left: '35%',
             zIndex: 3,
-            width: '35rem'
+            width: '30rem'
             // width: '27.5vw'
           },
           {

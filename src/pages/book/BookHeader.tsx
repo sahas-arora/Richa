@@ -28,15 +28,16 @@ const BookHeader = () => {
 
           },
           {
-            bottom: '10%',
+            bottom: '7.5%',
             left: '30%',
             zIndex: 3,
-            width: "30vw"
+            width: "37.5rem"
+            // width: "30vw"
             // height: '0vh'
 
           },
           {
-            left: '45%',
+            left: '50%',
             top: '15%',
             zIndex: 4,
             opacity: 1
@@ -44,7 +45,7 @@ const BookHeader = () => {
 
           },
           {
-            right: '0%',
+            right: '-1%',
             top: '20%',
             zIndex: 2,
             width: "30vw"
@@ -62,7 +63,7 @@ const BookHeader = () => {
         }}
         headingContainerStyle={{
           left: "50%",
-          top: "50%"
+          top: "52.5%"
         }}
       />
       <div style={{ height: "5vh" }} />

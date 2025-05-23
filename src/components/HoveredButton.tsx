@@ -67,7 +67,7 @@ export const HoveredButton = ({
 
   return (
     <div
-      style={{ marginTop: "2rem" }}
+      style={{ paddingTop: "1rem" }}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
       onClick={onClick}

@@ -11,9 +11,9 @@ import { useNavigate } from "react-router-dom";
 import journeyBegan from "../../assets/images/profile/richa_goyal_diamond.png";
 import richa_profile_outro from "../../assets/images/profile/richa_goyal_sikri_profile_outro.png";
 import img1 from "../../assets/images/profile/collage/1.png";
-import img2 from "../../assets/images/profile/collage/2.png";
-import img3 from "../../assets/images/profile/collage/2.png";
-import img4 from "../../assets/images/profile/collage/2.png";
+import img2 from "../../assets/images/profile/collage/7.png";
+import img3 from "../../assets/images/profile/collage/6.png";
+import img4 from "../../assets/images/profile/collage/7.png";
 import img5 from "../../assets/images/profile/collage/5.png";
 import cursorImg from "../../assets/images/Cursor.png";
 
@@ -28,8 +28,8 @@ export const Profile = (): React.JSX.Element => {
   const navigate = useNavigate();
 
   return (
-    <AnimatedContent
-      distance={0}
+    <div
+      // distance={0}
       className="profile">
       <div style={{
         cursor: `url(${cursorImg}) 16 16, auto`
@@ -169,7 +169,14 @@ export const Profile = (): React.JSX.Element => {
 
 
 
-      <div style={{ width: "90%", margin: "1rem auto 5rem auto", display: "flex", justifyContent: "flex-start", minHeight: "8vh", borderBottom: "1px solid #808080" }}>
+      <div style={{
+        width: "90%",
+        margin: "1rem auto",
+        paddingBottom: "1rem",
+        display: "flex",
+        justifyContent: "flex-start",
+        borderBottom: "1px solid #808080"
+      }}>
         <HoveredButton
           onClick={() => {
             navigate("/book");
@@ -185,10 +192,9 @@ export const Profile = (): React.JSX.Element => {
             fontSize: "1.2rem",
             color: "#C9B083",
             height: "3rem",
-            marginBottom: 0,
           }}
         />
       </div>
-    </AnimatedContent >
+    </div >
   );
 };

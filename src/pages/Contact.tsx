@@ -55,7 +55,7 @@ export const Contact = () => {
               >
                 <input style={{ flex: 0.7 }} type="text" placeholder="City" />
                 <input
-                  style={{ flex: 0.3 }}
+                  style={{ flex: 0.3, marginLeft: "5rem" }}
                   type="text"
                   placeholder="Postcode"
                 />
@@ -74,13 +74,6 @@ export const Contact = () => {
 
               <div style={{ paddingTop: "2rem" }}>
                 <HoveredButton
-                  // onClick={() => {
-                  //   navigate("/book")
-                  //   window.scrollTo({
-                  //     top: 0,
-                  //     behavior: "instant"
-                  //   });
-                  // }}
                   text="SEND MESSAGE"
                   borderWidth="14rem"
                   borderHeight="3rem"
@@ -89,7 +82,6 @@ export const Contact = () => {
                   buttonStyle={{
                     marginTop: "2rem",
                   }}
-                  leftDistance="60px"
                 />
 
               </div>
