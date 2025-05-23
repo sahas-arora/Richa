@@ -6,6 +6,7 @@ import instaImage_3 from "../../assets/images/campaigns/instaReels/dc_instaReel-
 import instaImage_4 from "../../assets/images/campaigns/instaReels/dc_instaReel-4.png";
 import AnimatedContent from "../../components/AnimatedContent";
 import { HoveredButton } from "../../components/HoveredButton";
+import { motion } from "framer-motion";
 
 const instaImages = [instaImage_1, instaImage_2, instaImage_3, instaImage_4, instaImage_1];
 
@@ -32,7 +33,11 @@ export const InstaRow = ({
         delay={0}
         distance={0}
       >
-        <img
+        <motion.img
+          whileHover={{
+            transition: { duration: 0.02 },
+            translateY: "-1rem"
+          }}
           key={i}
           src={img}
           style={imageStyle ?? {}}
@@ -45,7 +50,10 @@ export const InstaRow = ({
         delay={0}
         distance={0}
       >
-        <img
+        <motion.img
+          whileHover={{
+            translateY: "-1rem"
+          }}
           key={i}
           src={img}
           style={imageStyle ?? {}}
