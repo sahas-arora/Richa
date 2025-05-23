@@ -14,7 +14,6 @@ export const Book = () => {
     return (
         <div className="campaigns-container">
             <BookHeader />
-            <div style={{ height: "0vh" }} />
             <div className="profile--richaDesc">
                 <div className="profile--richaDesc--content-wrapper" style={{ zIndex: 1000 }}>
                     <ScrollReveal
