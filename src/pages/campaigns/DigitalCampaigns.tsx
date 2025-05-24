@@ -7,6 +7,7 @@ import { HoveredButton } from "../../components/HoveredButton";
 import "../../sass/main.scss";
 import campaignReveal from "../../assets/images/campaigns/campaigns_reveal.png";
 import AnimatedContent from "../../components/AnimatedContent";
+import { useNavigate } from "react-router-dom";
 const steps = [
   "Consultative Session",
   "Conceptualisation of campaign",
@@ -18,6 +19,9 @@ const steps = [
 
 
 export const DigitalCampaigns = () => {
+
+  const navigate = useNavigate();
+
   return (
     <div className="campaings-container">
       <CampaignHeader />
@@ -85,6 +89,7 @@ export const DigitalCampaigns = () => {
           </ul>
           <div style={{ width: "100%", margin: "0 auto", display: "flex", justifyContent: "center" }}>
             <HoveredButton
+              onClick={() => navigate("/contact")}
               text="LET'S TALK"
               borderWidth="14rem"
               borderHeight="3rem"
@@ -105,7 +110,7 @@ export const DigitalCampaigns = () => {
       <InstaRow
         viewAll
         imageStyle={{ margin: "2rem 0", height: "inherit" }}
-        style={{ margin: "0rem auto 1.5rem auto", justifyContent: "space-between", width: "90%" }}
+        style={{ margin: "0rem auto 4rem auto", justifyContent: "space-between", width: "90%" }}
       />
     </div>
   );

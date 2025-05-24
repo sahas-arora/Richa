@@ -3,6 +3,7 @@ import { services } from "../../data/services";
 import { HoveredButton } from "../../components/HoveredButton";
 import AnimatedContent from "../../components/AnimatedContent";
 import ScrollReveal from "../../components/ScrollReveal";
+import { useNavigate } from "react-router-dom";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
     "../../assets/images/services/creativeWritingSubContent/*.png",
@@ -12,37 +13,84 @@ const images = Object.values(imagesMap).map((mod) => mod.default);
 
 export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
     const currentService = useMemo(() => services.filter(service => service.name === currentTab)[0], [currentTab]);
+    const navigate = useNavigate();
+
+    const objectPositionMap = useMemo(() => {
+        return {
+            "Digital Campaigns": "top",
+            "Articles": "center",
+            "Masterclasses": "bottom",
+            "Panels And Speaking Engagements": "center"
+        }[currentService.name]
+    }, [currentService.name]);
 
     const renderServiceData = useMemo(() => {
         if (!currentService) return;
 
-        if (currentService.name === "Creative Writing") {
-            return (
-                <AnimatedContent className="creative-writing-section">
-                    <AnimatedContent className="service-content-intro-text-container">
-                        <h2>{currentService.name.toUpperCase()}</h2>
-                        <ScrollReveal textMargin="0" textClassName="service-content-intro-text-container-text">
-                            {currentService.text}
-                        </ScrollReveal>
-
-                        <div style={{
-                            marginTop: "-2.5rem",
-                            // marginTop: "-1rem",
-                            // height: "4rem",
-                            width: "15%",
-                        }}>
+        return (
+            <div className="profile--richaDesc" style={{ width: "100vw", zIndex: 1, marginBottom: "6rem" }}>
+                <div className="profile--richaDesc--content-wrapper">
+                    <ScrollReveal
+                        baseOpacity={0.1}
+                        enableBlur={true}
+                        baseRotation={0}
+                        blurStrength={4}
+                        textClassName="campaigns-richa--p"
+                        addMargin="10rem 0 15rem 0"
+                        containerClassName="profile--richaDesc--content"
+                    >
+                        <h2 style={{
+                            lineHeight: 1.2,
+                            marginBottom: "2rem"
+                        }} >
+                            {currentService.name.toUpperCase()}
+                        </h2>
+                        {currentService.text}
+                        <div style={{ width: "17rem" }}>
                             <HoveredButton
-                                borderRadius="1rem"
+                                onClick={() => {
+                                    navigate("/book");
+                                    window.scrollTo({
+                                        top: 0,
+                                        behavior: "instant",
+                                    });
+                                }}
                                 text="LET'S COLLABORATE"
-                                customStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
-                                borderHeight="5vh"
-                                borderWidth="16vw"
-                                textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
+                                borderWidth="17rem"
+                                borderHeight="3rem"
+                                textStyle={{
+                                    fontSize: "1.2rem",
+                                    color: "#C9B083",
+                                    height: "3rem",
+                                    alignItems: "center"
+                                }}
                             />
                         </div>
-                    </AnimatedContent>
 
-                    <div style={{ height: "55vh", width: "100vw", display: "flex", justifyContent: "space-between", margin: "0 auto" }}>
+                    </ScrollReveal>
+                    {currentService.name !== "Creative Writing" ? (
+                        <div className="profile--richaDesc--img">
+                            <img src={currentService.backgroundImage} className="img2"
+                                style={{
+                                    filter: "brightness(30%)",
+                                    // width: "100%",
+                                    // height: "100vh",
+                                    objectFit: "cover",
+                                    objectPosition: objectPositionMap,
+                                    // marginBottom: "4rem",
+                                }}
+                            />
+                        </div>)
+
+                        :
+
+                        (
+                            <div style={{ height: "60vh" }}></div>
+                        )}
+                </div>
+                {currentService.subContent}
+                {currentService.name === "Creative Writing" && (
+                    <div style={{ display: "flex", justifyContent: "center", margin: "-20rem auto 0 auto" }}>
                         {images.map((_, index) => (
                             <AnimatedContent
                                 className="cw-image"
@@ -60,87 +108,38 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                                 <img
                                     src={images[index]}
                                     style={{
-                                        width: index === 2 ? "90%" : index === 1 ? "80%" : "100%",
-                                        height: index === 2 ? "70%" : "100%",
+                                        width: index === 0 && "30rem",
+                                        // width: index === 2 && "90%" ,
+                                        // height: "100%",
                                     }}
                                 />
                             </AnimatedContent>
                         ))}
-                    </div>
 
-                    <div
-                        className="profile--journey-container"
-                        style={{
-                            overflow: "visible",
-                            backgroundImage: `url(${currentService.backgroundImage})`,
-                            height: "110vh",
-                            marginTop: "-10rem",
-                            backgroundRepeat: "no-repeat",
-                            backgroundPositionY: -140,
-                            backgroundSize: "cover",
-                            width: '100vw',
-                        }}
-                    />
-                </AnimatedContent>
-            );
-        } else {
-            return (
-                <div
-                    className="profile--journey-container--without-initial-gradient"
+                    </div>)}
+                {currentService.name === "Creative Writing" && <div
+                    className="profile--journey-container"
                     style={{
-                        backgroundRepeat: "no-repeat",
-                        alignContent: "end",
-                        zIndex: currentService.name === "Creative Writing" ? 0 : 200,
                         overflow: "visible",
                         backgroundImage: `url(${currentService.backgroundImage})`,
-                        height: currentService.name === "Digital Campaigns" ? "140vh" : "125vh",
-                        marginTop: "2rem",
-                        backgroundPositionY: currentService.name === "Articles" ? 100 : 100,
+                        // height: "110vh",
+                        marginTop: "-15rem",
+                        marginBottom: "4rem",
+                        backgroundRepeat: "no-repeat",
+                        backgroundPositionY: -140,
                         backgroundSize: "cover",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between"
+                        width: '100vw',
                     }}
-                >
-                    <AnimatedContent className="service-content-intro-text-container">
-                        <h2>{currentService.name.toUpperCase()}</h2>
-                        <ScrollReveal
-                            containerClassName="service-content-intro-text-container-text"
-                            textMargin="0"
-                            textClassName="service-content-intro-text-container-text"
-                        >
-                            {currentService.text}
-                        </ScrollReveal>
+                />}
+            </div>
 
-                        <div style={{
-                            marginTop: "-2.5rem",
-                            // marginTop: "-1rem",
-                            // height: "4rem",
-                            width: "15%",
-                        }}>
-                            <HoveredButton
-                                borderRadius="1rem"
-                                text="LET'S COLLABORATE"
-                                customStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
-                                borderHeight="5vh"
-                                borderWidth="16vw"
-                                textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
-                            />
-                        </div>
-                    </AnimatedContent>
-                    {currentService.subContent}
+        );
 
-                </div>
-            );
-        }
-    }, [currentService]);
+    }, [currentService, objectPositionMap]);
 
     return (
         <div className="service-content-container">
             {renderServiceData}
-            {(currentService.name !== "Masterclasses") ? (
-                <div style={{ minHeight: currentService.name === "Creative Writing" && "20vh" }} className="push-footer-down"></div>
-            ) : null}
         </div>
     );
 };

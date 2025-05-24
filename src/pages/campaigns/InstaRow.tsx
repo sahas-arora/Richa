@@ -73,7 +73,8 @@ export const InstaRow = ({
         style={{
           width: "10vw",
           cursor: "pointer",
-          margin: "1rem 0"
+          margin: "0rem 0",
+          paddingBottom: "1rem"
         }}
       >
         <HoveredButton onClick={onViewAllClick} borderRadius="1rem" text="VIEW ALL"
@@ -83,7 +84,7 @@ export const InstaRow = ({
             fontSize: "1.2rem",
             color: "#C9B083",
             height: "4vh",
-            marginBottom: 0,
+            // marginBottom: 0,
           }} />
       </div>}
     </div>

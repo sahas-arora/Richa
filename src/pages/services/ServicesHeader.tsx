@@ -44,7 +44,7 @@ export const ServicesHeader = () => {
 
           },
           {
-            bottom: '10%',
+            bottom: '7.5%',
             left: '30%',
             zIndex: 3,
             width: "30vw"

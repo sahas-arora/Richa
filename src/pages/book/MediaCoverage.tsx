@@ -11,7 +11,7 @@ import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
 
 
-export const MediaCoverage = ({ renderArticleService, images }: { renderArticleService?: boolean; images?: string[] }) => {
+export const MediaCoverage = ({ renderArticleService, images }: { renderArticleService?: boolean; images?: string[]; }) => {
 
   const navigate = useNavigate();
 
@@ -44,13 +44,29 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
 
       </AnimatedContent>
 
-      <div style={{
 
-        height: "4rem",
-        width: "10vw",
-        padding: "4.5rem 0"
-      }}>
-        <HoveredButton borderRadius="1rem" text="VIEW ALL" customStyle={{ fontSize: "1.5rem", color: "#C9B083" }} borderHeight="4vh" borderWidth="10vw" textStyle={{ fontSize: "1.5rem", color: "#C9B083" }} />
+      <div
+        style={{
+          width: "10vw",
+          cursor: "pointer",
+          margin: "3rem 0 1rem 0"
+        }}
+      >
+        <HoveredButton onClick={() => {
+          navigate("/articles");
+          window.scrollTo({
+            top: 0,
+            behavior: "instant",
+          });
+        }} borderRadius="1rem" text="VIEW ALL"
+          customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
+          borderHeight="4vh" borderWidth="14rem"
+          textStyle={{
+            fontSize: "1.2rem",
+            color: "#C9B083",
+            height: "4vh",
+            marginBottom: 0,
+          }} />
       </div>
     </div>
 
@@ -120,25 +136,30 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
           </div>
         </AnimatedContent>
 
-        <div style={{ width: "100%", margin: "1rem auto 5rem auto", display: "flex", justifyContent: "flex-start", minHeight: "8vh", borderBottom: "1px solid #808080" }}>
-          <HoveredButton
-            onClick={() => {
-              navigate("/articles");
-              window.scrollTo({
-                top: 0,
-                behavior: "instant",
-              });
-            }}
-            text="VIEW ALL"
-            borderWidth="14rem"
-            borderHeight="3rem"
+        <div
+          style={{
+            width: "10vw",
+            cursor: "pointer",
+            margin: "1rem 0 1rem 0",
+            // paddingBottom: "1rem",
+          }}
+        >
+          <HoveredButton onClick={() => {
+            navigate("/articles");
+            window.scrollTo({
+              top: 0,
+              behavior: "instant",
+            });
+          }} borderRadius="1rem" text="VIEW ALL"
+            customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
+            borderHeight="4vh" borderWidth="14rem"
             textStyle={{
               fontSize: "1.2rem",
               color: "#C9B083",
-              height: "3rem",
+              height: "4vh",
               marginBottom: 0,
-            }}
-          />
+
+            }} />
         </div>
 
       </div>

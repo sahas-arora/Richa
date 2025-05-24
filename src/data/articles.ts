@@ -1,7 +1,7 @@
 import surat from "../assets/images/articles/diamonds/surat.png";
 import rapaport_1 from "../assets/images/articles/diamonds/rappaport_1.png";
 import rapaport_2 from "../assets/images/articles/diamonds/elusive_rainbow.png";
-import harper from "../assets/images/articles/diamonds/vintage_jewelry.png";
+import harper from "../assets/images/articles/diamonds/vintage_jewelery.webp";
 import india from "../assets/images/articles/diamonds/india_in_focus.png";
 import house_of_dragon from "../assets/images/articles/diamonds/house_of_dragon.png";
 import argyle from "../assets/images/articles/diamonds/argyle.png";
@@ -39,9 +39,9 @@ import all_that_glitters from "../assets/images/articles/jewellery/all_that_glit
 import beyond_the_bling from "../assets/images/articles/jewellery/beyond_the_bling.png";
 import cartier_islamic_arts from "../assets/images/articles/jewellery/cartier_islamic_arts.png";
 import vintage_investing from "../assets/images/articles/jewellery/vintage_investing.png";
-import high_jewellery from "../assets/images/articles/jewellery/high_jewellery.png";
-import polki_kundan from "../assets/images/articles/jewellery/polki_kundan.png";
-import modern_jade from "../assets/images/articles/jewellery/modern_jade.png";
+import high_jewellery from "../assets/images/articles/jewellery/high_jewelery.webp";
+import polki_kundan from "../assets/images/articles/jewellery/polki_kundan.webp";
+import modern_jade from "../assets/images/articles/jewellery/modern_jade.jpg";
 import art_of_adornment from "../assets/images/articles/jewellery/art_of_adornment.png";
 import decoding_opulence from "../assets/images/articles/jewellery/decoding_opulence.png";
 
@@ -376,7 +376,7 @@ export const articles = [
   },
   {
     id: 3,
-    name: "Jewellery",
+    name: "Jewelery",
     articles: [
       {
         id: "all_that_glitters",

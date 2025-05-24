@@ -48,16 +48,43 @@ export const NewNaV = () => {
                         {[
                             { label: "Home", path: "/" },
                             { label: "Profile", path: "/profile" },
-                            { label: "Articles", path: "/articles" },
-                            { label: "Services", path: "/services" },
+                            {
+                                label: "Articles",
+                                path: "/articles",
+                                subLinks: ["Diamonds", "Gemstones", "Jewelery", "No Stone Unturned"],
+                            },
+                            {
+                                label: "Services",
+                                path: "/services",
+                                subLinks: [
+                                    "Digital Campaigns",
+                                    "Articles",
+                                    "Creative Writing",
+                                    "Masterclasses",
+                                    "Panels And Speaking Engagements",
+                                ],
+                            },
                             { label: "Digital Campaigns", path: "/campaigns" },
                             { label: "The Book", path: "/book" },
                             { label: "Gallery", path: "/gallery" },
                             { label: "Contact", path: "/contact" },
-                        ].map(({ label, path }) => (
-                            <p key={label}>
-                                <a href={path}>{label}</a>
-                            </p>
+                        ].map(({ label, path, subLinks }) => (
+                            <div key={label} className={`nav-item ${subLinks ? "has-sublinks" : ""}`}>
+                                <p>
+                                    <a href={path}>{label}</a>
+                                </p>
+                                {subLinks && (
+                                    <div className="sublinks">
+                                        {subLinks.map((sub) => (
+                                            <a key={sub}
+                                                href={`${path}#${sub.toLowerCase().replace(/\s+/g, '-')}`}
+                                            >
+                                                {sub}
+                                            </a>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
                         ))}
                     </div>
                 </div>

@@ -36,6 +36,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string }) 
                 color: "#C9B083",
                 fontSize: "1.3rem",
               }}
+              onClick={onReadMoreClick}
               initialTextPosition="center"
               initialTextColor="#cccccc"
               buttonStyle={{

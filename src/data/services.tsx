@@ -31,10 +31,18 @@ export const services = [
         subContent: (
             <InstaRow viewAll
                 style={{
-                    paddingTop: "70vh",
-                    justifyContent: "space-between", width: "90%",
-                    marginTop: "1rem",
-                }} imageStyle={{ marginBottom: "7rem ", height: "inherit", padding: 0 }} />
+                    zIndex: 100000,
+                    marginTop: "-5rem",
+                    marginBottom: "4rem",
+                    justifyContent: "space-between",
+                    width: "90%",
+                }}
+                imageStyle={{
+                    marginBottom: "0rem",
+                    height: "inherit",
+                    padding: 0
+                }}
+            />
         )
     },
     {
@@ -65,12 +73,13 @@ export const services = [
     },
     {
         id: 5,
-        name: "Panels & Speaking Engagements",
+        name: "Panels And Speaking Engagements",
         text: "Richa Goyal Sikri is a revered figure on the speaking circuit, known for her insightful moderation of panels and enriching discussions at prestigious industry events worldwide.",
         backgroundImage: pne_bg,
         subContent: (<InstaRow images={pneOutroImages} style={{
             // margin: "50rem auto 0 auto",
-            paddingTop: "60vh",
+            margin: "-10rem auto 0 auto",
+            border: 0,
             zIndex: 100, justifyContent: "space-between", width: "90%"
         }}
             imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />)

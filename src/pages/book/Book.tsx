@@ -55,7 +55,7 @@ export const Book = () => {
 
             <MediaCoverage />
 
-            <div className="profile--richaDesc">
+            <div className="profile--richaDesc" style={{ marginTop: "4rem" }}>
                 <div className="profile--richaDesc--content-wrapper" style={{ zIndex: 1000, paddingTop: "5rem" }}>
 
                     <div className="profile--richaDesc--img">

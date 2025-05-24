@@ -81,7 +81,6 @@
         path {
           transition: fill 0.3s ease;
         }
-     
       }
     
       a {
@@ -92,7 +91,6 @@
           &:hover {
             transform: translateY(-0.5rem);
             // fill: #C9B083;
-
             filter: brightness(1) sepia(0.6)  hue-rotate(-20deg) saturate(1) contrast(0.95);
           }
         }
@@ -106,6 +104,46 @@
         justify-content: space-between;
         margin-right: 11rem;
         background-color: transparent;
+
+        .nav-item {
+          position: relative;
+    
+          .sublinks {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: -50%;
+            background-color: #141414;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            flex-direction: column;
+            z-index: 10;
+            transition: all ease 0.3s;
+            width: 15rem;
+            
+            a {
+              display: block;
+              color: $color-gold;
+              font-size: 1rem;
+              padding: 1rem;
+              text-transform: uppercase;
+              text-decoration: none;
+              transition: all ease 0.3s;
+              
+              &:hover {
+                transition: all ease 0.3s;
+                color: lighten($color-gold, 10%);
+                transform: translateX(2px);
+              }
+            }
+          }
+    
+          &:hover .sublinks {
+            display: flex;
+          }
+        }
+    
 
 
         p {

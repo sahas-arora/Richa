@@ -1,15 +1,31 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { articles } from "../data/articles";
 
 import { ArticleColumn } from "../components/ArticleColumn";
 import AnimatedContent from "../components/AnimatedContent";
 import { SplitText } from "../components/SplitText";
+import { useLocation } from "react-router-dom";
 
 export const Articles = (): JSX.Element => {
   const [expandedCategories, setExpandedCategories] = useState<
     Record<number, boolean>
   >({});
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      // Give time for components to render
+      setTimeout(() => {
+        const element = document.querySelector(location.hash);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100); // 100ms is usually safe, can tweak if needed
+    }
+  }, [location]);
+
+
 
   const toggleCategory = (categoryId: number) => {
     setExpandedCategories((prev) => {
@@ -50,6 +66,7 @@ export const Articles = (): JSX.Element => {
       >
         {articles.map((category, index) => (
           <motion.div
+            id={category.name.toLowerCase().replace(/\s+/g, '-')}
             className="articles-row-container"
             key={category.id}
             initial={{ opacity: 0, y: 20 }}

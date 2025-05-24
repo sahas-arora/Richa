@@ -1,4 +1,3 @@
-import { ContentWithBorder } from "../../components/ContentWithBorder";
 import { services } from "../../data/services";
 
 export const NavServices = ({
@@ -9,14 +8,14 @@ export const NavServices = ({
   | "Articles"
   | "Creative Writing"
   | "Masterclasses"
-  | "Panels & Speaking Engagements";
+  | "Panels And Speaking Engagements";
   setCurrentTab: React.Dispatch<
     React.SetStateAction<
       | "Digital Campaigns"
       | "Articles"
       | "Creative Writing"
       | "Masterclasses"
-      | "Panels & Speaking Engagements"
+      | "Panels And Speaking Engagements"
     >
   >;
 }) => {
@@ -25,33 +24,28 @@ export const NavServices = ({
 
   return (
     <div className="services-nav">
-      <ContentWithBorder
-        borderHeight={"10vh"}
-        borderWidth={"85vw"}
-        borderRadius="20px"
-      >
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-evenly",
-          width: "100%",
-
-        }}>
-          {names.map((service, index) => {
-            return (
-              <p onClick={() => setCurrentTab(service as typeof currentTab)} key={index}>
-                <a
-                  style={{
-                    color: currentTab === service ? "#C9B083" : "inherit",
-                  }}
-                >
-                  {service}
-                </a>
-              </p>
-            );
-          })}
-        </div>
-      </ContentWithBorder>
+      <div style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100vw",
+        zIndex: 100,
+        margin: "0 auto",
+      }}>
+        {names.map((service, index) => {
+          return (
+            <p onClick={() => setCurrentTab(service as typeof currentTab)} key={index}>
+              <a
+                style={{
+                  color: currentTab === service ? "#C9B083" : "inherit",
+                }}
+              >
+                {service}
+              </a>
+            </p>
+          );
+        })}
+      </div>
     </div>
   );
 };

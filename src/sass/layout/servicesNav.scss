@@ -1,7 +1,6 @@
 .services-nav {
     width: 100vw;
     margin: 0rem auto;
-    background-color: #141414;
     position: sticky;
     top: 1%;
     z-index: 300;
@@ -26,25 +25,24 @@
     }
     
     p {
-      padding: 0 ; // Add horizontal padding to give breathing room
-      gap: 0rem;
-        font-size: 1.2rem;
+        font-size: 1.5rem;
         text-transform: uppercase;
+        border-right: 1px solid $color-gold;
+        color: color.adjust($color-gold, $lightness: 5%);
 
-        &:first-child{
-          margin-left: 1rem;
+        &:last-child {
+          border-right: 0;
         }
 
-        padding: 0;
+        padding: 0 2rem;
         cursor: pointer;
     
         a {
           text-decoration: none;
-          color: white;
           transition: color 0.3s ease;
         }
         &:hover {
-          color: #c9b083;
+          color: color.adjust($color-gold, $lightness: 10%);
         }
     }
   }
