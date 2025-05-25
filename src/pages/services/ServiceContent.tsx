@@ -4,6 +4,7 @@ import { HoveredButton } from "../../components/HoveredButton";
 import AnimatedContent from "../../components/AnimatedContent";
 import ScrollReveal from "../../components/ScrollReveal";
 import { useNavigate } from "react-router-dom";
+import { ContentWithBorder } from "../../components/ContentWithBorder";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
     "../../assets/images/services/creativeWritingSubContent/*.png",
@@ -69,18 +70,26 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
 
                     </ScrollReveal>
                     {currentService.name !== "Creative Writing" ? (
-                        <div className="profile--richaDesc--img">
-                            <img src={currentService.backgroundImage} className="img2"
+                        <ContentWithBorder
+                            borderHeight={"100vh"}
+                            borderWidth={"95vw"}
+                            disableBorder
+                            style={{ margin: "0 auto" }}
+                            borderRadius={"40px"}
+                            borderColor="transparent"
+                            className="profile--richaDesc--img">
+                            <div className="img2"
                                 style={{
                                     filter: "brightness(30%)",
                                     // width: "100%",
                                     // height: "100vh",
-                                    objectFit: "cover",
-                                    objectPosition: objectPositionMap,
+                                    backgroundImage: `url(${currentService.backgroundImage})`,
+                                    backgroundSize: "cover",
+                                    backgroundPosition: objectPositionMap,
                                     // marginBottom: "4rem",
                                 }}
                             />
-                        </div>)
+                        </ContentWithBorder>)
 
                         :
 
@@ -90,7 +99,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                 </div>
                 {currentService.subContent}
                 {currentService.name === "Creative Writing" && (
-                    <div style={{ display: "flex", justifyContent: "center", margin: "-20rem auto 0 auto" }}>
+                    <div style={{ display: "flex", justifyContent: "center", margin: "-15rem auto 0 auto" }}>
                         {images.map((_, index) => (
                             <AnimatedContent
                                 className="cw-image"
@@ -117,25 +126,33 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         ))}
 
                     </div>)}
-                {currentService.name === "Creative Writing" && <div
-                    className="profile--journey-container"
-                    style={{
-                        overflow: "visible",
-                        backgroundImage: `url(${currentService.backgroundImage})`,
-                        // height: "110vh",
-                        marginTop: "-15rem",
-                        marginBottom: "4rem",
-                        backgroundRepeat: "no-repeat",
-                        backgroundPositionY: -140,
-                        backgroundSize: "cover",
-                        width: '100vw',
-                    }}
-                />}
+                {currentService.name === "Creative Writing" && (
+                    <ContentWithBorder
+                        borderHeight={"100vh"}
+                        borderWidth={"95vw"}
+                        disableBorder
+                        style={{ margin: "-20rem auto 0 auto" }}
+                        borderRadius={"40px"}
+                        borderColor="transparent"
+                        className="profile--richaDesc--img">
+                        <div className="img2"
+                            style={{
+                                filter: "brightness(30%)",
+                                // width: "100%",
+                                // height: "100vh",
+                                backgroundImage: `url(${currentService.backgroundImage})`,
+                                backgroundSize: "cover",
+                                backgroundPosition: objectPositionMap,
+                                // marginBottom: "4rem",
+                            }}
+                        />
+                    </ContentWithBorder>
+                )}
             </div>
 
         );
 
-    }, [currentService, objectPositionMap]);
+    }, [currentService, navigate, objectPositionMap]);
 
     return (
         <div className="service-content-container">
