@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/all";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../../assets/images/gallery/images-*.png",
+  "../../assets/images/gallery/images-*.webp",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
