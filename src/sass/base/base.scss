@@ -10,6 +10,12 @@ x::after {
 body {
   background-color: #141414;
   cursor: url('../assets/images/Cursor.png') !important;
+  
+}
+
+img {
+  pointer-events: none;
+  user-select: none;
 }
 
 html {
