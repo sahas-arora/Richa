@@ -29,7 +29,6 @@ export const Profile = (): React.JSX.Element => {
 
   return (
     <div
-      // distance={0}
       className="profile">
       <div style={{
         cursor: `url(${cursorImg}) 16 16, auto`
@@ -55,8 +54,6 @@ export const Profile = (): React.JSX.Element => {
         RICHA GOYAL SIKRI
       </GradientText>
       <ProfileDesc />
-
-
       <Cluster
         clusterStyle={{
           marginTop: "5rem",

@@ -33,15 +33,7 @@ export const Book = () => {
                             <br />
                             THE HUNT FOR AFRICAN GEMS
                         </GradientText>
-                        Laterally, she began researching jewelry design history, enrolled in a
-                        GIA course, documenting her bespoke experiences and learnings on
-                        Instagram in 2017. Her efforts led to organic, content driven growth,
-                        fetching high scores on social media audits, and a curated audience of
-                        ~100,000 on Insta. Her style of education via storytelling garnered
-                        interest, and engagement for content creation with key press and
-                        industry stakeholders. Notable ones include, Gemfields, Robb Report,
-                        Art Science Museum (Singapore), Rapaport magazine, Vogue, World
-                        Emerald Symposium (Colombia), Natural Diamond Council.
+                        Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewelry industry. Armed with a Bachelor's degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns.
                     </ScrollReveal>
                     <div className="profile--richaDesc--img">
                         <img src={book_reveal} className="img2"
