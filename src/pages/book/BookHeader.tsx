@@ -25,13 +25,14 @@ const BookHeader = () => {
             top: '0',
             left: '15%',
             zIndex: 1,
+            width: "27.5vw"
 
           },
           {
             bottom: '7.5%',
             left: '30%',
             zIndex: 3,
-            width: "37.5rem"
+            width: "35.5rem"
             // width: "30vw"
             // height: '0vh'
 
