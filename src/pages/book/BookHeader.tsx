@@ -22,20 +22,17 @@ const BookHeader = () => {
             width: "30vw"
           },
           {
-            top: '0',
+            top: '-3%',
             left: '15%',
             zIndex: 1,
-            width: "27.5vw"
-
           },
           {
             bottom: '7.5%',
             left: '30%',
             zIndex: 3,
-            width: "35.5rem"
-            // width: "30vw"
-            // height: '0vh'
-
+            width: "36.5rem",
+            // height: "200px",
+            backgroundSize: "contain"
           },
           {
             left: '50%',
