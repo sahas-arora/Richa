@@ -5,11 +5,8 @@ import ScrollReveal from "../../components/ScrollReveal";
 import GradientText from "../../components/GradientText";
 import book_reveal from "../../assets/images/book/intro/book_reveal.png";
 import { HoveredButton } from "../../components/HoveredButton";
-import { useNavigate } from "react-router-dom";
 
 export const Book = () => {
-
-    const navigate = useNavigate();
 
     return (
         <div className="campaigns-container">
@@ -22,7 +19,7 @@ export const Book = () => {
                         baseRotation={0}
                         blurStrength={4}
                         textClassName="campaigns-richa--p"
-                        addMargin="0rem 0 15rem 0"
+                        addMargin="0rem 0 10rem 0"
                         containerClassName="profile--richaDesc--content"
                     >
                         <GradientText style={{
@@ -33,7 +30,7 @@ export const Book = () => {
                             <br />
                             THE HUNT FOR AFRICAN GEMS
                         </GradientText>
-                        Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewelry industry. Armed with a Bachelor's degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns.
+                        No Stone Unturned is a poignant collection of true stories from across Africa that spotlight the strength, dignity, and courage of individuals facing unimaginable odds. Through in-depth travel and field reporting, Richa Goyal Sikri brings forward narratives that challenge stereotypes—of poverty, conflict, and despair—offering instead tales of resilience, love, and unshakable human spirit. Whether it's a young woman overcoming gender violence, a community rebuilding after loss, or activists fighting for justice, each story is a testament to hope in the face of adversity. Told with empathy and honesty, this book invites readers to see Africa through a more compassionate, nuanced lens.
                     </ScrollReveal>
                     <div className="profile--richaDesc--img">
                         <img src={book_reveal} className="img2"
@@ -70,7 +67,7 @@ export const Book = () => {
             }}>
                 <HoveredButton
                     onClick={() => {
-                        navigate("/book");
+                        window.open("https://www.amazon.in/No-Stone-Unturned-African-Stories-ebook/dp/B0D4FBMD11");
                         window.scrollTo({
                             top: 0,
                             behavior: "instant",

@@ -137,7 +137,6 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                         className="profile--richaDesc--img">
                         <div className="img2"
                             style={{
-                                filter: "brightness(30%)",
                                 // width: "100%",
                                 // height: "100vh",
                                 backgroundImage: `url(${currentService.backgroundImage})`,
