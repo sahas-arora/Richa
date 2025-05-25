@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { ContentWithBorder } from "../../components/ContentWithBorder";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-    "../../assets/images/services/creativeWritingSubContent/*.png",
+    "/src/assets/images/services/creativeWritingSubContent/*.png",
     { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
