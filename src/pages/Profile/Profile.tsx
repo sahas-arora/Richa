@@ -17,11 +17,6 @@ import img4 from "../../assets/images/profile/collage/7.png";
 import img5 from "../../assets/images/profile/collage/5.png";
 import cursorImg from "../../assets/images/Cursor.png";
 
-// const imagesMap: Record<string, { default: string }> = import.meta.glob(
-//   "../../assets/images/profile/collage/*.png",
-//   { eager: true }
-// );
-
 const images = [img1, img2, img3, img4, img5];
 
 export const Profile = (): React.JSX.Element => {
@@ -53,6 +48,28 @@ export const Profile = (): React.JSX.Element => {
       >
         RICHA GOYAL SIKRI
       </GradientText>
+      <p
+        // className="intro-container-sub-heading-sub"
+        style={{ margin: "0 auto", textAlign: "center", fontSize: "1.6rem" }}
+
+      >
+        <AnimatedContent
+          distance={20}
+          direction="vertical"
+          reverse={false}
+          config={{ tension: 80, friction: 20 }}
+          initialOpacity={0}
+          animateOpacity
+          scale={1}
+          threshold={0.2}
+          delay={500}
+          className="header-colour-3"
+        >
+          Specialising in Gemstones, Diamonds, Vintage
+          <br />
+          and Contemporary Jewellery.
+        </AnimatedContent>
+      </p>
       <ProfileDesc />
       <Cluster
         clusterStyle={{
@@ -161,10 +178,6 @@ export const Profile = (): React.JSX.Element => {
           </div>
         </div>
       </div>
-
-
-
-
 
       <div style={{
         width: "90%",

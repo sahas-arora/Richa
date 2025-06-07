@@ -41,7 +41,12 @@ h1 {
   font-family: "AcademyEngraved";
   color: #c9b083;
   font-weight: 100;
-  font-size: (3rem, 5vw, 6rem);
+  font-size: clamp(3rem, 5vw, 5.5rem);
+
+  @include respond(phone) {
+    font-size: clamp(2.2rem, 2vw, 3.5rem);
+  }
+
 }
 
 h3,

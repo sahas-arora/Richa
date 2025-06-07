@@ -1,7 +1,6 @@
 import { useState } from "react";
-
-import insta from "../assets/images/icons/insta.svg";
-import linkedIn from "../assets/images/icons/linkedIn.svg";
+import InstaIcon from "../assets/images/icons/insta";
+import LinkedinIcon from "../assets/images/icons/linkedIn";
 
 export const NewNaV = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -37,11 +36,12 @@ export const NewNaV = () => {
                 <div className="nav-sub-container">
                     <div className="p1">
                         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                            <img src={insta} className="social-icon" />
+                            <InstaIcon fill={"#C9B083"} />
                         </a>
                         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                            <img src={linkedIn} className="social-icon" />
+                            <LinkedinIcon fill={"#C9B083"} />
                         </a>
+
                     </div>
 
                     <div className="p2">
@@ -64,7 +64,6 @@ export const NewNaV = () => {
                                     "Panels And Speaking Engagements",
                                 ],
                             },
-                            { label: "Digital Campaigns", path: "/campaigns" },
                             { label: "The Book", path: "/book" },
                             { label: "Gallery", path: "/gallery" },
                             { label: "Contact", path: "/contact" },

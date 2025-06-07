@@ -1,3 +1,5 @@
+@import "../abstract/mixins.scss";
+
 .animated-gradient-text {
   position: relative;
   // margin: 0 auto;
@@ -14,6 +16,17 @@
   cursor: pointer;
   font-size: 3rem;
   font-family: Inter;
+
+  // @include respond(tab-land) {
+  //   font-size: clamp(1.6rem, 4vw, 1.75rem);
+  // }
+  // @include respond(tab-port) {
+  //   font-size: clamp(1.6rem, 4vw, 1.5rem); 
+  // }
+  // @include respond(phone) {
+  //   font-size: 2rem;
+
+  // }
 }
 
 .gradient-overlay {

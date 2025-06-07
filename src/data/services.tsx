@@ -17,6 +17,7 @@ import article_4 from "../assets/images/services/articles/service_article_4.png"
 
 import { MediaCoverage } from "../pages/book/MediaCoverage";
 import AnimatedContent from "../components/AnimatedContent";
+import { DigitalCampaigns } from "../pages/campaigns/DigitalCampaigns";
 
 
 const pneOutroImages = [img1, img2, img3, img4]
@@ -28,22 +29,8 @@ export const services = [
         name: "Digital Campaigns",
         text: "Richa Goyal Sikri elevates digital storytelling in the gem and jewellery industry. With three decades of expertise, her campaigns on Instagram and LinkedIn captivate and educate, blending meticulous research with genuine narratives.",
         backgroundImage: dc_bg,
-        subContent: (
-            <InstaRow viewAll
-                style={{
-                    zIndex: 100000,
-                    marginTop: "-5rem",
-                    marginBottom: "4rem",
-                    justifyContent: "space-between",
-                    width: "90%",
-                }}
-                imageStyle={{
-                    marginBottom: "0rem",
-                    height: "inherit",
-                    padding: 0
-                }}
-            />
-        )
+        subContent: "",
+        content: <DigitalCampaigns />
     },
     {
         id: 2,

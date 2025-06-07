@@ -199,6 +199,8 @@ const Cluster: FC<ClusterProps> = ({
   //   }
   // };
 
+  return null;
+
 
   return (
     <>
@@ -241,7 +243,7 @@ const Cluster: FC<ClusterProps> = ({
                 threshold={0.2}
                 delay={index * 50}
               >
-                <img src={images[index - 1]} style={{ width: "100%" }} />
+                <div style={{ width: "100%", height: "10rem", backgroundSize: "contain", backgroundImage: `url(${images[index - 1]})` }} />
               </AnimatedContent>
             </div>
           ))}

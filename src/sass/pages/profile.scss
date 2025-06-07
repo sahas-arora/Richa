@@ -56,7 +56,10 @@
       font-family: AcademyEngraved;
       z-index: 2;
       font-size: 5rem;
+
+
       margin-bottom: 7.5rem; // <-- add this to move heading up
+
 
     }
 
@@ -78,6 +81,16 @@
     font-size: 4rem;
     z-index: 2;
     @include textColorGradient(#c9b083, #635741);
+
+    @include respond(tab-land) {
+      font-size: 3.75rem;
+    }
+    @include respond(tab-port) {
+      font-size: 3.5rem; 
+    }
+    @include respond(phone) {
+      font-size: 3rem;
+    }
   }
 
   &--richaDesc {
@@ -85,6 +98,10 @@
     line-height: 3rem;
     width: 95vw;
     position: relative;
+
+    @include respond(phone) {
+      border: 1px solid red;
+    }
 
     &::-webkit-scrollbar {
       display: none;
@@ -96,6 +113,11 @@
       width: 100%;
       position: relative;
       transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
+
+      @include respond(phone) {
+        height: 50rem;
+        background-size: cover;
+      }
 
       &::before {
         content: "";
@@ -119,7 +141,14 @@
       will-change: transform;
       z-index: -100;
       transform-style: preserve-3d;
+
+          
+      @include respond(phone) {
+        object-fit: cover;
+        height: 50rem;
+      }
     }
+
     .img2 {
       z-index: -100;
       background-position: 0% 100%;
@@ -129,6 +158,11 @@
       transform-style: preserve-3d;
       object-fit: contain;
       margin-top: -1rem;
+      
+      @include respond(phone) {
+        object-fit: cover;
+        height: 50rem;
+      }
     }
 
     &--content-wrapper {
@@ -139,6 +173,10 @@
         top: 15%;
         z-index: 2;
         padding: 5% 10%;
+
+        @include respond(phone) {
+          padding: 1rem;
+        }
         
         p {
           color: #cdcccc;
@@ -158,6 +196,11 @@
     font-size: 3rem;
     text-transform: uppercase;
     margin: 4rem auto 0;
+    
+
+    @include respond(phone) {
+      font-size: 1.5rem;
+    }
   }
 
   &--richaEnthusiastDesc {
@@ -332,3 +375,134 @@
     margin: 0 auto;
   }
 }
+
+
+// @media screen and (max-width: 1024px) {
+//   .profile--heading-container {
+//     height: 60vh;
+//     padding-bottom: 5rem;
+
+//     &-text {
+//       font-size: 4rem;
+//       margin-bottom: 5rem;
+//     }
+//   }
+
+//   .profile--richaName {
+//     font-size: 3rem;
+//   }
+
+//   .profile--richaDesc {
+//     margin: -2rem auto 0 auto;
+
+//     &--content-wrapper {
+//       .profile--richaDesc--content {
+//         padding: 5%;
+
+//         p {
+//           font-size: 1.25rem;
+//         }
+//       }
+//     }
+
+//     .img2 {
+//       margin-top: -0.5rem;
+//     }
+//   }
+
+//   .profile--richaEnthusiast {
+//     font-size: 2rem;
+//     text-align: center;
+//   }
+// }
+
+// @media screen and (max-width: 768px) {
+//   .profile--heading-container {
+//     height: 50vh;
+
+//     &-text {
+//       font-size: 3rem;
+//     }
+//   }
+
+//   .profile--richaName {
+//     font-size: 2.5rem;
+//   }
+
+//   .profile--richaDesc--content-wrapper {
+//     .profile--richaDesc--content {
+//       padding: 3%;
+//       p {
+//         font-size: 1.1rem;
+//       }
+//     }
+//   }
+
+//   .profile--richaImg img {
+//     margin-top: -15rem;
+//     height: 280px;
+//   }
+
+//   .profile--journeyTitle,
+//   .profile--researchTitle p {
+//     font-size: 2.25rem;
+//   }
+
+//   .profile--richaEnthusiast {
+//     font-size: 1.75rem;
+//   }
+
+//   .profile--journeyCollage {
+//     height: auto;
+
+//     img {
+//       width: 80% !important;
+//       position: relative !important;
+//       top: auto !important;
+//       left: auto !important;
+//     }
+
+//     &--1, &--2, &--3, &--4, &--5 {
+//       position: static !important;
+//       width: 100% !important;
+//       margin-bottom: 2rem;
+//     }
+//   }
+
+//   .profile--journey-container,
+//   .profile--journey-container--without-initial-gradient,
+//   .profile--outro {
+//     height: auto;
+//     background-size: cover;
+//     padding-bottom: 4rem;
+//   }
+// }
+
+// @media screen and (max-width: 480px) {
+//   .profile--heading-container-text {
+//     font-size: 2.25rem;
+//     margin-bottom: 3rem;
+//   }
+
+//   .profile--richaName {
+//     font-size: 2rem;
+//   }
+
+//   .profile--richaEnthusiast {
+//     font-size: 1.25rem;
+//   }
+
+//   .profile--richaDesc--content-wrapper .profile--richaDesc--content p {
+//     font-size: 1rem;
+//     line-height: 1.8rem;
+//   }
+
+//   .profile--journeyTitle,
+//   .profile--researchTitle p {
+//     font-size: 1.5rem;
+//   }
+
+//   .profile--richaImg img {
+//     height: 200px;
+//   }
+// }

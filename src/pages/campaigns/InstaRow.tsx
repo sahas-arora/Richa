@@ -77,7 +77,7 @@ export const InstaRow = ({
           paddingBottom: "1rem"
         }}
       >
-        <HoveredButton onClick={onViewAllClick} borderRadius="1rem" text="VIEW ALL"
+        <HoveredButton onClick={onViewAllClick} text="VIEW ALL"
           customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
           borderHeight="4vh" borderWidth="14rem"
           textStyle={{

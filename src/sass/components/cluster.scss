@@ -49,11 +49,10 @@
     &--img5 {
       @include clusterItem();
       width: 45%;
-      height: 50%;
-
       right: 0%;
       top: 20%;
       z-index: 4;
+      
     }
 
     &--reveal {

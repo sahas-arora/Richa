@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { HoveredButton } from "./HoveredButton";
 import { useCallback } from "react";
 
-export const ArticleColumn = ({ article, img }: { article: any; img?: string }) => {
+export const ArticleColumn = ({ article, img, labelWidth }: { article: any; img?: string; labelWidth?: string; }) => {
 
   const onReadMoreClick = useCallback(() => {
     return window.open(article.link)
@@ -71,7 +71,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string }) 
           transition: { duration: 0.02 }
         }}
       >
-        <h3 style={{ width: "100%" }}>{article.label}</h3>
+        <h3 style={{ width: labelWidth ? labelWidth : "100%" }}>{article.label}</h3>
         <div
         >
           <HoveredButton

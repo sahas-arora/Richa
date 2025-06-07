@@ -1,5 +1,6 @@
 @import "../abstract/animations.scss";
 @import "../abstract/variables.scss";
+@import "../abstract/mixins.scss";
 
 // Add these updates to your existing SCSS
 .container {
@@ -36,9 +37,11 @@
   background-color: transparent;
   border-radius: 1rem;
   width: 100vw;
+  
+  @include respond(phone) {
+  }
 
   h1 {
-    font-size: clamp(3rem, 5vw, 5.5rem);
     background-color: transparent;
   }
 
@@ -66,6 +69,10 @@
   color: $color-gold;
   font-family: AcademyEngraved;
   font-size: 5vw;
+  
+  // @include respond(phone) {
+  //   font-size: 1rem;
+  // }
 }
 
 .overlay {

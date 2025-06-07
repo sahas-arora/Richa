@@ -24,7 +24,7 @@ export const DigitalCampaigns = () => {
 
   return (
     <div className="campaings-container">
-      <CampaignHeader />
+      {/* <CampaignHeader /> */}
       <div className="profile--richaDesc">
         <div className="profile--richaDesc--content-wrapper" style={{ zIndex: 1000 }}>
           <ScrollReveal

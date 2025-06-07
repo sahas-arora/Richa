@@ -3,12 +3,12 @@ import { ArticleColumn } from "../../components/ArticleColumn";
 import GradientText from "../../components/GradientText";
 import AnimatedContent from "../../components/AnimatedContent";
 import { motion } from "framer-motion";
-
 import "../../sass/pages/articles.scss";
 import "../../sass/pages/profile.scss";
 import "../../sass/layout/book/media-coverage.scss";
 import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 
 export const MediaCoverage = ({ renderArticleService, images }: { renderArticleService?: boolean; images?: string[]; }) => {
@@ -18,6 +18,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
   const mediaCoverageArticles = articles.filter(
     (category) => category.name === "No Stone Unturned"
   )[0];
+  const [expandArticles, setExpandArticles] = useState(false);
 
   const diamondArticles = articles.filter((category) => category.name === "Diamonds")[0];
 
@@ -106,7 +107,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
                   transition={{ duration: 0.02, delay: 0.05 }}
                   whileHover={{ translateY: "-1rem" }}
                 >
-                  <ArticleColumn article={article} key={index} />
+                  <ArticleColumn labelWidth="80%" article={article} key={index} />
                 </motion.div>
               )
             })}
@@ -116,7 +117,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
         </AnimatedContent>
 
         <AnimatedContent>
-          <div className="articles-row" style={{ width: "90vw" }}>
+          <div className="articles-row" style={{ width: "80vw" }}>
             {mediaCoverageArticles.articles.slice(4, 8).map((article, index) => {
               return (
                 // <AnimatedContent className="article-column">
@@ -129,12 +130,35 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
                   whileHover={{ translateY: "-1rem" }}
                   style={{ marginTop: "-2rem", padding: "0rem" }}
                 >
-                  <ArticleColumn article={article} key={index} />
+                  <ArticleColumn labelWidth="80%" article={article} key={index} />
                 </motion.div>
               )
             })}
           </div>
         </AnimatedContent>
+
+        {expandArticles && <AnimatedContent>
+          <div className="articles-row" style={{ width: "90vw" }}>
+            {mediaCoverageArticles.articles.slice(8, mediaCoverageArticles.articles.length).map((article, index) => {
+              return (
+                // <AnimatedContent className="article-column">
+                <motion.div
+                  key={article.id}
+                  className="article-column"
+                  initial={{ opacity: 0, y: 0 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.02, delay: 0.05 }}
+                  whileHover={{ translateY: "-1rem" }}
+                  style={{ marginTop: "-2rem", padding: "0rem" }}
+                >
+                  <ArticleColumn labelWidth="80%" article={article} key={index} />
+                </motion.div>
+              )
+            })}
+          </div>
+        </AnimatedContent>
+
+        }
 
         <div
           style={{
@@ -144,13 +168,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
             // paddingBottom: "1rem",
           }}
         >
-          <HoveredButton onClick={() => {
-            navigate("/articles");
-            window.scrollTo({
-              top: 0,
-              behavior: "instant",
-            });
-          }} borderRadius="1rem" text="VIEW ALL"
+          <HoveredButton onClick={() => setExpandArticles(prevState => !prevState)} text={expandArticles ? "VIEW LESS" : "VIEW ALL"}
             customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
             borderHeight="4vh" borderWidth="14rem"
             textStyle={{
