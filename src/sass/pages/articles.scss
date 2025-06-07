@@ -63,23 +63,25 @@
 
 .articles-row {
   display: flex;
-  justify-content: space-between;
+  // justify-content: space-between; 
+  justify-content: flex-start; 
   width: 100%;
   flex-wrap: wrap;
-  margin: 2rem 0 2rem 0;
-  gap: 2rem;
+  margin: 2rem auto 2rem auto;
+  gap: 4rem;
 
   .article-column {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    width: 20%;
+    width: calc(25% - 3rem);
     margin-bottom: 2rem;
     cursor: pointer;
     transition: all 0.3s ease;
     border-radius: 8px;
     // padding: 0px 30px;
     min-height: 40vh;
+    
 
     &:hover {
       border-radius: 8px;

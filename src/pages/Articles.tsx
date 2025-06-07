@@ -6,6 +6,7 @@ import { ArticleColumn } from "../components/ArticleColumn";
 import AnimatedContent from "../components/AnimatedContent";
 import { SplitText } from "../components/SplitText";
 import { useLocation } from "react-router-dom";
+import { HoveredButton } from "../components/HoveredButton";
 
 export const Articles = (): JSX.Element => {
   const [expandedCategories, setExpandedCategories] = useState<
@@ -142,19 +143,25 @@ export const Articles = (): JSX.Element => {
             }
 
             {category.articles.length > 4 && (
-              <motion.p
-                className="articles-view-all-button"
-                onClick={() => toggleCategory(category.id)}
-                whileHover={{
-                  scale: 1.05,
-                  transition: { type: "spring", stiffness: 400 },
+              <div
+                style={{
+                  width: "10vw",
+                  cursor: "pointer",
+                  margin: "1rem 0 1rem 0",
+                  // paddingBottom: "1rem",
                 }}
-                whileTap={{ scale: 0.95 }}
-              // onMouseEnter={() => setIsHovering(true)}
-              // onMouseLeave={() => setIsHovering(false)}
               >
-                {expandedCategories[category.id] ? "VIEW LESS" : "VIEW ALL"}
-              </motion.p>
+                <HoveredButton onClick={() => toggleCategory(category.id)} text={expandedCategories[category.id] ? "VIEW LESS" : "VIEW ALL"}
+                  customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
+                  borderHeight="4vh" borderWidth="14rem"
+                  textStyle={{
+                    fontSize: "1.2rem",
+                    color: "#C9B083",
+                    height: "4vh",
+                    marginBottom: 0,
+
+                  }} />
+              </div>
             )}
           </motion.div>
         ))}
