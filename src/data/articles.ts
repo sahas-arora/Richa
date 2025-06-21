@@ -45,6 +45,13 @@ import polki_kundan from "../assets/images/articles/jewellery/polki_kundan.webp"
 import modern_jade from "../assets/images/articles/jewellery/modern_jade.png";
 import art_of_adornment from "../assets/images/articles/jewellery/art_of_adornment.png";
 import decoding_opulence from "../assets/images/articles/jewellery/decoding_opulence.png";
+import auction_equation from "../assets/images/articles/jewellery/auction_equation.png";
+
+
+import art_of_adornment_pdf from "../assets/images/articles/jewellery/art_of_adornment.pdf";
+import decoding_opulence_pdf from "../assets/images/articles/jewellery/decoding_opulence.pdf";
+
+
 
 
 import beegly from "../assets/images/articles/no_stone_unturned/no_stone_unturned.png";
@@ -448,7 +455,7 @@ export const articles = [
         publisher: "Vogue Singapore",
         label: "Art of Adornment",
         text: "A special curation of stunning adornments across cultures and eras.",
-        link: "#", // (Link inserted in Excel, so no direct URL)
+        link: art_of_adornment_pdf, // (Link inserted in Excel, so no direct URL)
         img: art_of_adornment
       },
       {
@@ -456,8 +463,16 @@ export const articles = [
         publisher: "Harper's Bazaar India",
         label: "Decoding Opulence",
         text: "Exploring the layered meanings and craftsmanship behind luxurious jewels.",
-        link: "#", // (Link inserted in Excel, no direct URL)
+        link: decoding_opulence_pdf, // (Link inserted in Excel, no direct URL)
         img: decoding_opulence
+      },
+      {
+        id: "auction_estimate",
+        publisher: "Rapaport Magazine",
+        label: "The Auction Equation",
+        text: "What's in an estimate?",
+        link: "https://rapaport.com/magazine-article/whats-in-an-estimate-the-jewelry-auction-equation",
+        img: auction_equation
       }
     ]
   },

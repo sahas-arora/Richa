@@ -163,13 +163,12 @@ export const Articles = (): JSX.Element => {
 
                   }} />
               </div>
-
             )}
           </motion.div>
         ))}
       </AnimatedContent>
     );
-  }, [expandedCategories]);
+  }, [expandedCategories, width]);
 
   return (
     <motion.div
