@@ -19,10 +19,16 @@
 .header-colour-1 {
   color: $color-gold;
   background: linear-gradient(to bottom, transparent 0%, #141414 30%);
+
+
 }
 
 .header-colour-2 {
   color: $color-lightish-grey;
+
+  @include respond(phone) {
+    margin: 1rem 0 0rem 0;
+  }
 }
 
 .header-colour-3 {
@@ -46,14 +52,15 @@
   }
 
   &-sub-heading {
-    font-size: clamp(1rem, 2vw, 1.85rem);
+    font-size: clamp(1.2rem, 2vw, 1.85rem);
     background-color: transparent;
     color: $color-darkish-grey;
     text-align: center;
+    
   }
 
   &-sub-heading-sub {
-    font-size: clamp(1rem, 1.5vw, 1.45rem);
+    font-size: clamp(1.2rem, 1.5vw, 1.45rem);
     background-color: transparent;
     width: 70%;
     margin: 1rem auto;
@@ -70,9 +77,9 @@
   font-family: AcademyEngraved;
   font-size: 5vw;
   
-  // @include respond(phone) {
-  //   font-size: 1rem;
-  // }
+  @include respond(phone) {
+    margin-top: 5rem;
+  }
 }
 
 .overlay {

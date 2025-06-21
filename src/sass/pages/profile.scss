@@ -27,8 +27,7 @@
   width: 100vw;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-
+  gap: 2rem;
 
 
   &--heading-container {
@@ -39,6 +38,11 @@
 
     @include respond(desktop) {
       height: 80vh;
+    }
+
+    @include respond(phone) {
+      padding-bottom: 6rem;
+      height: 60vh;
     }
 
     width: 100vw;
@@ -59,6 +63,11 @@
 
 
       margin-bottom: 7.5rem; // <-- add this to move heading up
+
+      @include respond(phone) {
+        font-size: 4rem;
+        margin-bottom: 0;
+      }
 
 
     }
@@ -98,9 +107,13 @@
     line-height: 3rem;
     width: 95vw;
     position: relative;
-
+    
     @include respond(phone) {
-      border: 1px solid red;
+      // display: flex;
+      margin: 0 auto;
+      // flex-direction: column;
+      // gap: 2rem; // adds breathing space
+      // align-items: center;
     }
 
     &::-webkit-scrollbar {
@@ -115,7 +128,8 @@
       transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
 
       @include respond(phone) {
-        height: 50rem;
+        height: auto; // Let it size naturally inside its container
+        min-height: 40vh;
         background-size: cover;
       }
 
@@ -144,24 +158,9 @@
 
           
       @include respond(phone) {
+        height: 50rem; // ensure it takes up the entire container
+        border-radius: 0.5rem;
         object-fit: cover;
-        height: 50rem;
-      }
-    }
-
-    .img2 {
-      z-index: -100;
-      background-position: 0% 100%;
-      height: 100%;
-      width: 100%;
-      will-change: transform;
-      transform-style: preserve-3d;
-      object-fit: contain;
-      margin-top: -1rem;
-      
-      @include respond(phone) {
-        object-fit: cover;
-        height: 50rem;
       }
     }
 
@@ -175,7 +174,11 @@
         padding: 5% 10%;
 
         @include respond(phone) {
-          padding: 1rem;
+          
+          // position: static; // avoid weird scrolling behavior
+          // padding: 2rem;
+          padding: 0;
+          // padding: 2rem 1rem;
         }
         
         p {
@@ -199,6 +202,7 @@
     
 
     @include respond(phone) {
+      margin: 0rem auto 0;
       font-size: 1.5rem;
     }
   }
@@ -253,11 +257,20 @@
     display: flex;
     justify-content: center;
 
+    @include respond(phone) {
+      margin-left: 1.5rem;
+    }
+
     img {
       z-index: 1;
       height: 400px;
       width: auto;
       margin-top: -28rem; // <-- pull image slightly up
+
+      @include respond(phone) {
+        height: 300px;
+        margin-top: -10rem;
+      }
 
     }
 
@@ -376,133 +389,52 @@
   }
 }
 
+#profile-career {
+  margin: 5rem 0 15rem 0;
 
-// @media screen and (max-width: 1024px) {
-//   .profile--heading-container {
-//     height: 60vh;
-//     padding-bottom: 5rem;
+  @include respond(phone) {
+    margin: 0 0 6.5rem 0;
+    padding: 2rem;
+    // margin: 5rem 0 8rem 0;
+  }
+  
+}
 
-//     &-text {
-//       font-size: 4rem;
-//       margin-bottom: 5rem;
-//     }
-//   }
+#gemstone-storyteller {
+  margin: 5rem 0 15rem 0;
 
-//   .profile--richaName {
-//     font-size: 3rem;
-//   }
+  @include respond(phone) {
+    margin: 0 0 10rem 0;
+    padding: 2rem;
 
-//   .profile--richaDesc {
-//     margin: -2rem auto 0 auto;
+    // margin: 5rem 0 8rem 0;
+  }
+  
+}
 
-//     &--content-wrapper {
-//       .profile--richaDesc--content {
-//         padding: 5%;
+#journey-began {
+  margin: 5rem 0 15rem 0;
+  
+  @include respond(phone) {
+    margin: 0 0 0rem 0;
+    padding: 2rem;
+    // margin: 5rem 0 8rem 0;
+  }
+}
 
-//         p {
-//           font-size: 1.25rem;
-//         }
-//       }
-//     }
+#research-led-writing {
+  margin: 10rem 0 15rem 0;
+  
+  @include respond(phone) {
+    padding: 2rem;
+    margin: 0;
+    // margin: 5rem 0 6rem 0;
+  }
+}
 
-//     .img2 {
-//       margin-top: -0.5rem;
-//     }
-//   }
+#mobile-intro-container-sub-heading {
 
-//   .profile--richaEnthusiast {
-//     font-size: 2rem;
-//     text-align: center;
-//   }
-// }
-
-// @media screen and (max-width: 768px) {
-//   .profile--heading-container {
-//     height: 50vh;
-
-//     &-text {
-//       font-size: 3rem;
-//     }
-//   }
-
-//   .profile--richaName {
-//     font-size: 2.5rem;
-//   }
-
-//   .profile--richaDesc--content-wrapper {
-//     .profile--richaDesc--content {
-//       padding: 3%;
-//       p {
-//         font-size: 1.1rem;
-//       }
-//     }
-//   }
-
-//   .profile--richaImg img {
-//     margin-top: -15rem;
-//     height: 280px;
-//   }
-
-//   .profile--journeyTitle,
-//   .profile--researchTitle p {
-//     font-size: 2.25rem;
-//   }
-
-//   .profile--richaEnthusiast {
-//     font-size: 1.75rem;
-//   }
-
-//   .profile--journeyCollage {
-//     height: auto;
-
-//     img {
-//       width: 80% !important;
-//       position: relative !important;
-//       top: auto !important;
-//       left: auto !important;
-//     }
-
-//     &--1, &--2, &--3, &--4, &--5 {
-//       position: static !important;
-//       width: 100% !important;
-//       margin-bottom: 2rem;
-//     }
-//   }
-
-//   .profile--journey-container,
-//   .profile--journey-container--without-initial-gradient,
-//   .profile--outro {
-//     height: auto;
-//     background-size: cover;
-//     padding-bottom: 4rem;
-//   }
-// }
-
-// @media screen and (max-width: 480px) {
-//   .profile--heading-container-text {
-//     font-size: 2.25rem;
-//     margin-bottom: 3rem;
-//   }
-
-//   .profile--richaName {
-//     font-size: 2rem;
-//   }
-
-//   .profile--richaEnthusiast {
-//     font-size: 1.25rem;
-//   }
-
-//   .profile--richaDesc--content-wrapper .profile--richaDesc--content p {
-//     font-size: 1rem;
-//     line-height: 1.8rem;
-//   }
-
-//   .profile--journeyTitle,
-//   .profile--researchTitle p {
-//     font-size: 1.5rem;
-//   }
-
-//   .profile--richaImg img {
-//     height: 200px;
-//   }
-// }
+  @include respond(phone) {
+    padding: 0rem 3rem;
+  }
+}

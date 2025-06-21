@@ -1,6 +1,10 @@
 import AnimatedContent from "../components/AnimatedContent";
+import useWindowDimensions from "../hooks/useWindowDimensions";
 
 const HomeHeader = ({ isSplash = false }) => {
+    const { width } = useWindowDimensions();
+
+    if (width < 600) return null;
     return (
         <div className="intro-container">
             <div className="text-container">

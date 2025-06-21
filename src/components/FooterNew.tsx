@@ -5,7 +5,7 @@ import { ContentWithBorder } from "./ContentWithBorder";
 const FooterNew = () => {
 
   if (window.location.pathname === "/") return null;
-
+  return null;
   return (
     <footer className="footer">
       <ContentWithBorder

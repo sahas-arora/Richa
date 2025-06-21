@@ -1,4 +1,4 @@
-import CampaignHeader from "./CampaignHeader";
+// import CampaignHeader from "./CampaignHeader";
 import { InstaRow } from "./InstaRow";
 import { RichaProcesses } from "./RichaProcesses";
 import ScrollReveal from "../../components/ScrollReveal";
@@ -33,7 +33,7 @@ export const DigitalCampaigns = () => {
             baseRotation={0}
             blurStrength={4}
             textClassName="campaigns-richa--p"
-            addMargin="0rem 0 20rem 0"
+            // addMargin="0rem 0 20rem 0"
             containerClassName="profile--richaDesc--content"
           >
             <GradientText style={{
@@ -52,7 +52,7 @@ export const DigitalCampaigns = () => {
             digital campaigns.
           </ScrollReveal>
           <div className="profile--richaDesc--img">
-            <img src={campaignReveal} className="img2"
+            <img src={campaignReveal} className="img1"
               style={{
                 filter: "brightness(25%)"
               }}

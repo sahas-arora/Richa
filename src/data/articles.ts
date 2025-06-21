@@ -1,7 +1,7 @@
 import surat from "../assets/images/articles/diamonds/surat.png";
 import rapaport_1 from "../assets/images/articles/diamonds/rappaport_1.png";
 import rapaport_2 from "../assets/images/articles/diamonds/elusive_rainbow.png";
-import harper from "../assets/images/articles/diamonds/vintage_jewelery.webp";
+import harper from "../assets/images/articles/diamonds/vintage_jewelery.png";
 import india from "../assets/images/articles/diamonds/india_in_focus.png";
 import house_of_dragon from "../assets/images/articles/diamonds/house_of_dragon.png";
 import argyle from "../assets/images/articles/diamonds/argyle.png";
@@ -9,6 +9,7 @@ import indore from "../assets/images/articles/diamonds/indore_pears.png";
 import golconda from "../assets/images/articles/diamonds/golconda.png";
 import al_thani from "../assets/images/articles/diamonds/al_thani.png";
 import port_and_paper from "../assets/images/articles/diamonds/port_and_paper.png";
+import reliving_past from "../assets/images/articles/diamonds/reliving_past.png";
 
 import ammolite from "../assets/images/articles/gemstones/ammolite.png";
 import astaguru from "../assets/images/articles/gemstones/astaguru.png";
@@ -41,7 +42,7 @@ import cartier_islamic_arts from "../assets/images/articles/jewellery/cartier_is
 import vintage_investing from "../assets/images/articles/jewellery/vintage_investing.png";
 import high_jewellery from "../assets/images/articles/jewellery/high_jewelery.webp";
 import polki_kundan from "../assets/images/articles/jewellery/polki_kundan.webp";
-import modern_jade from "../assets/images/articles/jewellery/modern_jade.jpg";
+import modern_jade from "../assets/images/articles/jewellery/modern_jade.png";
 import art_of_adornment from "../assets/images/articles/jewellery/art_of_adornment.png";
 import decoding_opulence from "../assets/images/articles/jewellery/decoding_opulence.png";
 
@@ -60,7 +61,7 @@ import jck_magazine from "../assets/images/articles/no_stone_unturned/jck_magazi
 import town_and_country from "../assets/images/articles/no_stone_unturned/no_stone_unturned.png";
 import diamonds_world from "../assets/images/articles/no_stone_unturned/diamond_world.jpg";
 import jewellery_singapore from "../assets/images/articles/no_stone_unturned/book_cover_2.jpg";
-import solitaire from "../assets/images/articles/no_stone_unturned/solitare.jpg";
+import solitaire from "../assets/images/articles/no_stone_unturned/solitaire.png";
 import incolor from "../assets/images/articles/no_stone_unturned/inColor.png";
 import imjewellist from "../assets/images/articles/no_stone_unturned/imjewellist.jpg";
 import jewellery_editor from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
@@ -124,7 +125,7 @@ export const articles = [
           label: "Reliving the past: diamond cutting",
           text: "The art and evolution of diamond cutting techniques through history.",
           link: "https://rapaport.com/magazine-article/reliving-the-past/",
-          img: harper
+          img: reliving_past
         },
         {
           id: "rapaport_3",
@@ -313,15 +314,15 @@ export const articles = [
         publisher: "InColor Magazine (ICA)",
         label: "Top-Grade: women in the world of gemstones",
         text: "Highlighting women's rising impact across the gemstone industry worldwide.",
-        link: "https://online.fliphtml5.com/xvwxw/jpnr/ - p=34",
+        link: "https://online.fliphtml5.com/vxvxw/jpnr/#p=1",
         img: women_gemstones
       },
       {
         id: "zambia_power",
         publisher: "InColor Magazine (ICA)",
         label: "Zambia: a world emerald power",
-        text: "Zambia’s commanding presence in the emerald mining world.",
-        link: "https://online.fliphtml5.com/xvwxw/hsfe/ - p=64",
+        text: "Zambia's commanding presence in the emerald mining world.",
+        link: "https://online.fliphtml5.com/vxvxw/hsfe/#p=1",
         img: zambia
       },
       {
@@ -329,7 +330,7 @@ export const articles = [
         publisher: "InColor Magazine (ICA)",
         label: "The journey towards responsibility",
         text: "A global look at responsible sourcing practices evolving within the gem industry.",
-        link: "https://online.fliphtml5.com/xvwxw/robz/ - p=87",
+        link: "https://online.fliphtml5.com/vxvxw/robz/#p=1",
         img: responsibility
       },
       {
@@ -337,7 +338,7 @@ export const articles = [
         publisher: "InColor Magazine (ICA)",
         label: "ICA Congress: success in Bangkok",
         text: "Insights from ICA's landmark congress in Bangkok.",
-        link: "https://online.fliphtml5.com/xvwxw/imkl/ - p=7",
+        link: "https://online.fliphtml5.com/vxvxw/imkt/#p=1",
         img: congress
       },
       {
@@ -345,7 +346,7 @@ export const articles = [
         publisher: "InColor Magazine (ICA)",
         label: "Singapore emerald auction: Gemfields",
         text: "A look inside the Gemfields Singapore emerald auction event.",
-        link: "https://online.fliphtml5.com/xvwxw/peir/ - p=14",
+        link: "https://online.fliphtml5.com/vxvxw/pemr/#p=1",
         img: singapore
       },
       {
@@ -353,7 +354,7 @@ export const articles = [
         publisher: "InColor Magazine (ICA)",
         label: "Marketing gems and jewellery",
         text: "How the gemstone and jewelry market strategies are evolving globally.",
-        link: "https://online.fliphtml5.com/xvwxw/moav/ - p=2",
+        link: "https://online.fliphtml5.com/vxvxw/moav/#p=1",
         img: marketing
       },
       {
@@ -361,7 +362,7 @@ export const articles = [
         publisher: "InColor Magazine (ICA)",
         label: "Breaking Boundaries (AstaGuru)",
         text: "The role of art auction houses like AstaGuru in elevating gemstones.",
-        link: "https://online.fliphtml5.com/xvwxw/pkra/ - p=26",
+        link: "https://online.fliphtml5.com/vxvxw/pkra/#p=1",
         img: astaguru
       },
       {
@@ -369,7 +370,7 @@ export const articles = [
         publisher: "InColor Magazine (ICA)",
         label: "Digital Developments",
         text: "How digital technology is transforming gemstone sales and storytelling.",
-        link: "https://online.fliphtml5.com/xvwxw/xrbi/ - p=6",
+        link: "https://online.fliphtml5.com/vxvxw/pkra/#p=1",
         img: digital_developments
       }
     ]

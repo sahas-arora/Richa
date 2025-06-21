@@ -1,4 +1,4 @@
-import BookHeader from "./BookHeader";
+// import BookHeader from "./BookHeader";
 import { MediaCoverage } from "./MediaCoverage";
 import book_outro from "../../assets/images/book/intro/book_outro_updated.png";
 import ScrollReveal from "../../components/ScrollReveal";
@@ -10,7 +10,7 @@ export const Book = () => {
 
     return (
         <div className="campaigns-container">
-            <BookHeader />
+            {/* <BookHeader /> */}
             <div className="profile--richaDesc">
                 <div className="profile--richaDesc--content-wrapper" style={{ zIndex: 1000 }}>
                     <ScrollReveal
@@ -19,7 +19,7 @@ export const Book = () => {
                         baseRotation={0}
                         blurStrength={4}
                         textClassName="campaigns-richa--p"
-                        addMargin="0rem 0 10rem 0"
+                        // addMargin="0rem 0 10rem 0"
                         containerClassName="profile--richaDesc--content"
                     >
                         <GradientText style={{
@@ -33,7 +33,7 @@ export const Book = () => {
                         No Stone Unturned is a poignant collection of true stories from across Africa that spotlight the strength, dignity, and courage of individuals facing unimaginable odds. Through in-depth travel and field reporting, Richa Goyal Sikri brings forward narratives that challenge stereotypes—of poverty, conflict, and despair—offering instead tales of resilience, love, and unshakable human spirit. Whether it's a young woman overcoming gender violence, a community rebuilding after loss, or activists fighting for justice, each story is a testament to hope in the face of adversity. Told with empathy and honesty, this book invites readers to see Africa through a more compassionate, nuanced lens.
                     </ScrollReveal>
                     <div className="profile--richaDesc--img">
-                        <img src={book_reveal} className="img2"
+                        <img src={book_reveal} className="img1"
                             style={{
                                 filter: "brightness(30%)"
                             }}
@@ -48,7 +48,7 @@ export const Book = () => {
                 <div className="profile--richaDesc--content-wrapper" style={{ zIndex: 1000, paddingTop: "5rem" }}>
 
                     <div className="profile--richaDesc--img">
-                        <img src={book_outro} className="img2"
+                        <img src={book_outro} className="img1"
                             style={{
                             }}
                         />

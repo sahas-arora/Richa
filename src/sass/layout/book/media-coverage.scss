@@ -4,6 +4,7 @@
     flex-direction: column;
     justify-content: space-between;
     margin: 0 auto;
+
     width: 90vw;
     gap: 0rem;
     border-bottom: 1px solid #cccccc;
@@ -26,8 +27,9 @@
 
 .media-coverage-articles-container {
     display: flex;
+    flex-direction: column;
     width: 100%;
-    flex-wrap: wrap;
+    // flex-wrap: wrap;
     margin: 0 auto;
 
     h4 {

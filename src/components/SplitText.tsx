@@ -1,5 +1,6 @@
 import { useSprings, animated, SpringValue } from "@react-spring/web";
 import { useEffect, useRef, useState } from "react";
+import useWindowDimensions from "../hooks/useWindowDimensions";
 
 interface SplitTextProps {
     text?: string;
@@ -30,6 +31,7 @@ export const SplitText: React.FC<SplitTextProps> = ({
 }) => {
     const words = text.split(" ").map((w) => w.split(""));
     const letters = words.flat();
+    const { width } = useWindowDimensions();
 
     const [inView, setInView] = useState(false);
     const ref = useRef<HTMLParagraphElement>(null);
@@ -115,9 +117,9 @@ export const SplitText: React.FC<SplitTextProps> = ({
                             </animated.span>
                         );
                     })}
-                    <span style={{ display: "inline-block", width: "0.3em" }}>
+                    {width > 600 && <span style={{ display: "inline-block", width: "0.3em" }}>
                         &nbsp;
-                    </span>
+                    </span>}
                 </span>
             ))}
         </p>

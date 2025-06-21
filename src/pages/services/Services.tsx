@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { ServicesHeader } from "./ServicesHeader"
-import { ServiceContent } from "./ServiceContent";
+// import { ServiceContent } from "./ServiceContent";
 import { NavServices } from "./NavServices";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { gsap } from "gsap";
@@ -37,7 +37,7 @@ export const Services = () => {
 
             <div style={{ position: "relative" }} ref={navRef}>
                 <NavServices setCurrentTab={handleTabChange} currentTab={currentTab} />
-                <ServiceContent currentTab={currentTab} />
+                {/* <ServiceContent currentTab={currentTab} /> */}
             </div>
         </div>
     )

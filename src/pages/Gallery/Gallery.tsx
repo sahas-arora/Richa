@@ -133,7 +133,7 @@ export const Gallery = () => {
         </div>
         <div className="gallerymap" ref={gallerymapRef}>
           <div className="gallery-header">
-            <h1 className="gallery-heading">GALLERY</h1>
+            <h1 className="gallery-heading">TESTIMONIALS</h1>
             <h2 className="gallery-subheading">
               From museum rarities to modern marvels —
             </h2>

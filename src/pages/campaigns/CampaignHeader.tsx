@@ -18,43 +18,43 @@ const CampaignHeader = () => {
         revealStyle={{
           top: "10%"
         }}
-        imageStyles={[
-          {
-            left: "-5%",
-            width: "30vw"
-          },
-          {
-            top: '-5%',
-            left: '15%',
-            zIndex: 1,
+        // imageStyles={[
+        //   {
+        //     left: "-5%",
+        //     width: "30vw"
+        //   },
+        //   {
+        //     top: '-5%',
+        //     left: '15%',
+        //     zIndex: 1,
 
-          },
-          {
-            bottom: '14%',
-            left: '32%',
-            zIndex: 3,
-            // width: "27.5vw"
-            // height: '0vh'
+        //   },
+        //   {
+        //     bottom: '14%',
+        //     left: '32%',
+        //     zIndex: 3,
+        //     // width: "27.5vw"
+        //     // height: '0vh'
 
-          },
-          {
-            left: '45%',
-            top: '15%',
-            zIndex: 4,
-            opacity: 1
-            // width: "12.5vw"
+        //   },
+        //   {
+        //     left: '45%',
+        //     top: '15%',
+        //     zIndex: 4,
+        //     opacity: 1
+        //     // width: "12.5vw"
 
-          },
-          {
-            right: '0%',
-            top: '20%',
-            zIndex: 2,
-            width: "45rem"
-            // width: "30vw"
-            // height: '10vh'
+        //   },
+        //   {
+        //     right: '0%',
+        //     top: '20%',
+        //     zIndex: 2,
+        //     width: "45rem"
+        //     // width: "30vw"
+        //     // height: '10vh'
 
-          },
-        ]}
+        //   },
+        // ]}
         heading="CAMPAIGNS"
         images={images}
         revealTop="50%"

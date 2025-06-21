@@ -7,8 +7,10 @@ import AnimatedContent from "../components/AnimatedContent";
 import { SplitText } from "../components/SplitText";
 import { useLocation } from "react-router-dom";
 import { HoveredButton } from "../components/HoveredButton";
+import useWindowDimensions from "../hooks/useWindowDimensions";
 
 export const Articles = (): JSX.Element => {
+  const { width } = useWindowDimensions();
   const [expandedCategories, setExpandedCategories] = useState<
     Record<number, boolean>
   >({});
@@ -63,7 +65,7 @@ export const Articles = (): JSX.Element => {
         config={{ tension: 80, friction: 30 }}
         animateOpacity
         scale={1}
-        threshold={0.2}
+        threshold={width > 600 ? 0.2 : 0}
       >
         {articles.map((category, index) => (
           <motion.div
@@ -101,7 +103,7 @@ export const Articles = (): JSX.Element => {
                         animate={isNewItem ? { opacity: 1, y: 0 } : false}
                         transition={{ duration: 0.02, delay: isNewItem ? 0.1 : 0.05 }}
                         whileHover={{ translateY: "-1rem" }}
-                        style={{ padding: i % 4 === 0 ? "0" : "0px 20px" }}
+                        style={{ padding: i % 4 === 0 ? "0" : "0px 0" }}
                       >
                         <ArticleColumn article={article} />
                       </motion.div>
@@ -148,7 +150,6 @@ export const Articles = (): JSX.Element => {
                   width: "10vw",
                   cursor: "pointer",
                   margin: "1rem 0 1rem 0",
-                  // paddingBottom: "1rem",
                 }}
               >
                 <HoveredButton onClick={() => toggleCategory(category.id)} text={expandedCategories[category.id] ? "VIEW LESS" : "VIEW ALL"}
@@ -162,19 +163,7 @@ export const Articles = (): JSX.Element => {
 
                   }} />
               </div>
-              // <motion.p
-              //   className="articles-view-all-button"
-              //   onClick={() => toggleCategory(category.id)}
-              //   whileHover={{
-              //     scale: 1.05,
-              //     transition: { type: "spring", stiffness: 400 },
-              //   }}
-              //   whileTap={{ scale: 0.95 }}
-              // // onMouseEnter={() => setIsHovering(true)}
-              // // onMouseLeave={() => setIsHovering(false)}
-              // >
-              //   {expandedCategories[category.id] ? "VIEW LESS" : "VIEW ALL"}
-              // </motion.p>
+
             )}
           </motion.div>
         ))}

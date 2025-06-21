@@ -19,6 +19,10 @@
       text-align: justify;
       .campaigns-richa--p {
         width: 100%;
+
+        @include respond(phone) {
+          text-align: center;
+        }
       }
     }
 
