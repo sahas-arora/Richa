@@ -23,8 +23,8 @@
   border: 1px solid #C9B083;
 
   @include respond(phone) {
-    right: 10px;
-    top: 3.5%;
+    right: 17px;
+    top: 1%;
   }
 
   &:hover {
@@ -58,11 +58,12 @@
   background-color: rgba(20, 20, 20, 0.99); // Wanderluxe lavender
   transform: translateY(-100%);
   transition: transform 0.4s ease;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  // box-shadow: 0 4px 8px rgba(0,0,0,0.3);
   z-index: 1000;
 
   @include respond(phone) {
-    transform: translateX(100%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transform: translateX(100%);
     left: 20%;
     height: 100%;
     width: 90%;
@@ -79,15 +80,14 @@
 .nav-sub-container {
     display: flex;
     justify-content: space-between;
-    // position: relative;
     padding: 3.5rem;
     color: $color-gold;
     background-color: transparent;
 
     @include respond(phone) {
       height: 100%;
+      padding: 0;
       flex-direction: column;
-      // justify-content: center;
     }
 
 
@@ -97,9 +97,10 @@
       width: 4%;
 
       @include respond(phone) {
-        align-self: flex-end;
-        width: 25%;
-        margin-right: 10%;
+        align-self: center;
+        width: unset;
+        gap: 2rem;
+        margin-bottom: 1rem;
       }
 
       .social-icon {
@@ -135,8 +136,9 @@
 
     @include respond(phone) {
       flex-direction: column;
+      width: 100%;
       margin: auto;
-      text-align: right;
+      text-align: center;
     }
 
         .nav-item {
@@ -168,7 +170,7 @@
               
               &:hover {
                 transition: all ease 0.3s;
-                color: lighten($color-gold, 10%);
+                color: $color-lightish-grey;
                 transform: translateX(2px);
               }
             }
@@ -203,7 +205,7 @@
                
                 &:hover {
                   transform: translateY(-0.5rem);
-                  color: color.adjust($color-gold, $lightness: 10%);
+                  color: $color-lightish-grey;
                 }
 
             }

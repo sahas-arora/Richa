@@ -37,6 +37,7 @@ const MobileHomeHeader = ({ isSplash = false }) => {
                                     initialOpacity={1}
                                     scale={1}
                                     toScale={1}
+                                    className="header-colour-1"
                                 >
                                     RICHA
                                     <br />
@@ -44,23 +45,23 @@ const MobileHomeHeader = ({ isSplash = false }) => {
                                 </AnimatedContent>
                             </h1>
                             <MobileImageFlipper images={images} />
-                            <p
-                                className="intro-container-sub-heading"
-                                style={{ opacity: isSplash ? 0 : 1 }}
+                            <AnimatedContent
+                                distance={0}
+                                // config={{ tension: 90, friction: 20, }}
+                                initialOpacity={0}
+                                delay={100}
+                                direction="vertical"
+                                // come back to original scale when spalsh screen is removed
+                                className="header-colour-3"
                             >
-                                <AnimatedContent
-                                    distance={0}
-                                    // config={{ tension: 90, friction: 20, }}
-                                    initialOpacity={0}
-                                    delay={100}
-                                    direction="vertical"
-                                    // come back to original scale when spalsh screen is removed
-                                    className="header-colour-2"
-                                >
 
+                                <p
+                                    className="intro-container-sub-heading"
+                                    style={{ opacity: isSplash ? 0 : 1, margin: "1rem 0" }}
+                                >
                                     Journalist, Gemologist, Author,<br /> Digital Storyteller
-                                </AnimatedContent>
-                            </p>
+                                </p>
+                            </AnimatedContent>
                             <p
                                 className="intro-container-sub-heading-sub"
                                 style={{ opacity: isSplash ? 0 : 1, width: "100%" }}

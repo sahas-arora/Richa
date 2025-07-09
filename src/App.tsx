@@ -5,17 +5,16 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Profile } from "./pages/Profile/Profile";
 import { Contact } from "./pages/Contact";
 import { Articles } from "./pages/Articles";
-import { DigitalCampaigns } from "./pages/campaigns/DigitalCampaigns";
 
 import { ReactLenis } from "lenis/react";
 import { NewNaV } from "./components/NewNav";
-import { Gallery } from "./pages/Gallery/Gallery";
 import { Book } from "./pages/book/Book";
 import { Services } from "./pages/services/Services";
 import FooterNew from "./components/FooterNew";
 
 import "./sass/main.scss";
 import useWindowDimensions from "./hooks/useWindowDimensions";
+import { Testimonials } from "./pages/testimonials/Testimonials";
 
 const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
@@ -61,16 +60,14 @@ const App = (): JSX.Element => {
             <Route
               path="/testimonials"
               element={
-                <Gallery />
+                <Testimonials />
               }
             />
             <Route path="/book" element={
               <Book />
             } />
             <Route path="/services" element={<Services />} />
-            <Route path="/campaigns" element={
-              <DigitalCampaigns />
-            } />
+
           </Routes>
           {!showSplash ? <FooterNew /> : null}
         </ReactLenis>
@@ -95,16 +92,14 @@ const App = (): JSX.Element => {
             <Route
               path="/testimonials"
               element={
-                <Gallery />
+                <Testimonials />
               }
             />
             <Route path="/book" element={
               <Book />
             } />
             <Route path="/services" element={<Services />} />
-            <Route path="/campaigns" element={
-              <DigitalCampaigns />
-            } />
+
           </Routes>
           {!showSplash ? <FooterNew /> : null}
         </>

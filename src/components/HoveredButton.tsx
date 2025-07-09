@@ -30,11 +30,10 @@ export const HoveredButton = ({
   textStyle,
   onClick,
   initialTextPosition = "left",
-  initialTextColor
-  // buttonStyle
+  initialTextColor,
+  buttonStyle
 }: HoveredButtonProps) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
-
 
   const renderButton = useMemo(() => {
     return (
@@ -43,11 +42,14 @@ export const HoveredButton = ({
         borderWidth={borderWidth}
         borderRadius={borderRadius}
         imageMargin={imageMargin}
+        style={buttonStyle}
         {...(isHovering ? {} : { disableBorder: true, borderColor: "#141414" })}
       >
         <div
           style={{
             ...textStyle,
+            // fontSize: width > 600 && "1.5rem",
+            // fontSize: width < 600 ? "1.2rem" : "1.5rem",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -63,7 +65,7 @@ export const HoveredButton = ({
         </div>
       </ContentWithBorder>
     );
-  }, [borderHeight, borderRadius, borderWidth, imageMargin, initialTextColor, initialTextPosition, isHovering, leftDistance, text, textStyle]);
+  }, [borderHeight, borderRadius, borderWidth, buttonStyle, imageMargin, initialTextColor, initialTextPosition, isHovering, leftDistance, text, textStyle]);
 
   return (
     <div

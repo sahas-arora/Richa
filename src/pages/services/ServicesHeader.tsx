@@ -1,66 +1,41 @@
 import Cluster from "../../components/Cluster";
+import useWindowDimensions from "../../hooks/useWindowDimensions";
 
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../../assets/images/services/serviceIntro/*.png",
+  "../../assets/images/services/serviceIntro/desktop/*.png",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
+
+const mobileImagesMap: Record<string, { default: string }> = import.meta.glob(
+  "../../assets/images/services/serviceIntro/mobile/*.png",
+  { eager: true }
+);
+const mobileImages = Object.values(mobileImagesMap).map((mod) => mod.default);
+
 export const ServicesHeader = () => {
+  const { width } = useWindowDimensions();
 
   return (
     <div className="campaigns-header">
       <Cluster
-        images={images}
-        width="85vw"
-        height="100vh"
+        images={width > 600 ? images : mobileImages}
+        width={width > 600 ? "105rem" : "90vw"}
+        height={width > 600 ? "70rem" : "40vh"}
         lockOffset="0vh"
         heading="SERVICES"
         headingContainerStyle={{
-          top: "60%",
-          left: "55rem",
+          display: width < 600 && "none",
+
+          top: "35.5rem",
+          left: "53.5rem",
           transform: "translate(-50%, -50%)"
         }}
         headingStyle={{
           fontSize: "6rem"
         }}
-      // imageStyles={[
-      //   {
-      //     left: "-5%",
-      //     width: "30vw"
-      //   },
-      //   {
-      //     top: '0',
-      //     left: '15%',
-      //     zIndex: 1,
-
-      //   },
-      //   {
-      //     bottom: '7.5%',
-      //     left: '30%',
-      //     zIndex: 3,
-      //     width: "30vw"
-      //     // height: '0vh'
-
-      //   },
-      //   {
-      //     left: '45%',
-      //     top: '15%',
-      //     zIndex: 4,
-      //     opacity: 1
-      //     // width: "12.5vw"
-
-      //   },
-      //   {
-      //     right: '0%',
-      //     top: '20%',
-      //     zIndex: 2,
-      //     width: "30vw"
-      //     // height: '10vh'
-
-      //   },
-      // ]}
       />
 
     </div>

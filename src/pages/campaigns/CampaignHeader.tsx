@@ -15,9 +15,7 @@ const CampaignHeader = () => {
         lockOffset="0vh"
         clusterStyle={{
         }}
-        revealStyle={{
-          top: "10%"
-        }}
+
         // imageStyles={[
         //   {
         //     left: "-5%",

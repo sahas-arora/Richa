@@ -80,6 +80,15 @@ import luxe_life from "../assets/images/articles/no_stone_unturned/diamond_world
 import k_shina from "../assets/images/articles/no_stone_unturned/k_shina.jpg";
 
 
+export interface IArticle {
+  id: string;
+  publisher: string;
+  label: string;
+  link: string;
+  img: string
+}
+
+
 export const articles = [
   {
     id: 1,

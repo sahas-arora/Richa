@@ -29,11 +29,11 @@ const MobileImageFlipper: React.FC<MobileImageCarouselProps> = ({
             distance={0}
         >
             <ContentWithBorder
-                borderHeight={"18rem"}
+                borderHeight={"20rem"}
                 borderWidth={"50vw"}
                 borderRadius="20px"
                 disableBorder
-                style={{ margin: "1rem auto" }}
+                style={{ margin: "2rem auto" }}
             >
                 <div
 

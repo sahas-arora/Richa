@@ -1,7 +1,6 @@
 import React, { FC, useRef } from "react";
 import AnimatedContent from "./AnimatedContent";
 import { SplitText } from "./SplitText";
-import { animated } from "@react-spring/web";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../assets/images/campaigns/introPhotos/DC_*.png",
@@ -10,7 +9,7 @@ const imagesMap: Record<string, { default: string }> = import.meta.glob(
 const defaultImages = Object.values(imagesMap).map((mod) => mod.default);
 const imageArray = [1, 2, 3, 4, 5];
 
-interface ClusterProps {
+export interface ClusterProps {
   images?: string[];
   height?: string;
   width?: string;
@@ -29,10 +28,6 @@ interface ClusterProps {
   ];
   headingContainerStyle?: React.CSSProperties;
   revealTop?: string;
-  revealBottom?: string;
-  revealLeft?: string;
-  revealRight?: string;
-  revealStyle?: React.CSSProperties;
   headingStyle?: React.CSSProperties;
   headingDelay?: number;
   changeHeadingFont?: boolean;
@@ -46,14 +41,10 @@ const Cluster: FC<ClusterProps> = ({
   clusterMargin,
   // lockOffset = "0px",
   animationDuration = 800,
-  revealContent,
   heading,
   imageStyles = [],
   clusterStyle,
   headingStyle,
-  revealLeft,
-  revealTop,
-  revealStyle,
   headingContainerStyle,
   headingDelay = 100,
 }) => {
@@ -62,6 +53,8 @@ const Cluster: FC<ClusterProps> = ({
   const locked = false;
   const progress = 0;
   const initHeight = 0;
+
+  // if (windowWidth < 600) return null;
 
 
   return (
@@ -88,10 +81,8 @@ const Cluster: FC<ClusterProps> = ({
               className={`cluster--items--img${index}`}
               key={`cluster--items--img${index}`}
               style={{
-                // ...getElementStyle(index),
                 ...(imageStyles[index - 1] || {}),
                 display: progress / animationDuration === 1 ? "none" : "inherit",
-
               }}
             >
               <AnimatedContent
@@ -106,7 +97,6 @@ const Cluster: FC<ClusterProps> = ({
                 delay={index * 50}
               >
                 <img src={images[index - 1]} style={{ width: "100%" }} />
-
               </AnimatedContent>
             </div>
           ))}
@@ -127,21 +117,6 @@ const Cluster: FC<ClusterProps> = ({
                 className="cluster--items--heading--container--heading"
               />
             </div>
-          )}
-
-          {revealContent && (
-            <animated.div
-              className="cluster--items--reveal"
-              style={{
-                ...revealStyle,
-                left: revealLeft || "50%",
-                top: revealTop || "20%",
-                transform: "translate(-50%, -50%)", // just for centering
-
-              }}
-            >
-              {revealContent}
-            </animated.div>
           )}
         </div>
       </div>

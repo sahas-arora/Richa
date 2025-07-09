@@ -9,13 +9,17 @@ export const MobileImgOnText = ({
     img,
     brightness,
     heading,
-    id
+    id,
+    imgHeight,
+    removeMargin = false
 }: {
     text: string | ReactNode;
     img: string;
     brightness?: boolean;
     heading?: string | ReactNode;
     id?: string;
+    imgHeight?: string;
+    removeMargin?: boolean;
 }): JSX.Element => {
 
     const { width } = useWindowDimensions();
@@ -37,9 +41,11 @@ export const MobileImgOnText = ({
             >
                 <GradientText style={{
                     lineHeight: 1.2,
-                    marginBottom: width > 600 ? "2rem" : "1rem"
+                    marginBottom: width > 600 ? "2rem" : "1rem",
                 }}
-                    animationSpeed={2} className="profile--richaEnthusiast">
+
+                    animationSpeed={2}
+                    className="profile--richaEnthusiast">
                     {heading}
                 </GradientText>
                 {text}
@@ -48,27 +54,28 @@ export const MobileImgOnText = ({
                 width > 600 ? (
                     <div className="profile--richaDesc--img">
                         <img src={img} className="img1" style={{
-                            filter: brightness && "brightness(30%)"
+                            filter: brightness && "brightness(35%)"
                         }} />
                     </div>
                 ) :
                     (
                         <ContentWithBorder
                             style={{
-                                margin: "0 auto"
+                                margin: removeMargin ? "0 auto" : "-15rem auto 0 auto",
                             }}
                             imageMargin={0}
                             disableBorder={false}
-                            borderWidth={"90vw"}
-                            borderRadius={"3rem"}
-                            borderHeight={"50rem"}
+                            borderWidth={"85vw"}
+                            borderRadius={"4rem"}
+                            borderHeight={imgHeight ? imgHeight : "50rem"}
                             borderColor="transparent"
                         >
                             <div className="img1" style={{
+                                height: imgHeight,
                                 backgroundImage: `url(${img})`,
-                                filter: brightness && "brightness(30%)",
+                                filter: brightness && "brightness(35%)",
                                 backgroundSize: "cover",
-                                backgroundPosition: "center"
+                                backgroundPosition: "center",
                             }} />
                         </ContentWithBorder>
                     )

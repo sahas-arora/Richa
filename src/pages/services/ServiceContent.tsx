@@ -1,41 +1,53 @@
-// import { useMemo } from "react"
-// import { services } from "../../data/services";
-// import { HoveredButton } from "../../components/HoveredButton";
-// import AnimatedContent from "../../components/AnimatedContent";
-// import ScrollReveal from "../../components/ScrollReveal";
-// import { useNavigate } from "react-router-dom";
-// import { ContentWithBorder } from "../../components/ContentWithBorder";
-// import cw_1 from "../../assets/images/services/creativeWritingSubcontent/1.png";
-// import cw_2 from "../../assets/images/services/creativeWritingSubcontent/2.png";
-// import cw_3 from "../../assets/images/services/creativeWritingSubcontent/3.png";
-// import cw_4 from "../../assets/images/services/creativeWritingSubcontent/4.png";
+import { useMemo } from "react"
+import { useServices } from "../../data/services";
+import { MobileImgOnText } from "../../components/mobile/MobileImgOnText";
+import useWindowDimensions from "../../hooks/useWindowDimensions";
 
-// const images = [cw_1, cw_2, cw_3, cw_4]
 
-// export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
-//     const currentService = useMemo(() => services.filter(service => service.name === currentTab)[0], [currentTab]);
-//     const navigate = useNavigate();
+export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
+    const services = useServices();
+    const currentService = useMemo(() => services.filter(service => service.name === currentTab)[0], [currentTab, services]);
+    const { width } = useWindowDimensions();
 
-//     const objectPositionMap = useMemo(() => {
-//         return {
-//             "Digital Campaigns": "top",
-//             "Articles": "center",
-//             "Masterclasses": "bottom",
-//             "Panels And Speaking Engagements": "center"
-//         }[currentService.name]
-//     }, [currentService.name]);
+    const renderServiceData = useMemo(() => {
+        if (!currentService) return;
 
-//     const renderServiceData = useMemo(() => {
-//         if (!currentService) return;
+        return (
+            <div>
+                <div style={{ height: "4vh" }} />
+                <MobileImgOnText
+                    id={currentService.img1Id}
+                    imgHeight={currentService.img1Height}
+                    heading={currentService.serviceHeading}
+                    brightness={currentService.shouldNotBrightenFirstImage}
+                    text={currentService.firstSectionText}
+                    img={currentService.firstSectionImg}
+                />
+                {width < 600 && (
+                    <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", margin: "3rem 0" }}>
+                        <img src={currentService.mobileImgBreak} />
+                    </div>
+                )
+                }
+                {width > 600 && currentService.subContent}
+                <MobileImgOnText
+                    id={currentService.img2Id}
+                    imgHeight={currentService.img2Height}
+                    brightness={currentService.shouldNotBrightenSecondImage}
+                    text={currentService.secondSectionText}
+                    img={currentService.secondSectionImg}
+                />
 
-//         return currentService.content
-//             ;
+                <div>
+                    {currentService.outro}
+                </div>
+            </div>
+        )
+    }, [currentService, width]);
 
-//     }, [currentService]);
-
-//     return (
-//         <div className="service-content-container">
-//             {renderServiceData}
-//         </div>
-//     );
-// };
+    return (
+        <div className="service-content-container">
+            {renderServiceData}
+        </div>
+    );
+};

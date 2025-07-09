@@ -23,6 +23,10 @@
   background-color: $color-background;
   margin-bottom: 2rem;
 
+  @include respond(phone) {
+    padding: 4rem 0 2rem 0;
+  }
+
   .border {
     box-sizing: border-box;
     background-color: var(--footer-border-color);
@@ -39,6 +43,13 @@
     display: flex;
     justify-content: space-between;
     padding: 0px 30px;
+
+    @include respond(phone) {
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      height: 12rem;
+    }
 
     &--email {
       @include verticallyCenter;
@@ -63,7 +74,11 @@
         color: #c9b083;
         font-size: 4rem;
         font-family: "AcademyEngraved";
-        margin-right: 6rem;
+        margin-right: 8rem;
+
+        @include respond(phone) {
+          margin: 0;
+        }
       }
 
       &--lname {
@@ -72,7 +87,12 @@
         font-size: 0.9rem;
         margin-top: -15px;
         letter-spacing: 1.5px;
-        margin-right: 6rem;
+        margin-right: 8rem;
+
+        @include respond(phone) {
+          text-align: center;
+          margin-right: 0
+        }
       }
     }
 
@@ -82,6 +102,10 @@
       &--items {
         display: flex;
         gap: 10px;
+
+        @include respond(phone) {
+          justify-content: center;
+        }
 
           img {
             transition: transform 0.3s ease, filter 0.3s ease;

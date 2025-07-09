@@ -14,8 +14,10 @@
   transition: box-shadow 0.5s ease-out;
   overflow: hidden;
   cursor: pointer;
-  font-size: 3rem;
+  font-size: 2.5rem;
   font-family: Inter;
+
+  
 
   // @include respond(tab-land) {
   //   font-size: clamp(1.6rem, 4vw, 1.75rem);
@@ -24,8 +26,7 @@
   //   font-size: clamp(1.6rem, 4vw, 1.5rem); 
   // }
   // @include respond(phone) {
-  //   font-size: 2rem;
-
+  //   text-align: left;
   // }
 }
 
@@ -80,4 +81,8 @@
   -webkit-background-clip: text;
   color: transparent;
   animation: gradient linear infinite;
+
+  @include respond(phone) {
+    text-align: left;
+  }
 }

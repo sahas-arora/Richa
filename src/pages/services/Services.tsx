@@ -1,44 +1,80 @@
-import { useEffect, useRef, useState } from "react"
-import { ServicesHeader } from "./ServicesHeader"
-// import { ServiceContent } from "./ServiceContent";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ServicesHeader } from "./ServicesHeader";
+import { ServiceContent } from "./ServiceContent";
 import { NavServices } from "./NavServices";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { gsap } from "gsap";
-
+import useWindowDimensions from "../../hooks/useWindowDimensions";
+import { SplitText } from "../../components/SplitText";
 
 export const Services = () => {
-    const [currentTab, setCurrentTab] = useState<"Digital Campaigns" | "Articles" | "Creative Writing" | "Masterclasses" | "Panels And Speaking Engagements">("Digital Campaigns");
+    const [currentTab, setCurrentTab] = useState<
+        "Digital Campaigns" |
+        "Articles" |
+        "Creative Writing" |
+        "Masterclasses" |
+        "Panels And Speaking Engagements"
+    >("Digital Campaigns");
+
     const navRef = useRef<HTMLDivElement>(null);
+    const scrollAttempts = useRef(0);
+    const { width } = useWindowDimensions();
 
-
-    const handleTabChange = (tab: typeof currentTab) => {
+    const handleTabChange = useCallback((tab: typeof currentTab) => {
         setCurrentTab(tab);
-        if (navRef.current) {
-            const top = navRef.current.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({ top, behavior: "smooth" });
-        }
-    };
+        scrollAttempts.current = 0; // Reset attempts on tab change
+    }, []);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
     }, []);
 
 
+    const scrollToNav = useCallback(() => {
+        if (!navRef.current) return;
+
+        // Force layout recalculation
+        void navRef.current.offsetHeight;
+
+        const top = navRef.current.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top, behavior: "smooth" });
+
+        // Verify if scroll worked, try again if not
+        setTimeout(() => {
+            const currentPos = window.scrollY;
+            const expectedPos = navRef.current?.getBoundingClientRect().top + window.scrollY;
+
+            if (Math.abs(currentPos - expectedPos) > 50 && scrollAttempts.current < 3) {
+                scrollAttempts.current += 1;
+                scrollToNav();
+            }
+        }, 300);
+    }, []);
+
     useEffect(() => {
-        console.log("Resfren", currentTab)
         ScrollTrigger.refresh(true);
-    }, [currentTab]);
 
+        const timer1 = setTimeout(scrollToNav, 50);
+        const timer2 = setTimeout(scrollToNav, 200); // Fallback
 
+        return () => {
+            clearTimeout(timer1);
+            clearTimeout(timer2);
+        };
+    }, [currentTab, scrollToNav]);
 
     return (
         <div className="services-container">
             <ServicesHeader />
-
+            {width < 600 &&
+                <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+                    <SplitText customStyles={{ textAlign: "center" }} text="SERVICES" className="profile--heading-container-text" />
+                </div>
+            }
             <div style={{ position: "relative" }} ref={navRef}>
                 <NavServices setCurrentTab={handleTabChange} currentTab={currentTab} />
-                {/* <ServiceContent currentTab={currentTab} /> */}
+                <ServiceContent currentTab={currentTab} />
             </div>
         </div>
-    )
-}
+    );
+};

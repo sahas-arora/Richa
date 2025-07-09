@@ -62,7 +62,7 @@ const HomeHeader = ({ isSplash = false }) => {
             </p>
             <p
                 className="intro-container-sub-heading-sub"
-                style={{ opacity: isSplash ? 0 : 1, width: "30%" }}
+                style={{ opacity: isSplash ? 0 : 1 }}
 
             >
                 <AnimatedContent

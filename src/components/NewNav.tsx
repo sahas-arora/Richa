@@ -73,7 +73,7 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                                     "Articles",
                                     "Creative Writing",
                                     "Masterclasses",
-                                    "Panels And Speaking Engagements",
+                                    "Panels & Speaking Engagements",
                                 ],
                             },
                             { label: "The Book", path: "/book" },

@@ -4,7 +4,7 @@
 .articles-container {
   display: flex;
   flex-direction: column;
-  flex: 8 8 80%;
+  // border: 1px solid red;
   width: 90vw;
   margin: 0 auto;
   padding: 10rem 0 10rem 0;
@@ -53,9 +53,12 @@
     }
   }
 }
+
+
 .articles-column-container {
   display: flex;
   flex-direction: column;
+  // border: 1px solid green;
 }
 
 .article-image {
@@ -79,9 +82,12 @@
   
   
   .article-column {
+    // border: 1px solid red;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
+    // border: 1px solid red;
+    // align-items: center;
     // width: 20%;
     margin-bottom: 2rem;
     cursor: pointer;
@@ -105,6 +111,13 @@
     }
     
     .article-info-container {
+      // // align-items: center;
+      // // border: 1px solid brown;
+      // display: inline-block;
+      // text-align: left;
+      // max-width: 200px;
+      // margin: 0 auto;
+
       padding: 1rem 0;
       // width: 80%;
       
@@ -148,18 +161,16 @@
 .articles-row-container {
   border-bottom: 1px solid #808080;
   margin-top: 2rem;
-
-
   padding-top: 2rem;
 
-  &:first-child {
-    margin-top: 0;
-    padding-top: 0;
-  }
+  // &:first-child {
+  //   margin-top: 0;
+  //   padding-top: 0;
+  // }
 
-  &:first-child {
-    margin-top: 0;
-  }
+  // &:first-child {
+  //   margin-top: 0;
+  // }
 }
 
 .articles-view-all-button {
@@ -182,7 +193,7 @@
     padding: 0rem;
 
     &-heading {
-      font-size: 7rem;
+      font-size: 6rem;
     }
   }
 }
@@ -204,5 +215,151 @@
         max-width: 25rem;
       }
     }
+  }
+}
+
+.articles-nav-wrapper {
+  position: relative;
+}
+
+.articles-container-nav-background {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 12px;
+  overflow: hidden;
+
+  // 👇 Use rgba or add transparency to gradient instead of using `opacity`
+  background: linear-gradient(97deg, rgba(201, 176, 131, 0.2) 0%, rgba(102, 102, 102, 0.2) 77%, rgba(217, 217, 217, 0.2) 100%);
+  background-blend-mode: overlay;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+
+  &-content {
+    position: relative;
+    z-index: 2; // ✅ Ensures text remains unaffected
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &-nav-items {
+            color: #C9B083;
+            list-style: none;
+  
+      
+            li {
+              z-index: 100;
+              display: inline;
+              font-size: 1.5rem;
+              margin: 0 2rem;
+              color: #C9B083;
+            }
+          }
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    z-index: 1;
+    // background:
+    //   radial-gradient(circle at top left, rgba(234, 191, 255, 0.8) 0%, rgba(135, 38, 183, 0.8) 100%),
+    //   radial-gradient(circle at bottom right, rgba(152, 249, 255, 0.8) 0%, rgba(255, 255, 255, 0.8) 100%);
+    mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: destination-out;
+    pointer-events: none;
+  }
+}
+
+// .articles-container-nav-background {
+//   position: fixed;
+//   background: radial-gradient(circle, #635741 0%, #C9B083 100%);
+//   background-blend-mode: overlay;
+//   // background-image: url('your-texture-image.png'); // optional image texture
+//   background-size: cover;
+//   background-repeat: no-repeat;
+//   background-position: center;
+//   z-index: 10;
+//   opacity: 0.2;
+//    // 20% opacity fill
+//   backdrop-filter: blur(20px);
+//   -webkit-backdrop-filter: blur(20px);
+//   border-radius: 12px; // tweak as per your UI
+//   overflow: hidden;
+//   width: 60%;
+
+//   &-content {
+//     border: 1px solid red;
+//     // position: relative;
+//     z-index: 2; // taaki gradient + blur ke upar rahe
+//     padding: 1.5rem 3rem;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     opacity: 1;
+
+//     &-nav-items {
+//       color: #C9B083;
+//       list-style: none;
+
+
+//       li {
+//         z-index: 100;
+//         display: inline;
+//         font-size: 1.5rem;
+//         margin: 0 2rem;
+//         color: #C9B083;
+//       }
+//     }
+
+//   }
+  
+
+//   &::before {
+//     opacity: 0.2;
+//     content: "";
+//     position: absolute;
+//     inset: 0;
+//     padding: 2px;
+//     border-radius: inherit;
+//     // background: radial-gradient(circle at top left, #EABFFF, #8726B7 100%),
+//     //             radial-gradient(circle at bottom right, #98F9FF, #FFFFFF 100%);
+//     z-index: 1;
+//     mask: 
+//       linear-gradient(#fff 0 0) content-box, 
+//       linear-gradient(#fff 0 0);
+//     mask-composite: exclude;
+//     -webkit-mask-composite: destination-out;
+//     pointer-events: none;
+//   }
+// }
+
+
+
+.article-column-container {
+  border: 1px solid red;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+
+
+  
+  .article-column-img {
+    align-self: flex-end;
+    margin: 0 auto;
+    width: 100%;
+    height: 100%;
   }
 }

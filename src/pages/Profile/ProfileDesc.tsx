@@ -15,14 +15,13 @@ export const ProfileDesc = () => {
     <>
       <MobileImgOnText
         id="profile-career"
-        brightness={false}
+        brightness={true}
         img={img1}
         text={width > 600 ? "Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.               An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few." :
           <>
             <p>
               Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.
             </p>
-            <br />
             <br />
             <p>
               An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few.
@@ -40,7 +39,7 @@ export const ProfileDesc = () => {
           }}
           distance={50}
         >
-          <div style={{ padding: "1rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
+          <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
             <img src={mobile_img_1} />
             <img src={mobile_img_2} />
           </div>
@@ -61,7 +60,7 @@ export const ProfileDesc = () => {
       />
 
       {width < 600 && (
-        <div style={{ padding: "1rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
+        <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
           <img src={mobile_img_3} />
         </div>
       )
