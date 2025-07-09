@@ -64,6 +64,7 @@ export const Book = () => {
                 animateOpacity
                 scale={1}
                 threshold={0.2}
+                className="shop-book-container"
             >
                 <GradientText
                     animationSpeed={2}
@@ -117,7 +118,7 @@ export const Book = () => {
                     </div>
                 </div>
 
-                {isOpen && <div style={{ height: "3.3rem" }} />}
+                {isOpen && <div style={{ height: "3.8rem" }} />}
 
 
                 <div className="contact-sections" style={{
@@ -142,7 +143,7 @@ export const Book = () => {
                                     exit={{ opacity: 0, y: -10 }}
                                     transition={{ duration: 0.4, ease: "easeOut" }}
                                 >
-                                    <img src={vendor.icon} alt={vendor.name} />
+                                    <img src={vendor.icon} alt={vendor.name} style={{ marginLeft: vendor.name === "GemA" ? "-1.5rem" : "unset" }} />
                                     <HoveredButton
                                         onClick={() => {
                                             window.open(vendor.link);
@@ -181,6 +182,8 @@ export const Book = () => {
                             scale={0}
                             threshold={0.2}
                             delay={50}
+                            className="tilted-card-img-1"
+
                         >
                             <TiltedCard
                                 showTooltip={false}
@@ -188,6 +191,7 @@ export const Book = () => {
                                 imageSrc={shop_book_1}
                                 imageWidth={"100%"}
                                 right={"100%"}
+                                zIndex={1}
                             />
                         </AnimatedContent>
                         <AnimatedContent
@@ -200,6 +204,7 @@ export const Book = () => {
                             scale={0}
                             threshold={0.2}
                             delay={100}
+                            className="tilted-card-img-2"
                         >
                             <TiltedCard
                                 showTooltip={false}
@@ -207,7 +212,8 @@ export const Book = () => {
                                 imageSrc={shop_book_2}
                                 imageWidth={"100%"}
                                 top={"-4rem"}
-                                left={"-4rem"}
+                                left={"-30rem"}
+                                zIndex={2}
                             />
                         </AnimatedContent>
                     </div>
@@ -223,8 +229,7 @@ export const Book = () => {
 
                     <div className="profile--richaDesc--img">
                         <img src={book_outro} className="img1"
-                            style={{
-                            }}
+
                         />
                     </div>
                 </div>

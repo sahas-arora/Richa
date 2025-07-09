@@ -518,7 +518,7 @@ export const articles = [
         publisher: "Indian Express",
         label: "An African Gem Odyssey",
         text: "Exploring the vibrant gemstone trade routes and adventures in Africa.",
-        link: "https://indianexpress.com/article/books/2024/aug/12/an-african-gem-odyssey",
+        link: "http://newindianexpress.com/lifestyle/books/2024/Aug/12/a-gemstone-odyssey",
         img: indian_express
       },
       {

@@ -60,15 +60,30 @@ background-repeat: no-repeat;
         .testimonial-text {
             width: 100%;
             p {
+                font-family: "Inter";
+                letter-spacing: 1px;
+                text-align: justify;
+                font-size: clamp(1.6rem, 4vw, 1.85rem);
+                line-height: 3.5rem;
+                font-weight: 100;
                 width: 100%;
                 font-family: Inter;
-                line-height: 3.5rem;
-                letter-spacing: 0.2rem;
+                // width: 100%;
+                // font-family: Inter;
+                // // line-height: 3.5rem;
+                // // letter-spacing: 0.2rem;
                 padding: 2rem 0;
-                font-weight: 100;
-                text-align: justify;
-                color: $color-darkish-grey;
-                font-size: clamp(1.6rem, 4vw, 1.85rem);
+                // font-weight: 100;
+                // text-align: justify;
+                // color: white;
+                // color: $color-darkish-grey;
+                // // font-size: 1.3rem;
+
+                @include respond(phone) {
+                    font-size: clamp(1.2rem, 3vw, 1.85rem);
+                    text-align: justify;
+                    line-height: 2rem;
+                    width: 100%;                }
             }
         }
     }

@@ -46,8 +46,13 @@ export const HoveredButton = ({
         {...(isHovering ? {} : { disableBorder: true, borderColor: "#141414" })}
       >
         <div
+          onMouseEnter={() => {
+            // if (leftDistance !== "0px" || typeof leftDistance !== "string") return;
+            return setIsHovering(true)
+          }}
           style={{
             ...textStyle,
+            // border: "1px solid red",
             // fontSize: width > 600 && "1.5rem",
             // fontSize: width < 600 ? "1.2rem" : "1.5rem",
             display: "flex",
@@ -69,8 +74,7 @@ export const HoveredButton = ({
 
   return (
     <div
-      style={{ paddingTop: "1rem" }}
-      onMouseEnter={() => setIsHovering(true)}
+      style={{ paddingTop: "1rem", width: borderWidth }}
       onMouseLeave={() => setIsHovering(false)}
       onClick={onClick}
       className="hover-button"

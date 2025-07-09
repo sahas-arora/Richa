@@ -58,8 +58,8 @@ export const Profile = (): React.JSX.Element => {
         },
       ]}
       images={images}
-      width="80vw"
-      height="90vh"
+      width="100rem"
+      height="65rem"
     />
   }, [width]);
 
@@ -180,7 +180,9 @@ export const Profile = (): React.JSX.Element => {
           </>
         }
         text={
-          "In 2020, Richa was commissioned by coloured gemstone mining and marketing firm, Gemfields to research and write a collection of 24 short adventure stories based on actual events related to coloured stones from Africa. The Book - No Stone Unturned: the hunt for African gems - was published in June 2024 and is available for purchase globally via online retailers like Amazon, Barnes & Noble, WH Smith, Kinokuniya Books, Take A Lot, to name a few. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a significant, engaged audience."
+          <>
+            In 2020, Richa was commissioned by coloured gemstone mining and marketing firm, Gemfields to research and write a collection of 24 short adventure stories based on actual events related to coloured stones from Africa. The Book - <span style={{ fontWeight: 500 }}>No Stone Unturned: the hunt for African gems</span> - was published in June 2024 and is available for purchase globally via online retailers like Amazon, Barnes & Noble, WH Smith, Kinokuniya Books, Take A Lot, to name a few. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a significant, engaged audience."
+          </>
         }
       />
 

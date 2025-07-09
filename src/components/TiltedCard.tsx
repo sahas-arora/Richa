@@ -20,6 +20,7 @@ interface TiltedCardProps {
     bottom?: React.CSSProperties['bottom'];
     left?: React.CSSProperties['left'];
     right?: React.CSSProperties['right'];
+    zIndex?: React.CSSProperties['zIndex'];
 }
 
 const springValues: SpringOptions = {
@@ -45,7 +46,7 @@ export default function TiltedCard({
     bottom,
     left,
     right,
-    top
+    top,
 }: TiltedCardProps) {
     const ref = useRef<HTMLElement>(null);
 
@@ -104,6 +105,7 @@ export default function TiltedCard({
             style={{
                 height: containerHeight,
                 width: containerWidth,
+
             }}
             onMouseMove={handleMouse}
             onMouseEnter={handleMouseEnter}
@@ -123,6 +125,7 @@ export default function TiltedCard({
                     rotateX,
                     rotateY,
                     scale,
+
                 }}
             >
                 <motion.img
@@ -135,7 +138,8 @@ export default function TiltedCard({
                         top: top,
                         bottom,
                         left,
-                        right
+                        right,
+
                     }}
                 />
 

@@ -54,7 +54,7 @@ export const MobileImgOnText = ({
                 width > 600 ? (
                     <div className="profile--richaDesc--img">
                         <img src={img} className="img1" style={{
-                            filter: brightness && "brightness(35%)"
+                            filter: brightness && "brightness(55%)"
                         }} />
                     </div>
                 ) :
@@ -73,7 +73,7 @@ export const MobileImgOnText = ({
                             <div className="img1" style={{
                                 height: imgHeight,
                                 backgroundImage: `url(${img})`,
-                                filter: brightness && "brightness(35%)",
+                                filter: brightness && "brightness(55%)",
                                 backgroundSize: "cover",
                                 backgroundPosition: "center",
                             }} />

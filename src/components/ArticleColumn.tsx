@@ -36,8 +36,10 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string; })
       // <div style={{ padding: " 1rem" }}>
       <ContentWithBorder
         // borderHeight="17.5vh"
-        borderHeight="15rem"
-        borderWidth="15rem"
+        borderHeight="clamp(12.5rem, 10vw, 14rem)"
+        borderWidth="clamp(12.5rem, 10vw, 14rem)"
+        // borderHeight="clamp(11rem, 10vw, 14rem)"
+        // borderWidth="clamp(11rem, 10vw, 14rem)"
         borderRadius="2rem"
         disableBorder
         borderColor="transparent"
@@ -68,7 +70,15 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string; })
           }}
         >
           <h3>{article.label}</h3>
-          <div>
+          <div
+            style={{
+              width: "10vw",
+              cursor: "pointer",
+              margin: "1rem 0 1rem 0",
+              border: "1px solid red"
+              // paddingBottom: "1rem",
+            }}
+          >
             <HoveredButton
               borderWidth="120px"
               borderHeight="30px"
@@ -105,14 +115,18 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string; })
       >
         <h3 style={{ margin: "0 auto" }}>{article.label}</h3>
         <div
+          style={{
+            width: "10vw",
+            cursor: "pointer",
+            margin: "1rem 0 1rem 0",
+            // paddingBottom: "1rem",
+          }}
         >
           <HoveredButton
             onClick={onReadMoreClick}
             borderWidth="120px"
             borderHeight="30px"
             text="Read More"
-            leftDistance="62px"
-            initialTextPosition="center"
             initialTextColor={"#cccccc"}
             customStyle={{
               fontSize: "1.3rem",

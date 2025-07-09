@@ -24,7 +24,7 @@ export default function GradientText({
         backgroundImage: `linear-gradient(90deg, ${colors.join(", ")})`,
         animationDuration: `${animationSpeed}s`,
         backgroundColor: "transparent",
-        textAlign: width < 600 ? "center" : "left"
+        textAlign: width < 600 ? "center" : "center"
     };
 
     return (
