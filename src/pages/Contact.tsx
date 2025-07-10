@@ -60,7 +60,7 @@ export const Contact = () => {
               >
                 <input style={{ flex: 0.7 }} type="text" placeholder="City" />
                 <input
-                  style={{ flex: 0.3, marginLeft: "5rem" }}
+                  style={{ flex: 0.3, marginLeft: width > 600 ? "5rem" : "0" }}
                   type="text"
                   placeholder="Postcode"
                 />

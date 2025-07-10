@@ -394,3 +394,13 @@
 .shop-book-container {
   max-height: 90vh;
 }
+
+#book-reveal-text {
+  margin: 5rem 0 25rem 0;
+  
+  @include respond(phone) {
+    margin: 0.5rem 0 0.5rem 0;
+    padding: 0 4rem;
+    // margin: 5rem 0 8rem 0;
+  }
+}

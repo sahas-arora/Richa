@@ -145,7 +145,8 @@ export const Profile = (): React.JSX.Element => {
       <MobileImgOnText
         id={"journey-began"}
         img={journeyBegan}
-        brightness
+        brightness={true}
+        brightnessValue={"50%"}
         imgHeight="60rem"
         heading={"AND THE JOURNEY BEGAN"}
         text={width > 600 ? "Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta. Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council." :

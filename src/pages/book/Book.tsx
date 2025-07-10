@@ -32,7 +32,7 @@ export const Book = () => {
                 <SplitText text="THE BOOK" className="profile--heading-container-text" />
             }
             <MobileImgOnText
-                id={"journey-began"}
+                id={"book-reveal-text"}
                 img={book_reveal}
                 brightness
                 imgHeight="60rem"

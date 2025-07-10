@@ -11,7 +11,8 @@ export const MobileImgOnText = ({
     heading,
     id,
     imgHeight,
-    removeMargin = false
+    removeMargin = false,
+    brightnessValue = "80%"
 }: {
     text: string | ReactNode;
     img: string;
@@ -20,6 +21,7 @@ export const MobileImgOnText = ({
     id?: string;
     imgHeight?: string;
     removeMargin?: boolean;
+    brightnessValue?: string;
 }): JSX.Element => {
 
     const { width } = useWindowDimensions();
@@ -54,7 +56,7 @@ export const MobileImgOnText = ({
                 width > 600 ? (
                     <div className="profile--richaDesc--img">
                         <img src={img} className="img1" style={{
-                            filter: brightness && "brightness(55%)"
+                            filter: brightness && `brightness(${brightnessValue})`
                         }} />
                     </div>
                 ) :
