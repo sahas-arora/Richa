@@ -127,7 +127,8 @@
     &--img {
       object-fit: cover;
       height: 100%;
-      width: 100%;
+      width: 95%;
+      margin: 0 auto;
       position: relative;
       transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
 
@@ -156,6 +157,7 @@
       object-fit: contain;
       height: 100%;
       width: 100%;
+      margin: 0 auto;
       will-change: transform;
       z-index: -100;
       transform-style: preserve-3d;

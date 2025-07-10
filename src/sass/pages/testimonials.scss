@@ -42,7 +42,7 @@ background-repeat: no-repeat;
     margin: 0 auto;
     
     &-details-container {
-        width: 75vw;
+        width: 60vw;
         margin: 0 auto;
         padding: 2rem 0;
         border-bottom: 1px solid $color-darkish-grey;
@@ -63,7 +63,7 @@ background-repeat: no-repeat;
                 font-family: "Inter";
                 letter-spacing: 1px;
                 text-align: justify;
-                font-size: clamp(1.6rem, 4vw, 1.85rem);
+                font-size: clamp(1.6rem, 4vw, 1.7rem);
                 line-height: 3.5rem;
                 font-weight: 100;
                 width: 100%;

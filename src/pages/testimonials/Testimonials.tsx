@@ -27,7 +27,7 @@ export const Testimonials = () => {
     return (
         <div className="testimonials-container">
             <AnimatedContent className="testimonials-bg" />
-            <div style={{ width: "100%", textAlign: "center", marginTop: "-15rem" }}>
+            <div style={{ width: "100%", textAlign: "center", marginTop: "-10rem" }}>
                 <SplitText text="TESTIMONIALS" textAlign="center" className="contact-header" />
             </div>
 
@@ -68,30 +68,34 @@ export const Testimonials = () => {
                                 </AnimatePresence>
                             </motion.div>
 
-                            <motion.div
-                                style={{
-                                    width: "10vw",
-                                    cursor: "pointer",
-                                    margin: "1rem 0",
-                                }}
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 0.2 }}
-                            >
-                                <HoveredButton
-                                    onClick={() => handleReadMore(index)}
-                                    text={expandedTestimonial === index ? "READ LESS" : "READ MORE"}
-                                    customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
-                                    borderHeight="4vh"
-                                    borderWidth="14rem"
-                                    textStyle={{
-                                        fontSize: "1.2rem",
-                                        color: "#C9B083",
-                                        height: "4vh",
-                                        marginBottom: 0,
-                                    }}
-                                />
-                            </motion.div>
+                            {
+                                testimonial.text.length > 1 && (
+                                    <motion.div
+                                        style={{
+                                            width: "10vw",
+                                            cursor: "pointer",
+                                            margin: "1rem 0",
+                                        }}
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        transition={{ delay: 0.2 }}
+                                    >
+                                        <HoveredButton
+                                            onClick={() => handleReadMore(index)}
+                                            text={expandedTestimonial === index ? "READ LESS" : "READ MORE"}
+                                            customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
+                                            borderHeight="4vh"
+                                            borderWidth="14rem"
+                                            textStyle={{
+                                                fontSize: "1.2rem",
+                                                color: "#C9B083",
+                                                height: "4vh",
+                                                marginBottom: 0,
+                                            }}
+                                        />
+                                    </motion.div>
+                                )
+                            }
 
                         </div>
                     </motion.div>
