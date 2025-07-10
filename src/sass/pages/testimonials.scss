@@ -47,6 +47,10 @@ background-repeat: no-repeat;
         padding: 2rem 0;
         border-bottom: 1px solid $color-darkish-grey;
 
+        @include respond(phone) {
+            width: 70vw;
+        }
+
         h1 {
             font-size: 2.5rem;
         }
@@ -68,16 +72,7 @@ background-repeat: no-repeat;
                 font-weight: 100;
                 width: 100%;
                 font-family: Inter;
-                // width: 100%;
-                // font-family: Inter;
-                // // line-height: 3.5rem;
-                // // letter-spacing: 0.2rem;
                 padding: 2rem 0;
-                // font-weight: 100;
-                // text-align: justify;
-                // color: white;
-                // color: $color-darkish-grey;
-                // // font-size: 1.3rem;
 
                 @include respond(phone) {
                     font-size: clamp(1.2rem, 3vw, 1.85rem);
