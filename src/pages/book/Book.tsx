@@ -157,7 +157,6 @@ export const Book = () => {
                                         borderWidth="14rem"
                                         borderHeight="3rem"
                                         buttonStyle={{
-                                            zIndex: -1,
                                             flex: 0.5
                                         }}
                                         initialTextPosition={width < 600 ? "center" : "left"}

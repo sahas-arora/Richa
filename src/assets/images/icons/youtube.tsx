@@ -7,8 +7,8 @@ export interface SvgIconProps {
 }
 
 const YouTubeIcon: React.FC<SvgIconProps> = ({
-    width = 21,
-    height = 21,
+    width = 18,
+    height = 18,
 }) => {
     return (
         <svg

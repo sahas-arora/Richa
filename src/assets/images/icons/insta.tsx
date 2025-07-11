@@ -10,8 +10,8 @@ export interface SvgIconProps {
 
 const InstaIcon: React.FC<SvgIconProps> = ({
     fill = "#666666",
-    width = 21,
-    height = 21,
+    width = 18,
+    height = 18,
 }) => {
     return (
         <svg width={width} height={height} viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
