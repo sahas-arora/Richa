@@ -1,5 +1,5 @@
 import "../../sass/pages/profile.scss";
-import richa from "../../assets/images/profile/richa_profile.png";
+import richa from "../../assets/images/profile/richa_profile.webp";
 import ProfileDesc from "./ProfileDesc";
 import AnimatedContent from "../../components/AnimatedContent";
 import GradientText from "../../components/GradientText";
