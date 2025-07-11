@@ -55,7 +55,8 @@ export const Contact = () => {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  gap: "5px",
+                  gap: width > 600 ? "5px" : "2.5px",
+                  maxWidth: "100%"
                 }}
               >
                 <input style={{ flex: 0.7 }} type="text" placeholder="City" />
