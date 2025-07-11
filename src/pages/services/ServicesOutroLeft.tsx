@@ -22,7 +22,17 @@ export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH" }: { 
 
             <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
                 <HoveredButton
-                    onClick={() => navigate("/contact")}
+                    onClick={() => {
+                        if (buttonHeading === "THE BOOK") {
+                            navigate("/book");
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            });
+                            return;
+                        }
+                        return navigate("/contact")
+                    }}
                     text={`${buttonHeading}`}
                     borderWidth="14rem"
                     borderHeight="3rem"

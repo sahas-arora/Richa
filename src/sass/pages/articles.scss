@@ -76,7 +76,8 @@
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
   }
 
-  gap: 8vw;
+  row-gap: 0vw;
+  column-gap: 8vw;
   width: 100%;
   margin: 2rem auto;
   

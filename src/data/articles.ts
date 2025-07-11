@@ -550,7 +550,7 @@ export const articles = [
         publisher: "Indian Jeweller",
         label: "Gemfields' journey through Africa",
         text: "Chronicling Africa's gemstone treasures in Gemfields' latest book.",
-        link: "https://indianjeweller.in/Indian-Jewellery-News/12609/Gemfields-has-unveiled-a-compelling-new-book-No-Stone-Unturned-The-Hunt-for-African-Gems",
+        link: "https://indianjeweller.in/public/news/af7f963b59e84066e2110e5a07209d8b/Gemfields-has-unveiled-a-compelling-new-book-No-Stone-Unturned-The-Hunt-for-African-Gems",
         img: indian_jeweller
       },
       {
@@ -558,7 +558,7 @@ export const articles = [
         publisher: "Mills Jeweller",
         label: "African adventure book release",
         text: "Exploring the rich journey of gems across Africa through Gemfields' lens.",
-        link: "https://www.millsjewellers.com/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned/",
+        link: "https://www.millsjewelers.com/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned/",
         img: mills_jeweller
       },
       {
@@ -662,7 +662,7 @@ export const articles = [
         publisher: "Jewelry Hong Kong",
         label: "Highlighting African Gems",
         text: "Jewelry HK highlights the launch and content of No Stone Unturned.",
-        link: "https://www.jewelry.org.hk/en/about/event/highlight-details.aspx?event_id=742",
+        link: "https://www.jewelry.org.hk/en/about/event-highlight-details.php?event_id=742",
         img: hong_kong
       },
       {

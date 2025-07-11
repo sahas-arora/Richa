@@ -3,6 +3,7 @@ import InstaIcon from "../assets/images/icons/insta";
 import LinkedinIcon from "../assets/images/icons/linkedIn";
 import { useLocation } from "react-router-dom";
 import useWindowDimensions from "../hooks/useWindowDimensions";
+import YouTubeIcon from "../assets/images/icons/youtube";
 
 export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -54,6 +55,9 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
                             <LinkedinIcon fill={"#C9B083"} />
                         </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                            <YouTubeIcon fill={"#C9B083"} />
+                        </a>
                     </div>
                     }
                     <div className="p2">
@@ -104,6 +108,9 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                         </a>
                         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
                             <LinkedinIcon fill={"#C9B083"} />
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                            <YouTubeIcon fill={"#C9B083"} />
                         </a>
                     </div>}
                 </div>

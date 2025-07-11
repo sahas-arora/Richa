@@ -18,20 +18,22 @@ export const Services = () => {
 
     const navRef = useRef<HTMLDivElement>(null);
     const scrollAttempts = useRef(0);
+    const userHasInteracted = useRef(false); // Block scroll until interaction
     const { width } = useWindowDimensions();
 
     const handleTabChange = useCallback((tab: typeof currentTab) => {
+        userHasInteracted.current = true; // User clicked a tab, allow scrolling
         setCurrentTab(tab);
-        scrollAttempts.current = 0; // Reset attempts on tab change
+        scrollAttempts.current = 0;
     }, []);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
     }, []);
 
-
     const scrollToNav = useCallback(() => {
-        if (!navRef.current) return;
+        if (!navRef.current || !userHasInteracted.current) return; // Block if no interaction
+
 
         // Force layout recalculation
         void navRef.current.offsetHeight;
@@ -53,7 +55,6 @@ export const Services = () => {
 
     useEffect(() => {
         ScrollTrigger.refresh(true);
-
         const timer1 = setTimeout(scrollToNav, 50);
         const timer2 = setTimeout(scrollToNav, 200); // Fallback
 
@@ -62,6 +63,9 @@ export const Services = () => {
             clearTimeout(timer2);
         };
     }, [currentTab, scrollToNav]);
+
+
+
 
     return (
         <div className="services-container">
