@@ -45,7 +45,7 @@ export const Contact = () => {
           threshold={0.2}
         >
           <div className="contact-sections">
-            <div className="contact-sections-left" style={{ flex: width < 600 && 1 }}>
+            <div className="contact-sections-left">
               <h2>GET IN TOUCH</h2>
               <a>info@richa.com</a>
 
