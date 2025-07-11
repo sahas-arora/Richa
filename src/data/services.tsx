@@ -81,6 +81,8 @@ export const useServices = () => {
             img2Height: "60rem",
             img1Id: "service_dc_1",
             img2Id: "service_dc_2",
+            firstImageBrightnessValue: "30%",
+            secondImageBrightnessValue: "",
             // subContent: "",
             outro: (
                 <ServiceOutroContent
@@ -130,6 +132,8 @@ export const useServices = () => {
             img2Id: "service_article_2",
             img1Height: "60rem",
             mobileImgBreak: "",
+            firstImageBrightnessValue: "",
+            secondImageBrightnessValue: "",
             serviceHeading: (
                 <>
                     ARTICLES
@@ -263,6 +267,8 @@ export const useServices = () => {
             secondSectionImg: cw_text_img_2,
             shouldNotBrightenFirstImage: false,
             shouldNotBrightenSecondImage: false,
+            firstImageBrightnessValue: "",
+            secondImageBrightnessValue: "",
             img1Id: "service_cw_1",
             img2Id: "service_cw_2",
 
@@ -300,6 +306,8 @@ export const useServices = () => {
             shouldNotBrightenSecondImage: false,
             img1Id: "service_masterclass_1",
             img2Id: "service_masterclass_2",
+            firstImageBrightnessValue: "",
+            secondImageBrightnessValue: "",
             img1Height: "60rem",
             serviceHeading: (
                 <>
@@ -331,6 +339,8 @@ export const useServices = () => {
             secondSectionImg: pne_text_img_2,
             shouldNotBrightenFirstImage: false,
             shouldNotBrightenSecondImage: false,
+            firstImageBrightnessValue: "",
+            secondImageBrightnessValue: "",
             img1Id: "service_pne_1",
             img2Id: "service_pne_2",
             img1Height: "65rem",

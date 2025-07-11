@@ -19,6 +19,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                     id={currentService.img1Id}
                     imgHeight={currentService.img1Height}
                     heading={currentService.serviceHeading}
+                    brightnessValue={currentService.firstImageBrightnessValue}
                     brightness={currentService.shouldNotBrightenFirstImage}
                     text={currentService.firstSectionText}
                     img={currentService.firstSectionImg}
@@ -33,6 +34,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                 <MobileImgOnText
                     id={currentService.img2Id}
                     imgHeight={currentService.img2Height}
+                    brightnessValue={currentService.secondImageBrightnessValue}
                     brightness={currentService.shouldNotBrightenSecondImage}
                     text={currentService.secondSectionText}
                     img={currentService.secondSectionImg}

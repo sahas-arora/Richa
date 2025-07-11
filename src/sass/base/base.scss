@@ -69,7 +69,7 @@ p {
   @include respond(phone) {
     font-size: clamp(1rem, 3vw, 1.85rem);
   }
-  color: #808080;
+  color: white;
 }
 
 a {

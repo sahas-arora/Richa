@@ -35,6 +35,7 @@ export const Book = () => {
                 id={"book-reveal-text"}
                 img={book_reveal}
                 brightness
+                brightnessValue="30%"
                 imgHeight="60rem"
                 heading={<>
                     NO STONE UNTURNED:
@@ -143,7 +144,7 @@ export const Book = () => {
                                     exit={{ opacity: 0, y: -10 }}
                                     transition={{ duration: 0.4, ease: "easeOut" }}
                                 >
-                                    <img src={vendor.icon} alt={vendor.name} style={{ marginLeft: vendor.name === "GemA" ? "-1.5rem" : "unset" }} />
+                                    <img src={vendor.icon} alt={vendor.name} style={{ marginLeft: vendor.name === "GemA" ? "-1.5rem" : vendor.name === "Waterstones" ? "-2rem" : "unset", scale: vendor.name === "Waterstones" ? "0.8" : "1" }} />
                                     <HoveredButton
                                         onClick={() => {
                                             window.open(vendor.link);

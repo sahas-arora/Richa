@@ -1,4 +1,3 @@
-import useWindowDimensions from "../hooks/useWindowDimensions";
 import "../sass/components/gradientText.scss";
 import React, { ReactNode } from "react";
 
@@ -9,6 +8,7 @@ interface GradientTextProps {
     animationSpeed?: number;
     showBorder?: boolean;
     style?: React.CSSProperties;
+    textAlign?: React.CSSProperties["textAlign"];
 }
 
 export default function GradientText({
@@ -17,14 +17,14 @@ export default function GradientText({
     colors = ["#C9B083 0%", "#635741 100%"], // Default colors
     animationSpeed = 8, // Default animation speed in seconds
     showBorder = false, // Default overlay visibility
-    style
+    style,
+    textAlign
 }: GradientTextProps) {
-    const { width } = useWindowDimensions();
     const gradientStyle: React.CSSProperties = {
         backgroundImage: `linear-gradient(90deg, ${colors.join(", ")})`,
         animationDuration: `${animationSpeed}s`,
         backgroundColor: "transparent",
-        textAlign: width < 600 ? "center" : "center"
+        textAlign
     };
 
     return (

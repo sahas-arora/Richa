@@ -45,7 +45,7 @@ export const MobileImgOnText = ({
                     lineHeight: 1.2,
                     marginBottom: width > 600 ? "2rem" : "1rem",
                 }}
-
+                    textAlign="center"
                     animationSpeed={2}
                     className="profile--richaEnthusiast">
                     {heading}
@@ -57,7 +57,8 @@ export const MobileImgOnText = ({
                     <div className="profile--richaDesc--img">
                         <img src={img} className="img1" style={{
                             filter: brightness && `brightness(${brightnessValue})`
-                        }} />
+                        }}
+                        />
                     </div>
                 ) :
                     (

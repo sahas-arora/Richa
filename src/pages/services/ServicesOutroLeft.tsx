@@ -13,7 +13,7 @@ export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH" }: { 
                 className="process-text-heading"
                 style={{
                     margin: "0",
-                    textAlign: "left"
+                    textAlign: width > 600 ? "left" : "center"
                 }}
                 animationSpeed={2}
             >

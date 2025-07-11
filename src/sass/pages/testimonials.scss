@@ -73,18 +73,19 @@ background-repeat: no-repeat;
                 width: 100%;
                 font-family: Inter;
                 padding: 2rem 0;
+                // color: rgba(150, 150, 150, 1);
 
                 @include respond(phone) {
                     font-size: clamp(1.2rem, 3vw, 1.85rem);
                     text-align: justify;
                     line-height: 2rem;
-                    width: 100%;                }
+                    width: 100%;                
+                }
             }
         }
     }
 
     &-img {
         margin: 3rem 0;
-
     }
 }

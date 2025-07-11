@@ -30,6 +30,7 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                     animationSpeed={2}
                     className="profile--researchTitle"
                     style={{ margin: "3rem auto 3rem auto" }}
+                    textAlign="center"
                 >
                     RICHA'S PROCESS <br />
                     INCLUDES SIX STEPS:

@@ -16,7 +16,7 @@ export const ProfileDesc = () => {
       <MobileImgOnText
         id="profile-career"
         brightness={true}
-        brightnessValue="100%"
+        brightnessValue="80%"
         img={img1}
         text={width > 600 ? "Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.               An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few." :
           <>
