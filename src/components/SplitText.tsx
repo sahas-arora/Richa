@@ -31,6 +31,9 @@ export const SplitText: React.FC<SplitTextProps> = ({
     const words = text.split(" ").map((w) => w.split(""));
     const letters = words.flat();
 
+    console.log("WORDS !! ", words);
+    console.log("letters !! ", letters);
+
     const [inView, setInView] = useState(false);
     const ref = useRef<HTMLParagraphElement>(null);
     const animatedCount = useRef(0);
@@ -89,36 +92,38 @@ export const SplitText: React.FC<SplitTextProps> = ({
             }}
         >
             {words.map((word, wIdx) => (
-                <span
-                    className={`${className}`}
-                    key={wIdx}
-                    style={{ display: "inline-block", whiteSpace: "nowrap" }}
-                >
-                    {word.map((letter, lIdx) => {
-                        const index =
-                            words.slice(0, wIdx).reduce((acc, w) => acc + w.length, 0) + lIdx;
+                <>
+                    <span
+                        className={`${className}`}
+                        key={wIdx}
+                        style={{ display: "inline-block", whiteSpace: "nowrap" }}
+                    >
+                        {word.map((letter, lIdx) => {
+                            const index =
+                                words.slice(0, wIdx).reduce((acc, w) => acc + w.length, 0) + lIdx;
 
-                        return (
-                            <animated.span
-                                key={index}
-                                style={
-                                    {
-                                        ...springs[index],
-                                        display: "inline-block",
-                                        willChange: "transform, opacity",
-                                        fontFamily: customStyles?.fontFamily ? customStyles.fontFamily : "AcademyEngraved",
-                                        color: "#C9B083"
-                                    } as unknown as Record<string, SpringValue | string | number>
-                                }
-                            >
-                                {letter}
-                            </animated.span>
-                        );
-                    })}
+                            return (
+                                <animated.span
+                                    key={index}
+                                    style={
+                                        {
+                                            ...springs[index],
+                                            display: "inline-block",
+                                            willChange: "transform, opacity",
+                                            fontFamily: customStyles?.fontFamily ? customStyles.fontFamily : "AcademyEngraved",
+                                            color: "#C9B083"
+                                        } as unknown as Record<string, SpringValue | string | number>
+                                    }
+                                >
+                                    {letter}
+                                </animated.span>
+                            );
+                        })}
+                    </span>
                     <span style={{ display: "inline-block", width: "0.3em" }}>
                         &nbsp;
                     </span>
-                </span>
+                </>
             ))}
         </p>
     );

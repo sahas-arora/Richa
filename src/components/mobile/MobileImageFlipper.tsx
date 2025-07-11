@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { ContentWithBorder } from "../ContentWithBorder";
+import AnimatedContent from "../AnimatedContent";
 
 interface MobileImageCarouselProps {
     images: string[];
@@ -20,13 +22,28 @@ const MobileImageFlipper: React.FC<MobileImageCarouselProps> = ({
     }, [images.length, interval]);
 
     return (
-        <div style={{ width: "50%", height: "50%", overflow: "hidden" }}>
-            <img
-                src={images[index]}
-                alt="Rotating"
-                style={{ width: "100%", height: "auto", borderRadius: "1rem" }}
-            />
-        </div>
+        <AnimatedContent
+            animateOpacity={true}
+            initialOpacity={0}
+            delay={500}
+            distance={0}
+        >
+            <ContentWithBorder
+                borderHeight={"20rem"}
+                borderWidth={"50vw"}
+                borderRadius="20px"
+                disableBorder
+                style={{ margin: "2rem auto" }}
+            >
+                <div
+
+                    style={{
+                        backgroundImage: `url(${images[index]}`,
+                        width: "100%", height: "100%", backgroundPosition: "center", backgroundSize: "cover"
+                    }}
+                />
+            </ContentWithBorder>
+        </AnimatedContent>
     );
 };
 

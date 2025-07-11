@@ -1,71 +1,45 @@
+import { useMemo } from "react";
 import Cluster from "../../components/Cluster";
+import useWindowDimensions from "../../hooks/useWindowDimensions";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../../assets/images/book/header/*.png",
+  "../../assets/images/book/header/desktop/*.png",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
+
+const mobileImagesMap: Record<string, { default: string }> = import.meta.glob(
+  "../../assets/images/book/header/mobile/*.png",
+  { eager: true }
+);
+const mobileImages = Object.values(mobileImagesMap).map((mod) => mod.default);
+
 const BookHeader = () => {
+  const { width } = useWindowDimensions();
+  const clusterInUse = useMemo(() => {
+    return <Cluster
+      images={width > 600 ? images : mobileImages}
+      width={width > 600 ? "105rem" : "90vw"}
+      height={width > 600 ? "70rem" : "40vh"}
+      // height={width > 600 ? "70rem" : "50rem"}
+      lockOffset="0vh"
+      heading="THE BOOK"
+      headingContainerStyle={{
+        display: width < 600 && "none",
+        top: "35rem",
+        left: width > 600 ? "53.25rem" : "50%",
+        transform: "translate(-50%, -50%)"
+      }}
+      headingStyle={{
+        fontSize: "6rem"
+      }}
+    />
+  }, [width]);
+
   return (
     <div className="campaigns-header">
-      <div style={{ height: "5vh" }} />
-      <Cluster
-        clusterStyle={{
-        }}
-        revealStyle={{
-          top: "10%"
-        }}
-        imageStyles={[
-          {
-            left: "-5%",
-            width: "30vw"
-          },
-          {
-            top: '-3%',
-            left: '15%',
-            zIndex: 1,
-          },
-          {
-            bottom: '7.5%',
-            left: '30%',
-            zIndex: 3,
-            width: "36.5rem",
-            // height: "200px",
-            backgroundSize: "contain"
-          },
-          {
-            left: '50%',
-            top: '15%',
-            zIndex: 4,
-            opacity: 1
-            // width: "12.5vw"
-
-          },
-          {
-            right: '-1%',
-            top: '20%',
-            zIndex: 2,
-            width: "30vw"
-            // height: '10vh'
-
-          },
-        ]}
-        heading="THE BOOK"
-        images={images}
-        revealTop="50%"
-        width="80vw"
-        height="100vh"
-        headingStyle={{
-          fontSize: "7rem",
-        }}
-        headingContainerStyle={{
-          left: "50%",
-          top: "52.5%"
-        }}
-      />
-      <div style={{ height: "5vh" }} />
-
+      {clusterInUse}
     </div>
   );
 };

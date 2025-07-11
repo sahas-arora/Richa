@@ -1,12 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import InstaIcon from "../assets/images/icons/insta";
+import LinkedinIcon from "../assets/images/icons/linkedIn";
+import { useLocation } from "react-router-dom";
+import useWindowDimensions from "../hooks/useWindowDimensions";
 
-import insta from "../assets/images/icons/insta.svg";
-import linkedIn from "../assets/images/icons/linkedIn.svg";
-
-export const NewNaV = () => {
+export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
     const [isOpen, setIsOpen] = useState(false);
     const toggleMenu = () => setIsOpen(!isOpen);
     const [changeHamburgerColor, setChangeHamburgerColor] = useState(false);
+    const location = useLocation();
+    const { width } = useWindowDimensions();
+
+    useEffect(() => {
+        // Open nav automatically when on home page after splash
+        if (location.pathname === "/" && !showSplash && width > 600) {
+            setIsOpen(true);
+        } else {
+            setIsOpen(false);
+        }
+    }, [location.pathname, showSplash, width]);
 
     return (
         <div className="nav-container">
@@ -35,15 +47,15 @@ export const NewNaV = () => {
 
             <nav className={`nav-overlay ${isOpen ? "show" : ""}`}>
                 <div className="nav-sub-container">
-                    <div className="p1">
+                    {width > 600 && <div className="p1">
                         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                            <img src={insta} className="social-icon" />
+                            <InstaIcon fill={"#C9B083"} />
                         </a>
                         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                            <img src={linkedIn} className="social-icon" />
+                            <LinkedinIcon fill={"#C9B083"} />
                         </a>
                     </div>
-
+                    }
                     <div className="p2">
                         {[
                             { label: "Home", path: "/" },
@@ -61,12 +73,11 @@ export const NewNaV = () => {
                                     "Articles",
                                     "Creative Writing",
                                     "Masterclasses",
-                                    "Panels And Speaking Engagements",
+                                    "Panels & Speaking Engagements",
                                 ],
                             },
-                            { label: "Digital Campaigns", path: "/campaigns" },
                             { label: "The Book", path: "/book" },
-                            { label: "Gallery", path: "/gallery" },
+                            { label: "TESTIMONIALS", path: "/testimonials" },
                             { label: "Contact", path: "/contact" },
                         ].map(({ label, path, subLinks }) => (
                             <div key={label} className={`nav-item ${subLinks ? "has-sublinks" : ""}`}>
@@ -87,6 +98,14 @@ export const NewNaV = () => {
                             </div>
                         ))}
                     </div>
+                    {width < 600 && <div className="p1">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                            <InstaIcon fill={"#C9B083"} />
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                            <LinkedinIcon fill={"#C9B083"} />
+                        </a>
+                    </div>}
                 </div>
             </nav>
         </div>

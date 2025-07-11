@@ -1,5 +1,6 @@
 @import "../abstract/animations.scss";
 @import "../abstract/variables.scss";
+@import "../abstract/mixins.scss";
 
 // Add these updates to your existing SCSS
 .container {
@@ -16,12 +17,30 @@
 }
 
 .header-colour-1 {
-  color: $color-gold;
-  background: linear-gradient(to bottom, transparent 0%, #141414 30%);
+   background: linear-gradient(90deg, #635741 0%, #C9B083 97%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; // for Firefox
+  color: transparent;
+  // color: $color-gold;
+  // background: linear-gradient(to bottom, transparent 0%, #141414 30%);
+
 }
 
 .header-colour-2 {
-  color: $color-lightish-grey;
+  color: white;
+
+  @include respond(phone) {
+    margin: 1rem 0 0rem 0;
+  }
+}
+
+.header-colour-2-profile {
+  color: white;
+
+  @include respond(phone) {
+    margin: -4rem 0 0rem 0;
+  }
 }
 
 .header-colour-3 {
@@ -36,26 +55,33 @@
   background-color: transparent;
   border-radius: 1rem;
   width: 100vw;
+  
+  @include respond(phone) {
+  }
 
   h1 {
-    font-size: clamp(3rem, 5vw, 5.5rem);
     background-color: transparent;
   }
 
   &-sub-heading {
-    font-size: clamp(1rem, 2vw, 1.85rem);
+    font-size: clamp(1.5rem, 2vw, 1.85rem);
     background-color: transparent;
-    color: $color-darkish-grey;
+    color: white;
     text-align: center;
+    
   }
 
   &-sub-heading-sub {
-    font-size: clamp(1rem, 1.5vw, 1.45rem);
+    font-size: clamp(1.2rem, 2vw, 1.85rem);
     background-color: transparent;
     width: 70%;
-    margin: 1rem auto;
+    margin: 0rem auto;
     color: $color-darkish-grey;
     text-align: center;
+    margin-top: 1rem;
+
+    @include respond(phone) {
+    }
   }
 }
 
@@ -66,6 +92,10 @@
   color: $color-gold;
   font-family: AcademyEngraved;
   font-size: 5vw;
+  
+  @include respond(phone) {
+    // margin-top: 5rem;
+  }
 }
 
 .overlay {

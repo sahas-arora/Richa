@@ -1,0 +1,91 @@
+@import "../abstract/variables.scss";
+@import "../abstract/mixins.scss";
+
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+  
+    @include respond(phone) {
+      width: 100%;
+    }
+}
+
+.testimonials-bg {
+margin-top: 0;
+width: 100vw;
+height: 100vh;
+// position: fixed;
+background-image: url("../assets/images/testimonials/testimonials_bg.png");
+background-size: cover;
+background-position: center;
+// background-position-y: -15rem;
+background-repeat: no-repeat;
+&::after {
+    content: "";
+    height: 10vh;
+    bottom: 0;
+    width: 100%;
+    position: absolute;
+    background: linear-gradient(transparent, #141414);
+}
+
+@include respond(phone) {
+    width: 100%;
+    height: 80vh;
+}
+}
+
+.testimonial {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    
+    &-details-container {
+        width: 60vw;
+        margin: 0 auto;
+        padding: 2rem 0;
+        border-bottom: 1px solid $color-darkish-grey;
+
+        @include respond(phone) {
+            width: 70vw;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2{
+            font-family: AcademyEngraved;
+            opacity: 0.8;
+            margin: 1rem 0;
+        }
+        
+        .testimonial-text {
+            width: 100%;
+            p {
+                font-family: "Inter";
+                letter-spacing: 1px;
+                text-align: justify;
+                font-size: clamp(1.6rem, 4vw, 1.7rem);
+                line-height: 3.5rem;
+                font-weight: 100;
+                width: 100%;
+                font-family: Inter;
+                padding: 2rem 0;
+                // color: rgba(150, 150, 150, 1);
+
+                @include respond(phone) {
+                    font-size: clamp(1.2rem, 3vw, 1.85rem);
+                    text-align: justify;
+                    line-height: 2rem;
+                    width: 100%;                
+                }
+            }
+        }
+    }
+
+    &-img {
+        margin: 3rem 0;
+    }
+}

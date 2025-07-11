@@ -19,6 +19,10 @@
       text-align: justify;
       .campaigns-richa--p {
         width: 100%;
+
+        @include respond(phone) {
+          text-align: center;
+        }
       }
     }
 
@@ -60,6 +64,10 @@
     font-family: "AcademyEngraved";
     font-size: 10rem;
     color: #c9b083;
+  }
+
+  @include respond(phone) {
+    padding-top: 2rem;
   }
 }
 
@@ -181,6 +189,15 @@
     margin-bottom: 5rem;
     z-index: inherit;
 
+    @include respond(phone) {
+      font-size: 1.5rem;
+    }
+
+    &-heading {
+      font-size: 1rem;
+    }
+
+   
     .process-steps {
       list-style: none;
       padding: 0;
@@ -189,7 +206,7 @@
       li {
         color: $color-lightish-grey;
         font-family: "AzSLight";
-        font-size: 2.3rem;
+        // font-size: 2rem;
         margin-bottom: 1.5rem;
         font-weight: 100;
       }
@@ -254,6 +271,34 @@
       right: 0;
       z-index: 0;
       width: 50rem;
+    }
+  }
+}
+
+.process-text {
+  color: $color-gold;
+  font-size: 2.8rem;
+  font-weight: 400;
+  margin-bottom: 5rem;
+  z-index: inherit;
+
+  .process-steps {
+    list-style: none;
+    padding: 0;
+    // margin: 4rem 0 0 0;
+
+    li {
+      color: $color-lightish-grey;
+      font-family: "AzSLight";
+      font-size: 2rem;
+
+
+      @include respond(phone) {
+        font-size: 1.5rem;
+      }
+  
+      margin-bottom: 1.5rem;
+      font-weight: 100;
     }
   }
 }

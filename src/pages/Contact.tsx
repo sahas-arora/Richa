@@ -4,8 +4,13 @@ import TiltedCard from "../components/TiltedCard";
 import AnimatedContent from "../components/AnimatedContent";
 import { SplitText } from "../components/SplitText";
 import { HoveredButton } from "../components/HoveredButton";
+import useWindowDimensions from "../hooks/useWindowDimensions";
+import contact_mobile_outro from "../assets/images/contact/contact_mobile_outro.png";
 
 export const Contact = () => {
+
+  const { width } = useWindowDimensions();
+
   return (
     <div className="contact-container">
       <AnimatedContent
@@ -50,12 +55,13 @@ export const Contact = () => {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  gap: "5px",
+                  gap: width > 600 ? "5px" : "2.5px",
+                  maxWidth: "100%"
                 }}
               >
                 <input style={{ flex: 0.7 }} type="text" placeholder="City" />
                 <input
-                  style={{ flex: 0.3, marginLeft: "5rem" }}
+                  style={{ flex: 0.3, marginLeft: width > 600 ? "5rem" : "0" }}
                   type="text"
                   placeholder="Postcode"
                 />
@@ -86,49 +92,62 @@ export const Contact = () => {
 
               </div>
             </div>
-            <div className="contact-sections-right">
-              <AnimatedContent
-                distance={0}
-                direction="horizontal"
-                reverse={false}
-                config={{ tension: 60, friction: 20 }}
-                initialOpacity={0.2}
-                animateOpacity
-                scale={0}
-                threshold={0.2}
-                delay={50}
-              >
-                <TiltedCard
-                  showTooltip={false}
-                  scaleOnHover={1.1}
-                  imageSrc={contact_1}
-                  imageWidth={"100%"}
-                />
-              </AnimatedContent>
-              <AnimatedContent
-                distance={0}
-                direction="horizontal"
-                reverse={false}
-                config={{ tension: 60, friction: 20 }}
-                initialOpacity={0.2}
-                animateOpacity
-                scale={0}
-                threshold={0.2}
-                delay={100}
-              >
-                <TiltedCard
-                  showTooltip={false}
-                  scaleOnHover={1.1}
-                  imageSrc={contact_2}
-                  imageWidth={"100%"}
-                  top={"-4rem"}
-                  left={"-4rem"}
-                />
-              </AnimatedContent>
 
-            </div>
+            {width > 600 && (
+              <div className="contact-sections-right">
+                <AnimatedContent
+                  distance={0}
+                  direction="horizontal"
+                  reverse={false}
+                  config={{ tension: 60, friction: 20 }}
+                  initialOpacity={0.2}
+                  animateOpacity
+                  scale={0}
+                  threshold={0.2}
+                  delay={50}
+                >
+                  <TiltedCard
+                    showTooltip={false}
+                    scaleOnHover={1.1}
+                    imageSrc={contact_1}
+                    imageWidth={"100%"}
+                  />
+                </AnimatedContent>
+                <AnimatedContent
+                  distance={0}
+                  direction="horizontal"
+                  reverse={false}
+                  config={{ tension: 60, friction: 20 }}
+                  initialOpacity={0.2}
+                  animateOpacity
+                  scale={0}
+                  threshold={0.2}
+                  delay={100}
+                >
+                  <TiltedCard
+                    showTooltip={false}
+                    scaleOnHover={1.1}
+                    imageSrc={contact_2}
+                    imageWidth={"100%"}
+                    top={"-4rem"}
+                    left={"-4rem"}
+                  />
+                </AnimatedContent>
+
+              </div>
+
+            )
+
+            }
           </div>
         </AnimatedContent>
+
+        {width < 600 && (
+          <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
+            <img src={contact_mobile_outro} />
+          </div>
+        )
+        }
       </div>
     </div>
   );

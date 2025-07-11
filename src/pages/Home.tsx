@@ -2,7 +2,7 @@ import "../sass/pages/home.scss";
 import ImageTrail from "../components/ImageTrail";
 import HomeHeader from "./HomeHeader";
 import { useEffect, useState } from "react";
-import MobileImageFlipper from "../components/mobile/MobileImageFlipper";
+import MobileHomeHeader from "./mobile/MobileHomeHeader";
 
 // Import all images as a map
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
@@ -25,7 +25,7 @@ export const Home = (): JSX.Element => {
     <div className="container">
       <div className="main-content">
         {isMobile ? (
-          <MobileImageFlipper images={images} />
+          <MobileHomeHeader />
         ) : (
           <ImageTrail items={images} variant={2}>
             <HomeHeader />

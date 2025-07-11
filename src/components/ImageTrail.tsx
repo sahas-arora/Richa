@@ -1,4 +1,4 @@
-import { useRef, useEffect, ReactNode } from "react";
+import { useRef, useEffect, ReactNode, useState } from "react";
 import { gsap } from "gsap";
 
 import "../sass/components/imageTrail.scss";
@@ -197,11 +197,19 @@ export default function ImageTrail({
   children: ReactNode;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize(); // check on load
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    if (!containerRef.current || isMobile) return;
     new ImageTrailVariant2(containerRef.current);
-  }, [variant, items]);
+  }, [variant, items, isMobile]);
 
   return (
     <div className="content" ref={containerRef}>

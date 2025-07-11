@@ -1,161 +1,133 @@
-import Cluster from "../../components/Cluster";
+import AnimatedContent from "../../components/AnimatedContent";
+import GradientText from "../../components/GradientText";
+import TiltedCard from "../../components/TiltedCard";
+import process_1 from "../../assets/images/campaigns/processes/1.png";
+import process_2 from "../../assets/images/campaigns/processes/2.png";
+import { AnimatePresence, motion } from "framer-motion";
+import useWindowDimensions from "../../hooks/useWindowDimensions";
+import { HoveredButton } from "../../components/HoveredButton";
+import { useNavigate } from "react-router-dom";
+const steps = [
+  "Consultative Session",
+  "Conceptualisation of campaign",
+  "Shoot - photo and video undertaken by Richa",
+  "Editing, Recording & Reviewing",
+  "Publishing",
+];
 
-const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../../assets/images/campaigns/processes/*.png",
-  { eager: true }
-);
-const images = Object.values(imagesMap).map((mod) => mod.default);
 
 
 export const RichaProcesses = () => {
+  const { width } = useWindowDimensions();
+  const navigate = useNavigate();
   return (
-    <div className="process-container">
-      <Cluster
-        clusterStyle={{
-        }}
-        images={images}
-        // revealTop="70%"
-        width="80vw"
-        height="80vh"
-        imageStyles={[
-          {
-            left: '0%',
-            top: '50%',
-            zIndex: 2,
-            width: '35vw',
-          },
-          {
-            top: '10%',
-            left: '15%',
-            zIndex: 1,
-            width: '30.5vw',
-          },
-          {
-            bottom: '-27.5%',
-            left: '35%',
-            zIndex: 3,
-            width: '30rem'
-            // width: '27.5vw'
-          },
-          {
-            width: "0"
-          },
-          {
-            height: '50%',
-            right: ' 0%',
-            top: '45%',
-            zIndex: 1,
-            width: '40vw',
-          },
-        ]}
-        heading="Richa's process includes five steps"
-        headingContainerStyle={{
-          fontSize: "2rem",
-          top: "45%",
-          left: "77.5%",
-          width: "30%",
-          lineHeight: "3rem",
-          textAlign: "center",
-        }}
-        headingStyle={{
-          fontSize: "3rem",
-          letterSpacing: "0.1rem",
-          textAlign: "center",
-          fontFamily: "inter"
-        }}
+    <AnimatedContent
+      initialOpacity={0}
+      distance={10}
+      delay={0}
+      direction="vertical"
+      reverse={false}
+      config={{ tension: 80, friction: 30 }}
+      animateOpacity
+      scale={1}
+      threshold={0.2}
+    >
+      <GradientText
+        animationSpeed={2}
+        className="profile--researchTitle"
+        style={{ margin: "3rem auto 3rem auto" }}
+      >
+        RICHA'S PROCESS <br />
+        INCLUDES SIX STEPS:
+      </GradientText>
 
-      />
 
-      {/* <Cluster
-        images={images}
-        height="100vh"
-        lockOffset="0vh"
-        width="90vw"
-        clusterStyle={{
-          margin: '0 auto',
-          padding: "10rem 0",
-        }}
-        revealLeft="50%"
-        revealTop="50%"
-        animationDuration={600}
-        imageStyles={[
-          {
-            left: '0%',
-            top: '20%',
-            zIndex: 2,
-            width: '40vw',
-          },
-          {
-            top: '0',
-            left: '15%',
-            zIndex: 1,
-            width: '36.5vw',
-          },
-          {
-            bottom: '0',
-            left: '30%',
-            zIndex: 3,
-            width: '37.5vw'
-          },
-          {
-            left: '45%',
-            top: '7.5%',
-            zIndex: 5,
-            width: "12vw"
-          },
-          {
-            height: '50%',
-            right: ' 0%',
-            top: '40%',
-            zIndex: 1,
-            width: '40vw',
-          },
-        ]}
-        heading="Richa's process includes six steps"
-        headingDelay={50}
-        changeHeadingFont={true}
-        headingAnimationSpeed={500}
-        headingContainerStyle={{
-          fontSize: "2rem",
-          top: "40%",
-          left: "77.5%",
-          width: "30%",
-          lineHeight: "3rem",
-          textAlign: "center",
-        }}
-        headingStyle={{
-          fontSize: "3rem",
-          letterSpacing: "0.1rem",
-          textAlign: "center",
-          fontFamily: "inter"
-        }}
-        revealContent={
-          <div style={{ alignItems: "center", textAlign: "center", minHeight: "55vh", maxWidth: "65vw" }}>
+      <div className="contact-sections" style={{
+        width: "90%",
+        margin: "0 auto",
+        // opacity: width < 600 && isOpen && 0.2 
+      }}>
+        <div className="contact-sections-left"
+          style={{
+            height: width < 600 && "45rem",
+            padding: width < 600 ? "5rem 0" : "0rem 0 0 0rem",
+            marginLeft: width > 900 && "10rem",
+            width: width < 600 && "100%",
+            flex: 0.6
+          }}>
+          <AnimatePresence mode="wait">
             <div className="process-text">
-              <ul className="process-steps">
+              <motion.ul className="process-steps">
                 {steps.map((step, index) => (
                   <li key={index}>
                     {index + 1}. {step}
                   </li>
                 ))}
-              </ul>
-              <div style={{ width: "100%", margin: "0 auto", display: "flex", justifyContent: "center" }}>
-                <HoveredButton
-                  text="LET'S TALK"
-                  borderWidth="14rem"
-                  borderHeight="3rem"
-                  customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083" }}
-                  textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
-                  buttonStyle={{
-                    marginTop: "2rem"
-                  }}
-                />
-
-              </div>
+              </motion.ul>
+              <HoveredButton
+                onClick={() => navigate("/contact")}
+                text="LET'S TALK"
+                borderWidth="14rem"
+                borderHeight="3rem"
+                initialTextPosition="left"
+                customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083" }}
+                textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
+                buttonStyle={{
+                  marginTop: "2rem",
+                  textAlign: "center"
+                }}
+              />
             </div>
-          </div>
-        }
-      /> */}
-    </div>
+          </AnimatePresence>
+        </div>
+
+        <div className="contact-sections-right" style={{ display: width < 600 && "none", flex: 0.8, padding: 0, marginRight: 0 }}>
+          <AnimatedContent
+            distance={0}
+            direction="horizontal"
+            reverse={false}
+            config={{ tension: 60, friction: 20 }}
+            initialOpacity={0.2}
+            animateOpacity
+            scale={0}
+            threshold={0.2}
+            delay={50}
+          >
+            <TiltedCard
+              showTooltip={false}
+              scaleOnHover={1.1}
+              imageSrc={process_2}
+              imageWidth={"100%"}
+              right={"10%"}
+              top={0}
+
+            />
+          </AnimatedContent>
+          <AnimatedContent
+            distance={0}
+            direction="horizontal"
+            reverse={false}
+            config={{ tension: 60, friction: 20 }}
+            initialOpacity={0.2}
+            animateOpacity
+            scale={0}
+            threshold={0.2}
+            delay={100}
+          >
+            <TiltedCard
+              showTooltip={false}
+              scaleOnHover={1.1}
+              imageSrc={process_1}
+              imageWidth={"100%"}
+              top={"-8rem"}
+              left={"-20rem"}
+            />
+          </AnimatedContent>
+        </div>
+
+
+
+      </div>
+    </AnimatedContent>
   );
 };

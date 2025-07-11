@@ -5,19 +5,20 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Profile } from "./pages/Profile/Profile";
 import { Contact } from "./pages/Contact";
 import { Articles } from "./pages/Articles";
-import { DigitalCampaigns } from "./pages/campaigns/DigitalCampaigns";
 
 import { ReactLenis } from "lenis/react";
 import { NewNaV } from "./components/NewNav";
-import { Gallery } from "./pages/Gallery/Gallery";
 import { Book } from "./pages/book/Book";
 import { Services } from "./pages/services/Services";
 import FooterNew from "./components/FooterNew";
 
 import "./sass/main.scss";
+import useWindowDimensions from "./hooks/useWindowDimensions";
+import { Testimonials } from "./pages/testimonials/Testimonials";
 
 const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
+  const { width } = useWindowDimensions();
 
   useEffect(() => {
     // scroll to top on page reload
@@ -38,47 +39,71 @@ const App = (): JSX.Element => {
 
   return (
     <BrowserRouter>
-      <NewNaV />
-      <Routes>
-        <Route
-          path="/"
-          element={showSplash ? <Splash showSplash={showSplash} /> : <Home />}
-        />
-        <Route path="/profile" element={
-          <ReactLenis root>
-            <Profile />
-          </ReactLenis>
-        } />
-        <Route path="/contact" element={<Contact />} />
-        <Route
-          path="/articles"
-          element={
-            <ReactLenis root>
-              <Articles />
-            </ReactLenis>
-          }
-        />
-        <Route
-          path="/gallery"
-          element={
-            <ReactLenis root>
-              <Gallery />
-            </ReactLenis>
-          }
-        />
-        <Route path="/book" element={
-          <ReactLenis root>
-            <Book />
-          </ReactLenis>
-        } />
-        <Route path="/services" element={<Services />} />
-        <Route path="/campaigns" element={
-          <ReactLenis root>
-            <DigitalCampaigns />
-          </ReactLenis>
-        } />
-      </Routes>
-      {!showSplash ? <FooterNew /> : null}
+      {width > 600 ?
+        <ReactLenis root>
+          <NewNaV showSplash={showSplash} />
+          <Routes>
+            <Route
+              path="/"
+              element={showSplash ? <Splash showSplash={showSplash} /> : <Home />}
+            />
+            <Route path="/profile" element={
+              <Profile />
+            } />
+            <Route path="/contact" element={<Contact />} />
+            <Route
+              path="/articles"
+              element={
+                <Articles />
+              }
+            />
+            <Route
+              path="/testimonials"
+              element={
+                <Testimonials />
+              }
+            />
+            <Route path="/book" element={
+              <Book />
+            } />
+            <Route path="/services" element={<Services />} />
+
+          </Routes>
+          {!showSplash ? <FooterNew /> : null}
+        </ReactLenis>
+        :
+        <>
+          <NewNaV showSplash={showSplash} />
+          <Routes>
+            <Route
+              path="/"
+              element={showSplash ? <Splash showSplash={showSplash} /> : <Home />}
+            />
+            <Route path="/profile" element={
+              <Profile />
+            } />
+            <Route path="/contact" element={<Contact />} />
+            <Route
+              path="/articles"
+              element={
+                <Articles />
+              }
+            />
+            <Route
+              path="/testimonials"
+              element={
+                <Testimonials />
+              }
+            />
+            <Route path="/book" element={
+              <Book />
+            } />
+            <Route path="/services" element={<Services />} />
+
+          </Routes>
+          {!showSplash ? <FooterNew /> : null}
+        </>
+      }
     </BrowserRouter>
   );
 };
