@@ -49,12 +49,7 @@ const steps = [
 ];
 
 
-const names = [
-    "DIAMONDS",
-    "GEMSTONES",
-    "JEWELERY",
-    "NO STONE UNTURNED"
-]
+const articleCategories = ["Diamonds", "Gemstones", "Jewelery", "No Stone Unturned"];
 
 export const useServices = () => {
 
@@ -177,11 +172,11 @@ export const useServices = () => {
                                     // top: 0,
                                     // backdropFilter: "brightness(1.1) blur(2px) url(#displacementFilter)"
                                 }}>
-                                {names.map((article, index) => {
+                                {articleCategories.map((article, index) => {
                                     return (
                                         <h2 key={index}>
                                             <a
-                                                href={`/articles#${article.toLowerCase()}`}
+                                                href={`/articles#${article.toLowerCase().replace(/\s+/g, '-')}`}
                                                 style={{
                                                     color: "#C9B083",
                                                 }}
@@ -206,16 +201,17 @@ export const useServices = () => {
                                 <div className="book-nav-text-wrapper"
                                     style={{
                                         display: "flex",
-                                        flexDirection: "row",
+                                        flexDirection: "column",
                                         justifyContent: "space-around",
                                         width: "100%",
                                         top: "0",
                                     }}>
-                                    {names.map((article, index) => {
+                                    {articleCategories.map((article, index) => {
+                                        console.log("HELLOW : ", article.toLowerCase().replace(/\s+/g, '-'))
                                         return (
                                             <h2 style={{ fontSize: "0.8rem" }} key={index}>
                                                 <a
-                                                    href={`/articles#${article.toLowerCase()}`}
+                                                    href={`/articles#${article.toLowerCase().replace(/\s+/g, '-')}`}
                                                     style={{
                                                         color: "#C9B083",
                                                     }}

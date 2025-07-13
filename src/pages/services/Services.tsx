@@ -51,9 +51,6 @@ export const Services = () => {
     }, [formatHash, location, setCurrentTab]);
 
 
-
-    console.log("Current tab : ", currentTab)
-
     const handleTabChange = useCallback((tab: typeof currentTab) => {
         userHasInteracted.current = true; // User clicked a tab, allow scrolling
         setCurrentTab(tab);
