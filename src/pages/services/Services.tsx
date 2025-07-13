@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { gsap } from "gsap";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { SplitText } from "../../components/SplitText";
+import { useLocation } from "react-router-dom";
 
 export const Services = () => {
     const [currentTab, setCurrentTab] = useState<
@@ -20,6 +21,38 @@ export const Services = () => {
     const scrollAttempts = useRef(0);
     const userHasInteracted = useRef(false); // Block scroll until interaction
     const { width } = useWindowDimensions();
+    const location = useLocation();
+
+    const formatHash = useCallback((hash: string) => {
+        return hash
+            .replace("#", "")
+            .replace("&", "and")
+            .split("-")
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(" ");
+    }, []);
+
+    useEffect(() => {
+        if (currentTab) {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            })
+        }
+    }, [currentTab]);
+
+
+
+    useEffect(() => {
+        if (location.hash) {
+            // Give time for components to render
+            setCurrentTab(formatHash(location.hash) as typeof currentTab);
+        }
+    }, [formatHash, location, setCurrentTab]);
+
+
+
+    console.log("Current tab : ", currentTab)
 
     const handleTabChange = useCallback((tab: typeof currentTab) => {
         userHasInteracted.current = true; // User clicked a tab, allow scrolling

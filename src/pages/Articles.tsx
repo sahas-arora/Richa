@@ -52,7 +52,7 @@ export const Articles = (): JSX.Element => {
       // Give time for components to render
       setCurrentTab(formatHash(location.hash) as typeof currentTab);
     }
-  }, [formatHash, location]);
+  }, [formatHash, location, setCurrentTab]);
 
 
 
