@@ -36,9 +36,6 @@ export const Articles = (): JSX.Element => {
       // Give time for components to render
       setTimeout(() => {
         const element = document.querySelector(location.hash);
-        // const hash = location.hash.replace("#", "");
-        // console.log("hashhh : ", hash)
-        // setCurrentTab(hash as typeof currentTab);
         if (element) {
           element.scrollIntoView({ behavior: "smooth" });
         }
@@ -209,7 +206,7 @@ export const Articles = (): JSX.Element => {
         onMouseLeave={() => setIsOpen(false)}
         style={{
           position: "sticky",
-          width: "80vw",
+          width: "90vw",
           top: "2.5%",
           flexDirection: width > 600 ? "row" : "column"
         }}>
@@ -255,60 +252,6 @@ export const Articles = (): JSX.Element => {
                         }}></svg> */}
         </div>
       </div>}
-      {/* {width < 600 && (
-        <div className="book-nav-wrapper-2"
-          onMouseEnter={() => setIsOpen(true)}
-          onMouseLeave={() => setIsOpen(false)}
-          style={{
-            position: "sticky",
-            top: "2.5%",
-          }}>
-          <div className="book-nav-text-container"
-          >
-            <div className="book-nav-text-wrapper"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: !isOpen ? "center" : "space-around",
-                position: isOpen ? "absolute" : "inherit",
-                width: "100%",
-                top: "0%",
-                padding: isOpen && width < 600 && "1rem"
-                // display: "flex",
-                // flexDirection: "row",
-                // justifyContent: "space-around",
-                // width: "100%",
-                // top: "0",
-              }}>
-              {
-                !isOpen ?
-                  <h2>{currentTab}</h2>
-                  :
-                  articleCategories.map((article, index) => {
-                    return (
-                      <h2 onClick={() => {
-                        setCurrentTab(article as typeof currentTab);
-                        setIsOpen(false);
-                        window.scrollTo({
-                          top: 0,
-                          behavior: "smooth"
-                        })
-                      }} key={index}>
-                        <a
-                          style={{
-                            fontFamily: currentTab === article ? "AzSBold" : "AzSLight",
-                            color: currentTab === article ? "#C9B083" : "inherit",
-                          }}
-                        >
-                          {article}
-                        </a>
-                      </h2>
-                    );
-                  })}
-            </div>
-          </div>
-        </div>
-      )} */}
       {/* {isOpen && <div style={{ height: "3rem" }} />} */}
 
       <div className="articles-column-container">

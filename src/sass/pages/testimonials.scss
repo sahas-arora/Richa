@@ -11,6 +11,16 @@
     }
 }
 
+.testimonials-header {
+        text-align: center;
+        font-size: 6rem;
+        font-weight: lighter;
+      
+        @include respond(phone) {
+          font-size: 3rem;
+      }
+}
+
 .testimonials-bg {
 margin-top: 0;
 width: 100vw;

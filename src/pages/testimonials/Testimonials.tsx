@@ -28,7 +28,7 @@ export const Testimonials = () => {
         <div className="testimonials-container">
             <AnimatedContent className="testimonials-bg" />
             <div style={{ width: "100%", textAlign: "center", marginTop: "-10rem" }}>
-                <SplitText text="TESTIMONIALS" textAlign="center" className="contact-header" />
+                <SplitText text="TESTIMONIALS" textAlign="center" className="testimonials-header" />
             </div>
 
             <motion.div style={{ marginBottom: width > 600 && "10rem", marginTop: "4rem" }}>
