@@ -15,6 +15,7 @@ export const ProfileDesc = () => {
     <>
       <MobileImgOnText
         id="profile-career"
+        imgHeight={width < 600 ? "45rem" : "60rem"}
         brightness={true}
         brightnessValue="80%"
         img={img1}
@@ -52,6 +53,7 @@ export const ProfileDesc = () => {
         id="gemstone-storyteller"
         brightness={false}
         img={img2}
+        imgHeight={width < 600 ? "45rem" : "60rem"}
         heading={<>
           From A Travel Enthusiast
           <br />

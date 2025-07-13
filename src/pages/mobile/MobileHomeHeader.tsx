@@ -1,5 +1,6 @@
 import AnimatedContent from "../../components/AnimatedContent";
 import MobileImageFlipper from "../../components/mobile/MobileImageFlipper";
+import useWindowDimensions from "../../hooks/useWindowDimensions";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
     "../../assets/images/landing/compressed/Richa_Goyal_Landing_*.jpg",
@@ -8,6 +9,7 @@ const imagesMap: Record<string, { default: string }> = import.meta.glob(
 const images = Object.values(imagesMap).map((mod) => mod.default);
 
 const MobileHomeHeader = ({ isSplash = false }) => {
+    const { width } = useWindowDimensions();
 
     return (
         <div className="intro-container">
@@ -64,7 +66,7 @@ const MobileHomeHeader = ({ isSplash = false }) => {
                             </AnimatedContent>
                             <p
                                 className="intro-container-sub-heading-sub"
-                                style={{ opacity: isSplash ? 0 : 1, width: "100%" }}
+                                style={{ opacity: isSplash ? 0 : 1, width: "100%", margin: width < 600 && "0rem 0" }}
 
                             >
                                 <AnimatedContent

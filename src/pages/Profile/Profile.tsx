@@ -96,47 +96,50 @@ export const Profile = (): React.JSX.Element => {
         RICHA GOYAL SIKRI
       </GradientText>}
 
-      <p
-        id="mobile-intro-container-sub-heading"
-        className={width > 600 && "intro-container-sub-heading"}
-        style={{ margin: width > 600 && "-2rem auto 0 auto", textAlign: "center" }}
-      >
-        <AnimatedContent
-          distance={20}
-          direction="vertical"
-          reverse={false}
-          config={{ tension: 80, friction: 20 }}
-          initialOpacity={0}
-          animateOpacity
-          scale={1}
-          threshold={0.2}
-          className="header-colour-2-profile"
-        >
-          Journalist, Gemologist, Author, {width < 600 && <br />} Digital Storyteller
-        </AnimatedContent>
-      </p>
+      <div>
 
-      <p
-        id="mobile-intro-container-sub-heading"
-        className={width > 600 && "intro-container-sub-heading"}
-        style={{ margin: width > 600 && "-2rem auto 0 auto", textAlign: "center" }}>
-        <AnimatedContent
-          distance={20}
-          direction="vertical"
-          reverse={false}
-          config={{ tension: 80, friction: 20 }}
-          initialOpacity={0}
-          animateOpacity
-          scale={1}
-          threshold={0.2}
-          delay={0}
-          className="header-colour-3"
+        <p
+          id="mobile-intro-container-sub-heading"
+          className={width > 600 && "intro-container-sub-heading"}
+          style={{ margin: width > 600 && "-2rem auto 0 auto", textAlign: "center" }}
         >
-          Specialising in Gemstones, Diamonds, {width < 600 && <br />} Vintage{" "}
-          {width > 600 && <br />}
-          and Contemporary Jewellery.
-        </AnimatedContent>
-      </p>
+          <AnimatedContent
+            distance={20}
+            direction="vertical"
+            reverse={false}
+            config={{ tension: 80, friction: 20 }}
+            initialOpacity={0}
+            animateOpacity
+            scale={1}
+            threshold={0.2}
+            className="header-colour-2-profile"
+          >
+            Journalist, Gemologist, Author, {width < 600 && <br />} Digital Storyteller
+          </AnimatedContent>
+        </p>
+
+        <p
+          id="mobile-intro-container-sub-heading"
+          className={width > 600 && "intro-container-sub-heading"}
+          style={{ margin: "1rem auto 0 auto", textAlign: "center" }}>
+          <AnimatedContent
+            distance={20}
+            direction="vertical"
+            reverse={false}
+            config={{ tension: 80, friction: 20 }}
+            initialOpacity={0}
+            animateOpacity
+            scale={1}
+            threshold={0.2}
+            delay={0}
+            className="header-colour-3"
+          >
+            Specialising in Gemstones, Diamonds, {width < 600 && <br />} Vintage{" "}
+            {width > 600 && <br />}
+            and Contemporary Jewellery.
+          </AnimatedContent>
+        </p>
+      </div>
 
       <ProfileDesc />
 
@@ -147,7 +150,7 @@ export const Profile = (): React.JSX.Element => {
         img={journeyBegan}
         brightness={true}
         brightnessValue={"20%"}
-        imgHeight="60rem"
+        imgHeight={width < 600 ? "50rem" : "60rem"}
         heading={"AND THE JOURNEY BEGAN"}
         text={width > 600 ? "Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta. Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council." :
           <>
@@ -173,7 +176,7 @@ export const Profile = (): React.JSX.Element => {
         img={richa_profile_outro}
         brightness={true}
         brightnessValue="120%"
-        imgHeight="60rem"
+        imgHeight={width < 600 ? "50rem" : "60rem"}
         heading={
           <>
             Research-led Writing,

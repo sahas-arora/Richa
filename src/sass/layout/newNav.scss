@@ -66,7 +66,7 @@
   transform: translateX(100%);
     left: 20%;
     height: 100%;
-    width: 90%;
+    width: 85%;
   }
 
 }
@@ -88,6 +88,7 @@
       height: 100%;
       padding: 0;
       flex-direction: column;
+      justify-content: center;
     }
 
 
@@ -138,7 +139,7 @@
     @include respond(phone) {
       flex-direction: column;
       width: 100%;
-      margin: auto;
+      margin: 5rem 0;
       text-align: center;
     }
 
@@ -158,6 +159,13 @@
             z-index: 10;
             transition: all ease 0.3s;
             width: 15rem;
+
+            @include respond(phone) {
+              position: unset;
+              width: 50%;
+              margin: 1rem auto;
+              
+            }
             
             a {
               display: block;

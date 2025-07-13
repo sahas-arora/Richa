@@ -20,7 +20,7 @@
       font-size: clamp(1.6rem, 4vw, 1.5rem); 
     }
     @include respond(phone) {
-      font-size: clamp(1rem, 3vw, 1.85rem);
+      font-size: clamp(1.3rem, 3vw, 1.85rem);
       text-align: justify;
       line-height: 2rem;
       width: 100%;

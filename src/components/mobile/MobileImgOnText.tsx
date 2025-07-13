@@ -76,7 +76,7 @@ export const MobileImgOnText = ({
                             <div className="img1" style={{
                                 height: imgHeight,
                                 backgroundImage: `url(${img})`,
-                                filter: brightness && "brightness(55%)",
+                                filter: brightness && `brightness(${brightnessValue})`,
                                 backgroundSize: "cover",
                                 backgroundPosition: "center",
                             }} />
