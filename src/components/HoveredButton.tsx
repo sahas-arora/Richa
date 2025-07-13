@@ -17,6 +17,7 @@ interface HoveredButtonProps {
   buttonStyle?: React.CSSProperties;
   initialTextPosition?: React.CSSProperties['textAlign'];
   initialTextColor?: string;
+  alignContent?: React.CSSProperties['alignContent'];
 }
 
 export const HoveredButton = ({
@@ -31,7 +32,8 @@ export const HoveredButton = ({
   onClick,
   initialTextPosition = "left",
   initialTextColor,
-  buttonStyle
+  buttonStyle,
+  alignContent
 }: HoveredButtonProps) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
 
@@ -74,7 +76,7 @@ export const HoveredButton = ({
 
   return (
     <div
-      style={{ paddingTop: "1rem", width: borderWidth }}
+      style={{ paddingTop: "1rem", width: borderWidth, alignContent }}
       onMouseLeave={() => setIsHovering(false)}
       onClick={onClick}
       className="hover-button"

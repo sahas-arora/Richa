@@ -161,6 +161,7 @@ export const Book = () => {
                                             flex: 0.5,
                                             marginLeft: width < 600 && vendor.name === "GemA" ? "1rem" : width < 600 && vendor.name === "Waterstones" ? "0.75rem" : "unset"
                                         }}
+                                        alignContent="center"
                                         initialTextPosition={width < 600 ? "center" : "left"}
                                         textStyle={{
                                             fontSize: "1.2rem",
