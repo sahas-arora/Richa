@@ -55,7 +55,7 @@ export const Contact = () => {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  flexDirection: width < 600 && "column",
+                  flexDirection: width < 600 ? "column" : "row",
                   gap: width < 600 && "3.5px",
                   maxWidth: "100%"
                 }}
