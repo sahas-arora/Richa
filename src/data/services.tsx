@@ -147,7 +147,7 @@ export const useServices = () => {
                     justifyContent: "center",
                     textAlign: "center",
                     width: "90vw",
-                    margin: "-2rem auto 0 auto"
+                    margin: width > 600 ? "-2rem auto 0 auto" : "3rem auto 0 auto"
                 }}>
                     <GradientText style={{
                         lineHeight: 1.2,

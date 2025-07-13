@@ -9,11 +9,13 @@ import "../../sass/layout/book/media-coverage.scss";
 import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import useWindowDimensions from "../../hooks/useWindowDimensions";
 
 
 export const MediaCoverage = ({ renderArticleService, images }: { renderArticleService?: boolean; images?: string[]; }) => {
 
   const navigate = useNavigate();
+  const { width } = useWindowDimensions();
 
   const mediaCoverageArticles = articles.filter(
     (category) => category.name === "No Stone Unturned"
@@ -89,7 +91,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
       <GradientText
         animationSpeed={2}
         className="profile--researchTitle"
-        style={{ margin: "10rem auto 4rem auto" }}
+        style={{ margin: width > 600 ? "10rem auto 4rem auto" : "3rem auto" }}
       >
         MEDIA COVERAGE
       </GradientText>

@@ -30,7 +30,6 @@ export const MobileImgOnText = ({
     return <div className="profile--richaDesc">
         <div className="profile--richaDesc--content-wrapper" style={{ zIndex: 1000 }}>
             <ScrollReveal
-                id={id}
                 textStyle={{
                     zIndex: 10,
                 }}
@@ -41,16 +40,22 @@ export const MobileImgOnText = ({
                 blurStrength={0}
                 textClassName="campaigns-richa--p"
             >
-                <GradientText style={{
-                    lineHeight: 1.2,
-                    marginBottom: width > 600 ? "2rem" : "1rem",
-                }}
+                <GradientText
+
+                    style={{
+                        lineHeight: 1.2,
+                        marginBottom: width > 600 ? "2rem" : "1rem",
+                    }}
                     textAlign="center"
                     animationSpeed={2}
-                    className="profile--richaEnthusiast">
+                    className="profile--richaEnthusiast"
+                >
                     {heading}
                 </GradientText>
-                {text}
+                <div id={id}>
+                    {text}
+
+                </div>
             </ScrollReveal>
             {
                 width > 600 ? (

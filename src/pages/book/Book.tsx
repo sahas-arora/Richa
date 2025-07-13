@@ -93,6 +93,7 @@ export const Book = () => {
                                 position: isOpen ? "absolute" : "inherit",
                                 width: "100%",
                                 top: "0%",
+                                padding: isOpen && width < 600 && "1rem"
                             }}>
                             {!isOpen
                                 ?

@@ -24,6 +24,8 @@ export const Articles = (): JSX.Element => {
     Record<number, boolean>
   >({});
   const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+
   const [currentTab, setCurrentTab] = useState<ArticleCategories>(ArticleCategories.Diamonds);
 
 
@@ -204,56 +206,60 @@ export const Articles = (): JSX.Element => {
       />
       {width < 600 && (
         <div className="book-nav-wrapper-2"
+          onMouseEnter={() => setIsOpen(true)}
+          onMouseLeave={() => setIsOpen(false)}
           style={{
             position: "sticky",
-            top: "2.5%"
+            top: "2.5%",
           }}>
           <div className="book-nav-text-container"
           >
             <div className="book-nav-text-wrapper"
               style={{
                 display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-around",
+                flexDirection: "column",
+                justifyContent: !isOpen ? "center" : "space-around",
+                position: isOpen ? "absolute" : "inherit",
                 width: "100%",
-                top: "0",
+                top: "0%",
+                padding: isOpen && width < 600 && "1rem"
+                // display: "flex",
+                // flexDirection: "row",
+                // justifyContent: "space-around",
+                // width: "100%",
+                // top: "0",
               }}>
-              {articleCategories.map((article, index) => {
-                return (
-                  <h2 onClick={() => {
-                    setCurrentTab(article as typeof currentTab);
-                    window.scrollTo({
-                      top: 0,
-                      behavior: "smooth"
-                    })
-                  }} key={index}>
-                    <a
-                      style={{
-                        fontFamily: currentTab === article ? "AzSBold" : "AzSLight",
-                        color: currentTab === article ? "#C9B083" : "inherit",
-                      }}
-                    >
-                      {article}
-                    </a>
-                  </h2>
-                );
-              })}
+              {
+                !isOpen ?
+                  <h2>{currentTab}</h2>
+                  :
+                  articleCategories.map((article, index) => {
+                    return (
+                      <h2 onClick={() => {
+                        setCurrentTab(article as typeof currentTab);
+                        setIsOpen(false);
+                        window.scrollTo({
+                          top: 0,
+                          behavior: "smooth"
+                        })
+                      }} key={index}>
+                        <a
+                          style={{
+                            fontFamily: currentTab === article ? "AzSBold" : "AzSLight",
+                            color: currentTab === article ? "#C9B083" : "inherit",
+                          }}
+                        >
+                          {article}
+                        </a>
+                      </h2>
+                    );
+                  })}
             </div>
           </div>
         </div>
       )}
-      {/* {width > 600 && <div className="articles-nav-wrapper">
-        <div className="articles-container-nav-background">
-          <nav className="articles-container-nav-background-content">
-            <ul className="articles-container-nav-background-content-nav-items">
-              <li>DIAMONDS</li>
-              <li>GEMSTONES</li>
-              <li>JEWELERY</li>
-              <li>NO STONE UNTURNED</li>
-            </ul>
-          </nav>
-        </div>
-      </div>} */}
+      {isOpen && <div style={{ height: "3rem" }} />}
+
       <div className="articles-column-container">
         {renderArticles}
       </div>

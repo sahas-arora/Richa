@@ -55,7 +55,7 @@ export const Contact = () => {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  gap: width > 600 ? "5px" : "2.5px",
+                  gap: width < 600 && "2.5px",
                   maxWidth: "100%"
                 }}
               >
@@ -78,7 +78,7 @@ export const Contact = () => {
                 <span>I want to protect my data by signing an NDA</span>
               </div>
 
-              <div style={{ paddingTop: "2rem" }}>
+              <div style={{ paddingTop: width > 600 && "2rem" }}>
                 <HoveredButton
                   text="SEND MESSAGE"
                   borderWidth="14rem"
@@ -86,7 +86,7 @@ export const Contact = () => {
                   customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083", }}
                   textStyle={{ fontSize: "1.2rem", color: "#C9B083", height: "3rem", marginBottom: 0 }}
                   buttonStyle={{
-                    marginTop: "2rem",
+                    marginTop: width > 600 ? "2rem" : "1rem",
                   }}
                 />
 

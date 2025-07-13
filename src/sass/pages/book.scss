@@ -301,9 +301,7 @@
   drop-shadow(-8px -10px 46px #0000005f);
   transition: all ease-in-out 0.3s;
   
-  backdrop-filter: brightness(1) blur(3px) url(#displacementFilter);
-  // backdrop-filter: blur(200px) saturate(180%);
-  // -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: brightness(1) blur(20px) url(#displacementFilter);
   background: linear-gradient(
     97deg,
     rgba(201, 176, 131, 0.2) 0%,
@@ -323,7 +321,7 @@
   flex-direction: column;
 
   @include respond(phone) {
-    margin-top: 3rem;
+    margin-top: 0rem;
     width: 100%;
   }
 
@@ -345,6 +343,7 @@
 
     .book-nav-text-wrapper {
       transition: all ease-in-out 0.2s;
+      backdrop-filter:blur(20px) saturate(180%) ;
       // @include respond(phone) {
         -webkit-backdrop-filter: blur(20px) saturate(180%);
         background: linear-gradient(
@@ -379,7 +378,7 @@
       font-size: 1.3rem;
 
       @include respond(phone) {
-        font-size: clamp(0.8rem, 1vw, 1rem);
+        font-size: clamp(1.3rem, 1vw, 1.5rem);
       }
 
       &:hover {

@@ -78,6 +78,8 @@
     @include respond(phone) {
       max-width: 100%;
       padding: 6rem 1rem 6rem 1rem;
+      flex: 1;
+      padding:4rem;
     }
 
     h2 {
