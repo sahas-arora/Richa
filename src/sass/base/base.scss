@@ -65,11 +65,12 @@ h4 {
 p {
   font-family: "AzSRegular";
   font-size: 1.3rem;
+  color: white;
 
   @include respond(phone) {
     font-size: clamp(1.3rem, 3vw, 1.85rem);
+    color: red;
   }
-  color: white;
 }
 
 a {
