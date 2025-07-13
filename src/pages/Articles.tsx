@@ -204,7 +204,58 @@ export const Articles = (): JSX.Element => {
         className="articles-container-heading"
         textAlign="left"
       />
-      {width < 600 && (
+      {width < 600 && <div className="book-nav-wrapper-2"
+        onMouseEnter={() => setIsOpen(true)}
+        onMouseLeave={() => setIsOpen(false)}
+        style={{
+          position: "sticky",
+          width: "80vw",
+          top: "2.5%",
+          flexDirection: width > 600 ? "row" : "column"
+        }}>
+        <div className="book-nav-text-container"
+        >
+          <div className="book-nav-text-wrapper"
+            style={{
+              display: "flex",
+              flexDirection: width > 600 ? "row" : "column",
+              justifyContent: "space-around",
+              width: "100%",
+            }}>
+
+            {width < 600 && !isOpen
+              ?
+              <h2>{currentTab}</h2>
+              :
+              articleCategories.map((article, index) => {
+                return (
+                  <h2 onClick={() => {
+                    setCurrentTab(article as typeof currentTab);
+                    setIsOpen(false);
+                    window.scrollTo({
+                      top: 0,
+                      behavior: "smooth"
+                    })
+                  }} key={index}>
+                    <a
+                      style={{
+                        fontFamily: currentTab === article ? "AzSBold" : "AzSLight",
+                        color: currentTab === article ? "#C9B083" : "inherit",
+                      }}
+                    >
+                      {article}
+                    </a>
+                  </h2>
+                );
+              })}
+
+          </div>
+          {/* <svg style={{
+                            display: "none"
+                        }}></svg> */}
+        </div>
+      </div>}
+      {/* {width < 600 && (
         <div className="book-nav-wrapper-2"
           onMouseEnter={() => setIsOpen(true)}
           onMouseLeave={() => setIsOpen(false)}
@@ -257,8 +308,8 @@ export const Articles = (): JSX.Element => {
             </div>
           </div>
         </div>
-      )}
-      {isOpen && <div style={{ height: "3rem" }} />}
+      )} */}
+      {/* {isOpen && <div style={{ height: "3rem" }} />} */}
 
       <div className="articles-column-container">
         {renderArticles}

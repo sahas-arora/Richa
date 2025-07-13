@@ -83,6 +83,6 @@
   animation: gradient linear infinite;
 
   @include respond(phone) {
-    text-align: left;
+    text-align: center;
   }
 }

@@ -77,7 +77,6 @@
 
     @include respond(phone) {
       max-width: 100%;
-      padding: 6rem 1rem 6rem 1rem;
       flex: 1;
       padding:4rem;
     }
@@ -100,6 +99,7 @@
       border: none;
       border-bottom: 1px solid #737b7d;
       background-color: transparent;
+      color: white;
       
 
       &::placeholder {
@@ -130,6 +130,7 @@
 
     @include respond(phone) {
       display: none;
+      width: 0;
     }
 
     &-img1 {

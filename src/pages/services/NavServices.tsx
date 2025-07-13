@@ -27,9 +27,6 @@ export const NavServices = ({
   const { width } = useWindowDimensions();
 
 
-
-
-
   return (
     <div className="book-nav-wrapper-2"
       onMouseEnter={() => setIsOpen(true)}
@@ -39,7 +36,6 @@ export const NavServices = ({
         width: "80vw",
         top: "2.5%",
         flexDirection: width > 600 ? "row" : "column"
-        // height: "4.5rem"
       }}>
       <div className="book-nav-text-container"
       >
@@ -48,7 +44,6 @@ export const NavServices = ({
             display: "flex",
             flexDirection: width > 600 ? "row" : "column",
             justifyContent: "space-around",
-            // position: isOpen && "absolute",
             width: "100%",
           }}>
 

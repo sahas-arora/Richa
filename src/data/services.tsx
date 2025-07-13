@@ -78,6 +78,7 @@ export const useServices = () => {
             shouldNotBrightenFirstImage: true,
             shouldNotBrightenSecondImage: false,
             mobileImgBreak: process_1,
+            img1Height: width < 600 && "45rem",
             img2Height: width < 600 ? "65rem" : "60rem",
             img1Id: "service_dc_1",
             img2Id: "service_dc_2",
@@ -197,7 +198,8 @@ export const useServices = () => {
                         <div className="book-nav-wrapper-2"
                             style={{
                                 position: "sticky",
-                                top: "2.5%"
+                                top: "2.5%",
+                                marginTop: "1rem"
                             }}>
                             <div className="book-nav-text-container"
                             >
@@ -211,7 +213,7 @@ export const useServices = () => {
                                     }}>
                                     {names.map((article, index) => {
                                         return (
-                                            <h2 key={index}>
+                                            <h2 style={{ fontSize: "0.8rem" }} key={index}>
                                                 <a
                                                     href={`/articles#${article.toLowerCase()}`}
                                                     style={{
@@ -243,7 +245,7 @@ export const useServices = () => {
                             textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
                             buttonStyle={{
                                 fontSize: width < 600 ? "1.2rem" : "1.5rem",
-                                marginTop: "1rem",
+                                marginTop: width > 600 && "1rem",
                                 textAlign: "center",
                             }}
                         />

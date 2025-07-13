@@ -42,7 +42,7 @@ export const Testimonials = () => {
                     >
                         {index !== 0 && (
                             <motion.div style={{ margin: index !== 0 && width < 600 ? "0rem 0" : "5rem 0" }}>
-                                <MobileImgOnText removeMargin={width < 600} text="" img={testimonial.img} />
+                                <MobileImgOnText imgHeight={width < 600 && "35rem"} removeMargin={width < 600} text="" img={testimonial.img} />
                             </motion.div>
                         )}
 
@@ -52,7 +52,7 @@ export const Testimonials = () => {
                                 <h2 key={i}>{des}</h2>
                             ))}
 
-                            <motion.div className="testimonial-text">
+                            <motion.div className="testimonial-text" style={{}}>
                                 <AnimatePresence mode="wait">
                                     {testimonial.text.slice(0, expandedTestimonial === index ? testimonial.text.length : 1).map((txt, i) => (
                                         <motion.p
@@ -61,6 +61,9 @@ export const Testimonials = () => {
                                             animate={{ opacity: 1, y: 0 }}
                                             exit={{ opacity: 1, y: 0 }}
                                             transition={{ duration: 0.5 }}
+                                            style={{
+                                                paddingBottom: 0
+                                            }}
                                         >
                                             {txt}
                                         </motion.p>
@@ -74,7 +77,7 @@ export const Testimonials = () => {
                                         style={{
                                             width: "10vw",
                                             cursor: "pointer",
-                                            margin: "1rem 0",
+                                            margin: width > 600 ? "1rem 0 0rem 0" : "1rem 0 0.5rem 0",
                                         }}
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
@@ -107,7 +110,7 @@ export const Testimonials = () => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
             >
-                <MobileImgOnText removeMargin text="" img={testimonial_outro} />
+                <MobileImgOnText imgHeight={width < 600 && "35rem"} removeMargin text="" img={testimonial_outro} />
             </motion.div>
 
             <ServiceOutroContent

@@ -33,6 +33,7 @@ export const MobileImgOnText = ({
                 textStyle={{
                     zIndex: 10,
                 }}
+                id={id}
                 containerClassName="profile--richaDesc--content"
                 baseOpacity={0.1}
                 enableBlur={false}
@@ -41,7 +42,6 @@ export const MobileImgOnText = ({
                 textClassName="campaigns-richa--p"
             >
                 <GradientText
-
                     style={{
                         lineHeight: 1.2,
                         marginBottom: width > 600 ? "2rem" : "1rem",
@@ -52,7 +52,9 @@ export const MobileImgOnText = ({
                 >
                     {heading}
                 </GradientText>
-                <div id={id}>
+                <div
+                // className="profile--richaDesc--content"
+                >
                     {text}
 
                 </div>

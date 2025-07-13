@@ -97,7 +97,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
       </GradientText>
       <div className="media-coverage-articles-container">
         <AnimatedContent>
-          <div className="articles-row" >
+          <div className="articles-row" style={{ marginTop: 0 }}>
             {mediaCoverageArticles.articles.slice(0, 4).map((article, index) => {
               return (
                 <motion.div
