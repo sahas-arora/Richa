@@ -91,7 +91,9 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                                 {subLinks && (
                                     <div className="sublinks">
                                         {subLinks.map((sub) => (
-                                            <a key={sub}
+                                            <a
+                                                onClick={() => setIsOpen(false)}
+                                                key={sub}
                                                 href={`${path}#${sub.toLowerCase().replace(/\s+/g, '-')}`}
                                             >
                                                 {sub}

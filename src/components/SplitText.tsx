@@ -31,9 +31,6 @@ export const SplitText: React.FC<SplitTextProps> = ({
     const words = text.split(" ").map((w) => w.split(""));
     const letters = words.flat();
 
-    console.log("WORDS !! ", words);
-    console.log("letters !! ", letters);
-
     const [inView, setInView] = useState(false);
     const ref = useRef<HTMLParagraphElement>(null);
     const animatedCount = useRef(0);

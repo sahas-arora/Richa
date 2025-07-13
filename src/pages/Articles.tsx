@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { articles } from "../data/articles";
 
@@ -12,10 +12,10 @@ import useWindowDimensions from "../hooks/useWindowDimensions";
 const articleCategories = ["Diamonds", "Gemstones", "Jewelery", "No Stone Unturned"];
 
 enum ArticleCategories {
-  Diamonds = "Diamonds",
-  Gemstones = "Gemstones",
-  Jewelery = "Jewelery",
-  "No Stone Unturned" = "No Stone Unturned"
+  diamonds = "Diamonds",
+  gemstones = "gemstones",
+  jewelery = "jewelery",
+  NoStoneUnturned = "No Stone Unturned"
 }
 
 export const Articles = (): JSX.Element => {
@@ -26,22 +26,34 @@ export const Articles = (): JSX.Element => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
-  const [currentTab, setCurrentTab] = useState<ArticleCategories>(ArticleCategories.Diamonds);
+  const [currentTab, setCurrentTab] = useState<ArticleCategories>(ArticleCategories.diamonds);
 
+  const formatHash = useCallback((hash: string) => {
+    return hash
+      .replace("#", "")
+      .split("-")
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  }, []);
+
+  useEffect(() => {
+    if (currentTab) {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      })
+    }
+  }, [currentTab]);
 
 
 
   useEffect(() => {
     if (location.hash) {
       // Give time for components to render
-      setTimeout(() => {
-        const element = document.querySelector(location.hash);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100); // 100ms is usually safe, can tweak if needed
+      setCurrentTab(formatHash(location.hash) as typeof currentTab);
     }
-  }, [location]);
+  }, [formatHash, location]);
+
 
 
 
@@ -216,8 +228,10 @@ export const Articles = (): JSX.Element => {
             style={{
               display: "flex",
               flexDirection: width > 600 ? "row" : "column",
-              justifyContent: "space-around",
+              justifyContent: "center",
               width: "100%",
+              padding: isOpen && width < 600 && "1rem"
+
             }}>
 
             {width < 600 && !isOpen
