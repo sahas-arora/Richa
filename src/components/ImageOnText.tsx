@@ -19,7 +19,7 @@ const ScrollTextToImage = ({ text, image, heading }: { text: string | ReactNode;
 
             // Text should stick when its bottom passes viewport center
             // AND when we haven't yet reached the image center
-            setIsTextStuck(imageCenter >= viewportCenter);
+            // setIsTextStuck(imageCenter >= viewportCenter);
         };
 
         window.addEventListener('scroll', handleScroll);

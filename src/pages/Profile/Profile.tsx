@@ -26,6 +26,7 @@ import { ImageSlider } from "../../components/mobile/ImageSlider";
 import profile_flipper_3_img1 from "../../assets/images/profile/mobile/profile_flipper_3/1.png";
 import profile_flipper_3_img2 from "../../assets/images/profile/mobile/profile_flipper_3/2.png";
 import profile_flipper_3_img3 from "../../assets/images/profile/mobile/profile_flipper_3/3.png";
+import Sticky from "../../components/Sticky";
 
 
 const images = [img1, img2, img3, "", img5];
@@ -162,18 +163,22 @@ export const Profile = (): React.JSX.Element => {
 
       {width < 600 && <div style={{ height: "40px" }} />}
 
-      <ScrollTextToImage
+      <Sticky
         image={richa_journeyBegan_photo}
         heading={"AND THE JOURNEY BEGAN"}
-        text={width > 600 ? "Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta. Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council." :
-          <>
-            <p>
-              Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta.
-            </p>
-            <p>
-              Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council.
-            </p>
-          </>
+        text={
+          width > 600
+            ?
+            "Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta. Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council."
+            :
+            <>
+              <p>
+                Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta.
+              </p>
+              <p>
+                Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council.
+              </p>
+            </>
         }
       />
 
@@ -186,7 +191,7 @@ export const Profile = (): React.JSX.Element => {
       {width < 600 && <div style={{ height: "50px" }} />}
 
 
-      <ScrollTextToImage
+      <Sticky
         image={richa_outro_photo}
         heading={
           <>

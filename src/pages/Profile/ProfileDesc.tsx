@@ -14,6 +14,8 @@ import profile_flipper_1_img3 from "../../assets/images/profile/mobile/profile_f
 import profile_flipper_2_img1 from "../../assets/images/profile/mobile/profile_flipper_2/1.png";
 import profile_flipper_2_img2 from "../../assets/images/profile/mobile/profile_flipper_2/2.png";
 import profile_flipper_2_img3 from "../../assets/images/profile/mobile/profile_flipper_2/3.png"
+import Carousel from "../../components/mobile/Carousal";
+import Sticky from "../../components/Sticky";
 
 const flipper1 = [profile_flipper_1_img1, profile_flipper_1_img2, profile_flipper_1_img3];
 const flipper2 = [profile_flipper_2_img1, profile_flipper_2_img2, profile_flipper_2_img3];
@@ -27,27 +29,18 @@ export const ProfileDesc = () => {
 
   return (
     <>
-      <ScrollTextToImage
+      <Sticky
         image={image_1}
-        text={width > 600 ? "Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.               An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few." :
-          <>
-            <p>
-              Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.
-            </p>
-            <br />
-            <p>
-              An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few.
-            </p>
-          </>
+        text={"Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.               An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few."
         }
       />
 
-      {width < 600 && (
-        <ImageSlider images={flipper1} />
+      {/* {width < 600 && (
+        // <Carousel items={flipper1} />
       )
-      }
+      } */}
 
-      <ScrollTextToImage
+      <Sticky
         heading={<>
           From A Travel Enthusiast
           <br />

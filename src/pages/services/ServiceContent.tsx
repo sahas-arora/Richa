@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { useServices } from "../../data/services";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import ScrollTextToImage from "../../components/ImageOnText";
+import Sticky from "../../components/Sticky";
 
 
 export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
@@ -15,7 +16,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
         return (
             <>
                 {/* <div style={{ height: "4vh" }} /> */}
-                <ScrollTextToImage
+                <Sticky
                     image={currentService.firstSectionImg}
                     text={currentService.firstSectionText}
                     heading={currentService.serviceHeading}
@@ -24,7 +25,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                 {width > 600 && currentService.subContent}
                 {width < 600 && currentService.mobileSubContent}
 
-                <ScrollTextToImage
+                <Sticky
                     image={currentService.secondSectionImg}
                     text={currentService.secondSectionText}
                 />

@@ -15,6 +15,7 @@ import FooterNew from "./components/FooterNew";
 import "./sass/main.scss";
 import useWindowDimensions from "./hooks/useWindowDimensions";
 import { Testimonials } from "./pages/testimonials/Testimonials";
+import Sticky from "./components/Sticky";
 
 const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
@@ -67,6 +68,7 @@ const App = (): JSX.Element => {
               <Book />
             } />
             <Route path="/services" element={<Services />} />
+            <Route path="/teststicky" element={<Sticky />} />
 
           </Routes>
           {!showSplash ? <FooterNew /> : null}
@@ -99,9 +101,10 @@ const App = (): JSX.Element => {
               <Book />
             } />
             <Route path="/services" element={<Services />} />
+            <Route path="/teststicky" element={<Sticky />} />
 
           </Routes>
-          {!showSplash ? <FooterNew /> : null}
+          {/* {!showSplash ? <FooterNew /> : null} */}
         </>
       }
     </BrowserRouter>

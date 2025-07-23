@@ -1,0 +1,34 @@
+@import "../abstract/mixins.scss";
+
+.sticky-parent {
+    width: 80vw;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+.sticky-cont {
+    height: 40vh;
+    // border: 1px solid red;
+    // border: 1px solid red;
+    height: 73vh;
+    background-size: cover;
+    width: 80vw;
+    background-repeat: no-repeat;
+    margin: 0 auto;
+
+    @include respond (phone) {
+        background-size: cover;
+        width: 100vw;
+        height: 70vh;
+        margin: 0 auto;
+    }
+}
+
+.sticky-item {
+    color: white;
+    // border: 1px solid green;
+    position: sticky;
+    top: 40%;
+    width: 80%;
+    margin: 0 auto;
+}

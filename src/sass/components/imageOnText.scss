@@ -1,12 +1,12 @@
 @import "../abstract/mixins.scss";
 
 .scroll-container {
-    position: relative;
+    // position: relative;
     height: 85vh;
     /* Enough space for scrolling effect */
     // padding: 2rem;
     width: 90vw;
-    margin: 20rem auto 0 auto;
+    margin: 0 auto;
 
 
     // border: 1px solid red;
@@ -18,7 +18,7 @@
         background-size: cover;
         width: 100vw;
         height: 70vh;
-        margin: 15rem auto 0 auto;
+        margin: 0 auto;
     }
 }
 
@@ -34,14 +34,14 @@
 
 .stuck {
     position: sticky;
-    margin: -10rem auto;
+    // margin: -10rem auto;
 
     @include respond(phone) {
         margin: 0 auto;
     }
 
     top: 50%;
-    transform: translateY(-50%);
+    // transform: translateY(-50%);
     width: 80%;
     // max-width: 600px;
 }
