@@ -206,7 +206,7 @@ export const Profile = (): React.JSX.Element => {
 
       <div style={{
         width: "90%",
-        margin: width > 600 ? "-1.5rem auto 2rem auto" : "-1rem auto",
+        margin: width > 600 ? "-1.5rem auto 2rem auto" : "1rem auto",
         paddingBottom: "1rem",
         display: "flex",
         justifyContent: "center",

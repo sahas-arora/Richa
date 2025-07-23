@@ -15,7 +15,7 @@ export const ImageSlider = ({ images }: { images: string[] }) => {
             style={{
                 marginBottom: "2rem"
             }}
-            loop
+            loop={true}
             effect={'coverflow'}
             grabCursor={true}
             centeredSlides={true}
