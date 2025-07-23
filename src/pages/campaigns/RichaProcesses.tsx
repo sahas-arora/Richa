@@ -65,7 +65,13 @@ export const RichaProcesses = () => {
                 ))}
               </motion.ul>
               <HoveredButton
-                onClick={() => navigate("/contact")}
+                onClick={() => {
+                  navigate("/contact");
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                  })
+                }}
                 text="LET'S TALK"
                 borderWidth="14rem"
                 borderHeight="3rem"

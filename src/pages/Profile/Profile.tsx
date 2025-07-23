@@ -230,7 +230,7 @@ export const Profile = (): React.JSX.Element => {
           borderHeight="3rem"
           textStyle={{
             textAlign: "center",
-            fontSize: width < 600 ? "1.2rem" : "1.5rem",
+            fontSize: width < 600 ? "1.5rem" : "1.5rem",
             color: "#C9B083",
             height: "3rem",
           }}

@@ -127,7 +127,13 @@ export const useServices = () => {
                             </motion.ul>
                             <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
                                 <HoveredButton
-                                    onClick={() => navigate("/contact")}
+                                    onClick={() => {
+                                        navigate("/contact");
+                                        window.scrollTo({
+                                            top: 0,
+                                            behavior: "smooth"
+                                        })
+                                    }}
                                     text="LET'S TALK"
                                     borderWidth="14rem"
                                     borderHeight="3rem"

@@ -8,7 +8,6 @@ import YouTubeIcon from "../assets/images/icons/youtube";
 export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
     const [isOpen, setIsOpen] = useState(false);
     const toggleMenu = () => setIsOpen(!isOpen);
-    const [changeHamburgerColor, setChangeHamburgerColor] = useState(false);
     const location = useLocation();
     const { width } = useWindowDimensions();
 
@@ -25,20 +24,19 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
         <div className="nav-container">
             <div
                 className={`menu-toggle ${isOpen ? "open" : ""}`}
-                onMouseEnter={() => setChangeHamburgerColor(true)}
-                onMouseLeave={() => setChangeHamburgerColor(false)}
+
                 onClick={toggleMenu}
             >
                 {isOpen ? (
                     <span
-                        style={{ color: changeHamburgerColor ? "#141414" : "#C9B083" }}
+                        style={{ color: "#141414" }}
                         className="close"
                     >
                         &times;
                     </span>
                 ) : (
                     <span
-                        style={{ color: changeHamburgerColor ? "#141414" : "#C9B083" }}
+                        style={{ color: "#141414" }}
                         className="hamburger"
                     >
                         &#9776;

@@ -6,25 +6,24 @@
 .container {
   overflow: hidden;
   position: relative;
+  max-height: 100vh;
 }
 
 .main-content {
-  height: 100vh;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  margin: auto 0;
 }
 
 .header-colour-1 {
-   background: linear-gradient(90deg, #635741 0%, #C9B083 97%);
+  background: linear-gradient(90deg, #635741 0%, #C9B083 97%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text; // for Firefox
   color: transparent;
-  // color: $color-gold;
-  // background: linear-gradient(to bottom, transparent 0%, #141414 30%);
-
 }
 
 .header-colour-2 {
@@ -55,9 +54,8 @@
   background-color: transparent;
   border-radius: 1rem;
   width: 100vw;
-  
-  @include respond(phone) {
-  }
+
+  @include respond(phone) {}
 
   h1 {
     background-color: transparent;
@@ -68,7 +66,7 @@
     background-color: transparent;
     color: white;
     text-align: center;
-    
+
   }
 
   &-sub-heading-sub {
@@ -80,8 +78,7 @@
     text-align: center;
     margin-top: 1rem;
 
-    @include respond(phone) {
-    }
+    @include respond(phone) {}
   }
 }
 
@@ -92,7 +89,7 @@
   color: $color-gold;
   font-family: AcademyEngraved;
   font-size: 5vw;
-  
+
   @include respond(phone) {
     // margin-top: 5rem;
   }
@@ -113,9 +110,11 @@
   0% {
     left: 0;
   }
+
   50% {
     left: 50%;
   }
+
   100% {
     left: 120%;
     display: none;

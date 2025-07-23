@@ -2,6 +2,7 @@ import React, { CSSProperties, useMemo, useState } from "react";
 import { ContentWithBorder } from "./ContentWithBorder";
 
 import "../sass/components/hoverbutton.scss";
+import useWindowDimensions from "../hooks/useWindowDimensions";
 
 interface HoveredButtonProps {
   customStyle?: CSSProperties;
@@ -36,6 +37,8 @@ export const HoveredButton = ({
   alignContent
 }: HoveredButtonProps) => {
   const [isHovering, setIsHovering] = useState<boolean>(false);
+  const { width } = useWindowDimensions();
+
 
   const renderButton = useMemo(() => {
     return (
@@ -45,22 +48,18 @@ export const HoveredButton = ({
         borderRadius={borderRadius}
         imageMargin={imageMargin}
         style={buttonStyle}
-        {...(isHovering ? {} : { disableBorder: true, borderColor: "#141414" })}
+        {...(width < 600 || isHovering ? {} : { disableBorder: true, borderColor: "#141414" })}
       >
         <div
           onMouseEnter={() => {
-            // if (leftDistance !== "0px" || typeof leftDistance !== "string") return;
             return setIsHovering(true)
           }}
           style={{
             ...textStyle,
-            // border: "1px solid red",
-            // fontSize: width > 600 && "1.5rem",
-            // fontSize: width < 600 ? "1.2rem" : "1.5rem",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            textAlign: isHovering ? "center" : initialTextPosition,
+            textAlign: isHovering || width < 600 ? "center" : initialTextPosition,
             height: "100%",
             fontFamily: "AzSLight",
             color: initialTextColor && !isHovering ? "#cccccc" : "#c9b083",
@@ -72,7 +71,7 @@ export const HoveredButton = ({
         </div>
       </ContentWithBorder>
     );
-  }, [borderHeight, borderRadius, borderWidth, buttonStyle, imageMargin, initialTextColor, initialTextPosition, isHovering, leftDistance, text, textStyle]);
+  }, [borderHeight, borderRadius, borderWidth, buttonStyle, imageMargin, initialTextColor, initialTextPosition, isHovering, leftDistance, text, textStyle, width]);
 
   return (
     <div
