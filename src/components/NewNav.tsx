@@ -48,18 +48,7 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
 
             <nav className={`nav-overlay ${isOpen ? "show" : ""}`}>
                 <div className="nav-sub-container">
-                    {width > 600 && <div className="p1">
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                            <InstaIcon fill={"#C9B083"} />
-                        </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                            <LinkedinIcon fill={"#C9B083"} />
-                        </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                            <YouTubeIcon fill={"#C9B083"} />
-                        </a>
-                    </div>
-                    }
+
                     <div className="p2">
                         {[
                             { label: "Home", path: "/" },
@@ -104,6 +93,18 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                             </div>
                         ))}
                     </div>
+                    {width > 600 && <div className="p1">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                            <InstaIcon fill={"#C9B083"} />
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                            <LinkedinIcon fill={"#C9B083"} />
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                            <YouTubeIcon fill={"#C9B083"} />
+                        </a>
+                    </div>
+                    }
                     {width < 600 && <div className="p1">
                         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
                             <InstaIcon fill={"#C9B083"} />

@@ -6,7 +6,7 @@ import MobileHomeHeader from "./mobile/MobileHomeHeader";
 
 // Import all images as a map
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../assets/images/landing/compressed/Richa_Goyal_Landing_*.jpg",
+  "../assets/images/landing/compressed/Home_Page-*.webp",
   { eager: true }
 );
 const images = Object.values(imagesMap).map((mod) => mod.default);

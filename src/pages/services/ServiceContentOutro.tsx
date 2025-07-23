@@ -4,11 +4,12 @@ import GradientText from "../../components/GradientText";
 import TiltedCard from "../../components/TiltedCard";
 import { ReactNode } from "react";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
+import { ImageSlider } from "../../components/mobile/ImageSlider";
 
 
 
 
-export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardImg1, titledCardImg2, leftSide }: { titledCardImg1: string; titledCardImg2: string, leftSide: ReactNode; renderProcessHeading?: boolean }): ReactNode => {
+export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardImg1, titledCardImg2, leftSide, mobileFlipperImages }: { titledCardImg1: string; titledCardImg2: string, leftSide: ReactNode; renderProcessHeading?: boolean; mobileFlipperImages?: string[] }): ReactNode => {
     const { width } = useWindowDimensions();
     return (
 
@@ -37,6 +38,8 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                 </GradientText>
                 }
 
+                {width < 600 && mobileFlipperImages && <ImageSlider images={mobileFlipperImages} />}
+
                 <div className="contact-sections" style={{
                     width: "90%",
                     margin: "0 auto",
@@ -45,7 +48,7 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                     <div className="contact-sections-left"
                         style={{
                             // height: width < 600 && "45rem",
-                            padding: width < 600 ? "0rem 0 0 0" : "0rem 0 0 0rem",
+                            padding: 0,
                             marginLeft: width > 900 && "10rem",
                             width: width < 600 && "100%",
                             flex: width < 600 ? 1 : 0.6,

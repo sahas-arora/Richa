@@ -1,6 +1,6 @@
 import { useState } from "react";
 import AnimatedContent from "../../components/AnimatedContent";
-import { testimonials } from "../../data/testimonials";
+import { useTestimonials } from "../../data/testimonials";
 import { MobileImgOnText } from "../../components/mobile/MobileImgOnText";
 import { SplitText } from "../../components/SplitText";
 import testimonial_outro from "../../assets/images/testimonials/testimonial_outro.png";
@@ -15,6 +15,7 @@ import useWindowDimensions from "../../hooks/useWindowDimensions";
 export const Testimonials = () => {
     const [expandedTestimonial, setExpandedTestimonial] = useState<number | null>(null);
     const { width } = useWindowDimensions();
+    const testimonials = useTestimonials();
 
     const handleReadMore = (index: number) => {
         if (expandedTestimonial === index) {
@@ -40,10 +41,14 @@ export const Testimonials = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
                     >
-                        {index !== 0 && (
-                            <motion.div style={{ margin: index !== 0 && width < 600 ? "0rem 0" : "5rem 0" }}>
-                                <MobileImgOnText imgHeight={width < 600 && "35rem"} removeMargin={width < 600} text="" img={testimonial.img} />
+                        {index !== 0 && width > 600 && (
+                            <motion.div style={{ margin: "5rem 0" }}>
+                                <MobileImgOnText text="" img={testimonial.img} />
                             </motion.div>
+                        )}
+
+                        {index !== 0 && width < 600 && (
+                            <motion.div className="scroll-container" style={{ backgroundImage: `url(${testimonial.img})`, backgroundSize: "cover", backgroundPosition: "center", width: "100vw", height: "440px", margin: "3rem 0 0 0" }} />
                         )}
 
                         <div className="testimonial-details-container">
@@ -62,7 +67,7 @@ export const Testimonials = () => {
                                             exit={{ opacity: 1, y: 0 }}
                                             transition={{ duration: 0.5 }}
                                             style={{
-                                                paddingBottom: 0
+                                                paddingBottom: testimonial.text.length > 1 ? 0 : "2rem",
                                             }}
                                         >
                                             {txt}
@@ -77,7 +82,7 @@ export const Testimonials = () => {
                                         style={{
                                             width: "10vw",
                                             cursor: "pointer",
-                                            margin: width > 600 ? "1rem 0 0rem 0" : "1rem 0 0.5rem 0",
+                                            margin: width > 600 ? "1rem 0 0rem 0" : "1rem 0 1.5rem 0",
                                         }}
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
@@ -105,13 +110,18 @@ export const Testimonials = () => {
                 ))}
             </motion.div>
 
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-            >
-                <MobileImgOnText imgHeight={width < 600 && "35rem"} removeMargin text="" img={testimonial_outro} />
-            </motion.div>
+            {width > 600 ?
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5 }}
+                >
+                    <MobileImgOnText text="" img={testimonial_outro} />
+                </motion.div>
+                :
+                <motion.div className="scroll-container" style={{ backgroundImage: `url(${testimonial_outro})`, backgroundSize: "cover", backgroundPosition: "center", width: "100vw", height: "440px", margin: "3rem 0 0 0" }} />
+
+            }
 
             <ServiceOutroContent
                 titledCardImg1={test_tilted_card_1}

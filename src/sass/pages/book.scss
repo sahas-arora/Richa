@@ -1,7 +1,7 @@
 .book-container {
   display: flex;
   flex-direction: column;
-  
+
   &-outro-container {
     position: relative;
     padding: 3rem 5rem;
@@ -25,153 +25,9 @@
   }
 }
 
-//INTRO
-.book-intro {
-  display: flex;
-  flex-direction: column;
-  width: 100vw;
-  // padding: 10vh 10rem 3rem 10rem;
-  // margin-top: 20vh;
-  height: 100%;
-  
-  &-h2 {
-    margin: 0 auto;
-    letter-spacing: 0.3rem;
-    line-height: 6rem;
-    font-family: AzSLight;
-    font-size: 5rem;
-    width: 75%;
-    text-align: center;
-  }
-
-  img {
-    margin-top: 25vh;
-    // width: 100%;
-    // height: 0vh;
-    // height: 60vh;
-  }
-  
-  &--image {
-    // padding: 3rem 10rem;
-    position: relative;
-    margin: 0 auto;
-    // display: flex;
-    // justify-content: center;
-
-    &--subimage {
-      background-color: transparent;
-      position: absolute;
-      // left: 70%;
-      height: 70vh;
-      width: 25vw;
-      bottom: -40%;
-      right: 0;
-      z-index: 2;
-      padding: 0;
-
-      img {
-        width: 100%;
-        height: 100%;
-        background-color: transparent;
-      }
-    }
-  }
-
-  &--p {
-    width: 100%;
-    h2 {
-      color: #cccccc;
-      font-size: 1.8rem;
-      font-family: Inter;
-      text-align: justify;
-      width: 100%;
-      // margin: 2rem auto; // top right/left bottom
-      letter-spacing: 0.2rem;
-      line-height: 4rem;
-      background-color: transparent;
-      // padding: 20px;
-    }
-
-    div {
-      background-color: transparent;
-    }
-
- 
-  }
-}
-
-
-.book-intro-gradient-text-1 {
-  text-align: center;
-  margin: 8rem auto 0rem auto;
-}
-
-.book-intro-gradient-text-2 {
-  text-align: center;
-  margin: 0 auto;
-}
-
 .book-nav-wrapper {
   position: relative;
 }
-
-// .book-container-nav-background {
-//   position: absolute;
-//   top: 0;
-//   width: 100%;
-//   z-index: 10;
-//   backdrop-filter: blur(20px);
-//   -webkit-backdrop-filter: blur(20px);
-//   border-radius: 0.5rem;
-//   overflow: hidden;
-//   transition: all ease-in-out 0.3s;
-
-//   // 👇 Use rgba or add transparency to gradient instead of using `opacity`
-//   background: linear-gradient(97deg, rgba(201, 176, 131, 0.2) 0%, rgba(102, 102, 102, 0.2) 77%, rgba(217, 217, 217, 0.2) 100%);
-//   background-blend-mode: overlay;
-//   background-size: cover;
-//   background-repeat: no-repeat;
-//   background-position: center;
-//   display: flex;
-//   justify-content: center;
-
-
-//   @include respond(phone) {
-//     overflow: visible;
-//     position: relative;
-//     // justify-content: space-around;
-//   }
-
-//   &-content {
-//     position: relative;
-//     z-index: 2; // ✅ Ensures text remains unaffected
-//     // padding: 1.5rem 3rem;
-//     display: flex;
-//     justify-content: space-between;
-//     color: #C9B083;
-
-//       h2 {
-//         padding: 1rem;
-//         margin: 0 2rem;
-//       }
-
-//   }
-
-//   &::before {
-//     content: "";
-//     position: absolute;
-//     inset: 0;
-//     padding: 2px;
-//     border-radius: inherit;
-//     z-index: 1;
-//     mask: 
-//       linear-gradient(#fff 0 0) content-box, 
-//       linear-gradient(#fff 0 0);
-//     mask-composite: exclude;
-//     -webkit-mask-composite: destination-out;
-//     pointer-events: none;
-//   }
-// }
 
 .book-container-nav-background {
   position: relative; // 🔑 So absolutely positioned children stay inside this
@@ -183,12 +39,10 @@
   overflow: visible;
   transition: all ease-in-out 0.3s;
   z-index: 10000;
-  background: linear-gradient(
-    97deg,
-    rgba(201, 176, 131, 0.2) 0%,
-    rgba(102, 102, 102, 0.2) 77%,
-    rgba(217, 217, 217, 0.2) 100%
-  );
+  background: linear-gradient(97deg,
+      rgba(201, 176, 131, 0.2) 0%,
+      rgba(102, 102, 102, 0.2) 77%,
+      rgba(217, 217, 217, 0.2) 100%);
   background-blend-mode: overlay;
   background-size: cover;
   background-repeat: no-repeat;
@@ -206,7 +60,7 @@
     display: flex;
     justify-content: space-between;
     color: #c9b083;
-    
+
 
     h2 {
       padding: 1rem;
@@ -214,10 +68,10 @@
     }
 
     @include respond(phone) {
-      
+
       flex-direction: column;
       align-items: center;
-      
+
     }
   }
 
@@ -238,14 +92,14 @@
 
 .book-nav-item {
   position: relative;
-  
+
 }
 
 .book-nav-item-show-list {
   display: none;
   transition: all ease-in 0.2s;
   max-height: 4.5rem;
-  
+
   @include respond(phone) {
     position: absolute;
     top: 0%;
@@ -297,17 +151,13 @@
   position: relative; // 🔑 So absolutely positioned children stay inside this
   margin: 0 auto;
   z-index: 10;
-  filter: 
-  drop-shadow(-8px -10px 46px #0000005f);
+  filter:
+    drop-shadow(-8px -10px 46px #0000005f);
   transition: all ease-in-out 0.3s;
-  
+
   backdrop-filter: brightness(1) blur(20px) url(#displacementFilter);
-  background: linear-gradient(
-    97deg,
-    rgba(201, 176, 131, 0.2) 0%,
-    rgba(102, 102, 102, 0.2) 77%,
-    rgba(217, 217, 217, 0.1) 100%
-  );
+
+  background: transparent;
   border-radius: 0.75rem;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); // soft shadow for depth
   // background-blend-mode: overlay;
@@ -335,44 +185,40 @@
     transition: all ease-in-out 0.2s;
     position: relative;
     flex-direction: column;
-    filter: 
-    drop-shadow(-8px -10px 46px #0000005f);
-    
-      // backdrop-filter: brightness(1) blur(2px) url(#displacementFilter);
-    
+    filter:
+      drop-shadow(-8px -10px 46px #0000005f);
+
+    // backdrop-filter: brightness(1) blur(2px) url(#displacementFilter);
+
 
     .book-nav-text-wrapper {
       transition: all ease-in-out 0.2s;
-      backdrop-filter:blur(20px) saturate(180%) ;
+      backdrop-filter: blur(20px) saturate(180%);
       // @include respond(phone) {
-        -webkit-backdrop-filter: blur(20px) saturate(180%);
-        background: linear-gradient(
-          97deg,
-          rgba(201, 176, 131, 0.2) 0%,
-          rgba(102, 102, 102, 0.2) 77%,
-          rgba(217, 217, 217, 0.2) 100%
-        );
-        border-radius: 0.75rem;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); // soft shadow for depth
-        background-blend-mode: overlay;
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center;
-        overflow: visible;
-        transition: all ease-in-out 0.3s;
-        z-index: 10000;
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: transparent;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); // soft shadow for depth
+      background-blend-mode: overlay;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      overflow: visible;
+      transition: all ease-in-out 0.3s;
+      z-index: 10000;
 
-        a {
-          text-decoration: none;
+      a {
+        text-decoration: none;
 
-        }
+      }
+
       // }
-      
+
     }
 
     h2 {
       text-transform: uppercase;
-      padding:1rem 0;
+      padding: 1rem 0;
       transition: all ease-in-out 0.2s;
       letter-spacing: 0.1rem;
       font-size: 1.3rem;
@@ -396,7 +242,7 @@
 
 #book-reveal-text {
   margin: 5rem 0 25rem 0;
-  
+
   @include respond(phone) {
     margin: 0.5rem 0 0.5rem 0;
     padding: 0 4rem;

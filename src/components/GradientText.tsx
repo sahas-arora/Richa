@@ -30,7 +30,7 @@ export default function GradientText({
     return (
         <div style={style ? style : {}} className={`animated-gradient-text ${className}`}>
             {showBorder && <div className="gradient-overlay" style={gradientStyle}></div>}
-            <div className="text-content" style={gradientStyle}>{children}</div>
+            <div className="gradient-text-content" style={gradientStyle}>{children}</div>
         </div>
     );
 }

@@ -7,23 +7,37 @@ import { SplitText } from "../../components/SplitText";
 import Cluster from "../../components/Cluster";
 import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
-import journeyBegan from "../../assets/images/profile/richa_goyal_diamond.png";
-import richa_profile_outro from "../../assets/images/profile/richa_goyal_sikri_profile_outro.png";
+import richa_mobile_journeyBegan from "../../assets/images/profile/richa_profile_mobile_journeyBegan.png";
+import richa_desktop_journeyBegan from "../../assets/images/profile/richa_profile_desktop_journeyBegan.png";
+import richa_profile_outro_mobile from "../../assets/images/profile/richa_profile_mobile_researchLed.png";
+import richa_profile_outro_desktop from "../../assets/images/profile/richa_profile_desktop_researchLed.png";
 import img1 from "../../assets/images/profile/collage/1.png";
 import img2 from "../../assets/images/profile/collage/2.png";
 import img3 from "../../assets/images/profile/collage/3.png";
 import img5 from "../../assets/images/profile/collage/5.png";
 import cursorImg from "../../assets/images/Cursor.png";
-import { MobileImgOnText } from "../../components/mobile/MobileImgOnText";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import mobile_img_4 from "../../assets/images/profile/mobileMini/4.png";
 import { useMemo } from "react";
+import ScrollTextToImage from "../../components/ImageOnText";
+import { ImageSlider } from "../../components/mobile/ImageSlider";
+
+
+
+import profile_flipper_3_img1 from "../../assets/images/profile/mobile/profile_flipper_3/1.png";
+import profile_flipper_3_img2 from "../../assets/images/profile/mobile/profile_flipper_3/2.png";
+import profile_flipper_3_img3 from "../../assets/images/profile/mobile/profile_flipper_3/3.png";
+
 
 const images = [img1, img2, img3, "", img5];
+
+const flipper3 = [profile_flipper_3_img1, profile_flipper_3_img2, profile_flipper_3_img3];
 
 export const Profile = (): React.JSX.Element => {
   const navigate = useNavigate();
   const { width } = useWindowDimensions();
+
+  const richa_outro_photo = useMemo(() => width > 600 ? richa_profile_outro_desktop : richa_profile_outro_mobile, [width]);
+  const richa_journeyBegan_photo = useMemo(() => width > 600 ? richa_desktop_journeyBegan : richa_mobile_journeyBegan, [width]);
 
   const renderCluster = useMemo(() => {
     if (width < 600) return null;
@@ -73,7 +87,8 @@ export const Profile = (): React.JSX.Element => {
       className="profile">
       <div style={{
         cursor: `url(${cursorImg}) 16 16, auto`
-      }} className="profile--heading-container">
+      }}
+        className="profile--heading-container">
         <SplitText text="PROFILE" className="profile--heading-container-text" />
       </div>
 
@@ -145,12 +160,8 @@ export const Profile = (): React.JSX.Element => {
 
       {renderCluster}
 
-      <MobileImgOnText
-        id={"journey-began"}
-        img={journeyBegan}
-        brightness={true}
-        brightnessValue={"20%"}
-        imgHeight={width < 600 ? "90vh" : "60rem"}
+      <ScrollTextToImage
+        image={richa_journeyBegan_photo}
         heading={"AND THE JOURNEY BEGAN"}
         text={width > 600 ? "Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta. Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council." :
           <>
@@ -165,23 +176,20 @@ export const Profile = (): React.JSX.Element => {
       />
 
       {width < 600 && (
-        <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
-          <img src={mobile_img_4} />
-        </div>
+        <ImageSlider images={flipper3} />
       )
       }
 
-      <MobileImgOnText
-        id={"research-led-writing"}
-        img={richa_profile_outro}
-        brightness={true}
-        brightnessValue="120%"
-        imgHeight={width < 600 ? "90vh" : "60rem"}
+      {width > 600 && <div style={{ height: "5vh" }} />}
+
+      <ScrollTextToImage
+        image={richa_outro_photo}
         heading={
           <>
-            Research-led Writing,
+            Research-led
             <br />
-            education & Storytelling
+            Writing, Education <br />
+            & Storytelling
           </>
         }
         text={

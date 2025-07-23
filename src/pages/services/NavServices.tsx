@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useServices } from "../../data/services";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
+import { useLocation } from "react-router-dom";
 
 export const NavServices = ({
   currentTab,
@@ -25,6 +26,35 @@ export const NavServices = ({
   const names = services.map((s) => s.name);
   const [isOpen, setIsOpen] = useState(false);
   const { width } = useWindowDimensions();
+  const location = useLocation();
+
+  const formatHash = useCallback((hash: string) => {
+    return hash
+      .replace("#", "")
+      .split("-")
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  }, []);
+
+  useEffect(() => {
+    if (currentTab) {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      })
+    }
+  }, [currentTab]);
+
+
+
+  useEffect(() => {
+    if (location.hash) {
+      // Give time for components to render
+      setCurrentTab(formatHash(location.hash) as typeof currentTab);
+    }
+  }, [formatHash, location, setCurrentTab]);
+
+
 
 
   return (

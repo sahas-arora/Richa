@@ -2,33 +2,48 @@ import cw_bg from "../assets/images/services/backgrounds/creativeWriting.png";
 
 import { motion } from "framer-motion";
 
-import digital_campaigns_img_1 from "../assets/images/campaigns/campaigns_reveal.png";
-import digital_campaigns_img_2 from "../assets/images/campaigns/digital_campaigns_2.png";
+import digital_campaigns_img_1 from "../assets/images/services/campaigns/desktop/digital_campaigns_img_1.png";
+import digital_campaigns_img_2 from "../assets/images/services/campaigns/desktop/digital_campaigns_img_2.png";
 
-import masterclasses_img_1 from "../assets/images/services/masterclasses/service_masterclasses_outro_1.png";
-import masterclasses_img_2 from "../assets/images/services/masterclasses/service_masterclasses_outro_2.png";
+import digital_campaigns_img_1_mobile from "../assets/images/services/campaigns/mobile/digital_campaigns_img_1.png";
+import digital_campaigns_img_2_mobile from "../assets/images/services/campaigns/mobile/digital_campaigns_img_2.png";
 
-import pne_img_1 from "../assets/images/services/pne/outro/service_pne_outro_1.png";
-import pne_img_2 from "../assets/images/services/pne/outro/service_pne_outro_2.png";
+import masterclasses_img_1 from "../assets/images/services/masterclasses/desktop/masterclasses_img_1.png";
+import masterclasses_img_2 from "../assets/images/services/masterclasses/desktop/masterclasses_img_2.png";
 
+import masterclasses_img_1_mobile from "../assets/images/services/masterclasses/mobile/masterclasses_img_1.png";
+import masterclasses_img_2_mobile from "../assets/images/services/masterclasses/mobile/masterclasses_img_2.png";
+
+import masterclasses_img_1_outro from "../assets/images/services/masterclasses/service_masterclasses_outro_1.png"
+import masterclasses_img_2_outro from "../assets/images/services/masterclasses/service_masterclasses_outro_2.png"
+
+import pne_img_1 from "../assets/images/services/pne/desktop/pne_img_1.png";
+import pne_img_2 from "../assets/images/services/pne/desktop/pne_img_2.png";
+
+import pne_img_1_mobile from "../assets/images/services/pne/mobile/pne_img_1.png"
+import pne_img_2_mobile from "../assets/images/services/pne/mobile/pne_img_2.png"
+
+import pne_img_1_outro from "../assets/images/services/pne/outro/service_pne_outro_1.png";
+import pne_img_2_outro from "../assets/images/services/pne/outro/service_pne_outro_2.png";
 
 import cw_img_1 from "../assets/images/services/creativeWritingSubcontent/outro/service_creative_writing_outro_1.png";
 import cw_img_2 from "../assets/images/services/creativeWritingSubcontent/outro/service_creative_writing_outro_2.png";
+
+import cw_img_1_desktop from "../assets/images/services/creativeWritingSubcontent/cw_img_1.png";
+import cw_img_2_desktop from "../assets/images/services/creativeWritingSubcontent/cw_img_2.png";
+
+import cw_img_1_mobile from "../assets/images/services/creativeWritingSubcontent/mobile/cw_img_1.png";
+import cw_img_2_mobile from "../assets/images/services/creativeWritingSubcontent/mobile/cw_img_2.png";
+
 import cw_sub from "../assets/images/services/creativeWritingSubcontent/service_cw_sub.png";
+import cw_sub_mobile from "../assets/images/services/creativeWritingSubcontent/mobile/services_cw_subContent.png";
 
 
 import articles_text_img_1 from "../assets/images/services/articles/service_articles_img1.png";
 import articles_text_img_2 from "../assets/images/services/articles/service_articles_img2.png";
 
-import cw_text_img_1 from "../assets/images/services/creativeWritingSubcontent/cw_text_img_1.png";
-import cw_text_img_2 from "../assets/images/services/creativeWritingSubcontent/cw_text_img_2.png";
-
-
-import masterclass_text_img_1 from "../assets/images/services/masterclasses/masterclass_txt_img_1.png";
-import masterclass_text_img_2 from "../assets/images/services/masterclasses/masterclass_txt_img_2.png";
-
-import pne_text_img_1 from "../assets/images/services/pne/pne_txt_img_1.png";
-import pne_text_img_2 from "../assets/images/services/pne/pne_txt_img_2.png";
+import articles_text_img_1_mobile from "../assets/images/services/articles/mobile/articles_img_1.png";
+import articles_text_img_2_mobile from "../assets/images/services/articles/mobile/articles_img_2.png";
 
 import process_1 from "../assets/images/campaigns/processes/1.png";
 import process_2 from "../assets/images/campaigns/processes/2.png";
@@ -39,6 +54,23 @@ import AnimatedContent from "../components/AnimatedContent";
 import GradientText from "../components/GradientText";
 import useWindowDimensions from "../hooks/useWindowDimensions";
 import { useNavigate } from "react-router-dom";
+import { ImageSlider } from "../components/mobile/ImageSlider";
+
+import dc_mobile_flipper_1 from "../assets/images/services/campaigns/mobile/digital_campaigns_flipper/1.png";
+import dc_mobile_flipper_2 from "../assets/images/services/campaigns/mobile/digital_campaigns_flipper/2.png";
+import dc_mobile_flipper_3 from "../assets/images/services/campaigns/mobile/digital_campaigns_flipper/3.png";
+
+import masterclass_mobile_flipper_1 from "../assets/images/services/masterclasses/mobile/services_masterclasses/1.png";
+import masterclass_mobile_flipper_2 from "../assets/images/services/masterclasses/mobile/services_masterclasses/2.png";
+import masterclass_mobile_flipper_3 from "../assets/images/services/masterclasses/mobile/services_masterclasses/3.png";
+
+import pne_mobile_flipper_1 from "../assets/images/services/pne/mobile/services_pne_flipper/1.png";
+import pne_mobile_flipper_2 from "../assets/images/services/pne/mobile/services_pne_flipper/2.png";
+import pne_mobile_flipper_3 from "../assets/images/services/pne/mobile/services_pne_flipper/3.png";
+
+const campaignsFlipperImages = [dc_mobile_flipper_1, dc_mobile_flipper_2, dc_mobile_flipper_3];
+const masterclassFlipperImages = [masterclass_mobile_flipper_1, masterclass_mobile_flipper_2, masterclass_mobile_flipper_3];
+const pneFlipperImages = [pne_mobile_flipper_1, pne_mobile_flipper_2, pne_mobile_flipper_3];
 
 const steps = [
     "Consultative Session",
@@ -66,10 +98,10 @@ export const useServices = () => {
                     BY RICHA GOYAL SIKRI
                 </>
             ),
-            firstSectionText: "Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewelry industry. Armed with a Bachelor’s degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns.",
+            firstSectionText: <>Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewelry industry. Armed with a Bachelor’s degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns."</>,
             secondSectionText: "Her expertise lies in translating complex concepts into compelling narratives that engage diverse audiences—ranging from collectors and connoisseurs to industry professionals. Whether it’s unveiling a high jewelry collection, amplifying the voices of visionary designers, curating behind-the-scenes insights from global exhibitions, mines, manufacturing centres or unpacking solutions and services, Richa’s campaigns are designed to resonate and engage. With a journalistic eye and a marketer’s precision, she builds authentic brand stories that inspire, educate, and elevate luxury narratives in the digital space.",
-            firstSectionImg: digital_campaigns_img_1,
-            secondSectionImg: digital_campaigns_img_2,
+            firstSectionImg: width > 600 ? digital_campaigns_img_1 : digital_campaigns_img_1_mobile,
+            secondSectionImg: width > 600 ? digital_campaigns_img_2 : digital_campaigns_img_2_mobile,
             shouldNotBrightenFirstImage: true,
             shouldNotBrightenSecondImage: false,
             mobileImgBreak: process_1,
@@ -82,6 +114,7 @@ export const useServices = () => {
             // subContent: "",
             outro: (
                 <ServiceOutroContent
+                    mobileFlipperImages={campaignsFlipperImages}
                     renderProcessHeading
                     leftSide={
                         <div className="process-text">
@@ -112,7 +145,8 @@ export const useServices = () => {
                     }
                     titledCardImg1={process_1}
                     titledCardImg2={process_2}
-                />)
+                />
+            ),
             // content: <DigitalCampaigns />
         },
         {
@@ -120,8 +154,8 @@ export const useServices = () => {
             name: "Articles",
             firstSectionText: "Richa Goyal Sikri is an acclaimed journalist specializing in gemstones, diamonds, and jewelry. With a journey that began in 2013 through curated mine-to-market experiences and formal education in colored gemstones from GIA, she has become a trusted voice in the industry. Her work has been featured in prestigious publications such as Harper’s Bazaar, Vogue, ELLE, Robb Report, Natural Diamond Council, India Today, and RAPAPORT magazine. Richa is celebrated for her ability to blend meticulous research with compelling narratives, making complex topics both accessible and inspiring.",
             secondSectionText: "As the author of the book No Stone Unturned, Richa unveils the untold stories of Africa’s gemstone trade, capturing the lives of miners, merchants, and local communities. Her work goes beyond storytelling—it forges connections between cultures, traditions, and the global jewelry industry. With her authentic voice and dedication to excellence, Richa continues to educate and inspire audiences, leaving a lasting legacy in the world of gems and luxury.",
-            firstSectionImg: articles_text_img_2,
-            secondSectionImg: articles_text_img_1,
+            firstSectionImg: width > 600 ? articles_text_img_1 : articles_text_img_1_mobile,
+            secondSectionImg: width > 600 ? articles_text_img_2 : articles_text_img_2_mobile,
             shouldNotBrightenFirstImage: false,
             shouldNotBrightenSecondImage: false,
             img1Id: "service_article_1",
@@ -249,27 +283,20 @@ export const useServices = () => {
                 </div>
 
             )
-
-            // subContent: (
-            //     <AnimatedContent className="services-articles-container">
-            //         <MediaCoverage renderArticleService images={articleImages} />
-            //     </AnimatedContent>
-            // )
         },
         {
             id: 3,
             name: "Creative Writing",
             firstSectionText: "Richa Goyal Sikri is a distinguished creative writer, journalist and author, celebrated for her ability to weave intricate narratives that captivate and inform. With a rich background in the gems and jewelry sector, she brings a unique blend of industry expertise and storytelling prowess to her writing. Her work has graced the pages of esteemed publications such as Harper's Bazaar, ELLE, Robb Report, and Vogue, where she delves into the artistry and heritage of fine jewelry.",
             secondSectionText: "In her acclaimed book, No Stone Unturned, Richa unveils the hidden world of Africa’s gemstone trade, sharing real-life tales of miners, merchants, and local insiders. This work exemplifies her commitment to authenticity and depth, qualities she brings to every project. Companies seeking a writer who can create compelling, research-driven content will find in Richa a professional dedicated to excellence and storytelling that resonates.",
-            firstSectionImg: cw_text_img_1,
-            secondSectionImg: cw_text_img_2,
+            firstSectionImg: width > 600 ? cw_img_1_desktop : cw_img_1_mobile,
+            secondSectionImg: width > 600 ? cw_img_2_desktop : cw_img_2_mobile,
             shouldNotBrightenFirstImage: false,
             shouldNotBrightenSecondImage: false,
             firstImageBrightnessValue: "",
             secondImageBrightnessValue: "",
             img1Id: "service_cw_1",
             img2Id: "service_cw_2",
-
             serviceHeading: (
                 <>
                     CREATIVE WRITING
@@ -291,15 +318,16 @@ export const useServices = () => {
                 />
 
             ),
-            subContent: <AnimatedContent><img style={{ scale: "0.75" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>
+            subContent: <AnimatedContent><img style={{ scale: "0.75" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
+            mobileSubContent: <AnimatedContent><img style={{ scale: "0.8" }} src={cw_sub_mobile} className="services-cw-img" /></AnimatedContent>
         },
         {
             id: 4,
             name: "Masterclasses",
             firstSectionText: "Richa Goyal Sikri is a renowned expert in the world of gemstones, diamonds, and luxury jewelry, offering an unparalleled depth of knowledge and an engaging teaching style. A gemologist, author, journalist she has  a proven track record of delivering insightful and impactful masterclasses for prestigious brands such as Fabergé, Buccellati, The Art Science Museum of Singapore, GemGenève, UltraLuxe Festival Singapore, and the YPO (Young President's Organization) to name a few.  Richa brings a wealth of experience and a passion for educating others.",
             secondSectionText: "Her masterclasses are designed to provide a thorough understanding of the gem and jewelry industry, combining in-depth research, historical context, and practical insights. Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewelry design, Richa’s expert-led sessions offer a unique opportunity to learn from one of the best in the field.",
-            firstSectionImg: masterclass_text_img_1,
-            secondSectionImg: masterclass_text_img_2,
+            firstSectionImg: width > 600 ? masterclasses_img_1 : masterclasses_img_1_mobile,
+            secondSectionImg: width > 600 ? masterclasses_img_2 : masterclasses_img_2_mobile,
             shouldNotBrightenFirstImage: false,
             shouldNotBrightenSecondImage: false,
             img1Id: "service_masterclass_1",
@@ -307,15 +335,16 @@ export const useServices = () => {
             firstImageBrightnessValue: "",
             secondImageBrightnessValue: "",
             img1Height: "60rem",
+            mobileSubContent: <ImageSlider images={masterclassFlipperImages} />,
             serviceHeading: (
                 <>
                     MASTERCLASSES
                 </>
             ),
-            mobileImgBreak: masterclasses_img_1,
+            mobileImgBreak: masterclasses_img_1_outro,
             outro: (<ServiceOutroContent
-                titledCardImg1={masterclasses_img_1}
-                titledCardImg2={masterclasses_img_2}
+                titledCardImg1={masterclasses_img_1_outro}
+                titledCardImg2={masterclasses_img_2_outro}
                 leftSide={
                     <OutroLeftContent heading={(
                         <>
@@ -325,16 +354,14 @@ export const useServices = () => {
                     )} />
                 }
             />)
-
-            // subContent: ""
         },
         {
             id: 5,
             name: "Panels And Speaking Engagements",
             firstSectionText: "Richa Goyal Sikri is an accomplished moderator and speaker, known for her expertise in gemstones, diamonds, and the jewelry industry. With years of experience curating and moderating high-profile panel discussions, Richa has lent her voice to some of the most prestigious events in the industry, including the World Emerald Symposium in Colombia, the Congress of the International Colored Stone Association (ICA), the Gübelin Panel on Artificial Intelligence, CIBJO World Jewellery Confederation, GemGèneve,  and the Gem & Jewellery Export Promotion Council of India (GJEPC), among others.",
             secondSectionText: "Her ability to bring out meaningful conversations on stage, guide discussions with clarity, and engage audiences with insightful commentary has made her a sought-after speaker at global conferences. Whether leading thought-provoking panel discussions or delivering expert insights at international forums, Richa brings both authority and a unique perspective, making her an ideal candidate for any event related to the diamond, gem and jewellery industry.",
-            firstSectionImg: pne_text_img_1,
-            secondSectionImg: pne_text_img_2,
+            firstSectionImg: width > 600 ? pne_img_1 : pne_img_1_mobile,
+            secondSectionImg: width > 600 ? pne_img_2 : pne_img_2_mobile,
             shouldNotBrightenFirstImage: false,
             shouldNotBrightenSecondImage: false,
             firstImageBrightnessValue: "",
@@ -347,10 +374,11 @@ export const useServices = () => {
                     PANELS & SPEAKING ENGAGEMENTS
                 </>
             ),
+            mobileSubContent: <ImageSlider images={pneFlipperImages} />,
             mobileImgBreak: pne_img_1,
             outro: (<ServiceOutroContent
-                titledCardImg1={pne_img_1}
-                titledCardImg2={pne_img_2}
+                titledCardImg1={pne_img_1_outro}
+                titledCardImg2={pne_img_2_outro}
                 leftSide={
                     <OutroLeftContent heading={(
                         <>

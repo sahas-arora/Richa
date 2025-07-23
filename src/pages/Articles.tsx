@@ -37,13 +37,19 @@ export const Articles = (): JSX.Element => {
   }, []);
 
   useEffect(() => {
-    if (currentTab) {
+    if (currentTab && width < 600) {
       window.scrollTo({
         top: 0,
         behavior: "smooth"
       })
     }
-  }, [currentTab]);
+  }, [currentTab, width]);
+
+  // useEffect(() => {
+  //   if (currentTab && width > 600 && categoryRefs.current[]) {
+
+  //   }
+  // }, [currentTab, location.hash, width]);
 
 
 

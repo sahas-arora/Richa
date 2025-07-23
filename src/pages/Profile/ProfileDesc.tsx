@@ -1,24 +1,34 @@
 import img1 from "../../assets/images/profile/enthu.png";
 import img2 from "../../assets/images/profile/enthu2.png";
-import { MobileImgOnText } from "../../components/mobile/MobileImgOnText";
+import mobile_img1 from "../../assets/images/profile/richa_profile_mobile_1.png";
+import mobile_img2 from "../../assets/images/profile/richa_profile_mobile_2.png";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import mobile_img_1 from "../../assets/images/profile/mobileMini/1.png"
-import mobile_img_2 from "../../assets/images/profile/mobileMini/2.png"
-import mobile_img_3 from "../../assets/images/profile/mobileMini/3.png"
-import AnimatedContent from "../../components/AnimatedContent";
+import ScrollTextToImage from "../../components/ImageOnText";
+import { useMemo } from "react";
+import { ImageSlider } from "../../components/mobile/ImageSlider";
+
+import profile_flipper_1_img1 from "../../assets/images/profile/mobile/profile_flipper_1/1.png";
+import profile_flipper_1_img2 from "../../assets/images/profile/mobile/profile_flipper_1/2.png";
+import profile_flipper_1_img3 from "../../assets/images/profile/mobile/profile_flipper_1/3.png";
+
+import profile_flipper_2_img1 from "../../assets/images/profile/mobile/profile_flipper_2/1.png";
+import profile_flipper_2_img2 from "../../assets/images/profile/mobile/profile_flipper_2/2.png";
+import profile_flipper_2_img3 from "../../assets/images/profile/mobile/profile_flipper_2/3.png"
+
+const flipper1 = [profile_flipper_1_img1, profile_flipper_1_img2, profile_flipper_1_img3];
+const flipper2 = [profile_flipper_2_img1, profile_flipper_2_img2, profile_flipper_2_img3];
 
 export const ProfileDesc = () => {
   const { width } = useWindowDimensions();
 
+  const image_1 = useMemo(() => width > 600 ? img1 : mobile_img1, [width]);
+  const image_2 = useMemo(() => width > 600 ? img2 : mobile_img2, [width]);
+
 
   return (
     <>
-      <MobileImgOnText
-        id="profile-career"
-        imgHeight={width < 600 ? "45rem" : "60rem"}
-        brightness={true}
-        brightnessValue="80%"
-        img={img1}
+      <ScrollTextToImage
+        image={image_1}
         text={width > 600 ? "Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.               An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few." :
           <>
             <p>
@@ -33,41 +43,34 @@ export const ProfileDesc = () => {
       />
 
       {width < 600 && (
-        <AnimatedContent
-          delay={0}
-          config={{
-            tension: 60,
-            friction: 20,
-          }}
-          distance={50}
-        >
-          <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
-            <img src={mobile_img_1} />
-            <img src={mobile_img_2} />
-          </div>
-        </AnimatedContent>
+        <ImageSlider images={flipper1} />
       )
       }
 
-      <MobileImgOnText
-        id="gemstone-storyteller"
-        brightness={false}
-        img={img2}
-        imgHeight={width < 600 ? "45rem" : "60rem"}
+      <ScrollTextToImage
         heading={<>
           From A Travel Enthusiast
           <br />
           to A Gemstone Storyteller
         </>}
-        text="A connoisseur of gems and jewellery (and given her tourism background), Richa started curating and executing 'Gem Journeys' to mines, manufacturing hubs, artist studios, and museums in 2014. The objective: to learn and become a more discerning collector. The success of her first trip led to more with gem-enthusiasts from around the world who joined her adventures."
+        image={image_2}
+        text={
+          width > 600 ? "A connoisseur of gems and jewellery (and given her tourism background), Richa started curating and executing 'Gem Journeys' to mines, manufacturing hubs, artist studios, and museums in 2014. The objective: to learn and become a more discerning collector. The success of her first trip led to more with gem-enthusiasts from around the world who joined her adventures." :
+            <>
+              <p>
+                A connoisseur of gems and jewellery (and given her tourism background), Richa started curating and executing 'Gem Journeys' to mines, manufacturing hubs, artist studios, and museums in 2014. The objective: to learn and become a more discerning collector. The success of her first trip led to more with gem-enthusiasts from around the world who joined her adventures.
+              </p>
+            </>
+        }
       />
 
       {width < 600 && (
-        <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
-          <img src={mobile_img_3} />
-        </div>
+        <ImageSlider images={flipper2} />
       )
       }
+
+
+
     </>
   );
 };

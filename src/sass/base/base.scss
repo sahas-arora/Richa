@@ -10,7 +10,7 @@ x::after {
 body {
   background-color: #141414;
   cursor: url('../assets/images/Cursor.png') !important;
-  
+
 }
 
 img {
@@ -63,12 +63,12 @@ h4 {
 }
 
 p {
-  font-family: "AzSRegular";
+  font-family: "Inter";
   font-size: 1.3rem;
   color: white;
 
   @include respond(phone) {
-    font-size: clamp(1.3rem, 3vw, 1.85rem);
+    font-size: 14px;
     color: white;
   }
 }

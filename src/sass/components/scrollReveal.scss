@@ -2,38 +2,39 @@
 @import "../abstract/mixins.scss";
 
 .scroll-reveal {
-    margin: 20px 0;
+  margin: 20px 0;
 
-  }
-  
-  .scroll-reveal-text {
-    font-size: clamp(1.6rem, 4vw, 1.85rem);
-    line-height: 3.5rem;
-    font-weight: 100;
-    width: 90%;
-    font-family: Inter;
-    
-    @include respond(tab-land) {
-      font-size: clamp(1.6rem, 4vw, 1.75rem);
-    }
-    @include respond(tab-port) {
-      font-size: clamp(1.6rem, 4vw, 1.5rem); 
-    }
-    @include respond(phone) {
-      font-size: clamp(1.3rem, 3vw, 1.85rem);
-      text-align: justify;
-      line-height: 2rem;
-      width: 100%;
-      color: white;
-    }
-  }
-  
-  .word {
-    display: inline-block;
-    color: $color-lightish-grey;
+}
 
-    @include respond(phone) {
-      color: white;
-    }
+.scroll-reveal-text {
+  font-size: clamp(1.6rem, 4vw, 1.85rem);
+  line-height: 3.5rem;
+  font-weight: 100;
+  width: 100%;
+  font-family: Inter;
+
+  @include respond(tab-land) {
+    font-size: clamp(1.6rem, 4vw, 1.75rem);
   }
-  
+
+  @include respond(tab-port) {
+    font-size: clamp(1.6rem, 4vw, 1.5rem);
+  }
+
+  @include respond(phone) {
+    font-size: 14px;
+    text-align: justify;
+    line-height: 2rem;
+    width: 100%;
+    color: white;
+  }
+}
+
+.word {
+  display: inline-block;
+  color: $color-lightish-grey;
+
+  @include respond(phone) {
+    color: white;
+  }
+}
