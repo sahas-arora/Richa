@@ -14,7 +14,6 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
     return (
 
         <>
-
             <AnimatedContent
                 initialOpacity={0}
                 distance={10}
@@ -30,11 +29,11 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                 {renderProcessHeading && <GradientText
                     animationSpeed={2}
                     className="profile--researchTitle"
-                    style={{ margin: "3rem auto 3rem auto" }}
+                    style={{ margin: width > 600 ? "3rem auto 3rem auto" : "0rem auto 0 auto", fontSize: width < 600 && "1.5rem" }}
                     textAlign="center"
                 >
-                    RICHA'S PROCESS <br />
-                    INCLUDES SIX STEPS:
+                    RICHA'S PROCESS{width > 600 && <br />}
+                    {width < 600 && " "}INCLUDES SIX STEPS:
                 </GradientText>
                 }
 

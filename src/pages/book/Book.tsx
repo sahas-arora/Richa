@@ -32,10 +32,10 @@ export const Book = () => {
         <div className="campaigns-container">
             <BookHeader />
             {width < 600 &&
-                <>
-                    <SplitText text="THE BOOK" className="profile--heading-container-text" />
-                    <div style={{ height: "5vh" }} />
-                </>
+                <div style={{ width: "100%", display: "flex", justifyContent: "center", marginTop: "40px" }}>
+                    <SplitText customStyles={{ textAlign: "center" }} text="THE BOOK" className="profile--heading-container-text" />
+                    <div style={{ height: "15vh" }} />
+                </div>
             }
 
             {width > 600 && <div style={{ height: "10vh" }} />}

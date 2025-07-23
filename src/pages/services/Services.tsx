@@ -101,12 +101,13 @@ export const Services = () => {
         <div className="services-container">
             <ServicesHeader />
             {width < 600 &&
-                <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+                <div style={{ width: "100%", display: "flex", justifyContent: "center", marginTop: "40px" }}>
                     <SplitText customStyles={{ textAlign: "center" }} text="SERVICES" className="profile--heading-container-text" />
                 </div>
             }
             <div style={{ position: "relative" }} ref={navRef}>
                 <NavServices setCurrentTab={handleTabChange} currentTab={currentTab} />
+                {width > 600 && <div style={{ height: "4vh" }} />}
                 <ServiceContent currentTab={currentTab} />
             </div>
         </div>

@@ -1,3 +1,9 @@
+@import "../../abstract/mixins.scss";
+
 .service-outro-container {
     margin-top: 3rem;
+
+    @include respond(phone) {
+        margin-top: 2rem;
+    }
 }

@@ -165,9 +165,9 @@ export const useServices = () => {
             firstImageBrightnessValue: "",
             secondImageBrightnessValue: "",
             serviceHeading: (
-                <>
+                <div style={{ marginTop: width < 600 && "4rem" }}>
                     ARTICLES
-                </>
+                </div>
             ),
             subContent: "",
             outro: (
@@ -177,7 +177,7 @@ export const useServices = () => {
                     justifyContent: "center",
                     textAlign: "center",
                     width: "90vw",
-                    margin: width > 600 ? "-2rem auto 0 auto" : "3rem auto 0 auto"
+                    margin: width > 600 ? "1rem auto 0 auto" : "3rem auto 0 auto"
                 }}>
                     <GradientText style={{
                         lineHeight: 1.2,
@@ -370,9 +370,9 @@ export const useServices = () => {
             img2Id: "service_pne_2",
             img1Height: "65rem",
             serviceHeading: (
-                <>
+                <div style={{ marginTop: width < 600 && "5rem" }}>
                     PANELS & SPEAKING ENGAGEMENTS
-                </>
+                </div>
             ),
             mobileSubContent: <ImageSlider images={pneFlipperImages} />,
             mobileImgBreak: pne_img_1,

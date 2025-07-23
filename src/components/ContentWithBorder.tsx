@@ -85,18 +85,11 @@ export const ContentWithBorder: FC<ContentWithBorderProps> = ({
     borderRadius: "50%",
     backgroundColor: transparentCircle ? "#000" : backgroundColor,
     pointerEvents: "none", // Make them non-interactive
-    // position: "absolute",
-    // boxSizing: "border-box",
-    // height: pxBorderRadius,
-    // width: pxBorderRadius,
-    // borderRadius: "50%",
-    // backgroundColor: backgroundColor, // now can be transparent
     top,
     left,
     zIndex,
     clipPath,
-    // backdropFilter: backgroundColor === "transparent" ? "blur(0px)" : undefined,
-    // WebkitBackdropFilter: backgroundColor === "transparent" ? "blur(0px)" : undefined,
+
   });
 
   return (

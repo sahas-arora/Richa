@@ -33,6 +33,10 @@
   flex-direction: column;
   gap: 3rem;
 
+  @include respond(phone) {
+    gap: unset;
+  }
+
 
   &--heading-container {
     position: relative;
@@ -272,6 +276,7 @@
     justify-content: center;
 
     @include respond(phone) {
+      margin-top: 3rem;
       margin-left: 1.5rem;
     }
 

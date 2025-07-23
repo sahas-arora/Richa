@@ -12,12 +12,15 @@ export const ImageSlider = ({ images }: { images: string[] }) => {
 
     return (
         <Swiper
+            style={{
+                marginBottom: "2rem"
+            }}
+            loop
             effect={'coverflow'}
             grabCursor={true}
-            loop
             centeredSlides={true}
             slidesPerView={'auto'}
-            initialSlide={3}
+            initialSlide={2}
             coverflowEffect={{
                 rotate: 50,
                 stretch: 0,

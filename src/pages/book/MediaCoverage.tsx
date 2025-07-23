@@ -113,33 +113,10 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
               )
             })}
           </div>
-
-
         </AnimatedContent>
-        {/* 
-        <AnimatedContent>
-          <div className="articles-row" >
-            {mediaCoverageArticles.articles.slice(4, 8).map((article, index) => {
-              return (
-                <motion.div
-                  key={article.id}
-                  className="article-column"
-                  initial={{ opacity: 0, y: 0 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.02, delay: 0.05 }}
-                  whileHover={{ translateY: "-1rem" }}
-                  style={{ marginTop: "-2rem", padding: "0rem" }}
-                >
-                  <ArticleColumn labelWidth="80%" article={article} key={index} />
-                </motion.div>
-              )
-            })}
-          </div>
-        </AnimatedContent> */}
 
         {expandArticles &&
           <AnimatedContent delay={0}>
-
             <div className="articles-row">
               {mediaCoverageArticles.articles.slice(4, mediaCoverageArticles.articles.length).map((article, index) => {
                 return (

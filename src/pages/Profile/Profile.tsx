@@ -160,6 +160,8 @@ export const Profile = (): React.JSX.Element => {
 
       {renderCluster}
 
+      {width < 600 && <div style={{ height: "40px" }} />}
+
       <ScrollTextToImage
         image={richa_journeyBegan_photo}
         heading={"AND THE JOURNEY BEGAN"}
@@ -181,6 +183,8 @@ export const Profile = (): React.JSX.Element => {
       }
 
       {width > 600 && <div style={{ height: "5vh" }} />}
+      {width < 600 && <div style={{ height: "50px" }} />}
+
 
       <ScrollTextToImage
         image={richa_outro_photo}
