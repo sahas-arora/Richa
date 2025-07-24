@@ -4,7 +4,7 @@ import GradientText from "../../components/GradientText";
 import TiltedCard from "../../components/TiltedCard";
 import { ReactNode } from "react";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import { ImageSlider } from "../../components/mobile/ImageSlider";
+import ImageCarousel from "../../components/mobile/Carousal";
 
 
 
@@ -28,18 +28,16 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
             >
                 {renderProcessHeading && <GradientText
                     className="profile--researchTitle"
-                    style={{ margin: width > 600 ? "3rem auto 3rem auto" : "0rem auto 0 auto", fontSize: width < 600 && "1.5rem" }}
-                    textAlign="center"
+                    style={{ margin: width > 600 ? "3rem 0 3rem 10rem" : "0rem auto 0 auto", fontSize: width < 600 && "1.5rem" }}
+                    textAlign="left"
                 >
-                    RICHA'S PROCESS
-                    <br />
-                    INCLUDES SIX STEPS:
+                    RICHA'S PROCESS:
                 </GradientText>
                 }
 
                 {width < 600 && mobileFlipperImages && (
                     <div style={{ marginBottom: "4rem" }}>
-                        <ImageSlider images={mobileFlipperImages} />
+                        <ImageCarousel images={mobileFlipperImages} />
                     </div>
                 )}
 

@@ -42,7 +42,6 @@ export const Book = () => {
 
 
             <Sticky
-                textOffset={width < 600 ? 5 : 10}
                 image={bookIntroImage}
                 heading={<>
                     NO STONE UNTURNED:

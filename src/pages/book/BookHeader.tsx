@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import Cluster from "../../components/Cluster";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import { ImageSlider } from "../../components/mobile/ImageSlider";
+import ImageCarousel from "../../components/mobile/Carousal";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/book/header/desktop/*.png",
@@ -40,7 +40,7 @@ const BookHeader = () => {
         fontSize: "6rem"
       }}
     /> : (
-      <ImageSlider images={mobileImages} />
+      <ImageCarousel images={mobileImages} />
     )
   }, [width]);
 

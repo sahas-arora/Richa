@@ -4,7 +4,6 @@ import mobile_img1 from "../../assets/images/profile/richa_profile_mobile_1.png"
 import mobile_img2 from "../../assets/images/profile/richa_profile_mobile_2.png";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { useMemo } from "react";
-import { ImageSlider } from "../../components/mobile/ImageSlider";
 
 import profile_flipper_1_img1 from "../../assets/images/profile/mobile/profile_flipper_1/1.png";
 import profile_flipper_1_img2 from "../../assets/images/profile/mobile/profile_flipper_1/2.png";
@@ -14,6 +13,7 @@ import profile_flipper_2_img1 from "../../assets/images/profile/mobile/profile_f
 import profile_flipper_2_img2 from "../../assets/images/profile/mobile/profile_flipper_2/2.png";
 import profile_flipper_2_img3 from "../../assets/images/profile/mobile/profile_flipper_2/3.png"
 import Sticky from "../../components/Sticky";
+import ImageCarousel from "../../components/mobile/Carousal";
 
 const flipper1 = [profile_flipper_1_img1, profile_flipper_1_img2, profile_flipper_1_img3];
 const flipper2 = [profile_flipper_2_img1, profile_flipper_2_img2, profile_flipper_2_img3];
@@ -34,7 +34,7 @@ export const ProfileDesc = () => {
       />
       {width < 600 && (
 
-        <ImageSlider images={flipper1}
+        <ImageCarousel images={flipper1}
         />
       )
       }
@@ -57,7 +57,7 @@ export const ProfileDesc = () => {
       />
 
       {width < 600 && (
-        <ImageSlider images={flipper2} />
+        <ImageCarousel images={flipper2} />
       )
       }
 

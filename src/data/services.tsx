@@ -54,7 +54,6 @@ import AnimatedContent from "../components/AnimatedContent";
 import GradientText from "../components/GradientText";
 import useWindowDimensions from "../hooks/useWindowDimensions";
 import { useNavigate } from "react-router-dom";
-import { ImageSlider } from "../components/mobile/ImageSlider";
 
 import dc_mobile_flipper_1 from "../assets/images/services/campaigns/mobile/digital_campaigns_flipper/1.png";
 import dc_mobile_flipper_2 from "../assets/images/services/campaigns/mobile/digital_campaigns_flipper/2.png";
@@ -67,6 +66,7 @@ import masterclass_mobile_flipper_3 from "../assets/images/services/masterclasse
 import pne_mobile_flipper_1 from "../assets/images/services/pne/mobile/services_pne_flipper/1.png";
 import pne_mobile_flipper_2 from "../assets/images/services/pne/mobile/services_pne_flipper/2.png";
 import pne_mobile_flipper_3 from "../assets/images/services/pne/mobile/services_pne_flipper/3.png";
+import ImageCarousel from "../components/mobile/Carousal";
 
 const campaignsFlipperImages = [dc_mobile_flipper_1, dc_mobile_flipper_2, dc_mobile_flipper_3];
 const masterclassFlipperImages = [masterclass_mobile_flipper_1, masterclass_mobile_flipper_2, masterclass_mobile_flipper_3];
@@ -340,7 +340,7 @@ export const useServices = () => {
             firstImageBrightnessValue: "",
             secondImageBrightnessValue: "",
             img1Height: "60rem",
-            mobileSubContent: <ImageSlider images={masterclassFlipperImages} />,
+            mobileSubContent: <ImageCarousel images={masterclassFlipperImages} />,
             serviceHeading: (
                 <>
                     MASTERCLASSES
@@ -379,7 +379,7 @@ export const useServices = () => {
                     PANELS & SPEAKING ENGAGEMENTS
                 </div>
             ),
-            mobileSubContent: <ImageSlider images={pneFlipperImages} />,
+            mobileSubContent: <ImageCarousel images={pneFlipperImages} />,
             mobileImgBreak: pne_img_1,
             outro: (<ServiceOutroContent
                 titledCardImg1={pne_img_1_outro}

@@ -18,7 +18,6 @@ import img5 from "../../assets/images/profile/collage/5.png";
 import cursorImg from "../../assets/images/Cursor.png";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { useMemo } from "react";
-import { ImageSlider } from "../../components/mobile/ImageSlider";
 
 
 
@@ -26,6 +25,7 @@ import profile_flipper_3_img1 from "../../assets/images/profile/mobile/profile_f
 import profile_flipper_3_img2 from "../../assets/images/profile/mobile/profile_flipper_3/2.png";
 import profile_flipper_3_img3 from "../../assets/images/profile/mobile/profile_flipper_3/3.png";
 import Sticky from "../../components/Sticky";
+import ImageCarousel from "../../components/mobile/Carousal";
 
 
 const images = [img1, img2, img3, "", img5];
@@ -163,7 +163,6 @@ export const Profile = (): React.JSX.Element => {
       <Sticky
         image={richa_journeyBegan_photo}
         heading={"AND THE JOURNEY BEGAN"}
-        textOffset={width < 600 ? 5 : 10}
         text={
           width > 600
             ?
@@ -181,7 +180,7 @@ export const Profile = (): React.JSX.Element => {
       />
 
       {width < 600 && (
-        <ImageSlider images={flipper3} />
+        <ImageCarousel images={flipper3} />
       )
       }
 
@@ -190,7 +189,6 @@ export const Profile = (): React.JSX.Element => {
 
       <Sticky
         image={richa_outro_photo}
-        textOffset={width < 600 ? 5 : 12}
         heading={
           <>
             Research-led

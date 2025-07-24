@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 import Cluster from "../../components/Cluster";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import { ImageSlider } from "../../components/mobile/ImageSlider";
-
+import ImageCarousel from "../../components/mobile/Carousal";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../../assets/images/services/serviceIntro/desktop/*.png",
@@ -15,8 +14,6 @@ const mobileImagesMap: Record<string, { default: string }> = import.meta.glob(
   { eager: true }
 );
 const mobileImages = Object.values(mobileImagesMap).map((mod) => mod.default);
-
-
 
 export const ServicesHeader = () => {
   const { width } = useWindowDimensions();
@@ -40,7 +37,7 @@ export const ServicesHeader = () => {
       />
     }
 
-    return <ImageSlider images={mobileImages} />
+    return <ImageCarousel images={mobileImages} />
   }, [width]);
 
   return (

@@ -1,48 +1,57 @@
-// import useEmblaCarousel from 'embla-carousel-react'
+import { useEffect, useRef } from "react";
 
+type ImageCarouselProps = {
+    images: string[];
+};
 
-// import React, {
-//     ComponentPropsWithRef,
-//     useCallback,
-//     useEffect,
-//     useState
-// } from 'react'
-// import { EmblaCarouselType, EmblaOptionsType } from 'embla-carousel'
+const ImageCarousel = ({ images }: ImageCarouselProps) => {
+    const containerRef = useRef<HTMLDivElement>(null);
 
+    // Tripled array: [img1, img2, img3, img1, img2, img3, img1, img2, img3]
+    const loopedImages = [...images, ...images, ...images];
 
-// type IPropType = {
-//     slides: number[]
-//     options?: EmblaOptionsType
-// }
+    const centerIndex = images.length; // start from the 2nd set
 
-// const EmblaCarousel: React.FC<IPropType> = (props) => {
-//     const { slides, options } = props
-//     const [emblaRef] = useEmblaCarousel(options)
+    useEffect(() => {
+        const container = containerRef.current;
+        if (!container) return;
 
+        const slide = container.querySelectorAll(".carousel-slide")[centerIndex];
+        const containerWidth = container.offsetWidth;
+        const slideWidth = (slide as HTMLElement).offsetWidth;
+        container.scrollLeft = (slide as HTMLElement).offsetLeft - (containerWidth - slideWidth) / 2;
+    }, [centerIndex]);
 
-//     return (
-//         <section className="embla">
-//             <div className="embla__viewport" ref={emblaRef}>
-//                 <div className="embla__container">
-//                     {slides.map((img, index) => (
-//                         <img key={index} src={img} style={{
-//                             height: "auto",
-//                             // width: "60vw",
-//                             margin: "2rem"
-//                         }} />
+    const handleScroll = () => {
+        const container = containerRef.current;
+        if (!container) return;
 
-//                     ))}
-//                 </div>
-//             </div>
+        const scrollLeft = container.scrollLeft;
+        const slides = container.querySelectorAll(".carousel-slide");
+        const slideWidth = (slides[0] as HTMLElement).offsetWidth + 16; // 16px = approximate gap
 
-//         </section>
-//     )
-// }
+        const totalSlides = loopedImages.length;
+        const totalWidth = slideWidth * totalSlides;
 
+        const centerOffset = slideWidth * images.length;
 
+        // Scroll reset logic (true loop)
+        if (scrollLeft <= slideWidth) {
+            container.scrollLeft = scrollLeft + centerOffset;
+        } else if (scrollLeft >= totalWidth - centerOffset - slideWidth) {
+            container.scrollLeft = scrollLeft - centerOffset;
+        }
+    };
 
+    return (
+        <div className="carousel" ref={containerRef} onScroll={handleScroll}>
+            {loopedImages.map((src, i) => (
+                <div className="carousel-slide" key={i}>
+                    <img src={src} alt={`slide-${i}`} />
+                </div>
+            ))}
+        </div>
+    );
+};
 
-
-
-
-// export default EmblaCarousel
+export default ImageCarousel;

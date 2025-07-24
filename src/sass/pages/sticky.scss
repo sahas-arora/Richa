@@ -1,31 +1,63 @@
 @import "../abstract/mixins.scss";
 
-.sticky-parent {
-    width: 95vw;
-    margin: 0 auto;
-}
+// .sticky-parent {
+//     width: 95vw;
+//     margin: 0 auto;
+// }
+
+// .sticky-cont {
+//     height: 73vh;
+//     background-size: contain;
+//     width: 95vw;
+//     background-repeat: no-repeat;
+//     margin: 0 auto;
+//     background-position: center;
+
+//     @include respond (phone) {
+//         background-size: cover;
+//         width: 100vw;
+//         height: 70vh;
+//         margin: 0 auto;
+//     }
+// }
+
+// .sticky-item {
+//     color: white;
+//     // border: 1px solid green;
+//     position: sticky;
+//     top: 40%;
+//     width: 80%;
+//     margin: 0 auto;
+// }
 
 .sticky-cont {
-    height: 73vh;
-    background-size: contain;
-    width: 95vw;
-    background-repeat: no-repeat;
-    margin: 0 auto;
-    background-position: center;
+    position: relative;
+    width: 100vw;
+}
 
-    @include respond (phone) {
-        background-size: cover;
-        width: 100vw;
-        height: 70vh;
-        margin: 0 auto;
+.sticky-text {
+    position: sticky;
+    top: 20%;
+    z-index: 1;
+    width: 60%;
+    margin: 0 auto;
+    padding: 20px 0;
+
+    @include respond(phone) {
+
+        width: 80%;
     }
 }
 
-.sticky-item {
-    color: white;
-    // border: 1px solid green;
-    position: sticky;
-    top: 40%;
-    width: 80%;
-    margin: 0 auto;
+.sticky-img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90vw;
+
+    @include respond(phone) {
+        width: 100vw;
+        object-fit: cover;
+    }
 }
