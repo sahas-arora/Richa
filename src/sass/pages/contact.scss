@@ -20,6 +20,7 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
   &::after {
     content: "";
     height: 10vh;
@@ -78,7 +79,7 @@
     @include respond(phone) {
       max-width: 100%;
       flex: 1;
-      padding:4rem;
+      padding: 4rem;
     }
 
     h2 {
@@ -100,7 +101,7 @@
       border-bottom: 1px solid #737b7d;
       background-color: transparent;
       color: white;
-      
+
 
       &::placeholder {
         font-size: 1.3rem;
@@ -151,14 +152,14 @@
       top: 8rem;
       right: -4rem;
       background-color: transparent;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     }
   }
 }
 
 .input-checkbox-container {
   margin-top: 3rem;
-  
+
   span {
     font-size: 1.3rem;
     font-family: AzSLight;
