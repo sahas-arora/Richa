@@ -27,17 +27,21 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                 className="service-outro-container"
             >
                 {renderProcessHeading && <GradientText
-                    animationSpeed={2}
                     className="profile--researchTitle"
                     style={{ margin: width > 600 ? "3rem auto 3rem auto" : "0rem auto 0 auto", fontSize: width < 600 && "1.5rem" }}
                     textAlign="center"
                 >
-                    RICHA'S PROCESS{width > 600 && <br />}
-                    {width < 600 && " "}INCLUDES SIX STEPS:
+                    RICHA'S PROCESS
+                    <br />
+                    INCLUDES SIX STEPS:
                 </GradientText>
                 }
 
-                {width < 600 && mobileFlipperImages && <ImageSlider images={mobileFlipperImages} />}
+                {width < 600 && mobileFlipperImages && (
+                    <div style={{ marginBottom: "4rem" }}>
+                        <ImageSlider images={mobileFlipperImages} />
+                    </div>
+                )}
 
                 <div className="contact-sections" style={{
                     width: "90%",

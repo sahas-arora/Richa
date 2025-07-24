@@ -65,6 +65,7 @@
     h2 {
       padding: 1rem;
       margin: 0 2rem;
+
     }
 
     @include respond(phone) {
@@ -224,7 +225,17 @@
       font-size: 1.3rem;
 
       @include respond(phone) {
+        padding: 0.8rem 0;
         font-size: clamp(1.3rem, 1vw, 1.5rem);
+
+
+        &:first-child {
+          padding: 1.5rem 0 0.8rem 0;
+        }
+
+        &:last-child {
+          padding-bottom: 1.5rem;
+        }
       }
 
       &:hover {

@@ -33,7 +33,6 @@ export const RichaProcesses = () => {
       threshold={0.2}
     >
       <GradientText
-        animationSpeed={2}
         className="profile--researchTitle"
         style={{ margin: "3rem auto 3rem auto" }}
       >

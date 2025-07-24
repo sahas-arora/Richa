@@ -15,7 +15,7 @@ import { useMemo, useState } from "react";
 import { vendorData } from "../../data/shopBook";
 import { AnimatePresence, motion } from "framer-motion";
 import { SplitText } from "../../components/SplitText";
-import ScrollTextToImage from "../../components/ImageOnText";
+import Sticky from "../../components/Sticky";
 
 
 export const Book = () => {
@@ -34,14 +34,15 @@ export const Book = () => {
             {width < 600 &&
                 <div style={{ width: "100%", display: "flex", justifyContent: "center", marginTop: "40px" }}>
                     <SplitText customStyles={{ textAlign: "center" }} text="THE BOOK" className="profile--heading-container-text" />
-                    <div style={{ height: "15vh" }} />
+                    {/* <div style={{ height: "15vh" }} /> */}
                 </div>
             }
 
             {width > 600 && <div style={{ height: "10vh" }} />}
 
 
-            <ScrollTextToImage
+            <Sticky
+                textOffset={width < 600 && 5}
                 image={bookIntroImage}
                 heading={<>
                     NO STONE UNTURNED:
@@ -75,7 +76,6 @@ export const Book = () => {
                 className="shop-book-container"
             >
                 <GradientText
-                    animationSpeed={2}
                     className="profile--researchTitle"
                     style={{ margin: "3rem auto 3rem auto" }}
                 >
@@ -99,7 +99,9 @@ export const Book = () => {
                                 position: isOpen ? "absolute" : "inherit",
                                 width: "100%",
                                 top: "0%",
-                                padding: isOpen && width < 600 && "1rem"
+                                padding: isOpen && width < 600 && "1rem",
+                                background: "linear-gradient(97deg, rgba(201, 176, 131, 0.2) 0%, rgba(102, 102, 102, 0.2) 77%, rgba(217, 217, 217, 0.2) 100%)"
+
                             }}>
                             {!isOpen
                                 ?
@@ -227,7 +229,7 @@ export const Book = () => {
 
 
                 </div>
-            </AnimatedContent>
+            </AnimatedContent >
 
 
             {width > 600 && <div className="profile--richaDesc" style={{ marginTop: "3rem" }}>
@@ -241,13 +243,14 @@ export const Book = () => {
                 </div>
             </div>
             }
-            {width < 600 && (
-                <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
-                    <img src={book_outro_mobile} />
-                </div>
-            )
+            {
+                width < 600 && (
+                    <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
+                        <img src={book_outro_mobile} />
+                    </div>
+                )
             }
 
-        </div>
+        </div >
     )
 }

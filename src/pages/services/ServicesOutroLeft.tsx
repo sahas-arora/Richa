@@ -15,7 +15,6 @@ export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH" }: { 
                     margin: "0",
                     textAlign: width > 600 ? "left" : "center"
                 }}
-                animationSpeed={2}
             >
                 {heading}
             </GradientText>
