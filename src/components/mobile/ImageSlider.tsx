@@ -1,7 +1,6 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow } from "swiper/modules";
 
-
 import 'swiper/swiper-bundle.css';
 
 export const ImageSlider = ({ images }: { images: string[] }) => {
@@ -12,9 +11,7 @@ export const ImageSlider = ({ images }: { images: string[] }) => {
 
     return (
         <Swiper
-            style={{
-                marginBottom: "2rem"
-            }}
+
             loop={true}
             effect={'coverflow'}
             grabCursor={true}

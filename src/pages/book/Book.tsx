@@ -15,7 +15,7 @@ import { useMemo, useState } from "react";
 import { vendorData } from "../../data/shopBook";
 import { AnimatePresence, motion } from "framer-motion";
 import { SplitText } from "../../components/SplitText";
-import ScrollTextToImage from "../../components/ImageOnText";
+import Sticky from "../../components/Sticky";
 
 
 export const Book = () => {
@@ -34,14 +34,14 @@ export const Book = () => {
             {width < 600 &&
                 <div style={{ width: "100%", display: "flex", justifyContent: "center", marginTop: "40px" }}>
                     <SplitText customStyles={{ textAlign: "center" }} text="THE BOOK" className="profile--heading-container-text" />
-                    <div style={{ height: "15vh" }} />
+                    {/* <div style={{ height: "15vh" }} /> */}
                 </div>
             }
 
             {width > 600 && <div style={{ height: "10vh" }} />}
 
 
-            <ScrollTextToImage
+            <Sticky
                 image={bookIntroImage}
                 heading={<>
                     NO STONE UNTURNED:

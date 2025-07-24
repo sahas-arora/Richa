@@ -18,7 +18,6 @@ import img5 from "../../assets/images/profile/collage/5.png";
 import cursorImg from "../../assets/images/Cursor.png";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { useMemo } from "react";
-import ScrollTextToImage from "../../components/ImageOnText";
 import { ImageSlider } from "../../components/mobile/ImageSlider";
 
 
@@ -161,7 +160,6 @@ export const Profile = (): React.JSX.Element => {
 
       {renderCluster}
 
-      {width < 600 && <div style={{ height: "40px" }} />}
 
       <Sticky
         image={richa_journeyBegan_photo}
@@ -188,7 +186,6 @@ export const Profile = (): React.JSX.Element => {
       }
 
       {width > 600 && <div style={{ height: "5vh" }} />}
-      {width < 600 && <div style={{ height: "50px" }} />}
 
 
       <Sticky

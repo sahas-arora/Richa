@@ -3,7 +3,6 @@
 .sticky-parent {
     width: 80vw;
     margin: 0 auto;
-    border: 1px solid red;
 }
 
 .sticky-cont {
@@ -11,10 +10,11 @@
     // border: 1px solid red;
     // border: 1px solid red;
     height: 73vh;
-    background-size: cover;
-    width: 80vw;
+    background-size: contain;
+    width: 90vw;
     background-repeat: no-repeat;
     margin: 0 auto;
+    background-position: center;
 
     @include respond (phone) {
         background-size: cover;

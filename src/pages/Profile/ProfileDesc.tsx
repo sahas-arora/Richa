@@ -3,7 +3,6 @@ import img2 from "../../assets/images/profile/enthu2.png";
 import mobile_img1 from "../../assets/images/profile/richa_profile_mobile_1.png";
 import mobile_img2 from "../../assets/images/profile/richa_profile_mobile_2.png";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import ScrollTextToImage from "../../components/ImageOnText";
 import { useMemo } from "react";
 import { ImageSlider } from "../../components/mobile/ImageSlider";
 
@@ -14,7 +13,6 @@ import profile_flipper_1_img3 from "../../assets/images/profile/mobile/profile_f
 import profile_flipper_2_img1 from "../../assets/images/profile/mobile/profile_flipper_2/1.png";
 import profile_flipper_2_img2 from "../../assets/images/profile/mobile/profile_flipper_2/2.png";
 import profile_flipper_2_img3 from "../../assets/images/profile/mobile/profile_flipper_2/3.png"
-import Carousel from "../../components/mobile/Carousal";
 import Sticky from "../../components/Sticky";
 
 const flipper1 = [profile_flipper_1_img1, profile_flipper_1_img2, profile_flipper_1_img3];
@@ -34,11 +32,12 @@ export const ProfileDesc = () => {
         text={"Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.               An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few."
         }
       />
+      {width < 600 && (
 
-      {/* {width < 600 && (
-        // <Carousel items={flipper1} />
+        <ImageSlider images={flipper1}
+        />
       )
-      } */}
+      }
 
       <Sticky
         heading={<>

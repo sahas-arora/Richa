@@ -1,7 +1,6 @@
 import { useMemo } from "react"
 import { useServices } from "../../data/services";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import ScrollTextToImage from "../../components/ImageOnText";
 import Sticky from "../../components/Sticky";
 
 

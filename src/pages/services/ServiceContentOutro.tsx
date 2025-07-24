@@ -37,7 +37,12 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                 </GradientText>
                 }
 
-                {width < 600 && mobileFlipperImages && <ImageSlider images={mobileFlipperImages} />}
+                {width < 600 && mobileFlipperImages && (
+                    <div style={{ marginBottom: "4rem" }}>
+                        <ImageSlider images={mobileFlipperImages} />
+
+                    </div>
+                )}
 
                 <div className="contact-sections" style={{
                     width: "90%",

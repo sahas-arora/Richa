@@ -171,7 +171,7 @@ export const useServices = () => {
             firstImageBrightnessValue: "",
             secondImageBrightnessValue: "",
             serviceHeading: (
-                <div style={{ marginTop: width < 600 && "4rem" }}>
+                <div style={{}}>
                     ARTICLES
                 </div>
             ),
@@ -376,7 +376,7 @@ export const useServices = () => {
             img2Id: "service_pne_2",
             img1Height: "65rem",
             serviceHeading: (
-                <div style={{ marginTop: width < 600 && "5rem" }}>
+                <div style={{}}>
                     PANELS & SPEAKING ENGAGEMENTS
                 </div>
             ),
