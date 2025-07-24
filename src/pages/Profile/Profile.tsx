@@ -163,7 +163,7 @@ export const Profile = (): React.JSX.Element => {
       <Sticky
         image={richa_journeyBegan_photo}
         heading={"AND THE JOURNEY BEGAN"}
-        textOffset={width < 600 && 5}
+        textOffset={width < 600 ? 5 : 10}
         text={
           width > 600
             ?
@@ -190,7 +190,7 @@ export const Profile = (): React.JSX.Element => {
 
       <Sticky
         image={richa_outro_photo}
-        textOffset={width < 600 && 5}
+        textOffset={width < 600 ? 5 : 12}
         heading={
           <>
             Research-led

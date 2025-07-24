@@ -1,17 +1,14 @@
 @import "../abstract/mixins.scss";
 
 .sticky-parent {
-    width: 90vw;
+    width: 95vw;
     margin: 0 auto;
 }
 
 .sticky-cont {
-    height: 40vh;
-    // border: 1px solid red;
-    // border: 1px solid red;
     height: 73vh;
     background-size: contain;
-    width: 90vw;
+    width: 95vw;
     background-repeat: no-repeat;
     margin: 0 auto;
     background-position: center;
@@ -29,6 +26,6 @@
     // border: 1px solid green;
     position: sticky;
     top: 40%;
-    width: 80%;
+    width: 70%;
     margin: 0 auto;
 }
