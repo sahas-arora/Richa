@@ -31,8 +31,9 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                     style={{ margin: width > 600 ? "3rem auto 3rem auto" : "0rem auto 0 auto", fontSize: width < 600 && "1.5rem" }}
                     textAlign="center"
                 >
-                    RICHA'S PROCESS{width > 600 && <br />}
-                    {width < 600 && " "}INCLUDES SIX STEPS:
+                    RICHA'S PROCESS
+                    <br />
+                    INCLUDES SIX STEPS:
                 </GradientText>
                 }
 

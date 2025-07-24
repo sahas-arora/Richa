@@ -42,7 +42,7 @@ export const Book = () => {
 
 
             <Sticky
-                textOffset={width < 600 && 7.5}
+                textOffset={width < 600 && 5}
                 image={bookIntroImage}
                 heading={<>
                     NO STONE UNTURNED:
@@ -99,7 +99,9 @@ export const Book = () => {
                                 position: isOpen ? "absolute" : "inherit",
                                 width: "100%",
                                 top: "0%",
-                                padding: isOpen && width < 600 && "1rem"
+                                padding: isOpen && width < 600 && "1rem",
+                                background: "linear-gradient(97deg, rgba(201, 176, 131, 0.2) 0%, rgba(102, 102, 102, 0.2) 77%, rgba(217, 217, 217, 0.2) 100%)"
+
                             }}>
                             {!isOpen
                                 ?
@@ -227,7 +229,7 @@ export const Book = () => {
 
 
                 </div>
-            </AnimatedContent>
+            </AnimatedContent >
 
 
             {width > 600 && <div className="profile--richaDesc" style={{ marginTop: "3rem" }}>
@@ -241,13 +243,14 @@ export const Book = () => {
                 </div>
             </div>
             }
-            {width < 600 && (
-                <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
-                    <img src={book_outro_mobile} />
-                </div>
-            )
+            {
+                width < 600 && (
+                    <div style={{ padding: "0 3rem", width: "100%", display: "flex", flexDirection: "column", gap: "3rem" }}>
+                        <img src={book_outro_mobile} />
+                    </div>
+                )
             }
 
-        </div>
+        </div >
     )
 }
