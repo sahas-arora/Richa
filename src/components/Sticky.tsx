@@ -37,7 +37,6 @@ const Sticky = ({ text, image, heading, imageOffset = 10, textOffset = 10 }: { t
                             lineHeight: 1.2,
                         }}
                         textAlign="center"
-                        animationSpeed={2}
                         className="profile--richaEnthusiast"
                     >
                         {heading}

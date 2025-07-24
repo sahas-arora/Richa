@@ -27,7 +27,6 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                 className="service-outro-container"
             >
                 {renderProcessHeading && <GradientText
-                    animationSpeed={2}
                     className="profile--researchTitle"
                     style={{ margin: width > 600 ? "3rem auto 3rem auto" : "0rem auto 0 auto", fontSize: width < 600 && "1.5rem" }}
                     textAlign="center"
@@ -40,7 +39,6 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                 {width < 600 && mobileFlipperImages && (
                     <div style={{ marginBottom: "4rem" }}>
                         <ImageSlider images={mobileFlipperImages} />
-
                     </div>
                 )}
 

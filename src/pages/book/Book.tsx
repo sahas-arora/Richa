@@ -42,6 +42,7 @@ export const Book = () => {
 
 
             <Sticky
+                textOffset={width < 600 && 7.5}
                 image={bookIntroImage}
                 heading={<>
                     NO STONE UNTURNED:
@@ -75,7 +76,6 @@ export const Book = () => {
                 className="shop-book-container"
             >
                 <GradientText
-                    animationSpeed={2}
                     className="profile--researchTitle"
                     style={{ margin: "3rem auto 3rem auto" }}
                 >

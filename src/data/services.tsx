@@ -189,7 +189,7 @@ export const useServices = () => {
                         lineHeight: 1.2,
                         // marginBottom: width > 600 ? "2rem" : "1rem"
                     }}
-                        animationSpeed={2} className="profile--richaEnthusiast">
+                        className="profile--richaEnthusiast">
                         EXPLORE ALL ARTICLES
                     </GradientText>
                     {width > 600 && <div className="book-nav-wrapper-2"
@@ -247,9 +247,8 @@ export const useServices = () => {
                                         top: "0",
                                     }}>
                                     {articleCategories.map((article, index) => {
-                                        console.log("HELLOW : ", article.toLowerCase().replace(/\s+/g, '-'))
                                         return (
-                                            <h2 style={{ fontSize: "0.8rem" }} key={index}>
+                                            <h2 style={{ fontSize: "1.2rem" }} key={index}>
                                                 <a
                                                     href={`/articles#${article.toLowerCase().replace(/\s+/g, '-')}`}
                                                     style={{

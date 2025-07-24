@@ -89,7 +89,6 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
       threshold={0.2}
     >
       <GradientText
-        animationSpeed={2}
         className="profile--researchTitle"
         style={{ margin: width > 600 ? "10rem auto 4rem auto" : "3rem auto" }}
       >

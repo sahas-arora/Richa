@@ -104,7 +104,6 @@ export const Profile = (): React.JSX.Element => {
         <img src={profileCutoutImage} />
       </AnimatedContent>
       {width > 600 && <GradientText
-        animationSpeed={2}
         style={{ alignSelf: "center", marginTop: "-3rem" }}
         className="profile--richaName"
       >

@@ -47,7 +47,6 @@ export const MobileImgOnText = ({
                         marginBottom: width > 600 ? "2rem" : "1rem",
                     }}
                     textAlign="center"
-                    animationSpeed={2}
                     className="profile--richaEnthusiast"
                 >
                     {heading}

@@ -12,10 +12,13 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
     const renderServiceData = useMemo(() => {
         if (!currentService) return;
 
+        const textOffset = currentService.id === 5 ? 5 : currentService.id === 4 ? 10 : 10;
+
         return (
             <>
-                {/* <div style={{ height: "4vh" }} /> */}
+                <div style={{ marginTop: currentService.id === 5 && "-2rem" }} />
                 <Sticky
+                    textOffset={textOffset}
                     image={currentService.firstSectionImg}
                     text={currentService.firstSectionText}
                     heading={currentService.serviceHeading}
