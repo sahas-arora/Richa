@@ -7,8 +7,8 @@ import { SplitText } from "../../components/SplitText";
 import Cluster from "../../components/Cluster";
 import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
-import richa_mobile_journeyBegan from "../../assets/images/profile/richa_profile_mobile_journeyBegan.png";
-import richa_desktop_journeyBegan from "../../assets/images/profile/richa_profile_desktop_journeyBegan.png";
+// import richa_mobile_journeyBegan from "../../assets/images/profile/richa_profile_mobile_journeyBegan.png";
+// import richa_desktop_journeyBegan from "../../assets/images/profile/richa_profile_desktop_journeyBegan.png";
 import richa_profile_outro_mobile from "../../assets/images/profile/richa_profile_mobile_researchLed.png";
 import richa_profile_outro_desktop from "../../assets/images/profile/richa_profile_desktop_researchLed.png";
 import img1 from "../../assets/images/profile/collage/1.png";
@@ -19,25 +19,23 @@ import cursorImg from "../../assets/images/Cursor.png";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { useMemo } from "react";
 
-
-
-import profile_flipper_3_img1 from "../../assets/images/profile/mobile/profile_flipper_3/1.png";
-import profile_flipper_3_img2 from "../../assets/images/profile/mobile/profile_flipper_3/2.png";
-import profile_flipper_3_img3 from "../../assets/images/profile/mobile/profile_flipper_3/3.png";
+// import profile_flipper_3_img1 from "../../assets/images/profile/mobile/profile_flipper_3/1.png";
+// import profile_flipper_3_img2 from "../../assets/images/profile/mobile/profile_flipper_3/2.png";
+// import profile_flipper_3_img3 from "../../assets/images/profile/mobile/profile_flipper_3/3.png";
 import Sticky from "../../components/Sticky";
-import ImageCarousel from "../../components/mobile/Carousal";
+// import ImageCarousel from "../../components/mobile/Carousal";
 
 
 const images = [img1, img2, img3, "", img5];
 
-const flipper3 = [profile_flipper_3_img1, profile_flipper_3_img2, profile_flipper_3_img3];
+// const flipper3 = [profile_flipper_3_img1, profile_flipper_3_img2, profile_flipper_3_img3];
 
 export const Profile = (): React.JSX.Element => {
   const navigate = useNavigate();
   const { width } = useWindowDimensions();
 
   const richa_outro_photo = useMemo(() => width > 600 ? richa_profile_outro_desktop : richa_profile_outro_mobile, [width]);
-  const richa_journeyBegan_photo = useMemo(() => width > 600 ? richa_desktop_journeyBegan : richa_mobile_journeyBegan, [width]);
+  // const richa_journeyBegan_photo = useMemo(() => width > 600 ? richa_desktop_journeyBegan : richa_mobile_journeyBegan, [width]);
 
   const renderCluster = useMemo(() => {
     if (width < 600) return null;
@@ -159,47 +157,44 @@ export const Profile = (): React.JSX.Element => {
 
       {renderCluster}
 
-
+      {/* 
       <Sticky
         image={richa_journeyBegan_photo}
-        heading={"AND THE JOURNEY BEGAN"}
+        heading={"WHERE THE JOURNEY BEGAN"}
         text={
           width > 600
             ?
-            "Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta. Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council."
+            "Her journey in the gem and jewellery sector began in 2018 when after spending 20 years in various leadership positions within the travel and tourism industry (her last role as Executive Director for STIC Travel Group), she decided to pursue a second career as a writer, journalist and storyteller. The career switch was the result of her experiences and learnings visiting gem mines and manufacturing centres, which started in 2014."
             :
             <>
               <p>
-                Laterally, she began researching jewelry design history, enrolled in a GIA course, documenting her bespoke experiences and learnings on Instagram in 2017. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a curated audience of ~100,000 on Insta.
-              </p>
-              <p>
-                Her style of education via storytelling garnered interest, and engagement for content creation with key press and industry stakeholders. Notable ones include, Gemfields, Robb Report, Art Science Museum (Singapore), Rapaport magazine, Vogue, World Emerald Symposium (Colombia), Natural Diamond Council.
-              </p>
+                Her journey in the gem and jewellery sector began in 2018 when after spending 20 years in various leadership positions within the travel and tourism industry (her last role as Executive Director for STIC Travel Group), she decided to pursue a second career as a writer, journalist and storyteller. The career switch was the result of her experiences and learnings visiting gem mines and manufacturing centres, which started in 2014.</p>
             </>
         }
-      />
+      /> */}
 
-      {width < 600 && (
+      {/* {width < 600 && (
         <ImageCarousel images={flipper3} />
       )
-      }
+      } */}
 
       {width > 600 && <div style={{ height: "5vh" }} />}
 
 
       <Sticky
+        reducePadding={width < 600 ? true : false}
         image={richa_outro_photo}
         heading={
           <>
-            Research-led
-            <br />
-            Writing, Education <br />
-            & Storytelling
+            WHERE THE JOURNEY BEGAN
           </>
         }
         text={
           <>
-            In 2020, Richa was commissioned by coloured gemstone mining and marketing firm, Gemfields to research and write a collection of 24 short adventure stories based on actual events related to coloured stones from Africa. The Book - <span style={{ fontWeight: 500 }}>No Stone Unturned: the hunt for African gems</span> - was published in June 2024 and is available for purchase globally via online retailers like Amazon, Barnes & Noble, WH Smith, Kinokuniya Books, Take A Lot, to name a few. Her efforts led to organic, content driven growth, fetching high scores on social media audits, and a significant, engaged audience."
+            <>
+              Her journey in the gem and jewellery sector began in 2018 when after spending 20 years in various leadership positions within the travel and tourism industry (her last role as Executive Director for STIC Travel Group), she decided to pursue a second career as a writer, journalist and storyteller. The career switch was the result of her experiences and learnings visiting gem mines and manufacturing centres, which started in 2014.
+              Richa's distinctive style of edutainment combines her training as a marketeer with her skills in digital storytelling, research, and communication, to deliver custom campaigns for gem and jewellery brands around the world.
+            </>
           </>
         }
       />

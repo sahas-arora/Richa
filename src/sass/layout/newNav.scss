@@ -102,7 +102,8 @@
 
     @include respond(phone) {
       align-self: center;
-      width: unset;
+      justify-content: flex-end;
+      width: 80%;
       gap: 2rem;
       margin-bottom: 1rem;
     }
@@ -140,13 +141,19 @@
 
     @include respond(phone) {
       flex-direction: column;
-      width: 100%;
-      margin: 5rem 0;
+      width: 80%;
+      margin: 5rem auto;
       text-align: center;
     }
 
     .nav-item {
       position: relative;
+
+      @include respond(phone) {
+        display: flex;
+        justify-content: right;
+
+      }
 
       .sublinks {
         display: none;
@@ -164,8 +171,10 @@
 
         @include respond(phone) {
           position: unset;
-          width: 50%;
-          margin: 1rem auto;
+          width: 60%;
+          align-self: end;
+          margin: 1rem 0;
+          padding: 0.5rem 0;
 
         }
 
@@ -226,5 +235,14 @@
 
     }
 
+  }
+}
+
+.has-sublinks {
+
+  @include respond(phone) {
+    justify-content: right;
+    text-align: right;
+    flex-direction: column;
   }
 }

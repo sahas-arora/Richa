@@ -3,8 +3,9 @@ import GradientText from "../../components/GradientText"
 import { HoveredButton } from "../../components/HoveredButton"
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { ReactNode } from "react";
+import ScrollReveal from "../../components/ScrollReveal";
 
-export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH" }: { heading: string | ReactNode; buttonHeading?: string }) => {
+export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH", lastParaText }: { heading: string | ReactNode; buttonHeading?: string; lastParaText?: string | ReactNode }) => {
     const { width } = useWindowDimensions();
     const navigate = useNavigate();
     return (
@@ -19,6 +20,10 @@ export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH" }: { 
                 {heading}
             </GradientText>
 
+            <ScrollReveal textStyle={{ textAlign: "justify" }} blurStrength={0}>
+                {lastParaText}
+            </ScrollReveal>
+
             <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
                 <HoveredButton
                     onClick={() => {
@@ -30,7 +35,14 @@ export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH" }: { 
                             });
                             return;
                         }
-                        return navigate("/contact")
+                        else {
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            })
+                            return navigate("/contact")
+
+                        }
                     }}
                     text={`${buttonHeading}`}
                     borderWidth="14rem"

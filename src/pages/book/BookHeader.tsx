@@ -39,6 +39,48 @@ const BookHeader = () => {
       headingStyle={{
         fontSize: "6rem"
       }}
+      imageCredits={[
+        "",
+        "Photo: Gupta Family",
+        "Photo: Adrien Banks",
+        "Photo: Chris Johnston",
+        "Photo: GEMFIELDS"
+      ]}
+      imageCreditStyles={[
+        {},
+        {
+          top: "0",
+          left: "85%",
+          // width: "90%",
+          transform: "translate(-50%, 10%)",
+          fontSize: "0.5rem",
+          color: "#141414",
+        },
+        {
+          bottom: "2.5%",
+          left: "7.5%",
+          transform: "translate(-50%, -50%)",
+          color: "#141414",
+          fontSize: "0.5rem",
+        },
+        {
+          bottom: "0",
+          left: "95%",
+          transform: "translate(-50%, -90%)",
+          fontSize: "0.5rem",
+          color: "#141414",
+          width: "60%"
+        },
+        {
+          bottom: "0",
+          left: "100%",
+          transform: "translate(-35%, -100%)",
+          color: "#141414",
+          fontSize: "0.5rem",
+          width: "60%"
+        },
+
+      ]}
     /> : (
       <ImageCarousel images={mobileImages} />
     )

@@ -29,35 +29,33 @@ export const ProfileDesc = () => {
     <>
       <Sticky
         image={image_1}
-        text={"Richa began her career in the travel and tourism industry, spending over two decades as a second-generation entrepreneur, in one of Asia's largest companies in aviation, and luxury travel, STIC Travel Group.               An MBA with a specialisation in marketing, her work involved conceptualising and executing business plans for brands STIC exclusively managed in India, like Virgin Atlantic Airways, Holland America Cruises, United Airlines, Wyndham Hotels & Resorts to name a few."
+        text={"Richa Goyal Sikri is a journalist, gemmologist, digital storyteller, and author of No Stone Unturned: the hunt for African gems (a collection of 24 true short stories). She holds an MBA in Marketing from the International Management Institute, a BCom (Hons) from Delhi University, and is a coloured gemstone specialist having undergone several advance level courses by the Gemological Institute of America (GIA)."
         }
       />
       {width < 600 && (
 
-        <ImageCarousel images={flipper1}
-        />
+        <div style={{ margin: "3rem 0 2rem 0" }}>
+          <ImageCarousel images={flipper1} />
+        </div>
       )
       }
 
       <Sticky
-        heading={<>
-          From A Travel Enthusiast
-          <br />
-          to A Gemstone Storyteller
-        </>}
         image={image_2}
         text={
-          width > 600 ? "A connoisseur of gems and jewellery (and given her tourism background), Richa started curating and executing 'Gem Journeys' to mines, manufacturing hubs, artist studios, and museums in 2014. The objective: to learn and become a more discerning collector. The success of her first trip led to more with gem-enthusiasts from around the world who joined her adventures." :
+          width > 600 ? "Since 2018, Richa has delivered a diverse body of work ranging from bespoke 'Gem Journeys', articles in prestigious publications, presentations, to storytelling campaigns delivered to a highly engaged community of over 98,000 on her Instagram account. In 2020, Gemfields (a leader in responsible gem mining) commissioned Richa to write a book, which was published in 2024 after 4 years of in-depth interviews and research to bring to life 24 adventure stories based on actual events related to African gems. Richa has written & continues to work for several prestigious publications such as Robb Report, ELLE, Harper's Bazaar, Vogue Singapore, India Today, Natural Diamond Council." :
             <>
               <p>
-                A connoisseur of gems and jewellery (and given her tourism background), Richa started curating and executing 'Gem Journeys' to mines, manufacturing hubs, artist studios, and museums in 2014. The objective: to learn and become a more discerning collector. The success of her first trip led to more with gem-enthusiasts from around the world who joined her adventures.
-              </p>
+                Since 2018, Richa has delivered a diverse body of work ranging from bespoke 'Gem Journeys', articles in prestigious publications, presentations, to storytelling campaigns delivered to a highly engaged community of over 98,000 on her Instagram account. In 2020, Gemfields (a leader in responsible gem mining) commissioned Richa to write a book, which was published in 2024 after 4 years of in-depth interviews and research to bring to life 24 adventure stories based on actual events related to African gems.
+                Richa has written & continues to work for several prestigious publications such as Robb Report, ELLE, Harper's Bazaar, Vogue Singapore, India Today, Natural Diamond Council.              </p>
             </>
         }
       />
 
       {width < 600 && (
-        <ImageCarousel images={flipper2} />
+        <div style={{ margin: "3rem 0 3rem 0" }}>
+          <ImageCarousel images={flipper2} />
+        </div>
       )
       }
 

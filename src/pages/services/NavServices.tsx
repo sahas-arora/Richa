@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useServices } from "../../data/services";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { useLocation } from "react-router-dom";
+// import GlassSurface from "../../components/GlassSurface";
 
 export const NavServices = ({
   currentTab,
@@ -55,7 +56,44 @@ export const NavServices = ({
   }, [formatHash, location, setCurrentTab]);
 
 
-
+  // return (
+  //   <GlassSurface
+  //     width={"90vw"}
+  //     height={200}
+  //     borderRadius={24}
+  //     displace={15}
+  //     distortionScale={-150}
+  //     redOffset={5}
+  //     greenOffset={15}
+  //     blueOffset={25}
+  //     brightness={60}
+  //     opacity={0.8}
+  //     mixBlendMode="screen">
+  //     {/* <div className="book-nav-text-wrapper"
+  //       style={{
+  //         display: "flex",
+  //         flexDirection: "row",
+  //         justifyContent: "space-around",
+  //         width: "100%",
+  //         top: "0",
+  //       }}> */}
+  //     {/* {names.map((service, index) => {
+  //       return (
+  //         <h2 onClick={() => setCurrentTab(service as typeof currentTab)} key={index}>
+  //           <a
+  //             style={{
+  //               fontFamily: currentTab === service ? "AzSBold" : "AzSLight",
+  //               color: currentTab === service ? "#C9B083" : "inherit",
+  //             }}
+  //           >
+  //             {service}
+  //           </a>
+  //         </h2>
+  //       );
+  //     })} */}
+  //     {/* </div> */}
+  //   </GlassSurface>
+  // )
 
   return (
     <div className="book-nav-wrapper-2"
@@ -103,36 +141,3 @@ export const NavServices = ({
   );
 };
 
-// <div className="book-nav-wrapper-2"
-//   style={{
-//     position: "sticky",
-//     width: "80vw",
-//     top: "2.5%"
-//   }}>
-//   <div className="book-nav-text-container"
-//   >
-//     <div className="book-nav-text-wrapper"
-//       style={{
-//         display: "flex",
-//         flexDirection: "row",
-//         justifyContent: "space-around",
-//         width: "100%",
-//         top: "0",
-//       }}>
-//       {names.map((service, index) => {
-//         return (
-//           <h2 onClick={() => setCurrentTab(service as typeof currentTab)} key={index}>
-//             <a
-//               style={{
-//                 fontFamily: currentTab === service ? "AzSBold" : "AzSLight",
-//                 color: currentTab === service ? "#C9B083" : "inherit",
-//               }}
-//             >
-//               {service}
-//             </a>
-//           </h2>
-//         );
-//       })}
-//     </div>
-//   </div>
-// </div>

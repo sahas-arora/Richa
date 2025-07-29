@@ -9,12 +9,17 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
     const currentService = useMemo(() => services.filter(service => service.name === currentTab)[0], [currentTab, services]);
     const { width } = useWindowDimensions();
 
+    const reducePadding = useMemo(() => {
+        return currentService.id === 5 ? true : false
+    }, [currentService.id]);
+
     const renderServiceData = useMemo(() => {
         if (!currentService) return;
         return (
             <>
                 <div style={{ marginTop: currentService.id === 5 && "-2rem" }} />
                 <Sticky
+                    reducePadding={reducePadding}
                     image={currentService.firstSectionImg}
                     text={currentService.firstSectionText}
                     heading={currentService.serviceHeading}
@@ -23,17 +28,17 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                 {width > 600 && currentService.subContent}
                 {width < 600 && currentService.mobileSubContent}
 
-                <Sticky
+                {/* <Sticky
                     image={currentService.secondSectionImg}
                     text={currentService.secondSectionText}
-                />
+                /> */}
 
                 <div>
                     {currentService.outro}
                 </div>
             </>
         )
-    }, [currentService, width]);
+    }, [currentService, reducePadding, width]);
 
     return (
         <div className="service-content-container">

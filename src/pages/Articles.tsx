@@ -9,12 +9,12 @@ import { useLocation } from "react-router-dom";
 import { HoveredButton } from "../components/HoveredButton";
 import useWindowDimensions from "../hooks/useWindowDimensions";
 
-const articleCategories = ["Diamonds", "Gemstones", "Jewelery", "No Stone Unturned"];
+const articleCategories = ["Diamonds", "Gemstones", "Jewellery", "No Stone Unturned"];
 
 enum ArticleCategories {
   diamonds = "Diamonds",
   gemstones = "gemstones",
-  jewelery = "jewelery",
+  jewellery = "jewellery",
   NoStoneUnturned = "No Stone Unturned"
 }
 

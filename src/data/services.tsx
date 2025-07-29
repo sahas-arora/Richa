@@ -53,7 +53,6 @@ import { OutroLeftContent } from "../pages/services/ServicesOutroLeft";
 import AnimatedContent from "../components/AnimatedContent";
 import GradientText from "../components/GradientText";
 import useWindowDimensions from "../hooks/useWindowDimensions";
-import { useNavigate } from "react-router-dom";
 
 import dc_mobile_flipper_1 from "../assets/images/services/campaigns/mobile/digital_campaigns_flipper/1.png";
 import dc_mobile_flipper_2 from "../assets/images/services/campaigns/mobile/digital_campaigns_flipper/2.png";
@@ -80,22 +79,18 @@ const steps = [
     "Publishing",
 ];
 
-
-const articleCategories = ["Diamonds", "Gemstones", "Jewelery", "No Stone Unturned"];
+const articleCategories = ["Diamonds", "Gemstones", "Jewellery", "No Stone Unturned"];
 
 export const useServices = () => {
 
     const { width } = useWindowDimensions();
-    const navigate = useNavigate();
     return [
         {
             id: 1,
             name: "Digital Campaigns",
             serviceHeading: (
                 <>
-                    DIGITAL CAMPAIGN
-                    <br />
-                    BY RICHA GOYAL SIKRI
+                    CAMPAIGNS
                 </>
             ),
             firstSectionText: <>Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewelry industry. Armed with a Bachelor’s degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns."</>,
@@ -111,48 +106,73 @@ export const useServices = () => {
             img2Id: "service_dc_2",
             firstImageBrightnessValue: "30%",
             secondImageBrightnessValue: "",
-            // subContent: "",
-            outro: (
-                <ServiceOutroContent
-                    mobileFlipperImages={campaignsFlipperImages}
-                    renderProcessHeading
-                    leftSide={
-                        <div className="process-text">
-                            <motion.ul className="process-steps">
-                                {steps.map((step, index) => (
-                                    <li key={index}>
-                                        {index + 1}. {step}
-                                    </li>
-                                ))}
-                            </motion.ul>
-                            <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
-                                <HoveredButton
-                                    onClick={() => {
-                                        navigate("/contact");
-                                        window.scrollTo({
-                                            top: 0,
-                                            behavior: "smooth"
-                                        })
-                                    }}
-                                    text="LET'S TALK"
-                                    borderWidth="14rem"
-                                    borderHeight="3rem"
-                                    initialTextPosition={width > 600 ? "left" : "center"}
-                                    customStyle={{ backgroundColor: "transparent", color: "#C9B083" }}
-                                    textStyle={{ color: "#C9B083" }}
-                                    buttonStyle={{
-                                        fontSize: width < 600 ? "1.2rem" : "1.5rem",
-                                        marginTop: "2rem",
-                                        textAlign: "center"
-                                    }}
-                                />
+            outro: (<ServiceOutroContent
+                titledCardImg1={process_2}
+                titledCardImg2={process_1}
+                mobileFlipperImages={campaignsFlipperImages}
+                leftSide={
+                    <OutroLeftContent
+                        buttonHeading="LET'S TALK"
+                        heading={(
+                            <>
+                                RICHA'S PROCESS:
+                            </>
+                        )}
+                        lastParaText={
+                            <div className="process-text">
+                                <motion.ul className="process-steps">
+                                    {steps.map((step, index) => (
+                                        <li key={index}>
+                                            {index + 1}. {step}
+                                        </li>
+                                    ))}
+                                </motion.ul>
                             </div>
-                        </div>
-                    }
-                    titledCardImg1={process_1}
-                    titledCardImg2={process_2}
-                />
-            ),
+                        }
+                    />
+                }
+            />)
+            // subContent: "",
+            // outro: (
+            //     <ServiceOutroContent
+            //         mobileFlipperImages={campaignsFlipperImages}
+            //         leftSide={
+            //             <div className="process-text">
+            //                 <motion.ul className="process-steps">
+            //                     {steps.map((step, index) => (
+            //                         <li key={index}>
+            //                             {index + 1}. {step}
+            //                         </li>
+            //                     ))}
+            //                 </motion.ul>
+            //                 <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
+            //                     <HoveredButton
+            //                         onClick={() => {
+            //                             navigate("/contact");
+            //                             window.scrollTo({
+            //                                 top: 0,
+            //                                 behavior: "smooth"
+            //                             })
+            //                         }}
+            //                         text="LET'S TALK"
+            //                         borderWidth="14rem"
+            //                         borderHeight="3rem"
+            //                         initialTextPosition={width > 600 ? "left" : "center"}
+            //                         customStyle={{ backgroundColor: "transparent", color: "#C9B083" }}
+            //                         textStyle={{ color: "#C9B083" }}
+            //                         buttonStyle={{
+            //                             fontSize: width < 600 ? "1.2rem" : "1.5rem",
+            //                             marginTop: "2rem",
+            //                             textAlign: "center"
+            //                         }}
+            //                     />
+            //                 </div>
+            //             </div>
+            //         }
+            //         titledCardImg1={process_1}
+            //         titledCardImg2={process_2}
+            //     />
+            // ),
             // content: <DigitalCampaigns />
         },
         {
@@ -183,7 +203,7 @@ export const useServices = () => {
                     justifyContent: "center",
                     textAlign: "center",
                     width: "90vw",
-                    margin: width > 600 ? "1rem auto 0 auto" : "3rem auto 0 auto"
+                    margin: width > 600 ? "3rem auto 0 auto" : "3rem auto 0 auto"
                 }}>
                     <GradientText style={{
                         lineHeight: 1.2,
@@ -209,8 +229,6 @@ export const useServices = () => {
                                     position: "sticky",
                                     width: "100%",
                                     top: "0",
-                                    // top: 0,
-                                    // backdropFilter: "brightness(1.1) blur(2px) url(#displacementFilter)"
                                 }}>
                                 {articleCategories.map((article, index) => {
                                     return (
@@ -293,7 +311,7 @@ export const useServices = () => {
             id: 3,
             name: "Creative Writing",
             firstSectionText: "Richa Goyal Sikri is a distinguished creative writer, journalist and author, celebrated for her ability to weave intricate narratives that captivate and inform. With a rich background in the gems and jewelry sector, she brings a unique blend of industry expertise and storytelling prowess to her writing. Her work has graced the pages of esteemed publications such as Harper's Bazaar, ELLE, Robb Report, and Vogue, where she delves into the artistry and heritage of fine jewelry.",
-            secondSectionText: "In her acclaimed book, No Stone Unturned, Richa unveils the hidden world of Africa’s gemstone trade, sharing real-life tales of miners, merchants, and local insiders. This work exemplifies her commitment to authenticity and depth, qualities she brings to every project. Companies seeking a writer who can create compelling, research-driven content will find in Richa a professional dedicated to excellence and storytelling that resonates.",
+            secondSectionText: "In her acclaimed book, No Stone Unturned, Richa unveils the hidden world of Africa's gemstone trade, sharing real-life tales of miners, merchants, and local insiders. This work exemplifies her commitment to authenticity and depth, qualities she brings to every project. Companies seeking a writer who can create compelling, research-driven content will find in Richa a professional dedicated to excellence and storytelling that resonates.",
             firstSectionImg: width > 600 ? cw_img_1_desktop : cw_img_1_mobile,
             secondSectionImg: width > 600 ? cw_img_2_desktop : cw_img_2_mobile,
             shouldNotBrightenFirstImage: false,
@@ -311,26 +329,28 @@ export const useServices = () => {
             outro: (
                 <ServiceOutroContent
                     leftSide={
-                        <OutroLeftContent buttonHeading="THE BOOK" heading={(
-                            <>
-                                NO STONE
-                                UNTURNED
-                            </>
-                        )} />
+                        <OutroLeftContent
+                            lastParaText="In her acclaimed book, No Stone Unturned, Richa unveils the hidden world of Africa's gemstone trade, sharing real-life tales of miners, merchants, and local insiders. This work exemplifies her commitment to authenticity and depth, qualities she brings to every project. Companies seeking a writer who can create compelling, research-driven content will find in Richa a professional dedicated to excellence and storytelling that resonates."
+                            buttonHeading="THE BOOK" heading={(
+                                <>
+                                    NO STONE
+                                    UNTURNED
+                                </>
+                            )} />
                     }
                     titledCardImg1={cw_img_1}
                     titledCardImg2={cw_img_2}
                 />
 
             ),
-            subContent: <AnimatedContent><img style={{ scale: "0.75" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
+            subContent: <AnimatedContent><img style={{ scale: "0.65" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
             mobileSubContent: <AnimatedContent><img style={{ scale: "0.8" }} src={cw_sub_mobile} className="services-cw-img" /></AnimatedContent>
         },
         {
             id: 4,
             name: "Masterclasses",
-            firstSectionText: "Richa Goyal Sikri is a renowned expert in the world of gemstones, diamonds, and luxury jewelry, offering an unparalleled depth of knowledge and an engaging teaching style. A gemologist, author, journalist she has  a proven track record of delivering insightful and impactful masterclasses for prestigious brands such as Fabergé, Buccellati, The Art Science Museum of Singapore, GemGenève, UltraLuxe Festival Singapore, and the YPO (Young President's Organization) to name a few.  Richa brings a wealth of experience and a passion for educating others.",
-            secondSectionText: "Her masterclasses are designed to provide a thorough understanding of the gem and jewelry industry, combining in-depth research, historical context, and practical insights. Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewelry design, Richa’s expert-led sessions offer a unique opportunity to learn from one of the best in the field.",
+            firstSectionText: "Richa Goyal Sikri is a renowned expert in the world of gemstones, diamonds, and luxury jewelry, offering an unparalleled depth of knowledge and an engaging teaching style. A gemologist, author, journalist she has  a proven track record of delivering insightful and impactful masterclasses for prestigious brands such as Fabergé, Buccellati, The Art Science Museum of Singapore, GemGenève, UltraLuxe Festival Singapore, and the YPO (Young President's Organization) to name a few. Her masterclasses are designed to provide a thorough understanding of the gem and jewelry industry, combining in-depth research, historical context, and practical insights.",
+            secondSectionText: "Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewelry design, Richa's expert-led sessions offer a unique opportunity to learn from one of the best in the field.",
             firstSectionImg: width > 600 ? masterclasses_img_1 : masterclasses_img_1_mobile,
             secondSectionImg: width > 600 ? masterclasses_img_2 : masterclasses_img_2_mobile,
             shouldNotBrightenFirstImage: false,
@@ -341,6 +361,7 @@ export const useServices = () => {
             secondImageBrightnessValue: "",
             img1Height: "60rem",
             mobileSubContent: <ImageCarousel images={masterclassFlipperImages} />,
+            lastParaText: "Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewelry design, Richa’s expert-led sessions offer a unique opportunity to learn from one of the best in the field.",
             serviceHeading: (
                 <>
                     MASTERCLASSES
@@ -351,20 +372,22 @@ export const useServices = () => {
                 titledCardImg1={masterclasses_img_1_outro}
                 titledCardImg2={masterclasses_img_2_outro}
                 leftSide={
-                    <OutroLeftContent heading={(
-                        <>
-                            COLLABORATE <br />
-                            WITH RICHA
-                        </>
-                    )} />
+                    <OutroLeftContent
+                        lastParaText="Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewelry design, Richa’s expert-led sessions offer a unique opportunity to learn from one of the best in the field."
+                        heading={(
+                            <>
+                                COLLABORATE {width > 600 && <br />}
+                                WITH RICHA
+                            </>
+                        )} />
                 }
             />)
         },
         {
             id: 5,
             name: "Panels And Speaking Engagements",
-            firstSectionText: "Richa Goyal Sikri is an accomplished moderator and speaker, known for her expertise in gemstones, diamonds, and the jewelry industry. With years of experience curating and moderating high-profile panel discussions, Richa has lent her voice to some of the most prestigious events in the industry, including the World Emerald Symposium in Colombia, the Congress of the International Colored Stone Association (ICA), the Gübelin Panel on Artificial Intelligence, CIBJO World Jewellery Confederation, GemGèneve,  and the Gem & Jewellery Export Promotion Council of India (GJEPC), among others.",
-            secondSectionText: "Her ability to bring out meaningful conversations on stage, guide discussions with clarity, and engage audiences with insightful commentary has made her a sought-after speaker at global conferences. Whether leading thought-provoking panel discussions or delivering expert insights at international forums, Richa brings both authority and a unique perspective, making her an ideal candidate for any event related to the diamond, gem and jewellery industry.",
+            firstSectionText: "Richa Goyal Sikri is an accomplished moderator and speaker, known for her expertise in gemstones, diamonds, and the jewelry industry. With years of experience curating and moderating high-profile panel discussions, Richa has lent her voice to some of the most prestigious events in the industry, including the World Emerald Symposium in Colombia, the Congress of the International Colored Stone Association (ICA), the Gübelin Panel on Artificial Intelligence, CIBJO World Jewellery Confederation, GemGèneve, Vogue Singapore Salon, Doha International Diamond, Gemstone Conference and the Gem & Jewellery Export Promotion Council of India (GJEPC), among others. Her ability to bring out meaningful conversations on stage, guide discussions with clarity, and engage audiences with insightful commentary has made her a sought-after speaker at global conferences.",
+            lastParaText: "Whether leading thought-provoking panel discussions or delivering expert insights at international forums, Richa brings both authority and a unique perspective, making her an ideal candidate for any event related to the diamond, gem and jewellery industry.",
             firstSectionImg: width > 600 ? pne_img_1 : pne_img_1_mobile,
             secondSectionImg: width > 600 ? pne_img_2 : pne_img_2_mobile,
             shouldNotBrightenFirstImage: false,
@@ -387,20 +410,14 @@ export const useServices = () => {
                 leftSide={
                     <OutroLeftContent heading={(
                         <>
-                            COLLABORATE <br />
+                            COLLABORATE {width > 600 && <br />}
                             WITH RICHA
                         </>
-                    )} />
+                    )}
+                        lastParaText="Whether leading thought-provoking panel discussions or delivering expert insights at international forums, Richa brings both authority and a unique perspective, making her an ideal candidate for any event related to the diamond, gem and jewellery industry."
+                    />
                 }
             />)
-
-            //         subContent: (<InstaRow images={pneOutroImages} style={{
-            //     // margin: "50rem auto 0 auto",
-            //     margin: "-10rem auto 0 auto",
-            //     border: 0,
-            //     zIndex: 100, justifyContent: "space-between", width: "90%"
-            // }}
-            //     imageStyle={{ marginBottom: "4rem ", height: "inherit", padding: 0 }} />)
         }
     ]
 } 

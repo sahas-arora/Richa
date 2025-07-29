@@ -71,7 +71,7 @@ import jewellery_singapore from "../assets/images/articles/no_stone_unturned/boo
 import solitaire from "../assets/images/articles/no_stone_unturned/solitaire.png";
 import incolor from "../assets/images/articles/no_stone_unturned/inColor.png";
 import imjewellist from "../assets/images/articles/no_stone_unturned/imjewellist.jpg";
-import jewellery_editor from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
+import jewellery_editor from "../assets/images/articles/no_stone_unturned/jewellery_editor.jpg";
 import asia_lounges from "../assets/images/articles/no_stone_unturned/asia_lounges.webp";
 import tatler_asia from "../assets/images/articles/no_stone_unturned/tatlerAsia.jpg";
 import hong_kong from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
@@ -110,6 +110,14 @@ export const articles = [
           text: "Exploring how natural diamonds can adapt strategies from the synthetic gem market's evolution.",
           link: "https://rapaport.com/magazine-article/what-the-diamond-trade-can-learn-from-the-synthetic-gem-market/",
           img: rapaport_1
+        },
+        {
+          id: "robb_singapore",
+          publisher: "Robb Report Singapore",
+          label: "Argyle Diamond Mine",
+          text: "The final chapter of Australia's iconic Argyle diamond mine and its impact.",
+          link: "https://www.robbreport.com.sg/rio-tintos-argyle-diamond-mine-has-finally-closed-finally-allowing-the-land-to-rest-and-take-a-breather/",
+          img: argyle
         },
         {
           id: "rapaport_2",
@@ -166,14 +174,6 @@ export const articles = [
           text: "Exploring dragon-inspired diamond jewellery designs through the ages.",
           link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/game-of-thrones-natural-diamonds-dragons-and-the-legacy-of-faberge/",
           img: house_of_dragon
-        },
-        {
-          id: "robb_singapore",
-          publisher: "Robb Report Singapore",
-          label: "Argyle Diamond Mine",
-          text: "The final chapter of Australia's iconic Argyle diamond mine and its impact.",
-          link: "https://www.robbreport.com.sg/rio-tintos-argyle-diamond-mine-has-finally-closed-finally-allowing-the-land-to-rest-and-take-a-breather/",
-          img: argyle
         },
         {
           id: "ndc_althani",
@@ -393,7 +393,7 @@ export const articles = [
   },
   {
     id: 3,
-    name: "Jewelery",
+    name: "Jewellery",
     articles: [
       {
         id: "all_that_glitters",
@@ -490,12 +490,28 @@ export const articles = [
     name: "No Stone Unturned",
     articles: [
       {
-        id: "beegly_company",
-        publisher: "Beeghly & Company",
-        label: "Book feature on No Stone Unturned",
-        text: "Beeghly & Company highlights the new book chronicling African gemstone adventures.",
-        link: "https://www.beeghlyandcompany.com/blogs/blog/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned/",
-        img: beegly
+        id: "tatler_asia",
+        publisher: "Tatler Asia",
+        label: "African Adventures in Gems",
+        text: "Tatler Asia covers the essence of the African gemstone journeys detailed in the book.",
+        link: "https://www.tatlerasia.com/style/jewellery/richa-goyal-sikri-debut-book-no-stone-unturned-the-hunt-for-african-gems",
+        img: tatler_asia
+      },
+      {
+        id: "town_country",
+        publisher: "Town & Country Magazine",
+        label: "Book Signing in Jaipur",
+        text: "Town & Country covers the Jaipur launch event for No Stone Unturned.",
+        link: "https://www.diamondworld.net/news/gemfields-hosts-book-signing-event-in-jaipur-for-no-stone-unturned-the-hunt-for-african-gems",
+        img: town_and_country
+      },
+      {
+        id: "rapaport_africa",
+        publisher: "Rapaport Magazine",
+        label: "Adventures in African gem trade",
+        text: "Rapaport spotlights the thrilling African journeys of gemstones and hunters.",
+        link: "https://rapaport.com/magazine-article/author-richa-goyal-sikri-unearths-adventures-in-the-african-gem-trade/",
+        img: rapaport
       },
       {
         id: "uae_news_24x7",
@@ -504,6 +520,14 @@ export const articles = [
         text: "Gemfields launches a new book detailing real-life gemstone adventures across Africa.",
         link: "https://uaenews247.com/2024/06/15/gemfields-announces-the-publication-of-a-new-book-exploring-real-life-gemstone-adventures-across-africa-over-the-last-60-years/",
         img: uae_news
+      },
+      {
+        id: "beegly_company",
+        publisher: "Beeghly & Company",
+        label: "Book feature on No Stone Unturned",
+        text: "Beeghly & Company highlights the new book chronicling African gemstone adventures.",
+        link: "https://www.beeghlyandcompany.com/blogs/blog/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned/",
+        img: beegly
       },
       {
         id: "daily_guardian_uae",
@@ -536,14 +560,6 @@ export const articles = [
         text: "Dia Designs features the launch of Gemfields' journey into African gemstones.",
         link: "https://dia-designs.com/blogs/news/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned",
         img: dia_designs
-      },
-      {
-        id: "rapaport_africa",
-        publisher: "Rapaport Magazine",
-        label: "Adventures in African gem trade",
-        text: "Rapaport spotlights the thrilling African journeys of gemstones and hunters.",
-        link: "https://rapaport.com/magazine-article/author-richa-goyal-sikri-unearths-adventures-in-the-african-gem-trade/",
-        img: rapaport
       },
       {
         id: "indian_jeweller_africa",
@@ -586,14 +602,6 @@ export const articles = [
         img: jck_magazine
       },
       {
-        id: "town_country",
-        publisher: "Town & Country Magazine",
-        label: "Book Signing in Jaipur",
-        text: "Town & Country covers the Jaipur launch event for No Stone Unturned.",
-        link: "https://www.diamondworld.net/news/gemfields-hosts-book-signing-event-in-jaipur-for-no-stone-unturned-the-hunt-for-african-gems",
-        img: town_and_country
-      },
-      {
         id: "diamonds_world",
         publisher: "Diamonds World",
         label: "Book launch coverage",
@@ -606,7 +614,7 @@ export const articles = [
         publisher: "Jewellery Singapore",
         label: "Gemfields: African adventures",
         text: "Jewellery Singapore highlights the African adventures showcased in No Stone Unturned.",
-        link: "https://vogue.sg/gemfields-no-stone-unturned-african-gemstone-adventures/",
+        link: "https://jewellerysingapore.sg/gemfields-launches-book-showcasing-african-gemstone-adventures/",
         img: jewellery_singapore
       },
       {
@@ -622,15 +630,15 @@ export const articles = [
         publisher: "InColor Magazine (ICA)",
         label: "Unearthing African treasures",
         text: "InColor explores the rich journey of African gems in No Stone Unturned.",
-        link: "https://online.fliphtml5.com/xvwxw/abcd/#p=7", // (example placeholder, update with actual page if needed)
+        link: "https://online.fliphtml5.com/vxvxw/cwyd/#p=1", // (example placeholder, update with actual page if needed)
         img: incolor
       },
       {
         id: "imjewellist",
-        publisher: "IM Jewellist",
-        label: "No Stone Unturned: Book Review",
+        publisher: "I-M Inquisitive Minds",
+        label: "The colourful story of gemstone mining in Africa",
         text: "IM Jewellist dives into Gemfields' celebration of African gemstone hunters.",
-        link: "https://www.imjewellist.com/review/no-stone-unturned-gemfields-book",
+        link: "https://i-m-magazine.com/culture/no-stone-unturned/",
         img: imjewellist
       },
       {
@@ -638,7 +646,7 @@ export const articles = [
         publisher: "The Jewellery Editor",
         label: "The Untold Stories of Africa",
         text: "The Jewellery Editor reviews Richa Goyal Sikri's No Stone Unturned.",
-        link: "https://www.thejewelleryeditor.com/jewellery/article/book-review-no-stone-unturned-by-richa-goyal-sikri-the-untold-stories-of-africas-gemstone-hunters/",
+        link: "https://www.thejewelleryeditor.com/jewellery/article/book-review-no-stone-unturned-by-richa-goyal-sikri-the-untold-stories-of-africa-s-gemstone-hunters/",
         img: jewellery_editor
       },
       {
@@ -646,16 +654,8 @@ export const articles = [
         publisher: "Asia Lounges",
         label: "Africa's Gemstone Stories",
         text: "Asia Lounges discusses the impact and tales captured in No Stone Unturned.",
-        link: "https://www.asialounges.com/blogs/news/richa-goyal-sikri-debut-book-no-stone-unturned-the-hunt-for-african-gems",
+        link: "https://www.asialounges.com/blogs/a-gem-dealers-journal",
         img: asia_lounges
-      },
-      {
-        id: "tatler_asia",
-        publisher: "Tatler Asia",
-        label: "African Adventures in Gems",
-        text: "Tatler Asia covers the essence of the African gemstone journeys detailed in the book.",
-        link: "https://www.tatlerasia.com/lifestyle/lifestyle/highlight-details.aspx?Nid=742",
-        img: tatler_asia
       },
       {
         id: "hong_kong_coverage",
@@ -670,7 +670,7 @@ export const articles = [
         publisher: "Multiple China Publications",
         label: "Chinese Media Coverage",
         text: "Extensive Chinese media coverage of No Stone Unturned across multiple platforms.",
-        link: "https://www.toutiao.com/article/7381704490394821891/", // Example primary link
+        link: "https://m.sohu.com/a/787006805_116152", // Example primary link
         img: china_coverage
       },
       {
@@ -678,7 +678,7 @@ export const articles = [
         publisher: "Luxe Life Magazine (Yoka China)",
         label: "New Book Launch by Gemfields",
         text: "Yoka covers Gemfields' launch of their African gemstone adventure book.",
-        link: "https://mp.weixin.qq.com/s/hvCkD0LDm7y_ULcPa_cQFA",
+        link: "https://mp.weixin.qq.com/s/nxDODL0ym7-UjLE_ca0CFA",
         img: luxe_life
       },
       {
@@ -686,7 +686,7 @@ export const articles = [
         publisher: "K Shina (Sina News)",
         label: "Exploring African Gems",
         text: "Sina features Gemfields' adventure stories and the legacy of African gemstones.",
-        link: "https://k.sina.com.cn/article_7846008608_1d3a98624001001fqm.html",
+        link: "https://k.sina.com.cn/article_7846060608_1d3a9624000101g0fm.html",
         img: k_shina
       }
 

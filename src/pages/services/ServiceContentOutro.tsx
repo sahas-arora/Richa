@@ -1,15 +1,11 @@
 import { AnimatePresence } from "framer-motion";
 import AnimatedContent from "../../components/AnimatedContent";
-import GradientText from "../../components/GradientText";
 import TiltedCard from "../../components/TiltedCard";
 import { ReactNode } from "react";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import ImageCarousel from "../../components/mobile/Carousal";
 
-
-
-
-export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardImg1, titledCardImg2, leftSide, mobileFlipperImages }: { titledCardImg1: string; titledCardImg2: string, leftSide: ReactNode; renderProcessHeading?: boolean; mobileFlipperImages?: string[] }): ReactNode => {
+export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, mobileFlipperImages }: { titledCardImg1: string; titledCardImg2: string, leftSide: ReactNode; mobileFlipperImages?: string[] }): ReactNode => {
     const { width } = useWindowDimensions();
     return (
 
@@ -26,14 +22,7 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                 threshold={0.2}
                 className="service-outro-container"
             >
-                {renderProcessHeading && <GradientText
-                    className="profile--researchTitle"
-                    style={{ margin: width > 600 ? "3rem 0 3rem 10rem" : "0rem auto 0 auto", fontSize: width < 600 && "1.5rem" }}
-                    textAlign="left"
-                >
-                    RICHA'S PROCESS:
-                </GradientText>
-                }
+
 
                 {width < 600 && mobileFlipperImages && (
                     <div style={{ marginBottom: "4rem" }}>
@@ -100,7 +89,7 @@ export const ServiceOutroContent = ({ renderProcessHeading = false, titledCardIm
                                 imageSrc={titledCardImg2}
                                 imageWidth={"100%"}
                                 top={"-8rem"}
-                                left={"-20rem"}
+                                left={"-5rem"}
                             />
                         </AnimatedContent>
                     </div>

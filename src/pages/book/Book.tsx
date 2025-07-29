@@ -38,7 +38,7 @@ export const Book = () => {
                 </div>
             }
 
-            {width > 600 && <div style={{ height: "10vh" }} />}
+            {/* {width > 600 && <div style={{ height: "10vh" }} />} */}
 
 
             <Sticky
@@ -48,13 +48,10 @@ export const Book = () => {
                     <br />
                     THE HUNT FOR AFRICAN GEMS
                 </>}
-                text={width > 600 ? "No Stone Unturned is a poignant collection of true stories from across Africa that spotlight the strength, dignity, and courage of individuals facing unimaginable odds. Through in-depth travel and field reporting, Richa Goyal Sikri brings forward narratives that challenge stereotypes—of poverty, conflict, and despair—offering instead tales of resilience, love, and unshakable human spirit. Whether it's a young woman overcoming gender violence, a community rebuilding after loss, or activists fighting for justice, each story is a testament to hope in the face of adversity. Told with empathy and honesty, this book invites readers to see Africa through a more compassionate, nuanced lens." :
+                text={width > 600 ? "Precious stones, high-value trades, death threats, bandits, hidden treasure and mineral splendour: eminent journalist and storyteller Richa Goyal Sikri takes us on a rollercoaster ride across the length and breadth of Africa with 24 short adventure stories based on true events spanning the last 60 years and starring some of the most extraordinary personalities ever to walk the face of our planet." :
                     <>
                         <p>
-                            No Stone Unturned is a poignant collection of true stories from across Africa that spotlight the strength, dignity, and courage of individuals facing unimaginable odds. Through in-depth travel and field reporting, Richa Goyal Sikri brings forward narratives that challenge stereotypes—of poverty, conflict, and despair—offering instead tales of resilience, love, and unshakable human spirit.
-                        </p>
-                        <p>
-                            Whether it's a young woman overcoming gender violence, a community rebuilding after loss, or activists fighting for justice, each story is a testament to hope in the face of adversity. Told with empathy and honesty, this book invites readers to see Africa through a more compassionate, nuanced lens.
+                            Precious stones, high-value trades, death threats, bandits, hidden treasure and mineral splendour: eminent journalist and storyteller Richa Goyal Sikri takes us on a rollercoaster ride across the length and breadth of Africa with 24 short adventure stories based on true events spanning the last 60 years and starring some of the most extraordinary personalities ever to walk the face of our planet.
                         </p>
                     </>
                 }

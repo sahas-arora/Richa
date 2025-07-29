@@ -3,11 +3,7 @@ import AnimatedContent from "../../components/AnimatedContent";
 import { useTestimonials } from "../../data/testimonials";
 import { MobileImgOnText } from "../../components/mobile/MobileImgOnText";
 import { SplitText } from "../../components/SplitText";
-import testimonial_outro from "../../assets/images/testimonials/testimonial_outro.png";
-import test_tilted_card_1 from "../../assets/images/testimonials/testimonial_tilted_card_1.png";
-import test_tilted_card_2 from "../../assets/images/testimonials/testimonial_tilted_card_2.png";
-import { ServiceOutroContent } from "../services/ServiceContentOutro";
-import { OutroLeftContent } from "../services/ServicesOutroLeft";
+// import testimonial_outro from "../../assets/images/testimonials/testimonial_outro.png";
 import { HoveredButton } from "../../components/HoveredButton";
 import { AnimatePresence, motion } from "framer-motion";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
@@ -110,7 +106,7 @@ export const Testimonials = () => {
                 ))}
             </motion.div>
 
-            {width > 600 ?
+            {/* {width > 600 ?
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -121,8 +117,8 @@ export const Testimonials = () => {
                 :
                 <motion.div className="scroll-container" style={{ backgroundImage: `url(${testimonial_outro})`, backgroundSize: "cover", backgroundPosition: "center", width: "100vw", height: "440px", margin: "3rem 0 0 0" }} />
 
-            }
-
+            } */}
+            {/* 
             <ServiceOutroContent
                 titledCardImg1={test_tilted_card_1}
                 titledCardImg2={test_tilted_card_2}
@@ -136,7 +132,7 @@ export const Testimonials = () => {
                         }
                     />
                 }
-            />
+            /> */}
         </div>
     );
 };

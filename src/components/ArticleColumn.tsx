@@ -33,13 +33,9 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string; })
         ></div>
       </ContentWithBorder>
       :
-      // <div style={{ padding: " 1rem" }}>
       <ContentWithBorder
-        // borderHeight="17.5vh"
         borderHeight="clamp(12.5rem, 10vw, 14rem)"
         borderWidth="clamp(12.5rem, 10vw, 14rem)"
-        // borderHeight="clamp(11rem, 10vw, 14rem)"
-        // borderWidth="clamp(11rem, 10vw, 14rem)"
         borderRadius="2rem"
         disableBorder
         borderColor="transparent"
@@ -58,7 +54,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string; })
 
   if (img) {
     return (
-      <div style={{ padding: "1rem" }}>
+      <div style={{ padding: "1rem" }} onClick={onReadMoreClick}>
         <div className="article-image">
           <img src={img} />
         </div>
@@ -104,7 +100,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string; })
   }
 
   return (
-    <>
+    <div onClick={onReadMoreClick}>
       {renderArticleImage}
       <h4>{article.publisher}</h4>
       <motion.div
@@ -134,6 +130,6 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string; })
           />
         </div>
       </motion.div>
-    </>
+    </div>
   );
 };

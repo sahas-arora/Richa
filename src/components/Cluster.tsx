@@ -1,6 +1,7 @@
 import React, { FC, useRef } from "react";
 import AnimatedContent from "./AnimatedContent";
 import { SplitText } from "./SplitText";
+import useWindowDimensions from "../hooks/useWindowDimensions";
 
 const imagesMap: Record<string, { default: string }> = import.meta.glob(
   "../assets/images/campaigns/introPhotos/DC_*.png",
@@ -26,6 +27,14 @@ export interface ClusterProps {
     React.CSSProperties,
     React.CSSProperties,
   ];
+  imageCreditStyles?: [
+    React.CSSProperties,
+    React.CSSProperties,
+    React.CSSProperties,
+    React.CSSProperties,
+    React.CSSProperties,
+  ],
+  imageCredits?: string[];
   headingContainerStyle?: React.CSSProperties;
   revealTop?: string;
   headingStyle?: React.CSSProperties;
@@ -47,14 +56,17 @@ const Cluster: FC<ClusterProps> = ({
   headingStyle,
   headingContainerStyle,
   headingDelay = 100,
+  imageCreditStyles = [],
+  imageCredits = []
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const placeholderRef = useRef<HTMLDivElement | null>(null);
   const locked = false;
   const progress = 0;
   const initHeight = 0;
+  const { width: windowWidth } = useWindowDimensions();
 
-  // if (windowWidth < 600) return null;
+  if (windowWidth < 600) return null;
 
 
   return (
@@ -95,8 +107,19 @@ const Cluster: FC<ClusterProps> = ({
                 scale={0}
                 threshold={0.2}
                 delay={index * 50}
+                className=""
               >
                 <img src={images[index - 1]} style={{ width: "100%" }} />
+                <p style={{
+                  position: "absolute",
+                  ...(imageCreditStyles[index - 1] || {}),
+                  fontWeight: 500,
+                  fontFamily: "Inter",
+                  margin: "0 auto",
+                  opacity: 1
+                }}>
+                  {imageCredits[index - 1]}
+                </p>
               </AnimatedContent>
             </div>
           ))}
@@ -105,7 +128,6 @@ const Cluster: FC<ClusterProps> = ({
             <div
               style={{
                 ...(headingContainerStyle || {}),
-                // display: progress / animationDuration === 1 ? "none" : "block",
               }}
               className="cluster--items--heading--container"
             >
