@@ -10,7 +10,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
     const { width } = useWindowDimensions();
 
     const reducePadding = useMemo(() => {
-        return currentService.id === 5 ? true : false
+        return currentService.id === 5 || currentService.id === 4 ? true : false
     }, [currentService.id]);
 
     const renderServiceData = useMemo(() => {
