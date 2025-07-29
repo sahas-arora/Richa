@@ -13,7 +13,7 @@ export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH", last
             <GradientText
                 className="process-text-heading"
                 style={{
-                    margin: "0",
+                    margin: width < 600 && "0 auto",
                     textAlign: width > 600 ? "left" : "center"
                 }}
             >

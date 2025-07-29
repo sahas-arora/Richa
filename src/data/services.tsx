@@ -119,7 +119,7 @@ export const useServices = () => {
                             </>
                         )}
                         lastParaText={
-                            <div className="process-text">
+                            <div style={{ textAlign: width < 600 ? "center" : "left" }} className="process-text">
                                 <motion.ul className="process-steps">
                                     {steps.map((step, index) => (
                                         <li key={index}>
@@ -344,7 +344,7 @@ export const useServices = () => {
 
             ),
             subContent: <AnimatedContent><img style={{ scale: "0.65" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
-            mobileSubContent: <AnimatedContent><img style={{ scale: "0.8" }} src={cw_sub_mobile} className="services-cw-img" /></AnimatedContent>
+            mobileSubContent: <div><img style={{ scale: "0.7" }} src={cw_sub_mobile} className="services-cw-img" /></div>
         },
         {
             id: 4,
@@ -360,7 +360,9 @@ export const useServices = () => {
             firstImageBrightnessValue: "",
             secondImageBrightnessValue: "",
             img1Height: "60rem",
-            mobileSubContent: <ImageCarousel images={masterclassFlipperImages} />,
+            mobileSubContent: <div style={{ marginTop: "3rem" }}>
+                <ImageCarousel images={masterclassFlipperImages} />,
+            </div>,
             lastParaText: "Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewelry design, Richa’s expert-led sessions offer a unique opportunity to learn from one of the best in the field.",
             serviceHeading: (
                 <>
@@ -402,7 +404,9 @@ export const useServices = () => {
                     PANELS & SPEAKING ENGAGEMENTS
                 </div>
             ),
-            mobileSubContent: <ImageCarousel images={pneFlipperImages} />,
+            mobileSubContent: <div style={{ marginTop: "3rem" }}>
+                <ImageCarousel images={pneFlipperImages} />,
+            </div>,
             mobileImgBreak: pne_img_1,
             outro: (<ServiceOutroContent
                 titledCardImg1={pne_img_1_outro}
