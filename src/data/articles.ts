@@ -71,7 +71,7 @@ import jewellery_singapore from "../assets/images/articles/no_stone_unturned/boo
 import solitaire from "../assets/images/articles/no_stone_unturned/solitaire.png";
 import incolor from "../assets/images/articles/no_stone_unturned/inColor.png";
 import imjewellist from "../assets/images/articles/no_stone_unturned/imjewellist.jpg";
-import jewellery_editor from "../assets/images/articles/no_stone_unturned/jewellery_editor.jpg";
+import jewellery_editor from "../assets/images/articles/no_stone_unturned/jewellery_editor.webp";
 import asia_lounges from "../assets/images/articles/no_stone_unturned/asia_lounges.webp";
 import tatler_asia from "../assets/images/articles/no_stone_unturned/tatlerAsia.jpg";
 import hong_kong from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
