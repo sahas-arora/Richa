@@ -1,16 +1,32 @@
-import { useNavigate } from "react-router-dom"
+// import { useNavigate } from "react-router-dom"
 import GradientText from "../../components/GradientText"
-import { HoveredButton } from "../../components/HoveredButton"
+// import { HoveredButton } from "../../components/HoveredButton"
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import { ReactNode } from "react";
+import { ReactNode, useCallback } from "react";
 import ScrollReveal from "../../components/ScrollReveal";
 
-export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH", lastParaText }: { heading: string | ReactNode; buttonHeading?: string; lastParaText?: string | ReactNode }) => {
+export const OutroLeftContent = ({
+    serviceId,
+    heading,
+    // buttonHeading = "GET IN TOUCH", 
+    lastParaText }: { serviceId?: number; heading?: string | ReactNode; buttonHeading?: string; lastParaText?: string | ReactNode; }) => {
     const { width } = useWindowDimensions();
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
+    // const bHeading = buttonHeading;
+
+    const triggerScroll = useCallback(() => {
+        const image = document.getElementById('GEMFIELDSImage');
+        if (image) {
+            image.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+    }, []);
+
     return (
         <div className="process-text">
-            <GradientText
+            {heading && <GradientText
                 className="process-text-heading"
                 style={{
                     margin: width < 600 && "0 auto",
@@ -19,12 +35,29 @@ export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH", last
             >
                 {heading}
             </GradientText>
+            }
 
-            <ScrollReveal textStyle={{ textAlign: "justify" }} blurStrength={0}>
+            <ScrollReveal containerClassName="services-last-para-scroll" textStyle={{ textAlign: "justify", marginTop: serviceId === 3 && width > 600 && "-1rem" }} blurStrength={0}>
                 {lastParaText}
+                {serviceId === 3 &&
+                    <ul style={{ listStyle: "revert" }}>
+                        A few examples of Richa's work include:
+                        <li> No Stone Unturned: the hunt for African gems - book commissioned by GEMFIELDS</li>
+                        <li> Blog on coloured gems for RapNet Trading (Rapaport)</li>
+                        <li> Brochure for ZOYA Jewels (The TATA Group)</li>
+                        <li> Series of educational web articles for gem specialist KV Gems</li>
+                    </ul>}
             </ScrollReveal>
 
-            <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
+            {serviceId === 3 &&
+                <p style={{ cursor: "pointer", color: "#C9B083" }} onClick={triggerScroll}>
+                    Photo: GEMFIELDS
+                </p>
+            }
+
+
+
+            {/* <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
                 <HoveredButton
                     onClick={() => {
                         if (buttonHeading === "THE BOOK") {
@@ -58,7 +91,7 @@ export const OutroLeftContent = ({ heading, buttonHeading = "GET IN TOUCH", last
                     }}
                 />
 
-            </div>
+            </div> */}
         </div>
     )
 }

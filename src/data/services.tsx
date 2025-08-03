@@ -48,7 +48,7 @@ import articles_text_img_2_mobile from "../assets/images/services/articles/mobil
 import process_1 from "../assets/images/campaigns/processes/1.png";
 import process_2 from "../assets/images/campaigns/processes/2.png";
 import { ServiceOutroContent } from "../pages/services/ServiceContentOutro";
-import { HoveredButton } from "../components/HoveredButton";
+// import { HoveredButton } from "../components/HoveredButton";
 import { OutroLeftContent } from "../pages/services/ServicesOutroLeft";
 import AnimatedContent from "../components/AnimatedContent";
 import GradientText from "../components/GradientText";
@@ -132,54 +132,12 @@ export const useServices = () => {
                     />
                 }
             />)
-            // subContent: "",
-            // outro: (
-            //     <ServiceOutroContent
-            //         mobileFlipperImages={campaignsFlipperImages}
-            //         leftSide={
-            //             <div className="process-text">
-            //                 <motion.ul className="process-steps">
-            //                     {steps.map((step, index) => (
-            //                         <li key={index}>
-            //                             {index + 1}. {step}
-            //                         </li>
-            //                     ))}
-            //                 </motion.ul>
-            //                 <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
-            //                     <HoveredButton
-            //                         onClick={() => {
-            //                             navigate("/contact");
-            //                             window.scrollTo({
-            //                                 top: 0,
-            //                                 behavior: "smooth"
-            //                             })
-            //                         }}
-            //                         text="LET'S TALK"
-            //                         borderWidth="14rem"
-            //                         borderHeight="3rem"
-            //                         initialTextPosition={width > 600 ? "left" : "center"}
-            //                         customStyle={{ backgroundColor: "transparent", color: "#C9B083" }}
-            //                         textStyle={{ color: "#C9B083" }}
-            //                         buttonStyle={{
-            //                             fontSize: width < 600 ? "1.2rem" : "1.5rem",
-            //                             marginTop: "2rem",
-            //                             textAlign: "center"
-            //                         }}
-            //                     />
-            //                 </div>
-            //             </div>
-            //         }
-            //         titledCardImg1={process_1}
-            //         titledCardImg2={process_2}
-            //     />
-            // ),
-            // content: <DigitalCampaigns />
         },
         {
             id: 2,
             name: "Articles",
-            firstSectionText: "Richa Goyal Sikri is an acclaimed journalist specializing in gemstones, diamonds, and jewelry. With a journey that began in 2013 through curated mine-to-market experiences and formal education in colored gemstones from GIA, she has become a trusted voice in the industry. Her work has been featured in prestigious publications such as Harper’s Bazaar, Vogue, ELLE, Robb Report, Natural Diamond Council, India Today, and RAPAPORT magazine. Richa is celebrated for her ability to blend meticulous research with compelling narratives, making complex topics both accessible and inspiring.",
-            secondSectionText: "As the author of the book No Stone Unturned, Richa unveils the untold stories of Africa’s gemstone trade, capturing the lives of miners, merchants, and local communities. Her work goes beyond storytelling—it forges connections between cultures, traditions, and the global jewelry industry. With her authentic voice and dedication to excellence, Richa continues to educate and inspire audiences, leaving a lasting legacy in the world of gems and luxury.",
+            firstSectionText: "Richa Goyal Sikri is an acclaimed journalist specializing in gemstones, diamonds, and jewellery. With a journey that began in 2014 through curated mine-to-market experiences and formal education in colored gemstones from GIA, she has become a trusted voice in the industry. Her work has been featured in prestigious publications such as Harper’s Bazaar, Vogue, ELLE, Robb Report, Natural Diamond Council, India Today, and RAPAPORT magazine. Richa is celebrated for her ability to blend meticulous research with compelling narratives, making complex topics both accessible and inspiring.",
+            secondSectionText: "As the author of the book No Stone Unturned, Richa unveils the untold stories of Africa's gemstone trade, capturing the lives of miners, merchants, and local communities. Her work goes beyond storytelling—it forges connections between cultures, traditions, and the global jewellery industry. With her authentic voice and dedication to excellence, Richa continues to educate and inspire audiences, leaving a lasting legacy in the world of gems and luxury.",
             firstSectionImg: width > 600 ? articles_text_img_1 : articles_text_img_1_mobile,
             secondSectionImg: width > 600 ? articles_text_img_2 : articles_text_img_2_mobile,
             shouldNotBrightenFirstImage: false,
@@ -203,11 +161,10 @@ export const useServices = () => {
                     justifyContent: "center",
                     textAlign: "center",
                     width: "90vw",
-                    margin: width > 600 ? "3rem auto 0 auto" : "3rem auto 0 auto"
+                    margin: width > 600 ? "3rem auto 2rem auto" : "3rem auto 0 auto"
                 }}>
                     <GradientText style={{
                         lineHeight: 1.2,
-                        // marginBottom: width > 600 ? "2rem" : "1rem"
                     }}
                         className="profile--richaEnthusiast">
                         EXPLORE ALL ARTICLES
@@ -282,7 +239,7 @@ export const useServices = () => {
                             </div>
                         </div>
                     )}
-                    <div style={{
+                    {/* <div style={{
                         width: "90%",
                         margin: "0rem auto",
                         paddingBottom: "1rem",
@@ -302,7 +259,7 @@ export const useServices = () => {
                                 textAlign: "center",
                             }}
                         />
-                    </div>
+                    </div> */}
                 </div>
 
             )
@@ -310,7 +267,7 @@ export const useServices = () => {
         {
             id: 3,
             name: "Creative Writing",
-            firstSectionText: "Richa Goyal Sikri is a distinguished creative writer, journalist and author, celebrated for her ability to weave intricate narratives that captivate and inform. With a rich background in the gems and jewelry sector, she brings a unique blend of industry expertise and storytelling prowess to her writing. Her work has graced the pages of esteemed publications such as Harper's Bazaar, ELLE, Robb Report, and Vogue, where she delves into the artistry and heritage of fine jewelry.",
+            firstSectionText: "Richa Goyal Sikri is a distinguished creative writer, journalist and author, celebrated for her ability to weave intricate narratives that captivate and inform. With a rich background in the gems and jewellery sector, she brings a unique blend of industry expertise and storytelling prowess to her writing. Her work has graced the pages of esteemed publications such as Harper's Bazaar, ELLE, Robb Report, and Vogue, where she delves into the artistry and heritage of fine jewelry.",
             secondSectionText: "In her acclaimed book, No Stone Unturned, Richa unveils the hidden world of Africa's gemstone trade, sharing real-life tales of miners, merchants, and local insiders. This work exemplifies her commitment to authenticity and depth, qualities she brings to every project. Companies seeking a writer who can create compelling, research-driven content will find in Richa a professional dedicated to excellence and storytelling that resonates.",
             firstSectionImg: width > 600 ? cw_img_1_desktop : cw_img_1_mobile,
             secondSectionImg: width > 600 ? cw_img_2_desktop : cw_img_2_mobile,
@@ -330,20 +287,17 @@ export const useServices = () => {
                 <ServiceOutroContent
                     leftSide={
                         <OutroLeftContent
-                            lastParaText="In her acclaimed book, No Stone Unturned, Richa unveils the hidden world of Africa's gemstone trade, sharing real-life tales of miners, merchants, and local insiders. This work exemplifies her commitment to authenticity and depth, qualities she brings to every project. Companies seeking a writer who can create compelling, research-driven content will find in Richa a professional dedicated to excellence and storytelling that resonates."
-                            buttonHeading="THE BOOK" heading={(
-                                <>
-                                    NO STONE
-                                    UNTURNED
-                                </>
-                            )} />
+                            serviceId={3}
+                            lastParaText="Every jewel has a story. The right words can make it shimmer long after the showcase lights dim. Richa Goyal Sikri works with jewellers, designers, gem and diamond houses, and mining companies to shape those stories - whether it’s for websites, brochures, or digital campaigns. The aim? To translate your vision into words that connect with your audience and feel as timeless and authentic as the pieces you create."
+                            buttonHeading="THE BOOK"
+                        />
                     }
                     titledCardImg1={cw_img_1}
                     titledCardImg2={cw_img_2}
                 />
 
             ),
-            subContent: <AnimatedContent><img style={{ scale: "0.65" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
+            subContent: <AnimatedContent><img id="GEMFIELDSImage" style={{ scale: "0.65" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
             mobileSubContent: <div><img style={{ scale: "0.7" }} src={cw_sub_mobile} className="services-cw-img" /></div>
         },
         {
@@ -378,7 +332,7 @@ export const useServices = () => {
                         lastParaText="Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewelry design, Richa’s expert-led sessions offer a unique opportunity to learn from one of the best in the field."
                         heading={(
                             <>
-                                COLLABORATE {width > 600 && <br />}
+                                COLLABORATE
                                 WITH RICHA
                             </>
                         )} />
@@ -414,7 +368,7 @@ export const useServices = () => {
                 leftSide={
                     <OutroLeftContent heading={(
                         <>
-                            COLLABORATE {width > 600 && <br />}
+                            COLLABORATE
                             WITH RICHA
                         </>
                     )}

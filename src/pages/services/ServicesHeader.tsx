@@ -27,7 +27,7 @@ export const ServicesHeader = () => {
         lockOffset="0vh"
         heading="SERVICES"
         headingContainerStyle={{
-          top: "35.5rem",
+          top: "33.65rem",
           left: "53.5rem",
           transform: "translate(-50%, -50%)"
         }}

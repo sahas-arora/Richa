@@ -1,5 +1,5 @@
-import img1 from "../../assets/images/profile/enthu.png";
-import img2 from "../../assets/images/profile/enthu2.png";
+import img1 from "../../assets/images/profile/richa_goyal_sikri_p_1.png";
+import img2 from "../../assets/images/profile/richa_goyal_sikri_p_2.png";
 import mobile_img1 from "../../assets/images/profile/richa_profile_mobile_1.png";
 import mobile_img2 from "../../assets/images/profile/richa_profile_mobile_2.png";
 import useWindowDimensions from "../../hooks/useWindowDimensions";

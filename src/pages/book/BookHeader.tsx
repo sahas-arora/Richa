@@ -32,7 +32,7 @@ const BookHeader = () => {
       heading="THE BOOK"
       headingContainerStyle={{
         display: width < 600 && "none",
-        top: "35rem",
+        top: "35.5rem",
         left: "53.25rem",
         transform: "translate(-50%, -50%)"
       }}
@@ -41,23 +41,16 @@ const BookHeader = () => {
       }}
       imageCredits={[
         "",
-        "Photo: Gupta Family",
+        "",
         "Photo: Adrien Banks",
         "Photo: Chris Johnston",
         "Photo: GEMFIELDS"
       ]}
       imageCreditStyles={[
         {},
+        {},
         {
-          top: "0",
-          left: "85%",
-          // width: "90%",
-          transform: "translate(-50%, 10%)",
-          fontSize: "0.5rem",
-          color: "#141414",
-        },
-        {
-          bottom: "2.5%",
+          bottom: "1%",
           left: "7.5%",
           transform: "translate(-50%, -50%)",
           color: "#141414",
@@ -73,16 +66,16 @@ const BookHeader = () => {
         },
         {
           bottom: "0",
-          left: "100%",
+          left: "87%",
           transform: "translate(-35%, -100%)",
           color: "#141414",
           fontSize: "0.5rem",
-          width: "60%"
+          width: "15%",
         },
 
       ]}
     /> : (
-      <ImageCarousel images={mobileImages} />
+      < ImageCarousel images={mobileImages} />
     )
   }, [width]);
 

@@ -26,7 +26,7 @@ export const useTestimonials = () => {
                     "I have had the pleasure of knowing Richa Goyal Sikri since 2016 and, over the years, I've witnessed her evolution into <span style={{ color: "white" }}>one of the most thoughtful and influential voices in the world of gemstones and jewellery.</span> Richa possesses that rare ability to unearth the soul of a story —capturing not just facts, but the essential spirit of the people, places and principles that shape our industry.
                 </>,
                 <>
-                    Her <span style={{ color: "white", fontWeight: 300 }}>visit to the Kagem emerald mine in Zambia in 2019 — a site Gemfields co-owns alongside the Zambian Government — was particularly memorable.</span> She approached the experience with curiosity, depth and respect, engaging not only with the operational aspects but also with the community and cultural nuances that define the mine's significance.`,
+                    Her <span style={{ color: "white", fontWeight: 300 }}>visit to the Kagem emerald mine in Zambia in 2019 — a site Gemfields co-owns alongside the Zambian Government — was particularly memorable.</span> She approached the experience with curiosity, depth and respect, engaging not only with the operational aspects but also with the community and cultural nuances that define the mine's significance.
                 </>,
                 <>
                     It's this unique blend of <span style={{ color: "white", fontWeight: 300 }}>sensitivity, rigour and storytelling</span> flair that made her the natural choice to author 'No Stone Unturned: The Hunt for African Gems', a project very close to our hearts. Richa's <span style={{ color: "white", fontWeight: "300" }}>voice is both informed and inspiring </span> and we are proud to have had her conjure her magic with these stories. She represents the best of what modern journalism can be: principled, perceptive and powerful."
@@ -44,7 +44,7 @@ export const useTestimonials = () => {
             name: "Alex Popov",
             text: [
                 <>
-                    At the inaugural Doha International Diamond & Gemstone Conference in January 2025,<span style={{ color: "white", fontWeight: 300 }}>
+                    "At the inaugural Doha International Diamond & Gemstone Conference in January 2025,<span style={{ color: "white", fontWeight: 300 }}>
                         Richa moderated the panel “Coloured Gemstones and Pearls: New Horizons.”
                     </span>
                     &nbsp;Her <span style={{ color: "white", fontWeight: "300" }}>
@@ -56,7 +56,7 @@ export const useTestimonials = () => {
                     weaving together perspectives on mining, value addition, marketing, and emerging projects with the finesse of a storyteller. She brought out the best in her panellists, creating a dialogue that was both thought-provoking and solutions-oriented.
                 </>,
                 <>
-                    “I first met Richa nine years ago, when she was a curious observer at the conference in Mumbai. Since then, I've watched with admiration as she developed from a <span style={{ color: "white", fontWeight: 300 }}>passionate connoisseur into one of the most insightful and influential voices in our industry.</span> Her journey has been <span style={{ color: "white", fontWeight: 300 }}>
+                    I first met Richa nine years ago, when she was a curious observer at the conference in Mumbai. Since then, I've watched with admiration as she developed from a <span style={{ color: "white", fontWeight: 300 }}>passionate connoisseur into one of the most insightful and influential voices in our industry.</span> Her journey has been <span style={{ color: "white", fontWeight: 300 }}>
                         nothing short of remarkable.
                     </span>
                 </>,
@@ -75,12 +75,13 @@ export const useTestimonials = () => {
             name: "Dr. Daniel Nyfeler",
             text: [
                 <>
-                    “It was in 2017 in Jaipur when I first met Richa—then a newcomer to the world of colored gemstones, but clearly a sharp mind, eager to immerse herself in the complexities of our industry. Just a year later, at the Emerald Symposium in Bogotá, she delivered a memorable speech on how our industry can harness the power of social media. Even from the beginning, it was evident that Richa was captivated not only by the beauty of gems, but also by the people and the stories hidden behind every gemstone.”
+                    "Within just a few years, Richa has become an <span style={{ color: "white", fontWeight: "300" }}>
+                        invaluable voice in our field, delivering well-researched articles and presentations,
+                    </span> and helping to foster the transparency that is finally taking hold in our industry. She is unafraid to dive into the scientific details inherent in the most advanced technologies, and has a remarkable ability to extract and communicate the essence most relevant to her audience.
                 </>,
                 <>
-                    Within just a few years, Richa has become an <span style={{ color: "white", fontWeight: "300" }}>
-                        invaluable voice in our field, delivering well-researched articles and presentations,
-                    </span> and helping to foster the transparency that is finally taking hold in our industry. She is unafraid to dive into the scientific details inherent in the most advanced technologies, and has a remarkable ability to extract and communicate the essence most relevant to her audience.</>,
+                    It was in 2017 in Jaipur when I first met Richa—then a newcomer to the world of colored gemstones, but clearly a sharp mind, eager to immerse herself in the complexities of our industry. Just a year later, at the Emerald Symposium in Bogotá, she delivered a memorable speech on how our industry can harness the power of social media. Even from the beginning, it was evident that Richa was captivated not only by the beauty of gems, but also by the people and the stories hidden behind every gemstone.
+                </>,
                 <>Last September in Hong Kong, she graciously accepted the role of moderator for our panel event on the application of AI in the gemstone and jewellery industry. Richa's <span style={{ color: "white", fontWeight: "300" }}>meticulous preparation</span> ensured the event was not only <span style={{ color: "white", fontWeight: "300" }}>relevant and highly informative, </span> but also engaging and relaxed—qualities that made a real difference to both panelists and audience.</>,
                 <>Personally, I appreciate her straightforward communication and keep enjoying the privilege of casually exchanging ideas and thoughts with such a well-connected and insightful member of our industry. I look forward to many more collaborations in the future.”</>
             ]

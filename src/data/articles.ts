@@ -164,7 +164,7 @@ export const articles = [
           publisher: "Natural Diamond Council",
           label: "Epic Diamonds - Golconda",
           text: "The legendary Golconda diamonds and their enduring legacy in gemology.",
-          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/portraits-and-paperweights-jewels-of-nizamshyderabad/",
+          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/golconda-diamonds/",
           img: golconda
         },
         {
@@ -188,7 +188,7 @@ export const articles = [
           publisher: "Natural Diamond Council",
           label: "Portraits & Paperweights",
           text: "How diamonds have been used in unexpected artistic applications throughout history.",
-          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/portraits-and-paperweights-jewels-of-nizamshyderabad/",
+          link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/portraits-and-paperweights-jewels-of-nizams-hyderabad/",
           img: port_and_paper
         }
       ]
@@ -278,11 +278,11 @@ export const articles = [
         img: rubellite
       },
       {
-        id: "periodot_spot",
+        id: "peridot_spot",
         publisher: "Rapaport Magazine",
-        label: "Periodot hits the spot",
-        text: "The rising appeal of periodot in contemporary jewelry markets.",
-        link: "https://rapaport.com/magazine-article/periodot-hits-the-spot-2/",
+        label: "Peridot hits the spot",
+        text: "The gem variety of the mineral olivine.",
+        link: "https://rapaport.com/magazine-article/peridot-hits-the-spot-2/",
         img: peridot
       },
       {

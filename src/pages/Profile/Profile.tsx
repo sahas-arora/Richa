@@ -7,8 +7,6 @@ import { SplitText } from "../../components/SplitText";
 import Cluster from "../../components/Cluster";
 import { HoveredButton } from "../../components/HoveredButton";
 import { useNavigate } from "react-router-dom";
-// import richa_mobile_journeyBegan from "../../assets/images/profile/richa_profile_mobile_journeyBegan.png";
-// import richa_desktop_journeyBegan from "../../assets/images/profile/richa_profile_desktop_journeyBegan.png";
 import richa_profile_outro_mobile from "../../assets/images/profile/richa_profile_mobile_researchLed.png";
 import richa_profile_outro_desktop from "../../assets/images/profile/richa_profile_desktop_researchLed.png";
 import img1 from "../../assets/images/profile/collage/1.png";
@@ -18,24 +16,17 @@ import img5 from "../../assets/images/profile/collage/5.png";
 import cursorImg from "../../assets/images/Cursor.png";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { useMemo } from "react";
-
-// import profile_flipper_3_img1 from "../../assets/images/profile/mobile/profile_flipper_3/1.png";
-// import profile_flipper_3_img2 from "../../assets/images/profile/mobile/profile_flipper_3/2.png";
-// import profile_flipper_3_img3 from "../../assets/images/profile/mobile/profile_flipper_3/3.png";
 import Sticky from "../../components/Sticky";
-// import ImageCarousel from "../../components/mobile/Carousal";
 
 
 const images = [img1, img2, img3, "", img5];
 
-// const flipper3 = [profile_flipper_3_img1, profile_flipper_3_img2, profile_flipper_3_img3];
 
 export const Profile = (): React.JSX.Element => {
   const navigate = useNavigate();
   const { width } = useWindowDimensions();
 
   const richa_outro_photo = useMemo(() => width > 600 ? richa_profile_outro_desktop : richa_profile_outro_mobile, [width]);
-  // const richa_journeyBegan_photo = useMemo(() => width > 600 ? richa_desktop_journeyBegan : richa_mobile_journeyBegan, [width]);
 
   const renderCluster = useMemo(() => {
     if (width < 600) return null;

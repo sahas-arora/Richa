@@ -2,8 +2,15 @@
 
 .service-outro-container {
     margin-top: 3rem;
+    max-height: 80vh;
 
     @include respond(phone) {
         margin-top: 2rem;
     }
+}
+
+.services-last-para-scroll {
+    height: 58vh;
+    // max-height: 58vh;
+    overflow: scroll;
 }

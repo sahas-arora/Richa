@@ -14,7 +14,7 @@ const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = fa
         const textHeight = textRef.current.offsetHeight;
 
         contRef.current.style.height = `calc(${imageHeight} + ${textHeight}px)`;
-        contRef.current.style.paddingBottom = reducePadding ? `calc((${imageHeight} - ${textHeight}px)/2.5)` : `calc((${imageHeight} - ${textHeight}px)/2)`;
+        contRef.current.style.paddingBottom = reducePadding ? `calc((${imageHeight} - ${textHeight}px)/2.2)` : `calc((${imageHeight} - ${textHeight}px)/1.8)`;
     }, [imageHeight, reducePadding]);
 
     return (
