@@ -35,6 +35,7 @@ import tsavorite from "../assets/images/articles/gemstones/tsavorite.png";
 import women_gemstones from "../assets/images/articles/gemstones/women_gemstones.png";
 import zambia from "../assets/images/articles/gemstones/zambia.png";
 import singapore from "../assets/images/articles/gemstones/singapore.png";
+import jewellery_boxes from "../assets/images/articles/gemstones/jewellery_boxes.png";
 
 import all_that_glitters from "../assets/images/articles/jewellery/all_that_glitters.png";
 import beyond_the_bling from "../assets/images/articles/jewellery/beyond_the_bling.png";
@@ -388,6 +389,13 @@ export const articles = [
         text: "How digital technology is transforming gemstone sales and storytelling.",
         link: "https://online.fliphtml5.com/vxvxw/pkra/#p=1",
         img: digital_developments
+      },
+      {
+        id: "jewellery_boxes",
+        publisher: "Harper's Bazaar India",
+        label: "A deep dive into the vibrant shift to gemstones",
+        link: "https://www.harpersbazaar.in/fashion/story/the-golden-age-of-colour-1248863-2025-07-23",
+        img: jewellery_boxes
       }
     ]
   },

@@ -25,39 +25,34 @@ export const OutroLeftContent = ({
     }, []);
 
     return (
-        <div className="process-text">
-            {heading && <GradientText
-                className="process-text-heading"
-                style={{
-                    margin: width < 600 && "0 auto",
-                    textAlign: width > 600 ? "left" : "center"
-                }}
-            >
-                {heading}
-            </GradientText>
-            }
+        <>
+            <div className="process-text" style={{ marginBottom: serviceId === 1 ? "3.5rem" : "inherit" }}>
+                {heading && <GradientText
+                    className="process-text-heading"
+                    style={{
+                        margin: width < 600 && "0 auto",
+                        textAlign: width > 600 ? "left" : "center"
+                    }}
+                >
+                    {heading}
+                </GradientText>
+                }
 
-            <ScrollReveal containerClassName="services-last-para-scroll" textStyle={{ textAlign: "justify", marginTop: serviceId === 3 && width > 600 && "-1rem" }} blurStrength={0}>
-                {lastParaText}
+                <ScrollReveal textStyle={{ textAlign: "justify", marginTop: serviceId === 3 && width > 600 && "-1rem" }} blurStrength={0}>
+                    {lastParaText}
+                </ScrollReveal>
+
                 {serviceId === 3 &&
-                    <ul style={{ listStyle: "revert" }}>
-                        A few examples of Richa's work include:
-                        <li> No Stone Unturned: the hunt for African gems - book commissioned by GEMFIELDS</li>
-                        <li> Blog on coloured gems for RapNet Trading (Rapaport)</li>
-                        <li> Brochure for ZOYA Jewels (The TATA Group)</li>
-                        <li> Series of educational web articles for gem specialist KV Gems</li>
-                    </ul>}
-            </ScrollReveal>
+                    <p style={{ cursor: "pointer", color: "#C9B083" }} onClick={triggerScroll}>
+                        Photo: GEMFIELDS
+                    </p>
+                }
 
-            {serviceId === 3 &&
-                <p style={{ cursor: "pointer", color: "#C9B083" }} onClick={triggerScroll}>
-                    Photo: GEMFIELDS
-                </p>
-            }
+                {/* {serviceId === 3 && renderArticles} */}
 
 
 
-            {/* <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
+                {/* <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
                 <HoveredButton
                     onClick={() => {
                         if (buttonHeading === "THE BOOK") {
@@ -92,6 +87,8 @@ export const OutroLeftContent = ({
                 />
 
             </div> */}
-        </div>
+            </div>
+
+        </>
     )
 }

@@ -66,6 +66,8 @@ import pne_mobile_flipper_1 from "../assets/images/services/pne/mobile/services_
 import pne_mobile_flipper_2 from "../assets/images/services/pne/mobile/services_pne_flipper/2.png";
 import pne_mobile_flipper_3 from "../assets/images/services/pne/mobile/services_pne_flipper/3.png";
 import ImageCarousel from "../components/mobile/Carousal";
+import { HoveredButton } from "../components/HoveredButton";
+import { useNavigate } from "react-router-dom";
 
 const campaignsFlipperImages = [dc_mobile_flipper_1, dc_mobile_flipper_2, dc_mobile_flipper_3];
 const masterclassFlipperImages = [masterclass_mobile_flipper_1, masterclass_mobile_flipper_2, masterclass_mobile_flipper_3];
@@ -84,6 +86,7 @@ const articleCategories = ["Diamonds", "Gemstones", "Jewellery", "No Stone Untur
 export const useServices = () => {
 
     const { width } = useWindowDimensions();
+    const navigate = useNavigate();
     return [
         {
             id: 1,
@@ -93,7 +96,7 @@ export const useServices = () => {
                     CAMPAIGNS
                 </>
             ),
-            firstSectionText: <>Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewelry industry. Armed with a Bachelor’s degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns."</>,
+            firstSectionText: <>Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewelry industry. Armed with a Bachelor’s degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns.</>,
             secondSectionText: "Her expertise lies in translating complex concepts into compelling narratives that engage diverse audiences—ranging from collectors and connoisseurs to industry professionals. Whether it’s unveiling a high jewelry collection, amplifying the voices of visionary designers, curating behind-the-scenes insights from global exhibitions, mines, manufacturing centres or unpacking solutions and services, Richa’s campaigns are designed to resonate and engage. With a journalistic eye and a marketer’s precision, she builds authentic brand stories that inspire, educate, and elevate luxury narratives in the digital space.",
             firstSectionImg: width > 600 ? digital_campaigns_img_1 : digital_campaigns_img_1_mobile,
             secondSectionImg: width > 600 ? digital_campaigns_img_2 : digital_campaigns_img_2_mobile,
@@ -109,6 +112,7 @@ export const useServices = () => {
             outro: (<ServiceOutroContent
                 titledCardImg1={process_2}
                 titledCardImg2={process_1}
+                serviceId={1}
                 mobileFlipperImages={campaignsFlipperImages}
                 leftSide={
                     <OutroLeftContent
@@ -119,7 +123,7 @@ export const useServices = () => {
                             </>
                         )}
                         lastParaText={
-                            <div style={{ textAlign: width < 600 ? "center" : "left" }} className="process-text">
+                            <div style={{ textAlign: width < 600 ? "center" : "left", marginBottom: "0rem" }} className="process-text">
                                 <motion.ul className="process-steps">
                                     {steps.map((step, index) => (
                                         <li key={index}>
@@ -127,6 +131,28 @@ export const useServices = () => {
                                         </li>
                                     ))}
                                 </motion.ul>
+                                <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
+                                    <HoveredButton
+                                        onClick={() => {
+                                            navigate("/contact");
+                                            window.scrollTo({
+                                                top: 0,
+                                                behavior: "smooth"
+                                            })
+                                        }}
+                                        text="LET'S TALK"
+                                        borderWidth="14rem"
+                                        borderHeight="3rem"
+                                        initialTextPosition={width > 600 ? "left" : "center"}
+                                        customStyle={{ backgroundColor: "transparent", color: "#C9B083" }}
+                                        textStyle={{ color: "#C9B083" }}
+                                        buttonStyle={{
+                                            fontSize: width < 600 ? "1.2rem" : "1.5rem",
+                                            marginTop: "2rem",
+                                            textAlign: "center"
+                                        }}
+                                    />
+                                </div>
                             </div>
                         }
                     />
@@ -149,7 +175,7 @@ export const useServices = () => {
             firstImageBrightnessValue: "",
             secondImageBrightnessValue: "",
             serviceHeading: (
-                <div style={{}}>
+                <div>
                     ARTICLES
                 </div>
             ),
@@ -267,7 +293,7 @@ export const useServices = () => {
         {
             id: 3,
             name: "Creative Writing",
-            firstSectionText: "Richa Goyal Sikri is a distinguished creative writer, journalist and author, celebrated for her ability to weave intricate narratives that captivate and inform. With a rich background in the gems and jewellery sector, she brings a unique blend of industry expertise and storytelling prowess to her writing. Her work has graced the pages of esteemed publications such as Harper's Bazaar, ELLE, Robb Report, and Vogue, where she delves into the artistry and heritage of fine jewelry.",
+            firstSectionText: "Richa Goyal Sikri is a distinguished creative writer, journalist, gemologist and author, celebrated for her ability to weave intricate narratives that captivate and inform. With a rich background in the gems and jewellery sector, she brings a unique blend of industry expertise and storytelling prowess to her writing. Her work has graced the pages of esteemed publications such as Harper's Bazaar, ELLE, Robb Report, and Vogue, where she delves into the artistry and heritage of fine jewelry.",
             secondSectionText: "In her acclaimed book, No Stone Unturned, Richa unveils the hidden world of Africa's gemstone trade, sharing real-life tales of miners, merchants, and local insiders. This work exemplifies her commitment to authenticity and depth, qualities she brings to every project. Companies seeking a writer who can create compelling, research-driven content will find in Richa a professional dedicated to excellence and storytelling that resonates.",
             firstSectionImg: width > 600 ? cw_img_1_desktop : cw_img_1_mobile,
             secondSectionImg: width > 600 ? cw_img_2_desktop : cw_img_2_mobile,
@@ -285,6 +311,7 @@ export const useServices = () => {
             backgroundImage: cw_bg,
             outro: (
                 <ServiceOutroContent
+                    serviceId={3}
                     leftSide={
                         <OutroLeftContent
                             serviceId={3}
@@ -297,7 +324,7 @@ export const useServices = () => {
                 />
 
             ),
-            subContent: <AnimatedContent><img id="GEMFIELDSImage" style={{ scale: "0.65" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
+            subContent: <AnimatedContent><img id="GEMFIELDSImage" style={{ scale: "0.8" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
             mobileSubContent: <div><img style={{ scale: "0.7" }} src={cw_sub_mobile} className="services-cw-img" /></div>
         },
         {
@@ -363,6 +390,7 @@ export const useServices = () => {
             </div>,
             mobileImgBreak: pne_img_1,
             outro: (<ServiceOutroContent
+                serviceId={5}
                 titledCardImg1={pne_img_1_outro}
                 titledCardImg2={pne_img_2_outro}
                 leftSide={

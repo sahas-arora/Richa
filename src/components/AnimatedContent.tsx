@@ -15,6 +15,7 @@ interface AnimatedContentProps {
     threshold?: number;
     delay?: number;
     className?: string;
+    extraStyles?: React.CSSProperties;
 }
 
 const AnimatedContent: React.FC<AnimatedContentProps> = ({
@@ -29,7 +30,8 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
     toScale = 1,
     threshold = 0.1,
     delay = 0,
-    className
+    className,
+    extraStyles
 }: AnimatedContentProps) => {
     const [inView, setInView] = useState(false);
     const ref = useRef<HTMLDivElement | null>(null);
@@ -76,7 +78,7 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
     });
 
     return (
-        <animated.div ref={ref} style={springProps} className={className}>
+        <animated.div ref={ref} style={{ ...extraStyles, ...springProps }} className={className}>
             {children}
         </animated.div>
     );

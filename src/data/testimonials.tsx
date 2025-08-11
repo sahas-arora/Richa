@@ -23,7 +23,7 @@ export const useTestimonials = () => {
             name: "Sean Gilbertson",
             text: [
                 <>
-                    "I have had the pleasure of knowing Richa Goyal Sikri since 2016 and, over the years, I've witnessed her evolution into <span style={{ color: "white" }}>one of the most thoughtful and influential voices in the world of gemstones and jewellery.</span> Richa possesses that rare ability to unearth the soul of a story —capturing not just facts, but the essential spirit of the people, places and principles that shape our industry.
+                    "I have had the pleasure of knowing Richa since 2016 and, over the years, I've witnessed her evolution into <span style={{ color: "white" }}>one of the most thoughtful and influential voices in the world of gemstones and jewellery.</span> Richa possesses that rare ability to unearth the soul of a story —capturing not just facts, but the essential spirit of the people, places and principles that shape our industry.
                 </>,
                 <>
                     Her <span style={{ color: "white", fontWeight: 300 }}>visit to the Kagem emerald mine in Zambia in 2019 — a site Gemfields co-owns alongside the Zambian Government — was particularly memorable.</span> She approached the experience with curiosity, depth and respect, engaging not only with the operational aspects but also with the community and cultural nuances that define the mine's significance.
@@ -44,7 +44,7 @@ export const useTestimonials = () => {
             name: "Alex Popov",
             text: [
                 <>
-                    "At the inaugural Doha International Diamond & Gemstone Conference in January 2025,<span style={{ color: "white", fontWeight: 300 }}>
+                    "At the inaugural Doha International Diamond & Gemstone Conference in January 2025, <span style={{ color: "white", fontWeight: 300 }}>
                         Richa moderated the panel “Coloured Gemstones and Pearls: New Horizons.”
                     </span>
                     &nbsp;Her <span style={{ color: "white", fontWeight: "300" }}>
@@ -94,7 +94,7 @@ export const useTestimonials = () => {
             name: "Ronny Totah",
             text: [
                 <>
-                    “I have had the pleasure of knowing Richa Goyal Sikri since 2016, and over the years, she has become
+                    “I have had the pleasure of knowing Richa since 2016, and over the years, she has become
                     <span style={{ color: "white", fontWeight: "300" }}> an integral part of the GemGenève family. </span>
                     Her storytelling campaigns for our show have been both imaginative and impactful, capturing the essence of our exhibitors and the spirit of the event. Richa has also delivered insightful talks and
                     <span style={{ color: "white", fontWeight: "300" }}> moderated thought-provoking panel discussions at GemGenève,</span> including sessions on her new book <span style={{ color: "white", fontWeight: "300" }}>(No Stone Unturned) and the historical significance of coloured gemstones.</span>

@@ -25,7 +25,7 @@
     left: 50%;
     transform: translateX(-50%);
     width: 95vw;
-    object-fit: contain;
+    // object-fit: contain;
 
     @include respond(phone) {
         width: 100vw;

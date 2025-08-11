@@ -29,14 +29,17 @@
 
     &-sub {
       z-index: 100;
-      font-size: 1.5rem;
+      font-size: 1.8rem;
       text-transform: uppercase;
       color: $color-gold;
       letter-spacing: 2px;
       position: relative;
       display: inline-block;
       cursor: default;
+      margin-bottom: 2rem;
       margin-top: 2rem;
+      font-weight: 600;
+      font-family: Inter;
 
       &::after {
         content: "";
@@ -79,7 +82,7 @@
   row-gap: 0vw;
   column-gap: 8vw;
   width: 100%;
-  margin: 2rem auto;
+  margin: 1rem auto;
 
 
   @include respond(phone) {
@@ -151,7 +154,7 @@
 
 .articles-row-container {
   border-bottom: 1px solid #808080;
-  margin-top: 2rem;
+  // margin-top: 2rem;
   padding-top: 2rem;
 
   @include respond(phone) {

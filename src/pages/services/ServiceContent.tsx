@@ -25,13 +25,11 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                     heading={currentService.serviceHeading}
                 />
 
-                {width > 600 && currentService.subContent}
+                {width > 600 && <div style={{ display: "flex", justifyContent: "center", marginTop: "3rem" }}>
+                    {currentService.subContent}
+                </div>
+                }
                 {width < 600 && currentService.mobileSubContent}
-
-                {/* <Sticky
-                    image={currentService.secondSectionImg}
-                    text={currentService.secondSectionText}
-                /> */}
 
                 <div>
                     {currentService.outro}
