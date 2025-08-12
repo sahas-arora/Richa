@@ -12,6 +12,11 @@ import InstaIcon from "../../assets/images/icons/insta";
 import LinkedinIcon from "../../assets/images/icons/linkedIn";
 import { useNavigate } from "react-router-dom";
 
+import science_gemstone_cutting from "../../assets/images/services/creativeWritingSubcontent/articles/gemstone_cutting.png";
+import indian_jewellery_culture from "../../assets/images/services/creativeWritingSubcontent/articles/indian_jewellery_culture.png";
+import exploring_gem_mining from "../../assets/images/services/creativeWritingSubcontent/articles/exploring_gem_mining.png";
+import gems_ancient_origins from "../../assets/images/services/creativeWritingSubcontent/articles/gems_ancient_origins.png";
+
 const servicesArticles = [
     {
         id: 3,
@@ -21,28 +26,28 @@ const servicesArticles = [
                 id: "",
                 publisher: "Natural Diamond Council",
                 label: "Series of articles written for the website of the gem specialist KV Gems",
-                link: "https://www.naturaldiamonds.com/responsible/surat-an-agora-of-diamonds/",
+                link: "",
                 img: ""
             },
             {
                 id: "",
-                publisher: "Harper's Bazaar India",
-                label: "Coloured gems for the world's leading trading platform, RapNet by the Rapaport Group",
-                link: "https://rapaport.com/magazine-article/what-the-diamond-trade-can-learn-from-the-synthetic-gem-market/",
+                publisher: "KVGems",
+                label: "Are unheated rubies worth the premium?",
+                link: "https://www.kvgems.com/are-unheated-rubies-worth-the-premium/",
                 img: ""
             },
             {
                 id: "",
-                publisher: "Rapaport Magazine",
-                label: "Series of articles written for the website of the gem specialist KV Gems",
-                link: "https://www.naturaldiamonds.com/responsible/surat-an-agora-of-diamonds/",
+                publisher: "GEMFIELDS",
+                label: "New book explores real-life gemstone adventures",
+                link: "https://gemfields.com/journals/new-book-explores-real-life-african-gem-adventures-from-the-past-60-years/",
                 img: ""
             },
             {
                 id: "",
-                publisher: "Blah",
-                label: "Series of articles written for the website of the gem specialist KV Gems",
-                link: "https://rapaport.com/magazine-article/reliving-the-past/",
+                publisher: "",
+                label: "Brochure for ZOYA Jewels (The TATA Group)",
+                link: "",
                 img: ""
             }
         ]
@@ -52,32 +57,32 @@ const servicesArticles = [
         name: "Panels & Speaking Engagements",
         articles: [
             {
-                id: "",
-                publisher: "Natural Diamond Council",
-                label: "Series of articles written for the website of the gem specialist KV Gems",
-                link: "https://www.naturaldiamonds.com/responsible/surat-an-agora-of-diamonds/",
-                img: ""
+                id: "science_gemstone_cutting",
+                publisher: "GemGenève",
+                label: "The Art & Science of Gemstone Cutting",
+                link: "https://digital.gemgeneve.com/contenus/the-art-and-science-of-gemstone-cutting/",
+                img: science_gemstone_cutting
             },
             {
-                id: "",
-                publisher: "Harper's",
-                label: "Series of articles written for the website of the gem specialist KV Gems",
-                link: "https://www.naturaldiamonds.com/responsible/surat-an-agora-of-diamonds/",
-                img: ""
+                id: "indian_jewellery_culture",
+                publisher: "GemGenève",
+                label: "Indian Jewellery Culture",
+                link: "https://digital.gemgeneve.com/contenus/indian-jewellery-culture-special-focus-on-polki-kundan-jewellery-2/",
+                img: indian_jewellery_culture
             },
             {
-                id: "",
-                publisher: "Rapaport Magazine",
-                label: "Series of articles written for the website of the gem specialist KV Gems",
-                link: "https://www.naturaldiamonds.com/responsible/surat-an-agora-of-diamonds/",
-                img: ""
+                id: "exploring_gem_mining",
+                publisher: "GemGenève",
+                label: "Exploring Gem Mining",
+                link: "https://digital.gemgeneve.com/contenus/exploring-gemstone-mining-sri-lanka-and-zambia/",
+                img: exploring_gem_mining
             },
             {
-                id: "",
-                publisher: "Blah",
-                label: "Series of articles written for the website of the gem specialist KV Gems",
-                link: "https://www.naturaldiamonds.com/responsible/surat-an-agora-of-diamonds/",
-                img: ""
+                id: "gems_ancient_origins",
+                publisher: "GemGenève",
+                label: "Gems & Gemmology: ancient origins and tales from the East",
+                link: "https://digital.gemgeneve.com/contenus/gems-and-gemmology-ancient-origins-and-tales-from-the-east/",
+                img: gems_ancient_origins
             }
         ]
     }
@@ -112,9 +117,9 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                 // className="profile--researchTitle"
                 style={{ margin: width > 600 ? "1rem auto 3rem auto" : "3rem auto" }}
             >
-                "Her portfolio of creative writing assignments includes:"
+                {serviceId === 3 ? "Her portfolio of creative writing assignments includes:" : "Explore her panel and speaking engagements"}
             </GradientText>
-            <div className="media-coverage-articles-container">
+            <div className="media-coverage-articles-container" style={{ marginTop: "2rem" }}>
                 <AnimatedContent>
                     <div className="articles-row" style={{ marginTop: 0 }}>
                         {currentServiceArticles[0].articles.map((article, index) => {

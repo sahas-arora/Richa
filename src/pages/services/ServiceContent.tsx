@@ -13,12 +13,23 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
         return currentService.id === 5 || currentService.id === 4 ? true : false
     }, [currentService.id]);
 
+    const paddingDenominator = useMemo(() => {
+        return {
+            1: 2,
+            2: 1.8,
+            3: 1.8,
+            4: 1.8,
+            5: 1.95
+        }[currentService.id];
+    }, [currentService.id]);
+
     const renderServiceData = useMemo(() => {
         if (!currentService) return;
         return (
             <>
                 <div style={{ marginTop: currentService.id === 5 && "-2rem" }} />
                 <Sticky
+                    paddingDenominator={paddingDenominator}
                     reducePadding={reducePadding}
                     image={currentService.firstSectionImg}
                     text={currentService.firstSectionText}
@@ -36,7 +47,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                 </div>
             </>
         )
-    }, [currentService, reducePadding, width]);
+    }, [currentService, paddingDenominator, reducePadding, width]);
 
     return (
         <div className="service-content-container">

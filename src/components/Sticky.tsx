@@ -4,7 +4,7 @@ import ScrollReveal from './ScrollReveal';
 
 import { ReactNode, useEffect, useRef } from 'react';
 
-const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = false }: { imageHeight?: string; text: string | ReactNode; heading?: string | ReactNode; image: string; reducePadding?: boolean }) => {
+const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = false, paddingDenominator = 2 }: { imageHeight?: string; text: string | ReactNode; heading?: string | ReactNode; image: string; reducePadding?: boolean; paddingDenominator?: number }) => {
     const contRef = useRef<HTMLDivElement>(null);
     const textRef = useRef<HTMLDivElement>(null);
 
@@ -14,8 +14,8 @@ const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = fa
         const textHeight = textRef.current.offsetHeight;
 
         contRef.current.style.height = `calc(${imageHeight} + ${textHeight}px)`;
-        contRef.current.style.paddingBottom = reducePadding ? `calc((${imageHeight} - ${textHeight}px)/2.2)` : `calc((${imageHeight} - ${textHeight}px)/1.8)`;
-    }, [imageHeight, reducePadding]);
+        contRef.current.style.paddingBottom = reducePadding ? `calc((${imageHeight} - ${textHeight}px)/${paddingDenominator})` : `calc((${imageHeight} - ${textHeight}px)/1.8)`;
+    }, [imageHeight, paddingDenominator, reducePadding]);
 
     return (
         <div className="sticky-cont" ref={contRef}>
