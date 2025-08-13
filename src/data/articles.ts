@@ -226,7 +226,7 @@ export const articles = [
         id: "spinel_things",
         publisher: "Rapaport Magazine",
         label: "In the Spinel of things",
-        text: "Spotlighting the growing trend and allure of spinels in fine jewelry.",
+        text: "Spotlighting the growing trend and allure of spinels in fine jewellery.",
         link: "https://rapaport.com/magazine-article/in-the-spinel-of-things/",
         img: spinel
       },
@@ -370,7 +370,7 @@ export const articles = [
         id: "marketing_gems",
         publisher: "InColor Magazine (ICA)",
         label: "Marketing gems and jewellery",
-        text: "How the gemstone and jewelry market strategies are evolving globally.",
+        text: "How the gemstone and jewellery market strategies are evolving globally.",
         link: "https://online.fliphtml5.com/vxvxw/moav/#p=1",
         img: marketing
       },
@@ -669,7 +669,7 @@ export const articles = [
         id: "hong_kong_coverage",
         publisher: "Jewelry Hong Kong",
         label: "Highlighting African Gems",
-        text: "Jewelry HK highlights the launch and content of No Stone Unturned.",
+        text: "Jewellery HK highlights the launch and content of No Stone Unturned.",
         link: "https://www.jewelry.org.hk/en/about/event-highlight-details.php?event_id=742",
         img: hong_kong
       },

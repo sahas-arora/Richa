@@ -38,14 +38,14 @@ export const Profile = (): React.JSX.Element => {
           top: "31.5vh",
           left: "4vw",
           // left: "5%",
-          zIndex: 2
+          zIndex: 3
         },
         {
           marginBottom: "2rem",
           top: "9vh",
           left: "30%",
           width: "44rem",
-          zIndex: 5
+          zIndex: 1
         },
         {
           width: "44rem",
@@ -60,7 +60,7 @@ export const Profile = (): React.JSX.Element => {
           top: "31.5vh",
           right: "4vw",
           width: "34rem",
-          zIndex: 2
+          zIndex: 3
 
         },
       ]}

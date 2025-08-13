@@ -98,7 +98,7 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
                             <LinkedinIcon fill={"#C9B083"} />
                         </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">
                             <YouTubeIcon fill={"#C9B083"} />
                         </a>
                     </div>
@@ -110,7 +110,7 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
                             <LinkedinIcon fill={"#C9B083"} />
                         </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">
                             <YouTubeIcon fill={"#C9B083"} />
                         </a>
                     </div>}

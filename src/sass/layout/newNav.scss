@@ -103,8 +103,8 @@
     @include respond(phone) {
       align-self: center;
       justify-content: flex-end;
-      width: 80%;
-      gap: 2rem;
+      width: 50%;
+      gap: 1rem;
       margin-bottom: 1rem;
     }
 
@@ -142,7 +142,7 @@
     @include respond(phone) {
       flex-direction: column;
       width: 80%;
-      margin: 5rem auto;
+      margin: 5rem 5rem 5rem -1rem;
       text-align: center;
     }
 

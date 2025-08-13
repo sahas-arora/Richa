@@ -12,10 +12,15 @@ import InstaIcon from "../../assets/images/icons/insta";
 import LinkedinIcon from "../../assets/images/icons/linkedIn";
 import { useNavigate } from "react-router-dom";
 
-import science_gemstone_cutting from "../../assets/images/services/creativeWritingSubcontent/articles/gemstone_cutting.png";
-import indian_jewellery_culture from "../../assets/images/services/creativeWritingSubcontent/articles/indian_jewellery_culture.png";
-import exploring_gem_mining from "../../assets/images/services/creativeWritingSubcontent/articles/exploring_gem_mining.png";
-import gems_ancient_origins from "../../assets/images/services/creativeWritingSubcontent/articles/gems_ancient_origins.png";
+import unheated_rubies from "../../assets/images/services/creativeWritingSubcontent/articles/unheated_rubies.png";
+import no_stone_unturned from "../../assets/images/services/creativeWritingSubcontent/articles/no_stone_unturned.png";
+import kv_series from "../../assets/images/services/creativeWritingSubcontent/articles/kv_series.png";
+import colored_gems from "../../assets/images/services/creativeWritingSubcontent/articles/colored_gems.png";
+
+import science_gemstone_cutting from "../../assets/images/services/pne/articles/gemstone_cutting.png";
+import indian_jewellery_culture from "../../assets/images/services/pne/articles/indian_jewellery_culture.png";
+import exploring_gem_mining from "../../assets/images/services/pne/articles/exploring_gem_mining.png";
+import gems_ancient_origins from "../../assets/images/services/pne/articles/gems_ancient_origins.png";
 
 const servicesArticles = [
     {
@@ -24,24 +29,31 @@ const servicesArticles = [
         articles: [
             {
                 id: "",
-                publisher: "Natural Diamond Council",
+                publisher: "KVGems",
                 label: "Series of articles written for the website of the gem specialist KV Gems",
-                link: "",
-                img: ""
+                link: "https://www.kvgems.com/the-quiet-artistry-of-cut-inside-the-world-of-kv-gems/",
+                img: kv_series
             },
             {
                 id: "",
                 publisher: "KVGems",
                 label: "Are unheated rubies worth the premium?",
                 link: "https://www.kvgems.com/are-unheated-rubies-worth-the-premium/",
-                img: ""
+                img: unheated_rubies
             },
             {
-                id: "",
+                id: "no_stone_unturned",
                 publisher: "GEMFIELDS",
                 label: "New book explores real-life gemstone adventures",
                 link: "https://gemfields.com/journals/new-book-explores-real-life-african-gem-adventures-from-the-past-60-years/",
-                img: ""
+                img: no_stone_unturned
+            },
+            {
+                id: "colored_gems",
+                publisher: "Rapaport Magazine",
+                label: "Colored gem stones",
+                link: "https://rapaport.com/magazine-article/why-its-a-buyers-market-for-diamonds-and-colored-gems/",
+                img: colored_gems
             },
             {
                 id: "",
@@ -142,7 +154,6 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
             {
                 serviceId === 3 && <div
                     style={{
-                        width: "10vw",
                         cursor: "pointer",
                         margin: "3rem auto 1rem auto"
                     }}
@@ -156,7 +167,8 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                     }}
                         borderRadius="1rem" text="GET IN TOUCH"
                         customStyle={{ fontSize: "1.5rem", color: "#C9B083" }}
-                        borderHeight="4vh" borderWidth="14rem"
+                        borderHeight="4vh"
+                        borderWidth="14rem"
                         textStyle={{
                             fontSize: "1.2rem",
                             color: "#C9B083",
