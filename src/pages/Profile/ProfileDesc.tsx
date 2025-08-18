@@ -43,11 +43,11 @@ export const ProfileDesc = () => {
       <Sticky
         image={image_2}
         text={
-          width > 600 ? "Since 2018, Richa has delivered a diverse body of work ranging from bespoke 'Gem Journeys', articles in prestigious publications, presentations, to storytelling campaigns delivered to a highly engaged community of over 98,000 on her Instagram account. In 2020, Gemfields (a leader in responsible gem mining) commissioned Richa to write a book, which was published in 2024 after 4 years of in-depth interviews and research to bring to life 24 adventure stories based on actual events related to African gems. Richa has written & continues to work for several prestigious publications such as Robb Report, ELLE, Harper's Bazaar, Vogue Singapore, India Today, Natural Diamond Council." :
+          width > 600 ? "Since 2018, Richa has delivered a diverse body of work ranging from bespoke 'Gem Journeys', articles in prestigious publications, presentations, to storytelling campaigns delivered to a highly engaged community of over 98,000 on her Instagram account. In 2020, Gemfields (a leader in responsible gem mining) commissioned Richa to write a book, which was published in 2024 after 4 years of in-depth interviews and research to bring to life 24 adventure stories based on actual events related to African gems. Richa has written and continues to work for several prestigious publications such as Robb Report, ELLE, Harper's Bazaar, Vogue Singapore, India Today, Natural Diamond Council." :
             <>
               <p>
                 Since 2018, Richa has delivered a diverse body of work ranging from bespoke 'Gem Journeys', articles in prestigious publications, presentations, to storytelling campaigns delivered to a highly engaged community of over 98,000 on her Instagram account. In 2020, Gemfields (a leader in responsible gem mining) commissioned Richa to write a book, which was published in 2024 after 4 years of in-depth interviews and research to bring to life 24 adventure stories based on actual events related to African gems.
-                Richa has written & continues to work for several prestigious publications such as Robb Report, ELLE, Harper's Bazaar, Vogue Singapore, India Today, Natural Diamond Council.              </p>
+                Richa has written and continues to work for several prestigious publications such as Robb Report, ELLE, Harper's Bazaar, Vogue Singapore, India Today, Natural Diamond Council.              </p>
             </>
         }
       />

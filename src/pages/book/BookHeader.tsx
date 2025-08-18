@@ -42,7 +42,7 @@ const BookHeader = () => {
       imageCredits={[
         "",
         "",
-        "Photo: Adrien Banks",
+        "Photo: Adrian Banks",
         "Photo: Chris Johnston",
         "Photo: GEMFIELDS"
       ]}

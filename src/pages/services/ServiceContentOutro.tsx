@@ -21,6 +21,7 @@ import science_gemstone_cutting from "../../assets/images/services/pne/articles/
 import indian_jewellery_culture from "../../assets/images/services/pne/articles/indian_jewellery_culture.png";
 import exploring_gem_mining from "../../assets/images/services/pne/articles/exploring_gem_mining.png";
 import gems_ancient_origins from "../../assets/images/services/pne/articles/gems_ancient_origins.png";
+import YouTubeIcon from "../../assets/images/icons/youtube";
 
 const servicesArticles = [
     {
@@ -71,7 +72,7 @@ const servicesArticles = [
             {
                 id: "science_gemstone_cutting",
                 publisher: "GemGenève",
-                label: "The Art & Science of Gemstone Cutting",
+                label: "The Art and Science of Gemstone Cutting",
                 link: "https://digital.gemgeneve.com/contenus/the-art-and-science-of-gemstone-cutting/",
                 img: science_gemstone_cutting
             },
@@ -92,7 +93,7 @@ const servicesArticles = [
             {
                 id: "gems_ancient_origins",
                 publisher: "GemGenève",
-                label: "Gems & Gemmology: ancient origins and tales from the East",
+                label: "Gems and Gemmology: ancient origins and tales from the East",
                 link: "https://digital.gemgeneve.com/contenus/gems-and-gemmology-ancient-origins-and-tales-from-the-east/",
                 img: gems_ancient_origins
             }
@@ -129,7 +130,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                 // className="profile--researchTitle"
                 style={{ margin: width > 600 ? "1rem auto 3rem auto" : "3rem auto" }}
             >
-                {serviceId === 3 ? "Her portfolio of creative writing assignments includes:" : "Explore her panel and speaking engagements"}
+                {serviceId === 3 ? "Her portfolio of creative writing assignments includes:" : "Explore her panels and speaking engagements"}
             </GradientText>
             <div className="media-coverage-articles-container" style={{ marginTop: "2rem" }}>
                 <AnimatedContent>
@@ -225,12 +226,15 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                         <AnimatePresence mode="wait">
                             {leftSide}
                             {serviceId === 1 && (
-                                <div style={{ marginTop: "3rem", gap: "2rem" }}>
+                                <div style={{ marginTop: width > 600 ? "3rem" : "0rem", gap: "2rem", marginBottom: width > 600 ? "0rem" : "2rem" }}>
                                     <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
                                         <InstaIcon fill={"#cccccc"} />
                                     </a>
                                     <a style={{ marginLeft: "1rem" }} href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
                                         <LinkedinIcon fill={"#cccccc"} />
+                                    </a>
+                                    <a style={{ marginLeft: "1rem" }} href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                                        <YouTubeIcon fill={"#cccccc"} />
                                     </a>
                                 </div>
                             )}

@@ -38,11 +38,17 @@ export const OutroLeftContent = ({
                 </GradientText>
                 }
 
+                {serviceId === 3 && width < 600 &&
+                    <p style={{ cursor: "pointer", color: "#C9B083" }} onClick={triggerScroll}>
+                        Photo: GEMFIELDS
+                    </p>
+                }
+
                 <ScrollReveal textStyle={{ textAlign: "justify", marginTop: serviceId === 3 && width > 600 && "-1rem" }} blurStrength={0}>
                     {lastParaText}
                 </ScrollReveal>
 
-                {serviceId === 3 &&
+                {serviceId === 3 && width > 600 &&
                     <p style={{ cursor: "pointer", color: "#C9B083" }} onClick={triggerScroll}>
                         Photo: GEMFIELDS
                     </p>

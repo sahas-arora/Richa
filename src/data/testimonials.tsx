@@ -36,15 +36,15 @@ export const useTestimonials = () => {
         {
             img: width > 600 ? testimonial_1_desktop : testimonial_1_mobile,
             designations: [
-                "Chairman, Doha International Diamond & Gem Conference",
-                "Founder & CEO, The World Diamond Museum",
-                "Founder & CEO, AP Diamond Consult",
+                "Chairman, Doha International Diamond and Gem Conference",
+                "Founder and CEO, The World Diamond Museum",
+                "Founder and CEO, AP Diamond Consult",
                 "Former President, Moscow Diamond Bourse"
             ],
             name: "Alex Popov",
             text: [
                 <>
-                    "At the inaugural Doha International Diamond & Gemstone Conference in January 2025, <span style={{ color: "white", fontWeight: 300 }}>
+                    "At the inaugural Doha International Diamond and Gemstone Conference in January 2025, <span style={{ color: "white", fontWeight: 300 }}>
                         Richa moderated the panel “Coloured Gemstones and Pearls: New Horizons.”
                     </span>
                     &nbsp;Her <span style={{ color: "white", fontWeight: "300" }}>
@@ -89,7 +89,8 @@ export const useTestimonials = () => {
         {
             img: width > 600 ? testimonial_3_desktop : testimonial_3_mobile,
             designations: [
-                "Co-founder, GemGenève; Partner, Horovitz & Totah",
+                "Co-founder, GemGenève",
+                "Partner, Horovitz and Totah"
             ],
             name: "Ronny Totah",
             text: [
@@ -110,7 +111,8 @@ export const useTestimonials = () => {
         {
             img: width > 600 ? testimonial_4_desktop : testimonial_4_mobile,
             designations: [
-                "Chief trade and Industry officer De Beers and President of World Diamond Council",
+                "Chief trade and Industry officer, De Beers",
+                "President, World Diamond Council",
             ],
             name: "Feriel Zerouki",
             text: [

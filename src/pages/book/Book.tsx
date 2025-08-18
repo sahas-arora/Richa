@@ -146,7 +146,7 @@ export const Book = () => {
                                     exit={{ opacity: 0, y: -10 }}
                                     transition={{ duration: 0.4, ease: "easeOut" }}
                                 >
-                                    <img src={vendor.icon} alt={vendor.name} style={{ marginLeft: vendor.name === "GemA" ? "-1.5rem" : vendor.name === "Waterstones" ? "-1.5rem" : "unset", scale: vendor.name === "Waterstones" ? "0.8" : "1" }} />
+                                    <img src={vendor.icon} alt={vendor.name} style={{ marginLeft: vendor.name === "GemA" ? "-1.5rem" : vendor.name === "Waterstones" ? "-1.5rem" : "unset", scale: vendor.name === "Waterstones" || (width < 600 && vendor.name === "Blackwell's") ? "0.8" : "1", }} />
                                     <HoveredButton
                                         onClick={() => {
                                             window.open(vendor.link);

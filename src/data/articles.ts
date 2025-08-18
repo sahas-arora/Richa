@@ -187,7 +187,7 @@ export const articles = [
         {
           id: "ndc_portraits",
           publisher: "Natural Diamond Council",
-          label: "Portraits & Paperweights",
+          label: "Portraits and Paperweights",
           text: "How diamonds have been used in unexpected artistic applications throughout history.",
           link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/portraits-and-paperweights-jewels-of-nizams-hyderabad/",
           img: port_and_paper
@@ -430,15 +430,15 @@ export const articles = [
       {
         id: "cartier_islamic_arts",
         publisher: "Harper's Bazaar India",
-        label: "Cartier & Islamic Arts",
-        text: "A chronicle of Cartier’s designs inspired by Islamic artistic traditions.",
+        label: "Cartier and Islamic Arts",
+        text: "A chronicle of Cartier's designs inspired by Islamic artistic traditions.",
         link: "https://www.harpersbazaar.in/fashion/story/this-cartier-exhibition-chronicles-the-maisons-artistic-inspirations-from-the-east-1010442-2024-05-21",
         img: cartier_islamic_arts
       },
       {
         id: "investing_vintage",
         publisher: "Harper's Bazaar India",
-        label: "Investing in vintage & antique jewellery",
+        label: "Investing in vintage and antique jewellery",
         text: "How investing in vintage and antique pieces has become a new-age luxury trend.",
         link: "https://www.harpersbazaar.in/culture/story/a-piece-of-history-1045536-2024-07-12",
         img: vintage_investing
@@ -507,9 +507,9 @@ export const articles = [
       },
       {
         id: "town_country",
-        publisher: "Town & Country Magazine",
+        publisher: "Town and Country Magazine",
         label: "Book Signing in Jaipur",
-        text: "Town & Country covers the Jaipur launch event for No Stone Unturned.",
+        text: "Town and Country covers the Jaipur launch event for No Stone Unturned.",
         link: "https://www.diamondworld.net/news/gemfields-hosts-book-signing-event-in-jaipur-for-no-stone-unturned-the-hunt-for-african-gems",
         img: town_and_country
       },
@@ -531,9 +531,9 @@ export const articles = [
       },
       {
         id: "beegly_company",
-        publisher: "Beeghly & Company",
+        publisher: "Beeghly and Company",
         label: "Book feature on No Stone Unturned",
-        text: "Beeghly & Company highlights the new book chronicling African gemstone adventures.",
+        text: "Beeghly and Company highlights the new book chronicling African gemstone adventures.",
         link: "https://www.beeghlyandcompany.com/blogs/blog/newly-published-book-about-hunting-for-african-gems-leaves-no-stone-unturned/",
         img: beegly
       },
