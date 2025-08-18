@@ -45,6 +45,8 @@ export const Articles = (): JSX.Element => {
     }
   }, [currentTab, width]);
 
+  console.log("Format hash!! ", currentTab);
+
   // useEffect(() => {
   //   if (currentTab && width > 600 && categoryRefs.current[]) {
 
@@ -53,13 +55,30 @@ export const Articles = (): JSX.Element => {
 
 
 
+  // useEffect(() => {
+  //   if (location.hash) {
+  //     // Give time for components to render
+  //     setCurrentTab(formatHash(location.hash) as typeof currentTab);
+  //   }
+  // }, [formatHash, location, setCurrentTab]);
   useEffect(() => {
     if (location.hash) {
-      // Give time for components to render
-      setCurrentTab(formatHash(location.hash) as typeof currentTab);
-    }
-  }, [formatHash, location, setCurrentTab]);
+      const formatted = formatHash(location.hash) as typeof currentTab;
+      setCurrentTab(formatted);
 
+      // ⏳ wait for articles to render before scrolling
+      setTimeout(() => {
+        const targetId = location.hash.replace("#", "");
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+      }, 300); // small delay to allow render
+    }
+  }, [location, formatHash]);
 
 
 
