@@ -17,10 +17,10 @@ import no_stone_unturned from "../../assets/images/services/creativeWritingSubco
 import kv_series from "../../assets/images/services/creativeWritingSubcontent/articles/kv_series.png";
 import colored_gems from "../../assets/images/services/creativeWritingSubcontent/articles/colored_gems.png";
 
-import science_gemstone_cutting from "../../assets/images/services/pne/articles/gemstone_cutting.png";
-import indian_jewellery_culture from "../../assets/images/services/pne/articles/indian_jewellery_culture.png";
-import exploring_gem_mining from "../../assets/images/services/pne/articles/exploring_gem_mining.png";
-import gems_ancient_origins from "../../assets/images/services/pne/articles/gems_ancient_origins.png";
+import science_gemstone_cutting from "../../assets/images/services/pne/articles/pne_1.png";
+import indian_jewellery_culture from "../../assets/images/services/pne/articles/pne_2.png";
+import exploring_gem_mining from "../../assets/images/services/pne/articles/pne_3.png";
+import gems_ancient_origins from "../../assets/images/services/pne/articles/pne_4.png";
 import YouTubeIcon from "../../assets/images/icons/youtube";
 
 const servicesArticles = [
@@ -225,7 +225,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                         }}>
                         <AnimatePresence mode="wait">
                             {leftSide}
-                            {serviceId === 1 && (
+                            {serviceId !== 2 && (
                                 <div style={{ marginTop: width > 600 ? "3rem" : "0rem", gap: "2rem", marginBottom: width > 600 ? "0rem" : "2rem" }}>
                                     <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
                                         <InstaIcon fill={"#cccccc"} />

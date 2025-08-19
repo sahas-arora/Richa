@@ -315,7 +315,34 @@ export const useServices = () => {
                     leftSide={
                         <OutroLeftContent
                             serviceId={3}
-                            lastParaText="Every jewel has a story. The right words can make it shimmer long after the showcase lights dim. Richa Goyal Sikri works with jewellers, designers, gem and diamond houses, and mining companies to shape those stories - whether it’s for websites, brochures, or digital campaigns. The aim? To translate your vision into words that connect with your audience and feel as timeless and authentic as the pieces you create."
+                            lastParaText={
+                                <>
+                                    Every jewel has a story. The right words can make it shimmer long after the showcase lights dim. Richa Goyal Sikri works with jewellers, designers, gem and diamond houses, and mining companies to shape those stories - whether it's for websites, brochures, or digital campaigns. The aim? To translate your vision into words that connect with your audience and feel as timeless and authentic as the pieces you create.
+                                    <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
+                                        <HoveredButton
+                                            onClick={() => {
+                                                navigate("/contact");
+                                                window.scrollTo({
+                                                    top: 0,
+                                                    behavior: "smooth"
+                                                })
+                                            }}
+                                            text="LET'S TALK"
+                                            borderWidth="14rem"
+                                            borderHeight="3rem"
+                                            initialTextPosition={width > 600 ? "left" : "center"}
+                                            customStyle={{ backgroundColor: "transparent", color: "#C9B083" }}
+                                            textStyle={{ color: "#C9B083" }}
+                                            buttonStyle={{
+                                                fontSize: width < 600 ? "1.2rem" : "1.5rem",
+                                                marginTop: "2rem",
+                                                textAlign: "center"
+                                            }}
+                                        />
+                                    </div>
+                                </>
+                            }
+
                             buttonHeading="THE BOOK"
                         />
                     }
@@ -356,7 +383,34 @@ export const useServices = () => {
                 titledCardImg2={masterclasses_img_2_outro}
                 leftSide={
                     <OutroLeftContent
-                        lastParaText="Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewellery design, Richa's expert-led sessions offer a unique opportunity to learn from one of the best in the field."
+                        lastParaText={
+                            <>
+                                Whether you are looking to enhance your knowledge in gemology, learn about diamond grading, or explore the artistry behind high-end jewellery design, Richa's expert-led sessions offer a unique opportunity to learn from one of the best in the field.
+                                <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
+                                    <HoveredButton
+                                        onClick={() => {
+                                            navigate("/contact");
+                                            window.scrollTo({
+                                                top: 0,
+                                                behavior: "smooth"
+                                            })
+                                        }}
+                                        text="LET'S TALK"
+                                        borderWidth="14rem"
+                                        borderHeight="3rem"
+                                        initialTextPosition={width > 600 ? "left" : "center"}
+                                        customStyle={{ backgroundColor: "transparent", color: "#C9B083" }}
+                                        textStyle={{ color: "#C9B083" }}
+                                        buttonStyle={{
+                                            fontSize: width < 600 ? "1.2rem" : "1.5rem",
+                                            marginTop: "2rem",
+                                            textAlign: "center"
+                                        }}
+                                    />
+                                </div>
+                            </>
+
+                        }
                         heading={(
                             <>
                                 COLLABORATE
@@ -400,7 +454,33 @@ export const useServices = () => {
                             WITH RICHA
                         </>
                     )}
-                        lastParaText="Whether leading thought-provoking panel discussions or delivering expert insights at international forums, Richa brings both authority and a unique perspective, making her an ideal candidate for any event related to the diamond, gem and jewellery industry."
+                        lastParaText={
+                            <>
+                                Whether leading thought-provoking panel discussions or delivering expert insights at international forums, Richa brings both authority and a unique perspective, making her an ideal candidate for any event related to the diamond, gem and jewellery industry.
+                                <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
+                                    <HoveredButton
+                                        onClick={() => {
+                                            navigate("/contact");
+                                            window.scrollTo({
+                                                top: 0,
+                                                behavior: "smooth"
+                                            })
+                                        }}
+                                        text="LET'S TALK"
+                                        borderWidth="14rem"
+                                        borderHeight="3rem"
+                                        initialTextPosition={width > 600 ? "left" : "center"}
+                                        customStyle={{ backgroundColor: "transparent", color: "#C9B083" }}
+                                        textStyle={{ color: "#C9B083" }}
+                                        buttonStyle={{
+                                            fontSize: width < 600 ? "1.2rem" : "1.5rem",
+                                            marginTop: "2rem",
+                                            textAlign: "center"
+                                        }}
+                                    />
+                                </div>
+                            </>
+                        }
                     />
                 }
             />)
