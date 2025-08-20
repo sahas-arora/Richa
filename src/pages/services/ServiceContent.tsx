@@ -27,7 +27,9 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
         if (!currentService) return;
         return (
             <>
-                <div style={{ marginTop: currentService.id === 5 && "-2rem" }} />
+                {width < 600 &&
+                    <div style={{ height: "2vh" }} />
+                }
                 <Sticky
                     paddingDenominator={paddingDenominator}
                     reducePadding={reducePadding}

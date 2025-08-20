@@ -39,7 +39,7 @@ export const OutroLeftContent = ({
                 }
 
                 {serviceId === 3 && width < 600 &&
-                    <p style={{ cursor: "pointer", color: "#C9B083" }} onClick={triggerScroll}>
+                    <p style={{ cursor: "pointer", color: "#C9B083", marginTop: "-2rem" }} onClick={triggerScroll}>
                         Photo: GEMFIELDS
                     </p>
                 }
