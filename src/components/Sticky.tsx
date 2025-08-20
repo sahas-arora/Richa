@@ -1,3 +1,4 @@
+import useWindowDimensions from '../hooks/useWindowDimensions';
 import '../sass/pages/sticky.scss';
 import GradientText from './GradientText';
 import ScrollReveal from './ScrollReveal';
@@ -7,6 +8,7 @@ import { ReactNode, useEffect, useRef } from 'react';
 const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = false, paddingDenominator = 2 }: { imageHeight?: string; text: string | ReactNode; heading?: string | ReactNode; image: string; reducePadding?: boolean; paddingDenominator?: number }) => {
     const contRef = useRef<HTMLDivElement>(null);
     const textRef = useRef<HTMLDivElement>(null);
+    const { width } = useWindowDimensions();
 
     useEffect(() => {
         if (!contRef.current || !textRef.current) return;
@@ -38,7 +40,7 @@ const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = fa
                 src={image}
                 style={{
                     height: imageHeight,
-                    objectFit: "contain"
+                    objectFit: width > 600 && "contain"
                 }}
             />
         </div>
