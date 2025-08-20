@@ -123,8 +123,8 @@ export const useServices = () => {
                             style={{
                                 zIndex: 100,
                                 marginTop: "1rem",
-                                width: "27rem",
-                                height: "5rem"
+                                width: width > 600 ? "27rem" : "23rem",
+                                height: width > 600 ? "5rem" : "4rem"
                             }}
                             src={hover_button} />
                         <div style={{
