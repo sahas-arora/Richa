@@ -1,7 +1,5 @@
 import { useMemo } from "react";
-import insta from "../assets/images/icons/insta.svg";
-import linkedIn from "../assets/images/icons/linkedIn.svg";
-import youtube from "../assets/images/icons/youtube_richa_goyal_sikri.svg";
+
 import useWindowDimensions from "../hooks/useWindowDimensions";
 import { ContentWithBorder } from "./ContentWithBorder";
 import InstaIcon from "../assets/images/icons/insta";
