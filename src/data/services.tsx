@@ -102,7 +102,9 @@ export const useServices = () => {
             ),
             firstSectionText: <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", borderBottom: "1px solid #C9B083" }}>
                 Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewellery industry. Armed with a Bachelor's degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns.
-                <div style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
+                <div
+                    onClick={() => window.open("https://www.instagram.com/richagoyalsikri/?hl=en")}
+                    style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
                     {!isHovering && <div
                         onMouseEnter={() => setIsHovering(true)}
                         style={{
@@ -212,7 +214,15 @@ export const useServices = () => {
             firstSectionText:
                 <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", borderBottom: "1px solid #C9B083" }}>
                     Richa Goyal Sikri is an acclaimed journalist specializing in gemstones, diamonds, and jewellery. With a journey that began in 2014 through curated mine-to-market experiences and formal education in colored gemstones from GIA, she has become a trusted voice in the industry. Her work has been featured in prestigious publications such as Harper's Bazaar, Vogue, ELLE, Robb Report, Natural Diamond Council, India Today, and RAPAPORT magazine. Richa is celebrated for her ability to blend meticulous research with compelling narratives, making complex topics both accessible and inspiring.
-                    <div style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
+                    <div
+                        onClick={() => {
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            })
+                            navigate("/contact");
+                        }}
+                        style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
                         {!isHovering && <div
                             onMouseEnter={() => setIsHovering(true)}
                             style={{
@@ -365,7 +375,15 @@ export const useServices = () => {
             firstSectionText:
                 <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", borderBottom: "1px solid #C9B083" }}>
                     Richa Goyal Sikri is a distinguished creative writer, journalist, gemologist and author, celebrated for her ability to weave intricate narratives that captivate and inform. With a rich background in the gems and jewellery sector, she brings a unique blend of industry expertise and storytelling prowess to her writing. Her work has graced the pages of esteemed publications such as Harper's Bazaar, ELLE, Robb Report, and Vogue, where she delves into the artistry and heritage of fine jewellery.
-                    <div style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
+                    <div
+                        onClick={() => {
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            })
+                            navigate("/contact");
+                        }}
+                        style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
                         {!isHovering && <div
                             onMouseEnter={() => setIsHovering(true)}
                             style={{
@@ -472,7 +490,15 @@ export const useServices = () => {
             firstSectionText:
                 <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", borderBottom: "1px solid #C9B083" }}>
                     Richa Goyal Sikri is a renowned expert in the world of gemstones, diamonds, and luxury jewellery, offering an unparalleled depth of knowledge and an engaging teaching style. A gemologist, author, journalist she has  a proven track record of delivering insightful and impactful masterclasses for prestigious brands such as Fabergé, Buccellati, The Art Science Museum of Singapore, GemGenève, UltraLuxe Festival Singapore, and the YPO (Young President's Organization) to name a few. Her masterclasses are designed to provide a thorough understanding of the gem and jewellery industry, combining in-depth research, historical context, and practical insights.
-                    <div style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
+                    <div
+                        onClick={() => {
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            })
+                            navigate("/contact");
+                        }}
+                        style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
                         {!isHovering && <div
                             onMouseEnter={() => setIsHovering(true)}
                             style={{
@@ -583,7 +609,15 @@ export const useServices = () => {
                     {width > 600 ?
                         "Richa Goyal Sikri is an accomplished moderator and speaker, known for her expertise in gemstones, diamonds, and the jewellery industry. With years of experience curating and moderating high-profile panel discussions, Richa has lent her voice to some of the most prestigious events in the industry, including the World Emerald Symposium in Colombia, the Congress of the International Colored Stone Association (ICA), the Gübelin Panel on Artificial Intelligence, CIBJO World Jewellery Confederation, GemGèneve, Vogue Singapore Salon, Doha International Diamond, Gemstone Conference and the Gem & Jewellery Export Promotion Council of India (GJEPC), among others. Her ability to bring out meaningful conversations on stage, guide discussions with clarity, and engage audiences with insightful commentary has made her a sought-after speaker at global conferences." : "Richa Goyal Sikri is an accomplished moderator and speaker, known for her expertise in gemstones, diamonds, and the jewellery industry. With years of experience curating and moderating high-profile panel discussions, Richa has lent her voice to some of the most prestigious events in the industry, including the World Emerald Symposium in Colombia, the Congress of the International Colored Stone Association (ICA), the Gübelin Panel on Artificial Intelligence, CIBJO World Jewellery Confederation, GemGèneve, Vogue Singapore Salon, Doha International Diamond, Gemstone Conference and the Gem & Jewellery Export Promotion Council of India (GJEPC), among others."
                     }
-                    <div style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
+                    <div
+                        onClick={() => {
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            })
+                            navigate("/contact");
+                        }}
+                        style={{ cursor: "pointer", width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center", height: "6rem" }}>
                         {!isHovering && <div
                             onMouseEnter={() => setIsHovering(true)}
                             style={{
