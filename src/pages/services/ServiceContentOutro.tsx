@@ -55,13 +55,6 @@ const servicesArticles = [
                 label: "Colored gem stones",
                 link: "https://rapaport.com/magazine-article/why-its-a-buyers-market-for-diamonds-and-colored-gems/",
                 img: colored_gems
-            },
-            {
-                id: "",
-                publisher: "",
-                label: "Brochure for ZOYA Jewels (The TATA Group)",
-                link: "",
-                img: ""
             }
         ]
     },
