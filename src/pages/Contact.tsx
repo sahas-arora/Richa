@@ -6,10 +6,18 @@ import { SplitText } from "../components/SplitText";
 import { HoveredButton } from "../components/HoveredButton";
 import useWindowDimensions from "../hooks/useWindowDimensions";
 import contact_mobile_outro from "../assets/images/contact/contact_mobile_outro.png";
+import { useEffect } from "react";
 
 export const Contact = () => {
 
   const { width } = useWindowDimensions();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    })
+  }, []);
 
   return (
     <div className="contact-container">
