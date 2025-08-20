@@ -227,13 +227,13 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                             {leftSide}
                             {serviceId !== 2 && (
                                 <div style={{ marginTop: width > 600 ? "3rem" : "0rem", gap: "2rem", marginBottom: width > 600 ? "0rem" : "2rem" }}>
-                                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                                    <a href="https://www.instagram.com/richagoyalsikri/?hl=en" target="_blank" rel="noopener noreferrer">
                                         <InstaIcon fill={"#cccccc"} />
                                     </a>
-                                    <a style={{ marginLeft: "1rem" }} href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                                    <a style={{ marginLeft: "1rem" }} href="https://www.linkedin.com/in/richa-goyal-sikri-172679191/?originalSubdomain=sg" target="_blank" rel="noopener noreferrer">
                                         <LinkedinIcon fill={"#cccccc"} />
                                     </a>
-                                    <a style={{ marginLeft: "1rem" }} href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                                    <a style={{ marginLeft: "1rem" }} href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">
                                         <YouTubeIcon fill={"#cccccc"} />
                                     </a>
                                 </div>

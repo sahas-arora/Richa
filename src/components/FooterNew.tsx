@@ -4,6 +4,9 @@ import linkedIn from "../assets/images/icons/linkedIn.svg";
 import youtube from "../assets/images/icons/youtube_richa_goyal_sikri.svg";
 import useWindowDimensions from "../hooks/useWindowDimensions";
 import { ContentWithBorder } from "./ContentWithBorder";
+import InstaIcon from "../assets/images/icons/insta";
+import LinkedinIcon from "../assets/images/icons/linkedIn";
+import YouTubeIcon from "../assets/images/icons/youtube";
 
 const FooterNew = () => {
   const { width } = useWindowDimensions();
@@ -27,9 +30,15 @@ const FooterNew = () => {
         </div>
         <div className="footer--content--social">
           <div className="footer--content--social--items">
-            <img src={insta} />
-            <img src={linkedIn} />
-            <img src={youtube} />
+            <a href="https://www.instagram.com/richagoyalsikri/?hl=en" target="_blank" rel="noopener noreferrer">
+              <InstaIcon fill={"#808080"} />
+            </a>
+            <a style={{}} href="https://www.linkedin.com/in/richa-goyal-sikri-172679191/?originalSubdomain=sg" target="_blank" rel="noopener noreferrer">
+              <LinkedinIcon fill={"#808080"} />
+            </a>
+            <a style={{}} href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">
+              <YouTubeIcon fill={"#808080"} />
+            </a>
           </div>
         </div>
       </div>
@@ -47,9 +56,15 @@ const FooterNew = () => {
         </div>
         <div className="footer--content--social">
           <div className="footer--content--social--items">
-            <img src={insta} />
-            <img src={linkedIn} />
-            <img src={youtube} />
+            <a href="https://www.instagram.com/richagoyalsikri/?hl=en" target="_blank" rel="noopener noreferrer">
+              <InstaIcon fill={"#808080"} />
+            </a>
+            <a style={{ marginLeft: "1rem" }} href="https://www.linkedin.com/in/richa-goyal-sikri-172679191/?originalSubdomain=sg" target="_blank" rel="noopener noreferrer">
+              <LinkedinIcon fill={"#808080"} />
+            </a>
+            <a style={{ marginLeft: "1rem" }} href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">
+              <YouTubeIcon fill={"#808080"} />
+            </a>
           </div>
         </div>
       </div>

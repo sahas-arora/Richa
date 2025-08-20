@@ -96,7 +96,31 @@ export const useServices = () => {
                     CAMPAIGNS
                 </>
             ),
-            firstSectionText: <>Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewellery industry. Armed with a Bachelor's degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns.</>,
+            firstSectionText: <>
+                Richa Goyal Sikri is a digital storyteller with a sharp marketing acumen and a deep-rooted passion for the gem and jewellery industry. Armed with a Bachelor's degree in Commerce, an MBA, and specialized training from the Gemological Institute of America (GIA), she combines business strategy with captivating storytelling to craft impactful digital campaigns.
+                <div style={{ width: width < 600 && "100%", display: width < 600 && "flex", justifyContent: "center" }}>
+                    <HoveredButton
+                        onClick={() => {
+                            navigate("/contact");
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            })
+                        }}
+                        text="LET'S TALK"
+                        borderWidth="14rem"
+                        borderHeight="3rem"
+                        initialTextPosition={width > 600 ? "left" : "center"}
+                        customStyle={{ backgroundColor: "transparent", color: "transparent" }}
+                        textStyle={{ color: "#C9B083" }}
+                        buttonStyle={{
+                            fontSize: width < 600 ? "1.2rem" : "1.5rem",
+                            marginTop: "2rem",
+                            textAlign: "center"
+                        }}
+                    />
+                </div>
+            </>,
             secondSectionText: "Her expertise lies in translating complex concepts into compelling narratives that engage diverse audiences—ranging from collectors and connoisseurs to industry professionals. Whether it’s unveiling a high jewellery collection, amplifying the voices of visionary designers, curating behind-the-scenes insights from global exhibitions, mines, manufacturing centres or unpacking solutions and services, Richa’s campaigns are designed to resonate and engage. With a journalistic eye and a marketer’s precision, she builds authentic brand stories that inspire, educate, and elevate luxury narratives in the digital space.",
             firstSectionImg: width > 600 ? digital_campaigns_img_1 : digital_campaigns_img_1_mobile,
             secondSectionImg: width > 600 ? digital_campaigns_img_2 : digital_campaigns_img_2_mobile,
@@ -265,27 +289,6 @@ export const useServices = () => {
                             </div>
                         </div>
                     )}
-                    {/* <div style={{
-                        width: "90%",
-                        margin: "0rem auto",
-                        paddingBottom: "1rem",
-                        display: "flex",
-                        justifyContent: "center",
-                    }}>
-                        <HoveredButton
-                            text={`LET'S COLLABORATE`}
-                            borderWidth="17rem"
-                            borderHeight="3rem"
-                            initialTextPosition="center"
-                            customStyle={{ backgroundColor: "transparent", fontSize: "1.2rem", color: "#C9B083" }}
-                            textStyle={{ fontSize: "1.2rem", color: "#C9B083" }}
-                            buttonStyle={{
-                                fontSize: width < 600 ? "1.2rem" : "1.5rem",
-                                marginTop: width > 600 && "1rem",
-                                textAlign: "center",
-                            }}
-                        />
-                    </div> */}
                 </div>
 
             )
