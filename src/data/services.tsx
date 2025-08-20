@@ -464,7 +464,7 @@ export const useServices = () => {
 
             ),
             subContent: <AnimatedContent><img id="GEMFIELDSImage" style={{ scale: "0.8" }} src={cw_sub} className="services-cw-img" /></AnimatedContent>,
-            mobileSubContent: <div><img style={{ scale: "0.7" }} src={cw_sub_mobile} className="services-cw-img" /></div>
+            mobileSubContent: <div><img style={{ scale: "0.8", width: "90%", marginLeft: "1rem" }} src={cw_sub_mobile} className="services-cw-img" /></div>
         },
         {
             id: 4,
