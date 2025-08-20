@@ -40,7 +40,7 @@ const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = fa
                 src={image}
                 style={{
                     height: imageHeight,
-                    objectFit: width > 600 && "contain"
+                    objectFit: width > 600 ? "contain" : "cover"
                 }}
             />
         </div>
