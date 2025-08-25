@@ -55,29 +55,29 @@ import decoding_opulence_pdf from "../assets/images/articles/jewellery/decoding_
 
 
 
-import beegly from "../assets/images/articles/no_stone_unturned/no_stone_unturned.png";
-import uae_news from "../assets/images/articles/no_stone_unturned/uae_news.png";
-import indian_express from "../assets/images/articles/no_stone_unturned/indian_express.jpg";
-import diamond_world from "../assets/images/articles/no_stone_unturned/diamond_world.jpg";
+import beegly from "../assets/images/articles/no_stone_unturned/no_stone_unturned.webp";
+import uae_news from "../assets/images/articles/no_stone_unturned/uae_news.webp";
+import indian_express from "../assets/images/articles/no_stone_unturned/indian_express.webp";
+import diamond_world from "../assets/images/articles/no_stone_unturned/diamond_world.webp";
 import dia_designs from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
-import rapaport from "../assets/images/articles/no_stone_unturned/rapaport.png";
+import rapaport from "../assets/images/articles/no_stone_unturned/rapaport.webp";
 import indian_jeweller from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
-import mills_jeweller from "../assets/images/articles/no_stone_unturned/indian_express.jpg";
-import grazia from "../assets/images/articles/no_stone_unturned/grazia.png";
+import mills_jeweller from "../assets/images/articles/no_stone_unturned/indian_express.webp";
+import grazia from "../assets/images/articles/no_stone_unturned/grazia.webp";
 import salon_prive from "../assets/images/articles/no_stone_unturned/salon_prive.jpg";
 import jck_magazine from "../assets/images/articles/no_stone_unturned/jck_magazine.jpg";
-import town_and_country from "../assets/images/articles/no_stone_unturned/no_stone_unturned.png";
-import diamonds_world from "../assets/images/articles/no_stone_unturned/diamond_world.jpg";
-import jewellery_singapore from "../assets/images/articles/no_stone_unturned/book_cover_2.jpg";
-import solitaire from "../assets/images/articles/no_stone_unturned/solitaire.png";
+import town_and_country from "../assets/images/articles/no_stone_unturned/no_stone_unturned.webp";
+import diamonds_world from "../assets/images/articles/no_stone_unturned/diamond_world.webp";
+import jewellery_singapore from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
+import solitaire from "../assets/images/articles/no_stone_unturned/solitaire.webp";
 import incolor from "../assets/images/articles/no_stone_unturned/inColor.png";
 import imjewellist from "../assets/images/articles/no_stone_unturned/imjewellist.jpg";
 import jewellery_editor from "../assets/images/articles/no_stone_unturned/jewellery_editor.webp";
 import asia_lounges from "../assets/images/articles/no_stone_unturned/asia_lounges.webp";
 import tatler_asia from "../assets/images/articles/no_stone_unturned/tatlerAsia.jpg";
 import hong_kong from "../assets/images/articles/no_stone_unturned/book_cover_1.jpg";
-import china_coverage from "../assets/images/articles/no_stone_unturned/rapaport.png";
-import luxe_life from "../assets/images/articles/no_stone_unturned/diamond_world.jpg";
+import china_coverage from "../assets/images/articles/no_stone_unturned/rapaport.webp";
+import luxe_life from "../assets/images/articles/no_stone_unturned/diamond_world.webp";
 import k_shina from "../assets/images/articles/no_stone_unturned/k_shina.jpg";
 
 
