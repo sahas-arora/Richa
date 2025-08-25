@@ -20,7 +20,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
   const mediaCoverageArticles = articles.filter(
     (category) => category.name === "No Stone Unturned"
   )[0];
-  const [expandArticles, setExpandArticles] = useState(false);
+  const [expandArticles, setExpandArticles] = useState(true);
 
   const diamondArticles = articles.filter((category) => category.name === "Diamonds")[0];
 

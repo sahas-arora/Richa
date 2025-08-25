@@ -21,6 +21,10 @@ const App = (): JSX.Element => {
   const { width } = useWindowDimensions();
 
   useEffect(() => {
+    if (window.location.pathname !== "/") {
+      setShowSplash(false);
+      return;
+    }
     // scroll to top on page reload
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";

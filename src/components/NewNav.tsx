@@ -13,7 +13,14 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
 
     useEffect(() => {
         // Open nav automatically when on home page after splash
-        if (location.pathname === "/" && !showSplash && width > 600) {
+        if ((location.pathname === "/" ||
+            location.pathname === "/profile" ||
+            location.pathname === "/articles" ||
+            location.pathname === "/contact" ||
+            location.pathname === "/services" ||
+            location.pathname === "/book" ||
+            location.pathname === "/testimonials"
+        ) && !showSplash && width > 600) {
             setIsOpen(true);
         } else {
             setIsOpen(false);

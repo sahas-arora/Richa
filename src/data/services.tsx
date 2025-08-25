@@ -165,7 +165,7 @@ export const useServices = () => {
                 mobileFlipperImages={campaignsFlipperImages}
                 leftSide={
                     <OutroLeftContent
-                        buttonHeading="LET'S TALK"
+                        buttonHeading="GET IN TOUCH"
                         heading={(
                             <>
                                 RICHA'S PROCESS:
@@ -189,7 +189,7 @@ export const useServices = () => {
                                                 behavior: "smooth"
                                             })
                                         }}
-                                        text="LET'S TALK"
+                                        text="GET IN TOUCH"
                                         borderWidth="14rem"
                                         borderHeight="3rem"
                                         initialTextPosition={width > 600 ? "left" : "center"}
@@ -457,7 +457,7 @@ export const useServices = () => {
                                                     behavior: "smooth"
                                                 })
                                             }}
-                                            text="LET'S TALK"
+                                            text="GET IN TOUCH"
                                             borderWidth="14rem"
                                             borderHeight="3rem"
                                             initialTextPosition={width > 600 ? "left" : "center"}
@@ -576,7 +576,7 @@ export const useServices = () => {
                                                 behavior: "smooth"
                                             })
                                         }}
-                                        text="LET'S TALK"
+                                        text="GET IN TOUCH"
                                         borderWidth="14rem"
                                         borderHeight="3rem"
                                         initialTextPosition={width > 600 ? "left" : "center"}
@@ -704,7 +704,7 @@ export const useServices = () => {
                                                 behavior: "smooth"
                                             })
                                         }}
-                                        text="LET'S TALK"
+                                        text="GET IN TOUCH"
                                         borderWidth="14rem"
                                         borderHeight="3rem"
                                         initialTextPosition={width > 600 ? "left" : "center"}
