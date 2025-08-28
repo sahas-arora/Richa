@@ -186,7 +186,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                 // className="profile--researchTitle"
                 style={{ margin: width > 600 ? "1rem auto 3rem auto" : "3rem auto" }}
             >
-                {serviceId === 3 ? "Her portfolio of creative writing assignments includes:" : serviceId === 5 ? "Explore her panels and speaking engagements" : "Exlpore Richa's digital campaigns"}
+                {serviceId === 3 ? "Her portfolio of creative writing assignments includes:" : serviceId === 5 ? "Explore her panels and speaking engagements" : "Exlpore Richa's Digital Campaigns"}
             </GradientText>
             <div className="media-coverage-articles-container" style={{ marginTop: "2rem" }}>
                 <AnimatedContent>
