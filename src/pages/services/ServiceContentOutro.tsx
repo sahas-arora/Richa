@@ -23,7 +23,7 @@ import exploring_gem_mining from "../../assets/images/services/pne/articles/pne_
 import gems_ancient_origins from "../../assets/images/services/pne/articles/pne_4.png";
 import YouTubeIcon from "../../assets/images/icons/youtube";
 
-import gemGenève_1 from "../../assets/images/services/campaigns/insta/GemGenève_1.jpeg";
+// import gemGenève_1 from "../../assets/images/services/campaigns/insta/GemGenève_1.jpeg";
 import gemGenève_2 from "../../assets/images/services/campaigns/insta/GemGenève_2.jpeg";
 import kvGems from "../../assets/images/services/campaigns/insta/kv_gems.jpeg";
 import astaGuru from "../../assets/images/services/campaigns/insta/astaGuru.jpeg";
@@ -41,7 +41,7 @@ const servicesArticles = [
                 publisher: "GemGenève",
                 link: "https://www.instagram.com/reel/DJj4rXePvB6/?igsh=enZweHRicXh4MGY3",
                 label: "Minaudière by Van Cleef & Arpels",
-                img: gemGenève_1
+                img: gemGenève_2
             },
             {
                 id: "rapaport_insta",
