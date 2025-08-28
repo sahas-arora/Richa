@@ -166,6 +166,7 @@ export const useServices = () => {
                 leftSide={
                     <OutroLeftContent
                         buttonHeading="GET IN TOUCH"
+                        serviceId={1}
                         heading={(
                             <>
                                 RICHA'S PROCESS:
@@ -590,7 +591,6 @@ export const useServices = () => {
                                     />
                                 </div>
                             </>
-
                         }
                         heading={(
                             <>

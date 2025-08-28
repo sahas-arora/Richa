@@ -23,7 +23,70 @@ import exploring_gem_mining from "../../assets/images/services/pne/articles/pne_
 import gems_ancient_origins from "../../assets/images/services/pne/articles/pne_4.png";
 import YouTubeIcon from "../../assets/images/icons/youtube";
 
+import gemGenève_1 from "../../assets/images/services/campaigns/insta/GemGenève_1.jpeg";
+import gemGenève_2 from "../../assets/images/services/campaigns/insta/GemGenève_2.jpeg";
+import kvGems from "../../assets/images/services/campaigns/insta/kv_gems.jpeg";
+import astaGuru from "../../assets/images/services/campaigns/insta/astaGuru.jpeg";
+import bangkok_gems from "../../assets/images/services/campaigns/insta/bangkok_gems_jewellery_show.jpeg";
+import islamic_art from "../../assets/images/services/campaigns/insta/museum_of_islamic_art.jpeg"
+import rapnet_rapaport from "../../assets/images/services/campaigns/insta/rapnet_rapaport.jpeg"
+
 const servicesArticles = [
+    {
+        id: 1,
+        name: "Digital Campaigns",
+        articles: [
+            {
+                id: "GemGenève_1",
+                publisher: "GemGenève",
+                link: "https://www.instagram.com/reel/DJj4rXePvB6/?igsh=enZweHRicXh4MGY3",
+                label: "Minaudière by Van Cleef & Arpels",
+                img: gemGenève_1
+            },
+            {
+                id: "rapaport_insta",
+                publisher: "Rapaport",
+                link: "https://www.instagram.com/reel/DIjWm6evaYf/?igsh=dXA2aXdlZjMwZnJk",
+                label: "Exclusive Interview with Martin Rapaport",
+                img: rapnet_rapaport
+            },
+            {
+                id: "museum_of_islamic_art",
+                publisher: "Museum of Islamic Art",
+                link: "https://www.instagram.com/reel/DH1CJERPY6_/?igsh=MTczNzkzb3Fnazljcg%3D%3D",
+                label: "Maharaja of Patiala - Maharaja Sir Bhupinder Singh's collection",
+                img: islamic_art
+            },
+            {
+                id: "astaGuru",
+                publisher: "AstaGuru Auction House",
+                link: "https://www.instagram.com/reel/DBOiG_evmEf/?igsh=N2R4d3o0c3pmMzU4",
+                label: "An Auction Preview",
+                img: astaGuru
+            },
+            {
+                id: "kv_gems",
+                publisher: "KV Gems",
+                link: "https://www.instagram.com/reel/DAP7sNcPXym/?igsh=OXdzeHFlOWZvZ2Zs",
+                label: "Cobalt Blue Spinel from Vietnam",
+                img: kvGems
+            },
+            {
+                id: "GemGenève_2",
+                publisher: "GemGenève",
+                link: "https://www.instagram.com/reel/C6vNQWRI867/?igsh=MTloa3E3N3ZlZTdjcA%3D%3D",
+                label: "Emeralds from Brazil",
+                img: gemGenève_2
+            },
+            {
+                id: "GemGenève_1",
+                publisher: "Bangkok Gems & Jewelry Fair",
+                link: "https://www.instagram.com/reel/C3sqfpLRn8x/?igsh=eXN2dWpvaDNrbmsx",
+                label: "Bangkok Gems & Jewelry Show",
+                img: bangkok_gems
+            },
+        ]
+    },
     {
         id: 3,
         name: "Creative Writing",
@@ -102,7 +165,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
 
 
     const renderArticles = useMemo(() => {
-        if (!serviceId || serviceId === 1) return;
+        if (!serviceId) return;
         return <AnimatedContent
 
             className="services-articles-container"
@@ -123,7 +186,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                 // className="profile--researchTitle"
                 style={{ margin: width > 600 ? "1rem auto 3rem auto" : "3rem auto" }}
             >
-                {serviceId === 3 ? "Her portfolio of creative writing assignments includes:" : "Explore her panels and speaking engagements"}
+                {serviceId === 3 ? "Her portfolio of creative writing assignments includes:" : serviceId === 5 ? "Explore her panels and speaking engagements" : "Exlpore Richa's digital campaigns"}
             </GradientText>
             <div className="media-coverage-articles-container" style={{ marginTop: "2rem" }}>
                 <AnimatedContent>
@@ -138,7 +201,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                                     transition={{ duration: 0.02, delay: 0.05 }}
                                     whileHover={{ translateY: "-1rem" }}
                                 >
-                                    <ArticleColumn article={article} key={index} />
+                                    <ArticleColumn article={article} key={index} buttonText={serviceId === 1 ? "Explore More" : "Read More"} />
                                 </motion.div>
                             )
                         })}
@@ -285,7 +348,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                 </div>
             )
             }
-            {serviceId === 3 && renderArticles}
+            {(serviceId === 3 || serviceId === 1) && renderArticles}
 
         </>
     );

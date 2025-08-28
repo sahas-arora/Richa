@@ -3,11 +3,6 @@ import AnimatedContent from "./AnimatedContent";
 import { SplitText } from "./SplitText";
 import useWindowDimensions from "../hooks/useWindowDimensions";
 
-const imagesMap: Record<string, { default: string }> = import.meta.glob(
-  "../assets/images/campaigns/introPhotos/DC_*.png",
-  { eager: true }
-);
-const defaultImages = Object.values(imagesMap).map((mod) => mod.default);
 const imageArray = [1, 2, 3, 4, 5];
 
 export interface ClusterProps {
@@ -44,7 +39,7 @@ export interface ClusterProps {
 }
 
 const Cluster: FC<ClusterProps> = ({
-  images = defaultImages,
+  images,
   height = "100vh",
   width = "90vw",
   clusterMargin,

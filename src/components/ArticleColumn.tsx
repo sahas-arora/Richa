@@ -5,7 +5,7 @@ import { HoveredButton } from "./HoveredButton";
 import { useCallback, useMemo } from "react";
 import useWindowDimensions from "../hooks/useWindowDimensions";
 
-export const ArticleColumn = ({ article, img }: { article: any; img?: string; }) => {
+export const ArticleColumn = ({ article, img, buttonText = "Read More" }: { article: any; img?: string; buttonText?: string }) => {
 
   const { width } = useWindowDimensions();
 
@@ -122,7 +122,7 @@ export const ArticleColumn = ({ article, img }: { article: any; img?: string; })
             onClick={onReadMoreClick}
             borderWidth="120px"
             borderHeight="30px"
-            text="Read More"
+            text={buttonText}
             initialTextColor={"#cccccc"}
             customStyle={{
               fontSize: "1.3rem",
