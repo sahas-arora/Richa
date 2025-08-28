@@ -72,14 +72,14 @@ const servicesArticles = [
                 img: kvGems
             },
             {
-                id: "GemGenève_2",
+                id: "brazil_emeralds",
                 publisher: "GemGenève",
                 link: "https://www.instagram.com/reel/C6vNQWRI867/?igsh=MTloa3E3N3ZlZTdjcA%3D%3D",
                 label: "Emeralds from Brazil",
                 img: gemGenève_2
             },
             {
-                id: "GemGenève_1",
+                id: "bk_gems_jewelry",
                 publisher: "Bangkok Gems & Jewelry Fair",
                 link: "https://www.instagram.com/reel/C3sqfpLRn8x/?igsh=eXN2dWpvaDNrbmsx",
                 label: "Bangkok Gems & Jewelry Show",
