@@ -55,7 +55,7 @@ export const Contact = () => {
           <div className="contact-sections">
             <div className="contact-sections-left">
               <h2>GET IN TOUCH</h2>
-              <a>info@richa.com</a>
+              <a style={{ textDecoration: "none" }} href="mailto:contact.richags@gmail.com">contact.richags@gmail.com</a>
 
               <input data-lpignore="true" type="text" placeholder="Full name" />
               <input type="text" placeholder="Address" />
