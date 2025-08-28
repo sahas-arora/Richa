@@ -23,8 +23,8 @@ import exploring_gem_mining from "../../assets/images/services/pne/articles/pne_
 import gems_ancient_origins from "../../assets/images/services/pne/articles/pne_4.png";
 import YouTubeIcon from "../../assets/images/icons/youtube";
 
-import gemGenève_1 from "../../assets/images/services/campaigns/insta/GemGenève_1.jpeg";
-import gemGenève_2 from "../../assets/images/services/campaigns/insta/GemGenève_2.jpeg";
+import gemGenève_1 from "../../assets/images/services/campaigns/insta/gemGeneve_1.jpeg";
+import gemGenève_2 from "../../assets/images/services/campaigns/insta/gemGeneve_2.jpeg";
 import kvGems from "../../assets/images/services/campaigns/insta/kv_gems.jpeg";
 import astaGuru from "../../assets/images/services/campaigns/insta/astaGuru.jpeg";
 import bangkok_gems from "../../assets/images/services/campaigns/insta/bangkok_gems_jewellery_show.jpeg";
@@ -72,14 +72,14 @@ const servicesArticles = [
                 img: kvGems
             },
             {
-                id: "GemGenève_2",
+                id: "brazil_emeralds",
                 publisher: "GemGenève",
                 link: "https://www.instagram.com/reel/C6vNQWRI867/?igsh=MTloa3E3N3ZlZTdjcA%3D%3D",
                 label: "Emeralds from Brazil",
                 img: gemGenève_2
             },
             {
-                id: "GemGenève_1",
+                id: "bk_gems_jewelry",
                 publisher: "Bangkok Gems & Jewelry Fair",
                 link: "https://www.instagram.com/reel/C3sqfpLRn8x/?igsh=eXN2dWpvaDNrbmsx",
                 label: "Bangkok Gems & Jewelry Show",
