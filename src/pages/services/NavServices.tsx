@@ -63,7 +63,7 @@ export const NavServices = ({
       style={{
         position: "sticky",
         width: "80vw",
-        top: width > 600 ? "12.5%" : "2.5%",
+        top: width > 600 ? "12%" : "2.5%",
         flexDirection: width > 600 ? "row" : "column",
       }}
     >
@@ -75,6 +75,8 @@ export const NavServices = ({
             flexDirection: width > 600 ? "row" : "column",
             justifyContent: "space-around",
             width: "100%",
+            height: width > 600 && "7rem",
+            alignItems: "center"
           }}
         >
           {width < 600 && !isOpen ? (
