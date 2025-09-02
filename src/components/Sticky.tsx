@@ -5,7 +5,7 @@ import ScrollReveal from './ScrollReveal';
 
 import { ReactNode, useEffect, useRef } from 'react';
 
-const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = false, paddingDenominator = 2 }: { imageHeight?: string; text: string | ReactNode; heading?: string | ReactNode; image: string; reducePadding?: boolean; paddingDenominator?: number }) => {
+const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = false, paddingDenominator = 2, top }: { imageHeight?: string; text: string | ReactNode; heading?: string | ReactNode; image: string; reducePadding?: boolean; paddingDenominator?: number; top?: React.CSSProperties["top"] }) => {
     const contRef = useRef<HTMLDivElement>(null);
     const textRef = useRef<HTMLDivElement>(null);
     const { width } = useWindowDimensions();
@@ -21,7 +21,9 @@ const Sticky = ({ imageHeight = '80vh', text, heading, image, reducePadding = fa
 
     return (
         <div className="sticky-cont" ref={contRef}>
-            <div className="sticky-text" ref={textRef}>
+            <div className="sticky-text" style={{
+                top: top ? top : "20%"
+            }} ref={textRef}>
                 <GradientText
                     style={{
                         lineHeight: 1.2,

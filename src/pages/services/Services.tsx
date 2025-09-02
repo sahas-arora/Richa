@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ServicesHeader } from "./ServicesHeader";
 import { ServiceContent } from "./ServiceContent";
 import { NavServices } from "./NavServices";
@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
 import { SplitText } from "../../components/SplitText";
 import { useLocation } from "react-router-dom";
+import ScrollReveal from "../../components/ScrollReveal";
 
 export const Services = () => {
     const [currentTab, setCurrentTab] = useState<
@@ -31,6 +32,16 @@ export const Services = () => {
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
             .join(" ");
     }, []);
+
+    const testimonial = useMemo(() => {
+        return {
+            "Digital Campaigns": `"Richa Goyal Sikri conducted five exceptional masterclasses for Fabergé—three for our clients in Singapore in 2018 and two at our London sales conference in 2024. Her deep expertise, engaging storytelling, and ability to connect with diverse audiences left a lasting impression, enriching both our clients' appreciation of gems and our team's knowledge.” - Antony Lindsay, CEO, Fabergé`,
+            "Creative Writing": `"I have had the pleasure of knowing Richa since 2016 and, over the years, I've witnessed her evolution into one of the most thoughtful and influential voices in the world of gemstones and jewellery. Richa possesses that rare ability to unearth the soul of a story —capturing not just facts, but the essential spirit of the people, places and principles that shape our industry.” - Sean Gilbertson, CEO, GEMFIELDS`,
+            "Masterclasses": `"Richa's storytelling campaigns for our show have been both imaginative and impactful, capturing the essence of our exhibitors and the spirit of the event. Her features on our jewels further showcase her deep appreciation for the artistry in our field.” - Ronny Totah, co-founder, GemGenève`,
+            "Panels And Speaking Engagements": `"At the inaugural Doha International Diamond and Gemstone Conference in January 2025, Richa moderated the panel “Coloured Gemstones and Pearls: New Horizons.” Her session was a masterclass in clarity and engagement, weaving together perspectives on mining, value addition, marketing, and emerging projects with the finesse of a storyteller. She brought out the best in her panellists, creating a dialogue that was both thought-provoking and solutions-oriented.” - Alex Popov, Chairman Doha International Diamond and Gem Conference`,
+            "Articles": `"Collaborating with Richa Goyal Sikri has been a true pleasure—working with her on stories and watching them come to life is always rewarding. Her immense knowledge of gems and jewellery, combined with her authentic voice, ensures every piece carries depth and distinction. Richa consistently brings something new and exciting to the table, offering our readers perspectives that are both informed and inspiring." - Rasna Bhasin, Editor, Harper's Bazaar India`,
+        }[currentTab];
+    }, [currentTab]);
 
     useEffect(() => {
         if (currentTab) {
@@ -105,7 +116,23 @@ export const Services = () => {
                     <SplitText customStyles={{ textAlign: "center" }} text="SERVICES" className="profile--heading-container-text" />
                 </div>
             }
-            <div style={{ position: "relative" }} ref={navRef}>
+            <div ref={navRef} />
+            <ScrollReveal
+                blurStrength={0}
+                textStyle={{
+                    width: width > 600 ? "60%" : "80%",
+                    margin: "2rem auto 5rem auto",
+                    color: "#ffffff",
+                    fontFamily: "Inter",
+                    textAlign: "justify",
+                    fontStyle: "italic"
+                }}
+            >
+                <div>
+                    {testimonial}
+                </div>
+            </ScrollReveal>
+            <div style={{ position: "relative" }}>
                 <NavServices setCurrentTab={handleTabChange} currentTab={currentTab} />
                 {width > 600 && <div style={{ height: "4vh" }} />}
                 <ServiceContent currentTab={currentTab} />

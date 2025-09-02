@@ -36,6 +36,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                     image={currentService.firstSectionImg}
                     text={currentService.firstSectionText}
                     heading={currentService.serviceHeading}
+                    top={width > 600 && "25%"}
                 />
 
                 {width > 600 && <div style={{ display: "flex", justifyContent: "center", marginTop: "3rem" }}>
