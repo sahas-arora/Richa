@@ -37,6 +37,7 @@ export const ServiceContent = ({ currentTab }: { currentTab: string }) => {
                     text={currentService.firstSectionText}
                     heading={currentService.serviceHeading}
                     top={width > 600 && "25%"}
+                    imageHeight={currentService.id === 5 && "90vh"}
                 />
 
                 {width > 600 && <div style={{ display: "flex", justifyContent: "center", marginTop: "3rem" }}>

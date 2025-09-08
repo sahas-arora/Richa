@@ -334,9 +334,9 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                                 showTooltip={false}
                                 scaleOnHover={1.1}
                                 imageSrc={titledCardImg2}
-                                imageWidth={"100%"}
+                                imageWidth={"80%"}
                                 top={"-8rem"}
-                                left={"-5rem"}
+                                left={"0rem"}
                             />
                         </AnimatedContent>
                     </div>

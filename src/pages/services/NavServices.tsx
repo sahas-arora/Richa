@@ -95,6 +95,7 @@ export const NavServices = ({
                   fontFamily: currentTab === service && "AzSBold",
                   textDecoration: hoveredTab === service ? "underline" : "none", // 👈 underline only hovered
                   cursor: "pointer",
+                  alignSelf: "center"
                 }}
               >
                 {service}
