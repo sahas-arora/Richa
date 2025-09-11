@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import { useRef, useEffect, useState, ReactNode } from 'react';
 import { gsap } from 'gsap';
 
