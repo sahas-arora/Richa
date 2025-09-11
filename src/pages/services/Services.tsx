@@ -160,8 +160,6 @@ export const Services = () => {
     }, [currentTab, scrollToNav]);
 
 
-
-
     return (
         <div className="services-container">
             <ServicesHeader />
@@ -182,7 +180,9 @@ export const Services = () => {
                     fontStyle: "italic"
                 }}
             >
-                <div>
+                <div style={{
+                    fontSize: "1.6rem"
+                }}>
                     {testimonial}
                 </div>
             </ScrollReveal>
