@@ -133,7 +133,8 @@ export const Services = () => {
         // Force layout recalculation
         void navRef.current.offsetHeight;
 
-        const top = navRef.current.getBoundingClientRect().top + window.scrollY;
+        let top = (navRef.current.getBoundingClientRect().top + window.scrollY);
+        top = top - (top / 6);
         window.scrollTo({ top, behavior: "smooth" });
 
         // Verify if scroll worked, try again if not
@@ -169,25 +170,25 @@ export const Services = () => {
                 </div>
             }
             <div ref={navRef} />
-            <ScrollReveal
-                blurStrength={0}
-                textStyle={{
-                    width: width > 600 ? "60%" : "80%",
-                    margin: "2rem auto 5rem auto",
-                    color: "#ffffff",
-                    fontFamily: "Inter",
-                    textAlign: "justify",
-                    fontStyle: "italic"
-                }}
-            >
-                <div style={{
-                    fontSize: "1.6rem"
-                }}>
-                    {testimonial}
-                </div>
-            </ScrollReveal>
             <div style={{ position: "relative" }}>
                 <NavServices setCurrentTab={handleTabChange} currentTab={currentTab} />
+                <ScrollReveal
+                    blurStrength={0}
+                    textStyle={{
+                        width: width > 600 ? "60%" : "80%",
+                        margin: "2rem auto 5rem auto",
+                        color: "#ffffff",
+                        fontFamily: "Inter",
+                        textAlign: "justify",
+                        fontStyle: "italic"
+                    }}
+                >
+                    <div style={{
+                        fontSize: "1.6rem"
+                    }}>
+                        {testimonial}
+                    </div>
+                </ScrollReveal>
                 {width > 600 && <div style={{ height: "4vh" }} />}
                 <ServiceContent currentTab={currentTab} />
             </div>
