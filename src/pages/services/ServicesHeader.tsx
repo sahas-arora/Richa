@@ -31,6 +31,15 @@ export const ServicesHeader = () => {
           left: "53.5rem",
           transform: "translate(-50%, -50%)"
         }}
+        imageStyles={[
+          {},
+          {},
+          {
+            zIndex: 5,
+          },
+          {},
+          {}
+        ]}
         headingStyle={{
           fontSize: "6rem"
         }}
