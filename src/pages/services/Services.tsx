@@ -183,9 +183,7 @@ export const Services = () => {
                         fontStyle: "italic"
                     }}
                 >
-                    <div style={{
-                        fontSize: "1.6rem"
-                    }}>
+                    <div className="service-testimonial-text">
                         {testimonial}
                     </div>
                 </ScrollReveal>

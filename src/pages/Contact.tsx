@@ -6,11 +6,69 @@ import { SplitText } from "../components/SplitText";
 import { HoveredButton } from "../components/HoveredButton";
 import useWindowDimensions from "../hooks/useWindowDimensions";
 import contact_mobile_outro from "../assets/images/contact/contact_mobile_outro.png";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useForm } from "react-hook-form"
+import axios from "axios";
+import { SuccessModal } from "../components/SuccessModal";
 
 export const Contact = () => {
 
   const { width } = useWindowDimensions();
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
+
+
+
+  useEffect(() => {
+    if (showSuccessModal) {
+      document.body.classList.add('body-no-scroll');
+    } else {
+      document.body.classList.remove('body-no-scroll');
+    }
+
+    // Cleanup function to remove the class when component unmounts
+    return () => {
+      document.body.classList.remove('body-no-scroll');
+    };
+  }, [showSuccessModal]);
+
+  const { handleSubmit, register } = useForm({
+    defaultValues: {
+      fullName: "",
+      address: "",
+      city: "",
+      postCode: "",
+      phoneNumber: "",
+      email: "",
+      message: "",
+      checkTnc: false,
+    },
+  });
+
+  const onSubmit = useCallback(
+    async (data) => {
+      if (data) {
+        // setIsLoading(true);
+        try {
+          const response = await axios.post(
+            "https://wander-server.vercel.app/api/richaContact",
+            data
+          );
+
+          if (response.data.success) {
+            // setIsLoading(false);
+            setShowSuccessModal(true);
+          }
+        } catch (e) {
+          // setIsLoading(false);
+          window.alert("There was an error while booking..Please try again");
+          console.log("There was an error while booking..Please try again", e);
+        }
+      }
+    },
+    []
+  );
+
 
   useEffect(() => {
     window.scrollTo({
@@ -32,9 +90,10 @@ export const Contact = () => {
         scale={1}
         threshold={0.2}
         className="contact-bg">
-        {/* <div className="contact-bg" /> */}
-
       </AnimatedContent>
+      {showSuccessModal && (
+        <SuccessModal onClose={() => setShowSuccessModal(false)} />
+      )}
       <div className="contact-form">
         <SplitText
           text={"CONTACT"}
@@ -53,12 +112,12 @@ export const Contact = () => {
           threshold={0.2}
         >
           <div className="contact-sections">
-            <div className="contact-sections-left">
+            <form onSubmit={handleSubmit(onSubmit)} className="contact-sections-left">
               <h2>GET IN TOUCH</h2>
               <a style={{ textDecoration: "none" }} href="mailto:contact.richags@gmail.com">contact.richags@gmail.com</a>
 
-              <input data-lpignore="true" type="text" placeholder="Full name" />
-              <input type="text" placeholder="Address" />
+              <input data-lpignore="true" type="text" placeholder="Full name" {...register("fullName", { required: true })} />
+              <input type="text" placeholder="Address" {...register("address", { required: false })} />
               <div
                 style={{
                   display: "flex",
@@ -68,27 +127,34 @@ export const Contact = () => {
                   maxWidth: "100%"
                 }}
               >
-                <input style={{ flex: 0.7 }} type="text" placeholder="City" />
                 <input
+                  {...register("city", { required: false })}
+                  style={{ flex: 0.7 }}
+                  type="text"
+                  placeholder="City"
+                />
+                <input
+                  {...register("postCode", { required: false })}
                   style={{ flex: 0.3, marginLeft: width > 600 ? "5rem" : "0" }}
                   type="text"
                   placeholder="Postcode"
                 />
               </div>
-              <input type="text" placeholder="Contact Phone" />
-              <input type="email" placeholder="E-mail" />
-              <input type="email" placeholder="Message" />
+              <input {...register("phoneNumber", { required: false })} type="text" placeholder="Contact Phone" />
+              <input {...register("email", { required: true })} type="email" placeholder="E-mail" />
+              <input {...register("message", { required: false })} type="text" placeholder="Message" />
 
               <div
                 style={{ display: "flex", gap: "1rem" }}
                 className="input-checkbox-container"
               >
-                <input type="checkbox" />
+                <input {...register("checkTnc", { required: false })} type="checkbox" />
                 <span>I want to protect my data by signing an NDA</span>
               </div>
 
               <div style={{ paddingTop: width > 600 && "2rem" }}>
                 <HoveredButton
+                  onClick={handleSubmit(onSubmit)}
                   text="SEND MESSAGE"
                   borderWidth="14rem"
                   borderHeight="3rem"
@@ -98,9 +164,8 @@ export const Contact = () => {
                     marginTop: width > 600 ? "2rem" : "1rem",
                   }}
                 />
-
               </div>
-            </div>
+            </form>
 
             {width > 600 && (
               <div className="contact-sections-right">
