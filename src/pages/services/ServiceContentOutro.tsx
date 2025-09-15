@@ -179,7 +179,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
             scale={1}
             threshold={0.2}
             extraStyles={{
-                borderBottom: serviceId === 5 && "none"
+                borderBottom: "none"
             }}
         >
             <GradientText
@@ -244,7 +244,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
     return (
 
         <>
-            {serviceId === 5 && renderArticles}
+            {renderArticles}
             <AnimatedContent
                 initialOpacity={0}
                 distance={10}
@@ -348,7 +348,6 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                 </div>
             )
             }
-            {(serviceId === 3 || serviceId === 1) && renderArticles}
 
         </>
     );

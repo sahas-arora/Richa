@@ -78,7 +78,7 @@ export const MediaCoverage = ({ renderArticleService, images }: { renderArticleS
 
   return (
     <AnimatedContent className="media-coverage-container"
-      initialOpacity={0}
+      initialOpacity={1}
       distance={10}
       delay={0}
       direction="vertical"
