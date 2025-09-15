@@ -57,7 +57,7 @@ const HomeHeader = ({ isSplash = false }) => {
                     threshold={0.2}
                     className="header-colour-2"
                 >
-                    Journalist, Gemologist, Author, Digital Storyteller
+                    Writer, Journalist, Gemologist, <br /> Author, Digital Storyteller
                 </AnimatedContent>
             </p>
             <p

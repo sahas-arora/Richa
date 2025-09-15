@@ -61,7 +61,7 @@ const MobileHomeHeader = ({ isSplash = false }) => {
                                     className="intro-container-sub-heading"
                                     style={{ opacity: isSplash ? 0 : 1, margin: "1rem 0" }}
                                 >
-                                    Journalist, Gemologist, Author,<br /> Digital Storyteller
+                                    Writer, Journalist, Gemologist, <br /> Author, Digital Storyteller
                                 </p>
                             </AnimatedContent>
                             <p
