@@ -121,7 +121,7 @@ export const Profile = (): React.JSX.Element => {
             threshold={0.2}
             className="header-colour-2-profile"
           >
-            Journalist, Gemologist, Author, {width < 600 && <br />} Digital Storyteller
+            Writer, Journalist, Gemologist, Author, {width < 600 && <br />} Digital Storyteller
           </AnimatedContent>
         </p>
 
