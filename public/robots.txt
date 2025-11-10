@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://www.richagoyalsikri.com/sitemap.xml
+
+# Optional: small crawl-delay to prevent overloading your server
+Crawl-delay: 5
