@@ -92,7 +92,8 @@ export const NavServices = ({
                   setIsOpen(false);
                 }}
                 style={{
-                  fontFamily: currentTab === service && "AzSBold",
+                  fontFamily: "azo-sans-web, sans-serif",
+                  fontWeight: currentTab === service ? 700 : 400,
                   textDecoration: hoveredTab === service ? "underline" : "none", // 👈 underline only hovered
                   cursor: "pointer",
                   alignSelf: "center",

@@ -52,12 +52,14 @@ h1 {
 h3,
 h2 {
   color: #c9b083;
-  font-family: "AzSLight";
+  font-family: "azo-sans-web", sans-serif;
+  font-weight: 100;
   font-size: 1.7rem;
 }
 
 h4 {
-  font-family: "AzSMedium";
+  font-family: "azo-sans-uber", sans-serif;
+  font-weight: 400;
   color: #c9b083;
   text-transform: uppercase;
 }
@@ -74,7 +76,8 @@ p {
 }
 
 a {
-  font-family: "AzSRegular";
+  font-family: "azo-sans-web", sans-serif;
+  font-weight: 400;
 }
 
 .button-gold {

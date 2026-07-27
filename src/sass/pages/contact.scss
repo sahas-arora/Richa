@@ -84,11 +84,14 @@
 
     h2 {
       letter-spacing: 0.2rem;
-      font-family: "AzSLight"; // not working
+      font-family: "azo-sans-web", sans-serif;
+
+      // font-family: "AzSLight"; // not working
     }
 
     a {
-      font-family: AzSLight;
+      font-family: "azo-sans-web", sans-serif;
+      font-weight: 100;
       color: $color-gold;
       margin-top: 1rem;
       font-size: 1.3rem;
@@ -162,7 +165,8 @@
 
   span {
     font-size: 1.3rem;
-    font-family: AzSLight;
+    font-family: "azo-sans-web", sans-serif;
+    font-weight: 100;
     color: $color-darkish-grey;
   }
 }

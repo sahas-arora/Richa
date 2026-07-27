@@ -112,7 +112,8 @@ export const useServices = () => {
                             marginTop: "2rem",
                             textAlign: "center",
                             color: "#C9B083",
-                            fontFamily: "AzSLight",
+                            fontFamily: "azo-sans-web, sans-serif",
+                            fontWeight: 100
                         }}>
                         EXPLORE DIGITAL CAMPAIGNS
                     </div>}
@@ -137,7 +138,8 @@ export const useServices = () => {
                             fontSize: width < 600 ? "1.2rem" : "1.5rem",
                             textAlign: "center",
                             color: "#C9B083",
-                            fontFamily: "AzSLight",
+                            fontFamily: "azo-sans-web, sans-serif",
+                            fontWeight: 100,
                             width: "25rem"
                         }}>
                             EXPLORE DIGITAL CAMPAIGNS
@@ -231,7 +233,8 @@ export const useServices = () => {
                                 marginTop: "2rem",
                                 textAlign: "center",
                                 color: "#C9B083",
-                                fontFamily: "AzSLight",
+                                fontFamily: "azo-sans-web, sans-serif",
+                                fontWeight: 100
                             }}>
                             GET IN TOUCH
                         </div>}
@@ -255,7 +258,8 @@ export const useServices = () => {
                                 fontSize: width < 600 ? "1.2rem" : "1.5rem",
                                 textAlign: "center",
                                 color: "#C9B083",
-                                fontFamily: "AzSLight",
+                                fontFamily: "azo-sans-web, sans-serif",
+                                fontWeight: 100,
                                 width: "18rem"
                             }}>
                                 GET IN TOUCH
@@ -392,7 +396,8 @@ export const useServices = () => {
                                 marginTop: "2rem",
                                 textAlign: "center",
                                 color: "#C9B083",
-                                fontFamily: "AzSLight",
+                                fontFamily: "azo-sans-web, sans-serif",
+                                fontWeight: 100
                             }}>
                             GET IN TOUCH
                         </div>}
@@ -416,7 +421,8 @@ export const useServices = () => {
                                 fontSize: width < 600 ? "1.2rem" : "1.5rem",
                                 textAlign: "center",
                                 color: "#C9B083",
-                                fontFamily: "AzSLight",
+                                fontFamily: "azo-sans-web, sans-serif",
+                                fontWeight: 100,
                                 width: "18rem"
                             }}>
                                 GET IN TOUCH
@@ -507,7 +513,8 @@ export const useServices = () => {
                                 marginTop: "2rem",
                                 textAlign: "center",
                                 color: "#C9B083",
-                                fontFamily: "AzSLight",
+                                fontFamily: "azo-sans-web, sans-serif",
+                                fontWeight: 100
                             }}>
                             GET IN TOUCH
                         </div>}
@@ -531,7 +538,8 @@ export const useServices = () => {
                                 fontSize: width < 600 ? "1.2rem" : "1.5rem",
                                 textAlign: "center",
                                 color: "#C9B083",
-                                fontFamily: "AzSLight",
+                                fontFamily: "azo-sans-web, sans-serif",
+                                fontWeight: 100,
                                 width: "18rem"
                             }}>
                                 GET IN TOUCH
@@ -625,7 +633,8 @@ export const useServices = () => {
                                 marginTop: "2rem",
                                 textAlign: "center",
                                 color: "#C9B083",
-                                fontFamily: "AzSLight",
+                                fontFamily: "azo-sans-web, sans-serif",
+                                fontWeight: 100
                             }}>
                             GET IN TOUCH
                         </div>}
@@ -649,7 +658,8 @@ export const useServices = () => {
                                 fontSize: width < 600 ? "1.2rem" : "1.5rem",
                                 textAlign: "center",
                                 color: "#C9B083",
-                                fontFamily: "AzSLight",
+                                fontFamily: "azo-sans-web, sans-serif",
+                                fontWeight: 100,
                                 width: "18rem"
                             }}>
                                 GET IN TOUCH

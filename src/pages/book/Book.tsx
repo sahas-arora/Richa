@@ -110,7 +110,10 @@ export const Book = () => {
                                             setSelectedCountry(country);
                                             setIsOpen(false);
                                         }} key={index}
-                                            style={{ fontFamily: selectedCountry === country && "AzSBold", }}
+                                            style={{
+                                                fontFamily: "azo-sans-web, sans-serif",
+                                                fontWeight: selectedCountry === country ? 700 : 400
+                                            }}
                                         >
                                             {country}
                                         </h2>

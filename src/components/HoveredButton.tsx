@@ -61,7 +61,7 @@ export const HoveredButton = ({
             justifyContent: "center",
             textAlign: isHovering || width < 600 ? "center" : initialTextPosition,
             height: "100%",
-            fontFamily: "AzSLight",
+            fontFamily: "'azo-sans-web', sans-serif",
             color: initialTextColor && !isHovering ? "#cccccc" : "#c9b083",
             marginLeft: isHovering ? "0" : `-${leftDistance}`,
             transition: "all 0.05s ease",

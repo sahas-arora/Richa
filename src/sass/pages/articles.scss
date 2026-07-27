@@ -112,7 +112,8 @@
       opacity: 0.6;
       font-weight: 300;
       letter-spacing: 1px;
-      font-family: AzSLight;
+      font-family: "azo-sans-web", sans-serif;
+
     }
 
     .article-info-container {
@@ -121,7 +122,7 @@
       p,
       h3 {
         font-size: 1.3rem;
-        font-family: AzSLight;
+        font-family: "azo-sans-web", sans-serif;
 
         @include respond(phone) {
           font-size: 1rem;

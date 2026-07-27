@@ -275,7 +275,8 @@ export const Articles = (): JSX.Element => {
                   }} key={index}>
                     <a
                       style={{
-                        fontFamily: currentTab === article ? "AzSBold" : "AzSLight",
+                        fontFamily: "azo-sans-web, sans-serif",
+                        fontWeight: currentTab === article ? "700" : "400",
                         color: currentTab === article ? "#C9B083" : "inherit",
                       }}
                     >
