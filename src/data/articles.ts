@@ -8,7 +8,6 @@ import argyle from "../assets/images/articles/diamonds/argyle.png";
 import indore from "../assets/images/articles/diamonds/indore_pears.png";
 import golconda from "../assets/images/articles/diamonds/golconda.png";
 import al_thani from "../assets/images/articles/diamonds/al_thani.png";
-import port_and_paper from "../assets/images/articles/diamonds/port_and_paper.png";
 import reliving_past from "../assets/images/articles/diamonds/reliving_past.png";
 import algo_success_ai from "../assets/images/articles/diamonds/algo_success_ai.png";
 import broches_evolution from "../assets/images/articles/diamonds/broches_evolution.png";
@@ -62,6 +61,8 @@ import top_players_ethical from "../assets/images/articles/jewellery/top_players
 import art_of_adornment_pdf from "../assets/images/articles/jewellery/art_of_adornment.pdf";
 import decoding_opulence_pdf from "../assets/images/articles/jewellery/decoding_opulence.pdf";
 import golden_age from "../assets/images/articles/jewellery/golden_age.png";
+import language_of_jewellery_pdf from "../assets/images/articles/jewellery/language_of_jewellery.pdf";
+import language_of_jewellery from "../assets/images/articles/jewellery/language_of_jewellery.png";
 
 import beegly from "../assets/images/articles/no_stone_unturned/no_stone_unturned.webp";
 import uae_news from "../assets/images/articles/no_stone_unturned/uae_news.webp";
@@ -89,6 +90,8 @@ import luxe_life from "../assets/images/articles/no_stone_unturned/diamond_world
 import k_shina from "../assets/images/articles/no_stone_unturned/k_shina.jpg";
 
 import preowned_timepieces from "../assets/images/articles/watches/preowned_timepieces.png";
+import colour_of_time_watches from "../assets/images/articles/watches/colour_of_time.png";
+import colour_of_time_watches_pdf from "../assets/images/articles/watches/colour_of_time_watches.pdf";
 
 
 export interface IArticle {
@@ -105,6 +108,31 @@ export const articles = [
     id: 1,
     name: "Diamonds",
     articles: [
+
+      {
+        id: "harpers_bazaar",
+        publisher: "The Diamond Collective",
+        label: "Vintage Jewellery - The new moderns",
+        text: "How vintage diamond jewellery styles are being reinterpreted for contemporary audiences.",
+        link: "https://thediamondcollective.world/in/epic-diamonds-in/vintage-diamond-fine-and-high-jewellery-collections/",
+        img: harper
+      },
+      {
+        id: "diamond_memories",
+        publisher: "The Diamond Collective",
+        label: "Diamond-Encrusted Memories",
+        text: "Journalist & author Richa Goyal Sikri unpacks her diamond journey and shares her trifecta of real diamond value.",
+        link: "https://thediamondcollective.world/in/love-diamonds/richa-goyal-sikri-self-purchased-natural-diamond-investment/",
+        img: diamond_memories
+      },
+      {
+        id: "diamond_tracing",
+        publisher: "Rapaport Magazine",
+        label: "Taking Diamond Tracing to the Next Level",
+        text: "Bridging past and present in a sparkling tapestry of culture and couture",
+        link: "https://rapaport.com/magazine-article/taking-diamond-tracing-to-the-next-level/",
+        img: diamond_tracing
+      },
       {
         id: "algo_success_ai",
         publisher: "Rapaport Magazine",
@@ -120,6 +148,14 @@ export const articles = [
         text: "Exploring how natural diamonds can adapt strategies from the synthetic gem market's evolution.",
         link: "https://rapaport.com/magazine-article/what-the-diamond-trade-can-learn-from-the-synthetic-gem-market/",
         img: rapaport_1
+      },
+      {
+        id: "ndc_indore",
+        publisher: "Natural Diamond Council",
+        label: "The Indore Pears",
+        text: "",
+        link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/the-story-of-an-iconic-pair-of-beautifully-matched-natural-diamonds/",
+        img: indore
       },
       {
         id: "ndc_dragon",
@@ -154,20 +190,20 @@ export const articles = [
         img: al_thani
       },
       {
+        id: "ndc_golconda",
+        publisher: "Natural Diamond Council",
+        label: "Epic Diamonds - Golconda",
+        text: "The legendary Golconda diamonds and their enduring legacy in gemology.",
+        link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/golconda-diamonds/",
+        img: golconda
+      },
+      {
         id: "robb_singapore",
         publisher: "Robb Report Singapore",
         label: "Argyle Diamond Mine",
         text: "The final chapter of Australia's iconic Argyle diamond mine and its impact.",
         link: "https://www.robbreport.com.sg/rio-tintos-argyle-diamond-mine-has-finally-closed-finally-allowing-the-land-to-rest-and-take-a-breather/",
         img: argyle
-      },
-      {
-        id: "ndc_portraits",
-        publisher: "Natural Diamond Council",
-        label: "Portraits and Paperweights",
-        text: "How diamonds have been used in unexpected artistic applications throughout history.",
-        link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/portraits-and-paperweights-jewels-of-nizams-hyderabad/",
-        img: port_and_paper
       },
       {
         id: "broches_evolution",
@@ -193,46 +229,6 @@ export const articles = [
         link: "https://rapaport.com/magazine-article/india-in-focus/",
         img: india
       },
-      {
-        id: "harpers_bazaar",
-        publisher: "Harper's Bazaar",
-        label: "Vintage Jewellery - The new moderns",
-        text: "How vintage diamond jewellery styles are being reinterpreted for contemporary audiences.",
-        link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/vintage-diamond-fine-and-high-jewellery-collections/",
-        img: harper
-      },
-      {
-        id: "ndc_indore",
-        publisher: "Natural Diamond Council",
-        label: "The Indore Pears",
-        text: "",
-        link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/the-story-of-an-iconic-pair-of-beautifully-matched-natural-diamonds/",
-        img: indore
-      },
-      {
-        id: "ndc_golconda",
-        publisher: "Natural Diamond Council",
-        label: "Epic Diamonds - Golconda",
-        text: "The legendary Golconda diamonds and their enduring legacy in gemology.",
-        link: "https://www.naturaldiamonds.com/in/epic-diamonds-in/golconda-diamonds/",
-        img: golconda
-      },
-      {
-        id: "diamond_memories",
-        publisher: "The Diamond Collective",
-        label: "Diamond-Encrusted Memories",
-        text: "Journalist & author Richa Goyal Sikri unpacks her diamond journey and shares her trifecta of real diamond value.",
-        link: "https://www.google.com/url?q=https://thediamondcollective.world/in/love-diamonds/richa-goyal-sikri-self-purchased-natural-diamond-investment/&source=gmail&ust=1792228096604000&usg=AOvVaw0rGg9y5tV_KvtGqul7I1sy",
-        img: diamond_memories
-      },
-      {
-        id: "diamond_tracing",
-        publisher: "The Diamond Collective",
-        label: "Glimmers of the Past: Diamond Brooches",
-        text: "Bridging past and present in a sparkling tapestry of culture and couture",
-        link: "https://thediamondcollective.world/in/epic-diamonds-in/tracing-the-evolution-of-diamond-brooches/",
-        img: diamond_tracing
-      }
     ]
   },
   {
@@ -499,6 +495,14 @@ export const articles = [
         text: "Perfect for self-expression through a screen, vintage pins made a comeback during the pandemic and are still going strong.",
         link: "https://rapaport.com/magazine-article/how-brooches-became-one-of-the-hottest-categories-in-estate-jewelry/",
         img: brooches_estate
+      },
+      {
+        id: "language_of_jewellery",
+        publisher: "Harper's Bazaar",
+        label: "The Language of Jewellery",
+        text: "Because jewellery isn't just about sparkle—it's about legacy, emotion, and investment.",
+        link: language_of_jewellery_pdf,
+        img: language_of_jewellery
       },
       {
         id: "meaningful_valuable",
@@ -815,7 +819,15 @@ export const articles = [
         text: "Though demand slipped after a pandemic-era sales spike, the organic revival of a true collector's market has led to sustained recovery.",
         link: "https://rapaport.com/magazine-article/pre-owned-timepieces-are-getting-their-equilibrium-back/",
         img: preowned_timepieces
-      }
+      },
+      {
+        id: "colour_of_time",
+        publisher: "India Today Spice",
+        label: "The Colour of Time",
+        text: "Though demand slipped after a pandemic-era sales spike, the organic revival of a true collector's market has led to sustained recovery.",
+        link: colour_of_time_watches_pdf,
+        img: colour_of_time_watches
+      },
     ]
   }
 ];

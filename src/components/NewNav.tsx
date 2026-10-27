@@ -61,7 +61,7 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                             {
                                 label: "Articles",
                                 path: "/articles",
-                                subLinks: ["Diamonds", "Gemstones", "Jewellery", "No Stone Unturned"],
+                                subLinks: ["Diamonds", "Gemstones", "Jewellery", "No Stone Unturned", "Watches"],
                             },
                             {
                                 label: "Services",

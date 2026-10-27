@@ -149,6 +149,32 @@ export const Profile = (): React.JSX.Element => {
       </div>
 
       <ProfileDesc />
+      <div style={{
+        width: "90%",
+        margin: width > 600 ? "-1.5rem auto 2rem auto" : "1rem auto",
+        padding: "1rem 0 2rem 0",
+        display: "flex",
+        justifyContent: "center",
+        borderBottom: "1px solid #808080"
+      }}>
+        <HoveredButton
+
+          onClick={() => window.open("https://thecapitalyst.co/luxury-journalist-gemologist-richa-goyal-sikri-i-am-always-looking-for-life-in-a-stone-on-finding-character-beyond-the-surface/")}
+          buttonStyle={{
+            fontSize: width < 600 ? "1.2rem" : "1.5rem",
+          }}
+          text="IN CONVERSATION"
+          initialTextPosition="center"
+          borderWidth="18rem"
+          borderHeight="3rem"
+          textStyle={{
+            textAlign: "center",
+            fontSize: width < 600 ? "1.5rem" : "1.5rem",
+            color: "#C9B083",
+            height: "3rem",
+          }}
+        />
+      </div>
 
       {renderCluster}
 
