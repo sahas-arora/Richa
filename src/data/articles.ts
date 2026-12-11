@@ -632,10 +632,10 @@ export const articles = [
       },
       {
         id: "town_country",
-        publisher: "Town and Country Magazine",
-        label: "Book Signing in Jaipur",
-        text: "Town and Country covers the Jaipur launch event for No Stone Unturned.",
-        link: "https://www.diamondworld.net/news/gemfields-hosts-book-signing-event-in-jaipur-for-no-stone-unturned-the-hunt-for-african-gems",
+        publisher: "Country & Town House",
+        label: "Out of Africa",
+        text: "Avril Groom talks to Richa Goyal Sikri about No Stone Unturned.",
+        link: "https://www.richagoyalsikri.com/country-and-town-house-out-of-africa.pdf",
         img: town_and_country
       },
       {
