@@ -88,6 +88,7 @@ import hong_kong from "../assets/images/articles/no_stone_unturned/book_cover_1.
 import china_coverage from "../assets/images/articles/no_stone_unturned/rapaport.webp";
 import luxe_life from "../assets/images/articles/no_stone_unturned/diamond_world.webp";
 import k_shina from "../assets/images/articles/no_stone_unturned/k_shina.jpg";
+import country_town_house from "../assets/images/articles/no_stone_unturned/country-and-town-house-out-of-africa.pdf";
 
 import preowned_timepieces from "../assets/images/articles/watches/preowned_timepieces.png";
 import colour_of_time_watches from "../assets/images/articles/watches/colour_of_time.png";
@@ -632,10 +633,10 @@ export const articles = [
       },
       {
         id: "town_country",
-        publisher: "Town and Country Magazine",
-        label: "Book Signing in Jaipur",
-        text: "Town and Country covers the Jaipur launch event for No Stone Unturned.",
-        link: "https://www.diamondworld.net/news/gemfields-hosts-book-signing-event-in-jaipur-for-no-stone-unturned-the-hunt-for-african-gems",
+        publisher: "Country & Town House",
+        label: "Out of Africa: Avril Groom talks to Richa Goyal Sikri about No Stone Unturned",
+        text: "Avril Groom talks to Richa Goyal Sikri about No Stone Unturned",
+        link: country_town_house,
         img: town_and_country
       },
       {
