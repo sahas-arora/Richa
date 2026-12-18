@@ -12,6 +12,7 @@ import reliving_past from "../assets/images/articles/diamonds/reliving_past.png"
 import algo_success_ai from "../assets/images/articles/diamonds/algo_success_ai.png";
 import broches_evolution from "../assets/images/articles/diamonds/broches_evolution.png";
 import diamond_memories from "../assets/images/articles/diamonds/diamond_memories.png";
+import glimmers_brooches from "../assets/images/articles/diamonds/glimmers_brooches.webp";
 import diamond_tracing from "../assets/images/articles/diamonds/diamond_tracing.png";
 
 import ammolite from "../assets/images/articles/gemstones/ammolite.png";
@@ -38,7 +39,6 @@ import tsavorite from "../assets/images/articles/gemstones/tsavorite.png";
 import women_gemstones from "../assets/images/articles/gemstones/women_gemstones.png";
 import zambia from "../assets/images/articles/gemstones/zambia.png";
 import singapore from "../assets/images/articles/gemstones/singapore.png";
-import jewellery_boxes from "../assets/images/articles/gemstones/jewellery_boxes.png";
 import incongruous_moment from "../assets/images/articles/gemstones/incongruous_moment.png";
 import tariffs_import from "../assets/images/articles/gemstones/tariffs_import.png";
 import tensions_obstacles from "../assets/images/articles/gemstones/tensions_obstacles.png";
@@ -125,6 +125,14 @@ export const articles = [
         text: "Journalist & author Richa Goyal Sikri unpacks her diamond journey and shares her trifecta of real diamond value.",
         link: "https://thediamondcollective.world/in/love-diamonds/richa-goyal-sikri-self-purchased-natural-diamond-investment/",
         img: diamond_memories
+      },
+      {
+        id: "glimmers_brooches",
+        publisher: "The Diamond Collective",
+        label: "Glimmers of the Past: Diamond Brooches",
+        text: "Tracing natural diamond brooches from ancient pins and Mughal sarpech through Art Deco to contemporary design.",
+        link: "https://thediamondcollective.world/in/epic-diamonds-in/tracing-the-evolution-of-diamond-brooches/",
+        img: glimmers_brooches
       },
       {
         id: "diamond_tracing",
@@ -259,13 +267,6 @@ export const articles = [
         text: "The big colored-gem miners are facing a changing global landscape, with geopolitical forces and internal conflict affecting their operations",
         link: "https://rapaport.com/magazine-article/tensions-on-the-ground-are-the-latest-obstacles-to-gem-supply/",
         img: tensions_obstacles
-      },
-      {
-        id: "jewellery_boxes",
-        publisher: "Harper's Bazaar India",
-        label: "A deep dive into the vibrant shift to gemstones",
-        link: "https://www.harpersbazaar.in/fashion/story/the-golden-age-of-colour-1248863-2025-07-23",
-        img: jewellery_boxes
       },
       {
         id: "bangkok_colored",
@@ -466,42 +467,10 @@ export const articles = [
     name: "Jewellery",
     articles: [
       {
-        id: "top_players_ethical",
-        publisher: "Rapaport Magazine",
-        label: "The Top Players Keeping the Gem and Jewelry Trade Ethical",
-        text: "A guide to the initiatives and entities working to ensure a responsible industry.",
-        link: "https://rapaport.com/magazine-article/the-top-players-keeping-the-gem-and-jewelry-trade-ethical/",
-        img: top_players_ethical
-      },
-      {
-        id: "mine_the_past",
-        publisher: "Rapaport Magazine",
-        label: "The Estate Market Lets Colored-Stone Dealers Mine the Past",
-        text: "Vintage and antique jewels may be the gem trade's solution to the unreliable flow of new goods.",
-        link: "https://rapaport.com/magazine-article/the-estate-market-lets-colored-stone-dealers-mine-the-past/",
-        img: mine_the_past
-      },
-      {
-        id: "brooch_never_old",
-        publisher: "Rapaport Magazine",
-        label: "A Collector's Guide to Brooch Styles That Never Get Old",
-        text: "These vintage and antique looks have proven their lasting appeal on the secondary market.",
-        link: "https://rapaport.com/magazine-article/a-collectors-guide-to-brooch-styles-that-never-get-old/",
-        img: brooch_never_old
-      },
-      {
-        id: "brooches_estate",
-        publisher: "Rapaport Magazine",
-        label: "How Brooches Became One of the Hottest Categories in Estate Jewelry",
-        text: "Perfect for self-expression through a screen, vintage pins made a comeback during the pandemic and are still going strong.",
-        link: "https://rapaport.com/magazine-article/how-brooches-became-one-of-the-hottest-categories-in-estate-jewelry/",
-        img: brooches_estate
-      },
-      {
         id: "language_of_jewellery",
         publisher: "Harper's Bazaar",
         label: "The Language of Jewellery",
-        text: "Because jewellery isn't just about sparkle—it's about legacy, emotion, and investment.",
+        text: "Understanding the nuances between labels: fine jewellery, high jewellery and designer jewellery, and the difference between a joaillier and a bijoutier.",
         link: language_of_jewellery_pdf,
         img: language_of_jewellery
       },
@@ -520,14 +489,6 @@ export const articles = [
         text: "A deep dive into the vibrant shift to gemstones.",
         link: "https://www.harpersbazaar.in/fashion/story/the-golden-age-of-colour-1248863-2025-07-23",
         img: golden_age
-      },
-      {
-        id: "auction_estimate",
-        publisher: "Rapaport Magazine",
-        label: "The Auction Equation",
-        text: "What's in an estimate?",
-        link: "https://rapaport.com/magazine-article/whats-in-an-estimate-the-jewelry-auction-equation",
-        img: auction_equation
       },
       {
         id: "beyond_the_bling",
@@ -570,12 +531,60 @@ export const articles = [
         img: cartier_islamic_arts
       },
       {
+        id: "decoding_opulence",
+        publisher: "Harper's Bazaar India",
+        label: "Decoding Opulence",
+        text: "Exploring the layered meanings and craftsmanship behind luxurious jewels.",
+        link: decoding_opulence_pdf,
+        img: decoding_opulence
+      },
+      {
         id: "all_that_glitters",
         publisher: "India Today Spice",
         label: "All that glitters (trend story)",
         text: "Exploring the glittering jewellery trends capturing global and Indian markets.",
         link: "https://www.indiatoday.in/magazine/supplement/story/20231106-jewellery-trends-all-that-glitters-2454097-2023-10-27",
         img: all_that_glitters
+      },
+      {
+        id: "top_players_ethical",
+        publisher: "Rapaport Magazine",
+        label: "The Top Players Keeping the Gem and Jewelry Trade Ethical",
+        text: "A guide to the initiatives and entities working to ensure a responsible industry.",
+        link: "https://rapaport.com/magazine-article/the-top-players-keeping-the-gem-and-jewelry-trade-ethical/",
+        img: top_players_ethical
+      },
+      {
+        id: "mine_the_past",
+        publisher: "Rapaport Magazine",
+        label: "The Estate Market Lets Colored-Stone Dealers Mine the Past",
+        text: "Vintage and antique jewels may be the gem trade's solution to the unreliable flow of new goods.",
+        link: "https://rapaport.com/magazine-article/the-estate-market-lets-colored-stone-dealers-mine-the-past/",
+        img: mine_the_past
+      },
+      {
+        id: "brooches_estate",
+        publisher: "Rapaport Magazine",
+        label: "How Brooches Became One of the Hottest Categories in Estate Jewelry",
+        text: "Perfect for self-expression through a screen, vintage pins made a comeback during the pandemic and are still going strong.",
+        link: "https://rapaport.com/magazine-article/how-brooches-became-one-of-the-hottest-categories-in-estate-jewelry/",
+        img: brooches_estate
+      },
+      {
+        id: "brooch_never_old",
+        publisher: "Rapaport Magazine",
+        label: "A Collector's Guide to Brooch Styles That Never Get Old",
+        text: "These vintage and antique looks have proven their lasting appeal on the secondary market.",
+        link: "https://rapaport.com/magazine-article/a-collectors-guide-to-brooch-styles-that-never-get-old/",
+        img: brooch_never_old
+      },
+      {
+        id: "auction_estimate",
+        publisher: "Rapaport Magazine",
+        label: "The Auction Equation",
+        text: "What's in an estimate?",
+        link: "https://rapaport.com/magazine-article/whats-in-an-estimate-the-jewelry-auction-equation",
+        img: auction_equation
       },
       {
         id: "modern_jade",
@@ -592,14 +601,6 @@ export const articles = [
         text: "A special curation of stunning adornments across cultures and eras.",
         link: art_of_adornment_pdf,
         img: art_of_adornment
-      },
-      {
-        id: "decoding_opulence",
-        publisher: "Harper's Bazaar India",
-        label: "Decoding Opulence",
-        text: "Exploring the layered meanings and craftsmanship behind luxurious jewels.",
-        link: decoding_opulence_pdf,
-        img: decoding_opulence
       }
     ]
   },
@@ -814,21 +815,21 @@ export const articles = [
     name: "Watches",
     articles: [
       {
+        id: "colour_of_time",
+        publisher: "India Today Spice",
+        label: "The Colour of Time",
+        text: "Multi-hued gems and hardstones have not traditionally been part of a watch's anatomy, yet they have become essential to the art of high horology.",
+        link: colour_of_time_watches_pdf,
+        img: colour_of_time_watches
+      },
+      {
         id: "preowned_timepieces",
         publisher: "Rapaport Magazine",
         label: "Pre-Owned Timepieces Are Getting Their Equilibrium Back",
         text: "Though demand slipped after a pandemic-era sales spike, the organic revival of a true collector's market has led to sustained recovery.",
         link: "https://rapaport.com/magazine-article/pre-owned-timepieces-are-getting-their-equilibrium-back/",
         img: preowned_timepieces
-      },
-      {
-        id: "colour_of_time",
-        publisher: "India Today Spice",
-        label: "The Colour of Time",
-        text: "Though demand slipped after a pandemic-era sales spike, the organic revival of a true collector's market has led to sustained recovery.",
-        link: colour_of_time_watches_pdf,
-        img: colour_of_time_watches
-      },
+      }
     ]
   }
 ];
