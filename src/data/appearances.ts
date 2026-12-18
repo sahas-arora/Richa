@@ -27,6 +27,8 @@ export type Appearance = {
   photos?: [Photo, Photo, Photo];
   link?: string;
   linkLabel?: string;
+  // Photos were shot dark: show them without the usual slight dimming.
+  bright?: boolean;
 };
 
 export const FILTERS = ["All", "Talk", "Panel", "Masterclass", "Book Event", "In Conversation"];
@@ -66,6 +68,7 @@ export const APPEARANCES: Appearance[] = [
     city: "HONG KONG",
     title: "Christie's Hong Kong with Pen Mané",
     host: "Christie's Hong Kong",
+    bright: true,
     // Exact event wording still to come from Richa; shown under the host once added.
     desc: "",
     photos: [

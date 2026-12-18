@@ -379,6 +379,16 @@
   }
 }
 
+// Darker event photos (Christie's Hong Kong): no resting dim, a touch brighter
+.ap-ev--bright .ap-img {
+  img {
+    filter: saturate(1) brightness(1.08);
+  }
+  &:hover img {
+    filter: saturate(1.2) brightness(1.14) contrast(1.04);
+  }
+}
+
 /* ---------- earlier rows ---------- */
 .ap-rows {
   border-bottom: 1px solid var(--line-card);

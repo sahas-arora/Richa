@@ -16,7 +16,7 @@ const Tag = ({ type }: { type: string }) => <span className="ap-tag">{type}</spa
 const RecentEvent = ({ e }: { e: Appearance }) => {
   const [l, c, r] = e.photos!;
   return (
-    <Reveal as="article" className="ap-ev" distance={32}>
+    <Reveal as="article" className={`ap-ev${e.bright ? " ap-ev--bright" : ""}`} distance={32}>
       <div className="ap-ev__head">
         <div className="ap-ev__text">
           <span className="ap-label">
