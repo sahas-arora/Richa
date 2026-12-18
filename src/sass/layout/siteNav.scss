@@ -428,37 +428,3 @@ $sn-break: 1100px;
     transition-duration: 0.01s;
   }
 }
-
-/* Temporary Appearances placeholder (until the real page is built) */
-.appearances-soon {
-  min-height: 60vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: 80px 22px;
-  text-align: center;
-
-  h1 {
-    margin: 0;
-    font-family: AcademyEngraved, serif;
-    font-weight: 400;
-    font-size: 72px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $sn-gold;
-
-    @media (max-width: $sn-break - 1) { font-size: 52px; }
-    @media (max-width: 600px) { font-size: 34px; }
-  }
-
-  p {
-    margin: 0;
-    font-family: Outfit, system-ui, sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: $sn-muted;
-  }
-}

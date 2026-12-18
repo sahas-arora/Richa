@@ -64,7 +64,16 @@ const App = (): JSX.Element => {
               </>
             } />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/appearances" element={<Appearances />} />
+            <Route path="/appearances" element={
+              <>
+                <Helmet>
+                  <title>Appearances | Richa Goyal Sikri | Talks, Panels, Masterclasses and Conversations</title>
+                  <meta name="description" content="Talks, panels, masterclasses and conversations by Richa Goyal Sikri on gemstones, diamonds and jewellery, from Geneva to Doha to Singapore." />
+                  <meta property="og:url" content="https://www.richagoyalsikri.com/appearances" />
+                </Helmet>
+                <Appearances />
+              </>
+            } />
             <Route
               path="/articles"
               element={
@@ -140,7 +149,16 @@ const App = (): JSX.Element => {
               </>
             } />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/appearances" element={<Appearances />} />
+            <Route path="/appearances" element={
+              <>
+                <Helmet>
+                  <title>Appearances | Richa Goyal Sikri | Talks, Panels, Masterclasses and Conversations</title>
+                  <meta name="description" content="Talks, panels, masterclasses and conversations by Richa Goyal Sikri on gemstones, diamonds and jewellery, from Geneva to Doha to Singapore." />
+                  <meta property="og:url" content="https://www.richagoyalsikri.com/appearances" />
+                </Helmet>
+                <Appearances />
+              </>
+            } />
             <Route
               path="/articles"
               element={
