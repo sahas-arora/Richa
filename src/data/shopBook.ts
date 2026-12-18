@@ -17,62 +17,64 @@ interface CountryVendors {
     [country: string]: Vendor[];
 }
 
+// Every link goes to the book's own page (ISBN 9781035867844).
+// WH Smith's high-street shops became TG Jones in 2025, so that row links there.
 export const vendorData: CountryVendors = {
     'India': [
         {
             name: "Amazon India",
             icon: amazonIn,
-            link: "https://www.amazon.in/"
+            link: "https://www.amazon.in/dp/1035867842"
         },
     ],
     'United Kingdom': [
         {
             name: "WH Smith",
             icon: whSmith,
-            link: "https://www.whsmith.co.uk/"
+            link: "https://www.tgjonesonline.co.uk/product/richa-goyal-sikri/no-stone-unturned--the-hunt-for-african-gems-true-short-stories/11558225"
         },
         {
             name: "Waterstones",
             icon: waterstones,
-            link: "https://www.waterstones.com/"
+            link: "https://www.waterstones.com/book/no-stone-unturned/richa-goyal-sikri/9781035867844"
         },
         {
             name: "Blackwell's",
             icon: blackwells,
-            link: "https://blackwells.co.uk/"
+            link: "https://blackwells.co.uk/bookshop/product/No-Stone-Unturned-by-Richa-Goyal-Sikri/9781035867844"
         }
     ],
     'Thailand': [
         {
             name: "Kinokuniya",
             icon: kinokuniya,
-            link: "https://www.asiabooks.com/"
+            link: "https://thailand.kinokuniya.com/bw/9781035867844"
         }
     ],
     'Singapore': [
         {
             name: "Kinokuniya",
             icon: kinokuniya,
-            link: "https://www.asiabooks.com/"
+            link: "https://singapore.kinokuniya.com/bw/9781035867844"
         }
     ],
     'USA': [
         {
             name: "Barnes & Noble",
             icon: barnesNobel,
-            link: "https://www.asiabooks.com/"
+            link: "https://www.barnesandnoble.com/w/no-stone-unturned-richa-goyal-sikri/1145638814?ean=9781035867844"
         }
     ],
     'Other Sources': [
         {
             name: "SSEF",
             icon: ssef,
-            link: "https://www.whsmith.co.uk/"
+            link: "https://www.ssef-instruments.ch/shop/no-stone-unturned-richi-goyal-sikri/"
         },
         {
             name: "GemA",
             icon: gema,
-            link: "https://www.waterstones.com/"
+            link: "https://shop.gem-a.com/"
         },
 
     ],

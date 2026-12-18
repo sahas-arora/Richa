@@ -13,8 +13,9 @@ import {
 } from "../../data/servicesPage";
 import type { Service } from "../../data/servicesPage";
 
-import dcPhotoTablet from "../../assets/images/services/v2/dc-photo-tablet.webp";
-import dcPhotoCards from "../../assets/images/services/v2/dc-photo-cards.webp";
+// Sharp photos from the live site (the wireframe ones only exist small and blurred).
+import dcPhotoTablet from "../../assets/images/services/v2/dc-photo-diamonds.webp";
+import dcPhotoCards from "../../assets/images/services/v2/dc-photo-garnets.webp";
 import stonesStrip from "../../assets/images/services/v2/writing-stones-strip.webp";
 
 // Services page (upgrade). Matches _handoff/wireframes/Services*.dc.html

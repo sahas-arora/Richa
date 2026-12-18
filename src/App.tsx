@@ -21,7 +21,7 @@ import { Helmet } from "react-helmet-async";
 
 // Pages already rebuilt to the new wireframes get the new footer.
 // Add a page's path here when it is upgraded. The homepage has no footer.
-const UPGRADED_PAGES = ["/profile", "/articles", "/services", "/appearances", "/testimonials"];
+const UPGRADED_PAGES = ["/profile", "/articles", "/services", "/appearances", "/testimonials", "/book"];
 
 const PageFooter = () => {
   const { pathname } = useLocation();

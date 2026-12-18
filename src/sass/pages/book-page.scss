@@ -1,0 +1,479 @@
+// The Book page (upgrade). Matches _handoff/wireframes/Book*.dc.html
+// Desktop 1440 · iPad 820 (≤900px) · Phone 390 (≤600px)
+// px units on purpose: the site's html font-size changes per breakpoint.
+
+.bk {
+  --bg: #121211;
+  --well: #1b1a18;
+  --gold: #cdae7d;
+  --gold-hover: #e9d1ab;
+  --text: #e8e2d6;
+  --text-2: #d9d2c4;
+  --muted: #a69c88;
+  --line-foot: #2a2722;
+  --line-card: #2e2b26;
+  --line-btn: #3a352d;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: 64px;
+  --gap: 120px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+
+  @media (max-width: 900px) {
+    --pad: 40px;
+    --gap: 96px;
+  }
+  @media (max-width: 600px) {
+    --pad: 22px;
+    --gap: 72px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* ---------- hero ---------- */
+.bk-hero {
+  position: relative;
+  margin-top: calc(-1 * var(--snav-h, 0px));
+  min-height: 820px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 22px;
+  padding: 0 var(--pad) 90px;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    min-height: 780px;
+    padding-bottom: 64px;
+  }
+  @media (max-width: 600px) {
+    min-height: 820px;
+    padding-bottom: 48px;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    // oversized a little so the photo's rounded corners never show
+    img {
+      position: absolute;
+      top: -3%;
+      left: -3%;
+      width: 106%;
+      height: 106%;
+      object-fit: cover;
+      filter: brightness(0.42);
+      will-change: transform;
+    }
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 18, 17, 0.45) 0%,
+      rgba(18, 18, 17, 0) 35%,
+      #121211 100%
+    );
+  }
+
+  &__eyebrow {
+    position: relative;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--muted);
+  }
+
+  &__title {
+    position: relative;
+    margin: 0;
+    max-width: 1240px;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1.12;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+
+    @media (max-width: 900px) {
+      max-width: 740px;
+      font-size: 41px; // 44px in the wireframe wraps onto 3 lines
+    }
+    @media (max-width: 600px) {
+      font-size: 30px;
+    }
+  }
+
+  &__text {
+    position: relative;
+    margin: 0;
+    max-width: 860px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-2);
+
+    @media (max-width: 900px) {
+      max-width: 700px;
+      font-size: 16px;
+    }
+    @media (max-width: 600px) {
+      font-size: 15px;
+    }
+  }
+}
+
+/* ---------- sections ---------- */
+.bk-sec {
+  padding: var(--gap) var(--pad) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  &__head {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-card);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+
+    @media (max-width: 900px) {
+      font-size: 32px;
+    }
+    @media (max-width: 600px) {
+      font-size: 26px;
+    }
+  }
+}
+
+/* ---------- media coverage ---------- */
+.bk-cov {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.bk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 36px;
+
+  // the expanded block sits directly under the first row
+  & + & {
+    margin-top: -10px;
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 36px;
+  }
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+.bk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 0 26px;
+  border-top: 1px solid var(--line-card);
+  color: var(--text);
+  height: 100%;
+  box-sizing: border-box;
+
+  // gold hairline draws left → right on hover
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.9s var(--ease);
+  }
+
+  &__img {
+    position: relative;
+    height: 170px;
+    overflow: hidden;
+    background: var(--well);
+
+    @media (max-width: 900px) {
+      height: 150px;
+    }
+
+    // oversized so baked-in frames/rounded corners are cropped away
+    img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 114%;
+      height: 114%;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      filter: saturate(0.95) brightness(0.78);
+      transition:
+        transform 1.2s var(--ease),
+        filter 0.9s var(--ease);
+    }
+  }
+
+  &__pub {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  &__ttl {
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--text);
+    transition: color 0.4s;
+
+    @media (max-width: 900px) {
+      font-size: 20px;
+    }
+    @media (max-width: 600px) {
+      font-size: 19px;
+    }
+  }
+
+  &__more {
+    margin-top: auto;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+
+    span {
+      display: inline-block;
+      transition: transform 0.6s var(--ease);
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    &::before {
+      width: 100%;
+    }
+    .bk-card__img img {
+      transform: translate(-50%, -50%) scale(1.05);
+      filter: saturate(1.2) brightness(1.06) contrast(1.04);
+    }
+    .bk-card__ttl {
+      color: var(--gold-hover);
+    }
+    .bk-card__more span {
+      transform: translateX(8px);
+    }
+  }
+}
+
+.bk-toggle {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: transparent;
+  border: 1px solid var(--line-btn);
+  color: var(--gold);
+  font-family: "Outfit", system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    border-color 0.6s var(--ease),
+    background 0.6s var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--gold);
+    background: rgba(205, 174, 125, 0.06);
+  }
+
+  &__count {
+    font-family: "AcademyEngraved", serif;
+    font-size: 30px;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold);
+    transform: translateY(0.12em);
+  }
+
+  &__label {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* ---------- shop the book ---------- */
+.bk-shop {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: -4px;
+}
+
+.bk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bk-tab {
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line-btn);
+  transition:
+    background 0.5s var(--ease),
+    color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--gold-hover);
+    border-color: var(--gold);
+  }
+
+  // Active tab: solid gold, black text
+  &.is-active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #141414;
+  }
+
+  @media (max-width: 600px) {
+    padding: 0 14px;
+  }
+}
+
+.bk-vendors {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-card);
+}
+
+.bk-vendor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-foot);
+
+  &__name {
+    font-family: "AcademyEngraved", serif;
+    font-size: 26px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+
+    @media (max-width: 900px) {
+      font-size: 24px;
+    }
+    @media (max-width: 600px) {
+      font-size: 22px;
+    }
+  }
+
+  &__logo {
+    display: block;
+    height: 40px;
+    width: auto;
+  }
+}
+
+// Real CTA: solid gold fill + black text on hover
+.bk-shopnow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 1px solid var(--line-btn);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  transition:
+    background 0.5s var(--ease),
+    color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #141414;
+  }
+
+  @media (max-width: 600px) {
+    padding: 0 20px;
+  }
+}
+
+/* ---------- closing image ---------- */
+.bk-outro {
+  position: relative;
+  margin-top: var(--gap);
+  height: 420px;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+    filter: brightness(0.7);
+  }
+
+  @media (max-width: 900px) {
+    height: 340px;
+  }
+  @media (max-width: 600px) {
+    height: 260px;
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      #121211 0%,
+      rgba(18, 18, 17, 0) 50%,
+      #121211 100%
+    );
+  }
+}
