@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Home } from "./pages/Home";
 import { Splash } from "./pages/Splash";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Profile } from "./pages/Profile/Profile";
 import { Contact } from "./pages/Contact";
 import { Articles } from "./pages/Articles";
@@ -12,11 +12,23 @@ import { Appearances } from "./pages/appearances/Appearances";
 import { Book } from "./pages/book/Book";
 import { Services } from "./pages/services/Services";
 import FooterNew from "./components/FooterNew";
+import SiteFooter from "./components/SiteFooter";
 
 import "./sass/main.scss";
 import useWindowDimensions from "./hooks/useWindowDimensions";
 import { Testimonials } from "./pages/testimonials/Testimonials";
 import { Helmet } from "react-helmet-async";
+
+// Pages already rebuilt to the new wireframes get the new footer.
+// Add a page's path here when it is upgraded. The homepage has no footer.
+const UPGRADED_PAGES = ["/profile", "/articles", "/services", "/appearances"];
+
+const PageFooter = () => {
+  const { pathname } = useLocation();
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === "/") return null;
+  return UPGRADED_PAGES.includes(path) ? <SiteFooter /> : <FooterNew />;
+};
 
 const App = (): JSX.Element => {
   const [showSplash, setShowSplash] = useState(true);
@@ -128,7 +140,7 @@ const App = (): JSX.Element => {
             } />
 
           </Routes>
-          {!showSplash ? <FooterNew /> : null}
+          {!showSplash ? <PageFooter /> : null}
         </ReactLenis>
         :
         <>
@@ -213,7 +225,7 @@ const App = (): JSX.Element => {
             } />
 
           </Routes>
-          {!showSplash ? <FooterNew /> : null}
+          {!showSplash ? <PageFooter /> : null}
         </>
       }
     </BrowserRouter>
