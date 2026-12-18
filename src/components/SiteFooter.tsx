@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { EASE } from "./motion/Reveal";
 import "../sass/layout/siteFooter.scss";
 
 // New footer for upgraded pages. Matches the footer in _handoff/wireframes/*.dc.html
 // Desktop: 3 columns (wordmark · email · socials as words).
 // iPad / phone: stacked and centred, socials as 44px icon buttons.
 
-// Open item: wireframes show info@richa.com, the Contact page shows
-// contact.richags@gmail.com. Change it here once confirmed.
+// Confirmed by Ankita (18 Dec 2026): footer uses info@richa.com.
 export const FOOTER_EMAIL = "info@richa.com";
 
 const SOCIALS = [
@@ -43,8 +44,16 @@ const SOCIALS = [
   },
 ];
 
-const SiteFooter = () => (
-  <footer className="sf">
+const SiteFooter = () => {
+  const reduce = useReducedMotion();
+  return (
+  <motion.footer
+    className="sf"
+    initial={{ opacity: 0, y: reduce ? 0 : 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ duration: reduce ? 0.6 : 1.2, ease: EASE }}
+  >
     <Link to="/" className="sf__mark" aria-label="Richa Goyal Sikri, home">
       RICHA GOYAL SIKRI
     </Link>
@@ -66,7 +75,8 @@ const SiteFooter = () => (
         </a>
       ))}
     </div>
-  </footer>
-);
+  </motion.footer>
+  );
+};
 
 export default SiteFooter;
