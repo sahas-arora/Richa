@@ -1,0 +1,624 @@
+// Services page (upgrade). Matches _handoff/wireframes/Services*.dc.html
+// Desktop 1440 · iPad 820 (≤900px) · Phone 390 (≤600px)
+// px units on purpose: the site's html font-size changes per breakpoint.
+
+.sv {
+  --bg: #121211;
+  --well: #1b1a18;
+  --gold: #cdae7d;
+  --gold-hover: #e9d1ab;
+  --text: #e8e2d6;
+  --text-2: #d9d2c4;
+  --muted: #a69c88;
+  --line: #2a2722;
+  --line-card: #2e2b26;
+  --line-btn: #3a352d;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: 64px;
+  --gap: 80px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip; // sideways only, so the sticky tab bar keeps working
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 80px;
+
+  @media (max-width: 900px) {
+    --pad: 40px;
+    --gap: 64px;
+  }
+  @media (max-width: 600px) {
+    --pad: 20px;
+    --gap: 56px;
+    padding-bottom: 48px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ---------- shared bits ---------- */
+.sv-label {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}
+
+.sv-h2,
+.sv-h3 {
+  margin: 0;
+  font-family: "AcademyEngraved", serif;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  padding-bottom: 0.1em;
+}
+.sv-h2 {
+  font-size: 44px;
+  line-height: 1.1;
+  @media (max-width: 900px) {
+    font-size: 34px;
+  }
+  @media (max-width: 600px) {
+    font-size: 26px;
+  }
+}
+.sv-h3 {
+  font-size: 30px;
+  line-height: 1.2;
+  @media (max-width: 600px) {
+    font-size: 22px;
+  }
+}
+
+.sv-p {
+  margin: 0;
+  font-family: "Inter", "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-2);
+  @media (max-width: 600px) {
+    font-size: 16px;
+  }
+}
+
+// Outline button: fills gold on hover (it's a real call to action)
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 16px 36px;
+  border: 1px solid var(--gold);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--gold) !important;
+  transition:
+    background 0.5s var(--ease),
+    color 0.5s var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--gold);
+    color: #141414 !important;
+  }
+
+  @media (max-width: 900px) {
+    padding: 14px 28px;
+  }
+  @media (max-width: 600px) {
+    padding: 14px 24px;
+  }
+}
+
+// Image wells: crop inside, keep colour, gentle zoom on hover
+.sv-img {
+  position: relative;
+  overflow: hidden;
+  background: var(--well);
+
+  img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92) brightness(0.9);
+    transition:
+      transform 1.2s var(--ease),
+      filter 0.9s var(--ease);
+  }
+
+  // Oversized + centred, so baked-in corners never show
+  &--crop img {
+    top: -7%;
+    left: -7%;
+    width: 114%;
+    height: 114%;
+  }
+}
+.sv-img:hover img,
+.sv-card:hover .sv-img img {
+  transform: scale(1.05);
+  filter: saturate(1.2) brightness(1.06) contrast(1.04);
+}
+
+/* ---------- TITLE ---------- */
+.sv-hero {
+  display: flex;
+  justify-content: center;
+  padding: 56px var(--pad) 48px;
+  text-align: center;
+
+  @media (max-width: 900px) {
+    padding: 40px var(--pad) 32px;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 76px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    padding-bottom: 0.1em;
+    color: var(--gold);
+
+    @media (max-width: 900px) {
+      font-size: 52px;
+    }
+    @media (max-width: 600px) {
+      font-size: 36px;
+    }
+  }
+}
+
+/* ---------- TABS (sticky) ---------- */
+.sv-tabs {
+  position: sticky;
+  z-index: 10000; // just under the site header
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px var(--pad);
+  background: rgba(18, 18, 17, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: top 0.6s var(--ease);
+
+  // Phone: one swipeable row
+  @media (max-width: 600px) {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.sv-tab {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 22px;
+  border: 1px solid var(--line-btn);
+  background: rgba(18, 18, 17, 0.5);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  color: var(--text) !important;
+  cursor: pointer;
+  transition:
+    background 0.5s var(--ease),
+    color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+
+  @media (max-width: 900px) {
+    font-size: 12px;
+  }
+
+  // Subtle hover for the others; solid gold only for the active tab
+  &:hover,
+  &:focus-visible {
+    border-color: var(--gold);
+  }
+
+  &.is-active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #141414 !important;
+  }
+}
+
+/* ---------- TAB CONTENT ---------- */
+.sv-panel {
+  padding: 80px var(--pad) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+
+  @media (max-width: 900px) {
+    padding-top: 48px;
+  }
+}
+
+// Testimonial
+.sv-quote {
+  margin: 0;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  &__mark {
+    font-family: "AcademyEngraved", serif;
+    font-size: 64px;
+    line-height: 0.6;
+    color: var(--gold);
+    @media (max-width: 600px) {
+      font-size: 44px;
+    }
+  }
+
+  blockquote {
+    margin: 0;
+    font-family: "Outfit", system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 30px;
+    line-height: 1.5;
+    color: var(--text);
+    @media (max-width: 900px) {
+      font-size: 24px;
+    }
+    @media (max-width: 600px) {
+      font-size: 19px;
+    }
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__name {
+    font-family: "AcademyEngraved", serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    @media (max-width: 600px) {
+      font-size: 17px;
+    }
+  }
+
+  &__role {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+}
+
+// Intro: heading + square photo on the left, text on the right.
+// iPad/phone: heading, text, then a wide photo.
+.sv-intro {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "head text"
+    "img  text";
+  column-gap: 56px;
+  row-gap: 32px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line-card);
+
+  &__head {
+    grid-area: head;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__img {
+    grid-area: img;
+    align-self: start;
+    aspect-ratio: 1 / 1;
+  }
+
+  &__text {
+    grid-area: text;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "head"
+      "text"
+      "img";
+    row-gap: 40px;
+    padding-top: 40px;
+
+    &__img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (max-width: 600px) {
+    row-gap: 32px;
+    padding-top: 32px;
+
+    &__img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+}
+
+.sv-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &--rule {
+    padding-top: 32px;
+    border-top: 1px solid var(--line-card);
+  }
+}
+
+// Articles tab: links to the Articles page sections
+.sv-links {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--line-card);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sv-lnk {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--line-card);
+  font-family: "AcademyEngraved", serif;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--gold) !important;
+  transition:
+    padding-left 0.6s var(--ease),
+    background 0.6s var(--ease),
+    color 0.4s var(--ease);
+
+  @media (max-width: 600px) {
+    font-size: 18px;
+    padding: 22px 8px;
+  }
+
+  &__arr {
+    transition: transform 0.6s var(--ease);
+  }
+
+  &:hover,
+  &:focus-visible {
+    padding-left: 18px;
+    background: rgba(205, 174, 125, 0.05);
+    color: var(--gold-hover) !important;
+  }
+  &:hover &__arr,
+  &:focus-visible &__arr {
+    transform: translateX(8px);
+  }
+}
+
+// Cards: straight grid, hairline top with a gold line drawing in on hover
+.sv-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 28px;
+  scroll-margin-top: 120px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sv-card {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-card);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.9s var(--ease);
+  }
+  &:hover::before,
+  &:focus-visible::before {
+    width: 100%;
+  }
+
+  &__img {
+    aspect-ratio: 4 / 5;
+  }
+
+  &__pub {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  &__title {
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--text);
+    transition: color 0.4s var(--ease);
+  }
+  &:hover &__title {
+    color: var(--gold-hover);
+  }
+
+  &__more {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    transition: letter-spacing 0.6s var(--ease);
+  }
+  &:hover &__more {
+    letter-spacing: 0.3em;
+  }
+}
+
+// Richa's process
+.sv-process {
+  gap: 32px;
+  padding-top: 40px;
+}
+
+.sv-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.sv-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line-card);
+  transition: border-color 0.5s var(--ease);
+
+  &:hover {
+    border-color: var(--gold);
+  }
+
+  &__n {
+    font-family: "AcademyEngraved", serif;
+    font-size: 40px;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold);
+  }
+
+  &__t {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 900px) {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 20px;
+    padding: 20px 0;
+
+    &__n {
+      font-size: 28px;
+      min-width: 36px;
+    }
+    &__t {
+      font-size: 15px;
+    }
+  }
+}
+
+// Two straight photos under the process
+.sv-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: calc(48px - var(--gap));
+
+  .sv-img {
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (max-width: 900px) {
+    gap: 16px;
+    margin-top: calc(32px - var(--gap));
+  }
+  @media (max-width: 600px) {
+    gap: 12px;
+    margin-top: calc(28px - var(--gap));
+  }
+}
+
+// Creative Writing: transparent stone strip, no box behind it
+.sv-strip {
+  aspect-ratio: 1301 / 219;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.sv-outro {
+  gap: 22px;
+  padding: 40px 0 0;
+  max-width: 960px;
+
+  .sv-btn {
+    align-self: flex-start;
+  }
+}
+
+.sv-credit {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}

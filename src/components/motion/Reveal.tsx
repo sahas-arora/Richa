@@ -6,7 +6,7 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 
 type RevealProps = {
   children: ReactNode;
-  as?: "div" | "section" | "article" | "p" | "span" | "h2";
+  as?: "div" | "section" | "article" | "p" | "span" | "h2" | "li" | "figure";
   className?: string;
   style?: CSSProperties;
   delay?: number;
