@@ -33,8 +33,6 @@ export type Appearance = {
 
 export const FILTERS = ["All", "Talk", "Panel", "Masterclass", "Book Event", "In Conversation"];
 
-export const UPCOMING = "Next appearance to be announced";
-
 export const APPEARANCES: Appearance[] = [
   {
     type: "TALK",

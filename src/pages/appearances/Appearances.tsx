@@ -2,12 +2,12 @@ import "../../sass/pages/appearances-page.scss";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Reveal, EASE } from "../../components/motion/Reveal";
-import { APPEARANCES, FILTERS, UPCOMING } from "../../data/appearances";
+import { APPEARANCES, FILTERS } from "../../data/appearances";
 import type { Appearance } from "../../data/appearances";
 import heroImg from "../../assets/images/appearances/christies-hk-centre.webp";
 
 // Appearances page (upgrade). Matches _handoff/wireframes/Appearances*.dc.html
-// Hero · intro + filter chips · Upcoming · Recent (3 events with photos) · Earlier rows.
+// Hero · intro + filter chips · Recent (3 events with photos) · Earlier rows.
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -136,13 +136,6 @@ export const Appearances = (): JSX.Element => {
               </button>
             ))}
           </div>
-        </Reveal>
-      </section>
-
-      <section className="ap-sec">
-        <Reveal className="ap-upcoming">
-          <span className="ap-label">UPCOMING</span>
-          <span className="ap-upcoming__text">{UPCOMING}</span>
         </Reveal>
       </section>
 
