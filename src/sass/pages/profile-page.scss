@@ -18,7 +18,7 @@
   color: var(--text);
   font-family: "Outfit", system-ui, sans-serif;
   font-weight: 300;
-  overflow: hidden;
+  overflow-x: clip; // clip sideways only, so the hero can slide up under the header
   -webkit-font-smoothing: antialiased;
 
   @media (max-width: 900px) {
@@ -137,7 +137,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 258px; // 360 in the wireframe, minus the header it sits under
+  // Hero slides up under the site header (wireframe: margin-top -102px).
+  margin-top: calc(-1 * var(--snav-h, 0px));
+  padding-top: calc(258px + var(--snav-h, 0px));
   text-align: center;
 
   &__bg {
@@ -220,7 +222,7 @@
   }
 
   @media (max-width: 900px) {
-    padding-top: 180px;
+    padding-top: calc(180px + var(--snav-h, 0px));
     &__bg {
       height: 640px;
     }
@@ -247,7 +249,7 @@
   }
 
   @media (max-width: 600px) {
-    padding-top: 160px;
+    padding-top: calc(160px + var(--snav-h, 0px));
     &__bg {
       height: 520px;
     }
