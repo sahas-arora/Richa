@@ -260,7 +260,7 @@ const MobileMenu = ({ onClose, isActive }: { onClose: () => void; isActive: (i: 
 
 /* ---------------- Header ---------------- */
 
-export const SiteNav = () => {
+export const SiteNav = ({ overlay = false }: { overlay?: boolean }) => {
   const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -304,7 +304,7 @@ export const SiteNav = () => {
   return (
     <>
       <header
-        className={`snav${scrolled ? " is-scrolled" : ""}${hidden && !menuOpen ? " is-hidden" : ""}`}
+        className={`snav${overlay ? " snav--overlay" : ""}${scrolled ? " is-scrolled" : ""}${hidden && !menuOpen ? " is-hidden" : ""}`}
       >
         <Link to="/" className="snav__wordmark">
           Richa Goyal Sikri

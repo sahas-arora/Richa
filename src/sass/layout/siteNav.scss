@@ -55,6 +55,11 @@ $sn-break: 1100px;
     border-bottom-color: $sn-line;
   }
 
+  // Floats over the page without taking up space (homepage).
+  &--overlay {
+    margin-bottom: calc(-1 * var(--snav-h));
+  }
+
   &.is-hidden {
     transform: translateY(-100%);
   }

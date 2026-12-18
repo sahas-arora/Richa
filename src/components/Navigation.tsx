@@ -1,14 +1,16 @@
 import { useLocation } from "react-router-dom";
-import { NewNaV } from "./NewNav";
 import { SiteNav } from "./SiteNav";
 
 /**
- * The homepage keeps its original overlay nav (hard rule: homepage stays as is).
- * Every other page uses the new site nav from the wireframes.
+ * New site nav on every page.
+ * Homepage: hidden during the splash, then floats over the page
+ * so the homepage layout and animation stay exactly as they were.
  */
 export const Navigation = ({ showSplash }: { showSplash: boolean }) => {
   const { pathname } = useLocation();
-  return pathname === "/" ? <NewNaV showSplash={showSplash} /> : <SiteNav />;
+  const isHome = pathname === "/";
+  if (isHome && showSplash) return null;
+  return <SiteNav overlay={isHome} />;
 };
 
 export default Navigation;
