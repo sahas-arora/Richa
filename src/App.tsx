@@ -7,7 +7,8 @@ import { Contact } from "./pages/Contact";
 import { Articles } from "./pages/Articles";
 
 import { ReactLenis } from "lenis/react";
-import { NewNaV } from "./components/NewNav";
+import { Navigation } from "./components/Navigation";
+import { Appearances } from "./pages/appearances/Appearances";
 import { Book } from "./pages/book/Book";
 import { Services } from "./pages/services/Services";
 import FooterNew from "./components/FooterNew";
@@ -46,7 +47,7 @@ const App = (): JSX.Element => {
     <BrowserRouter>
       {width > 600 ?
         <ReactLenis root>
-          <NewNaV showSplash={showSplash} />
+          <Navigation showSplash={showSplash} />
           <Routes>
             <Route
               path="/"
@@ -63,6 +64,7 @@ const App = (): JSX.Element => {
               </>
             } />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/appearances" element={<Appearances />} />
             <Route
               path="/articles"
               element={
@@ -121,7 +123,7 @@ const App = (): JSX.Element => {
         </ReactLenis>
         :
         <>
-          <NewNaV showSplash={showSplash} />
+          <Navigation showSplash={showSplash} />
           <Routes>
             <Route
               path="/"
@@ -138,6 +140,7 @@ const App = (): JSX.Element => {
               </>
             } />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/appearances" element={<Appearances />} />
             <Route
               path="/articles"
               element={
