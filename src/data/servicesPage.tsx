@@ -102,7 +102,7 @@ export const SERVICES: Service[] = [
     // Scrolls down to the "Explore all articles" links (Ankita, 19 Dec 2026)
     cta: { label: "EXPLORE ALL", href: "#all-articles" },
     quote: {
-      text: "Collaborating with Richa Goyal Sikri has been a true pleasure—working with her on stories and watching them come to life is always rewarding. Her immense knowledge of gems and jewellery, combined with her authentic voice, ensures every piece carries depth and distinction. Richa consistently brings something new and exciting to the table, offering our readers perspectives that are both informed and inspiring.",
+      text: "Collaborating with Richa Goyal Sikri has been a true pleasure. Working with her on stories and watching them come to life is always rewarding. Her immense knowledge of gems and jewellery, combined with her authentic voice, ensures every piece carries depth and distinction. Richa consistently brings something new and exciting to the table, offering our readers perspectives that are both informed and inspiring.",
       name: "RASNA BHASIN",
       role: "EDITOR, HARPER'S BAZAAR INDIA",
     },
@@ -117,7 +117,7 @@ export const SERVICES: Service[] = [
       "Richa Goyal Sikri is a distinguished creative writer, journalist, gemologist and author, celebrated for her ability to weave intricate narratives that captivate and inform. With a rich background in the gems and jewellery sector, she brings a unique blend of industry expertise and storytelling prowess to her writing. Her work has graced the pages of esteemed publications such as Harper's Bazaar, ELLE, Robb Report, and Vogue, where she delves into the artistry and heritage of fine jewellery.",
     cta: { label: "EXPLORE MORE", href: "#cards" },
     quote: {
-      text: "I have had the pleasure of knowing Richa since 2016 and, over the years, I've witnessed her evolution into one of the most thoughtful and influential voices in the world of gemstones and jewellery. Richa possesses that rare ability to unearth the soul of a story—capturing not just facts, but the essential spirit of the people, places and principles that shape our industry.",
+      text: "I have had the pleasure of knowing Richa since 2016 and, over the years, I've witnessed her evolution into one of the most thoughtful and influential voices in the world of gemstones and jewellery. Richa possesses that rare ability to unearth the soul of a story, capturing not just facts, but the essential spirit of the people, places and principles that shape our industry.",
       name: "SEAN GILBERTSON",
       role: "CEO, GEMFIELDS",
     },
@@ -143,7 +143,7 @@ export const SERVICES: Service[] = [
       "Richa Goyal Sikri is a renowned expert in the world of gemstones, diamonds, and luxury jewellery, offering an unparalleled depth of knowledge and an engaging teaching style. A gemologist, author, journalist she has a proven track record of delivering insightful and impactful masterclasses for prestigious brands such as Fabergé, Buccellati, The Art Science Museum of Singapore, GemGenève, UltraLuxe Festival Singapore, and the YPO (Young President's Organization) to name a few. Her masterclasses are designed to provide a thorough understanding of the gem and jewellery industry, combining in-depth research, historical context, and practical insights.",
     cta: CONTACT,
     quote: {
-      text: "Richa Goyal Sikri conducted five exceptional masterclasses for Fabergé— three for our clients in Singapore in 2018 and two at our London sales conference in 2024. Her deep expertise, engaging storytelling, and ability to connect with diverse audiences left a lasting impression, enriching both our clients' appreciation of gems and our team's knowledge.",
+      text: "Richa Goyal Sikri conducted five exceptional masterclasses for Fabergé: three for our clients in Singapore in 2018 and two at our London sales conference in 2024. Her deep expertise, engaging storytelling, and ability to connect with diverse audiences left a lasting impression, enriching both our clients' appreciation of gems and our team's knowledge.",
       name: "ANTONY LINDSAY",
       role: "CEO, FABERGÉ",
     },

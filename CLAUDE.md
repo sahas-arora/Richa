@@ -92,7 +92,7 @@ Images in the wireframes appear as `/_blob/<id>`. **`_handoff/ASSET-MAP.md` maps
 - **Images:** resize and compress to WebP (about 1200px wide for grid photos, 2000px for heroes). Use sharp sources, never blurry upscales. No baked-in dark frames.
 - **Get in touch:** every "Get in touch" button goes to `/contact`. Only the Contact page itself uses the email link (`info@richa.com`).
 - **Pages open at the top** on navigation (`ScrollToTop`); links with a `#section` still land on that section.
-- **No em dashes (—)** in site text. Rewrite with a comma, colon, full stop or brackets. Testimonial quotes are the clients' own words: ask before changing them.
+- **No em dashes (—)** in site text. Rewrite with a comma, colon, full stop or brackets. This includes testimonial quotes (Ankita, 2026-12-19).
 - **Nav order (all menus, desktop + burger):** About ▾ (Profile, Testimonials), Articles ▾, Services ▾, The Book, Appearances, Gallery, Contact button. Set in `NAV` in `src/components/SiteNav.tsx`. Burger menu below 1200px; 1200–1399px uses tighter spacing so seven items fit.
 - **LinkedIn URL:** https://www.linkedin.com/in/richa-goyal-172679191/ everywhere.
 
