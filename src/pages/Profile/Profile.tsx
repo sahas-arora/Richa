@@ -11,7 +11,7 @@ import { Reveal, EASE } from "../../components/motion/Reveal";
 import heroImg from "../../assets/images/profile/v2/profile-hero.webp";
 import portraitImg from "../../assets/images/profile/v2/profile-portrait-cutout.webp";
 import atWorkImg from "../../assets/images/profile/v2/profile-at-work.webp";
-import speakingImg from "../../assets/images/profile/v2/profile-speaking.webp";
+import bookImg from "../../assets/images/profile/v2/profile-book-brick-wall.webp";
 import journey1 from "../../assets/images/profile/v2/journey-gem-inspection.webp";
 import journey2 from "../../assets/images/profile/v2/journey-cutting-wheel.webp";
 import journey3 from "../../assets/images/profile/v2/journey-mine-visit.webp";
@@ -271,7 +271,7 @@ export const Profile = (): React.JSX.Element => {
       {/* THE BOOK */}
       <section className="pf-book">
         <div className="pf-book__bg">
-          <img src={speakingImg} alt="" loading="lazy" />
+          <img src={bookImg} alt="Richa Goyal Sikri holding No Stone Unturned" loading="lazy" />
         </div>
         <div className="pf-book__shade" />
         <div className="pf-book__copy">

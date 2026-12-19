@@ -848,3 +848,71 @@
     }
   }
 }
+
+/* THE BOOK, bright photo (Ankita, 19 Dec 2026): Richa with the book
+   against a white brick wall. The photo sits on the right at full
+   brightness; the text keeps a dark panel on the left. iPad and phone:
+   photo on top, text underneath. */
+.pf-book {
+  &__bg {
+    left: 40%;
+    img {
+      filter: none;
+      object-position: 48% 30%;
+    }
+  }
+  &__shade {
+    background: linear-gradient(90deg, #121211 40%, rgba(18, 18, 17, 0) 54%);
+  }
+
+  @media (max-width: 900px) {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+
+    &__bg {
+      position: relative;
+      inset: auto;
+      left: 0;
+      height: 460px;
+      img {
+        object-position: 50% 25%;
+      }
+    }
+    &__shade {
+      inset: auto;
+      top: 300px;
+      height: 160px;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, rgba(18, 18, 17, 0) 0%, #121211 100%);
+    }
+    &__copy {
+      position: relative;
+      left: auto;
+      right: auto;
+      top: auto;
+      bottom: auto;
+      transform: none;
+      max-width: none;
+      padding: 8px var(--pad) 72px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__bg {
+      height: 360px;
+      img {
+        filter: none;
+        object-position: 50% 25%;
+      }
+    }
+    &__shade {
+      top: 240px;
+      height: 120px;
+    }
+    &__copy {
+      padding-bottom: 56px;
+    }
+  }
+}
