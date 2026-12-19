@@ -19,7 +19,7 @@ Read this whole file before doing anything in this repo.
 5. **Before editing anything in a new session, run `git status` and `git branch`** and tell Ankita which branch you're on.
 
 ## Git workflow (do this for her; she shouldn't need to type git commands)
-- Start: `git checkout main && git pull`, then `git checkout -b upgrade/<page-name>` (e.g. `upgrade/global-shell`, `upgrade/profile`). Use one branch per page, or one `upgrade/site-v2` branch if she prefers. Ask her once and stick to it.
+- Start: `git checkout main && git pull`, then `git checkout -b upgrade/<page-name>` (e.g. `upgrade/global-shell`, `upgrade/profile`). **Decided: all work goes on the one branch `upgrade/site-v2`** (local, not pushed yet). Don't make per-page branches. Push and open the PR only when Ankita asks.
 - Commit small, with clear messages ("Profile: new hero + timeline section").
 - Push: `git push -u origin <branch>`.
 - Open the PR with `gh pr create --base main` (gh is installed and logged in as blackprisms). If gh isn't available, give her the GitHub "Compare & pull request" link.
@@ -48,6 +48,7 @@ Images in the wireframes appear as `/_blob/<id>`. **`_handoff/ASSET-MAP.md` maps
 | Appearances | `Appearances*` | Filter tabs, Upcoming line, **Recent (Sept 2026)** with 3 events (photo row with Richa in the centre, link row directly under the photos), then Earlier as hairline rows. |
 | The Book | `Book*` | Hero, Media Coverage, Shop the Book. |
 | Testimonials | `Testimonials*` | Sean Gilbertson, Alex Popov, Dr. Daniel Nyfeler, Ronny Totah, Feriel Zerouki, and others. |
+| Gallery | `Gallery*` | Three chapters (Stones, Jewels, In the Field), 52 photos in a bento grid; spans in `src/data/gallery.ts`. Photos only, no captions. Simple fade-in, no WebGL. |
 | Contact | `Contact*` | Form with hairline fields, NDA checkbox, ruby/sapphire images (cropped, no dark frames), emerald hero. |
 
 `canvas.json` lists every board and its title. Ignore it for code.
@@ -68,8 +69,8 @@ Images in the wireframes appear as `/_blob/<id>`. **`_handoff/ASSET-MAP.md` maps
 **Layout**
 - Side padding: 64px desktop, 40px iPad, 22px phone.
 - Header padding: 30px 64px desktop. iPad and phone use a burger header (44×44 button, gold 3-line icon, `#3A352D` border).
-- Hero: full-bleed image pulled up under the header (`margin-top:-90px`), image `brightness(.6–.7)`, gradient `linear-gradient(180deg, rgba(18,18,17,.45) 0%, rgba(18,18,17,0) 35%, #121211 100%)`, title at the bottom centre.
-- **Footer on every page.** Desktop: 3 columns (wordmark · email · socials). iPad/phone: stacked and centred, with 44px icon buttons for Instagram/LinkedIn/YouTube.
+- Hero: full-bleed image pulled up under the header (`margin-top: calc(-1 * var(--snav-h))`), title at the bottom centre. **Images stay bright** (`brightness(.95)`), with no dark gradient overlay: only a soft fade at the bottom behind the title (see `.ct-hero__shade` in contact-page.scss) and a text-shadow on the gold title. This replaces the wireframes' `brightness(.6–.7)` + dark gradient.
+- **New footer (`SiteFooter.tsx`) on every page except the homepage** (homepage has none). Add each rebuilt page's path to `UPGRADED_PAGES` in `src/App.tsx`. Desktop: 3 columns (wordmark · email · socials). iPad/phone: stacked and centred, with 44px icon buttons for Instagram/LinkedIn/YouTube.
 
 **Interaction rules (Ankita has corrected these before, so don't drift)**
 - Photo hover keeps colour: scale 1.05 + `saturate(1.2) brightness(1.06)`, 1.2s `cubic-bezier(.22,1,.36,1)`. Never greyscale-to-colour.
@@ -86,10 +87,35 @@ Images in the wireframes appear as `/_blob/<id>`. **`_handoff/ASSET-MAP.md` maps
 - Respect `prefers-reduced-motion`: turn off parallax, Ken Burns and WebGL, and keep simple fades.
 - Easing everywhere: `cubic-bezier(.22,1,.36,1)`.
 
+## Decisions made with Ankita (Dec 2026; these override the wireframes)
+- **Bright images:** no dark gradient overlays or dimming filters on photos. Hero = bright photo + soft fade behind the title only.
+- **Images:** resize and compress to WebP (about 1200px wide for grid photos, 2000px for heroes). Use sharp sources, never blurry upscales. No baked-in dark frames.
+- **Get in touch:** every "Get in touch" button goes to `/contact`. Only the Contact page itself uses the email link (`info@richa.com`).
+- **Pages open at the top** on navigation (`ScrollToTop`); links with a `#section` still land on that section.
+- **No em dashes (—)** in site text. Rewrite with a comma, colon, full stop or brackets. Testimonial quotes are the clients' own words: ask before changing them.
+- **Nav order (all menus, desktop + burger):** About ▾ (Profile, Testimonials), Articles ▾, Services ▾, The Book, Appearances, Gallery, Contact button. Set in `NAV` in `src/components/SiteNav.tsx`. Burger menu below 1200px; 1200–1399px uses tighter spacing so seven items fit.
+- **LinkedIn URL:** https://www.linkedin.com/in/richa-goyal-172679191/ everywhere.
+
+## Page status (all on `upgrade/site-v2`, committed, not pushed)
+| Page | Status | Files |
+|---|---|---|
+| Global shell (nav, footer, motion) | Done | `SiteNav.tsx`, `SiteFooter.tsx`, `components/motion/Reveal.tsx` |
+| Homepage | Untouched (rule 1) | |
+| Profile | Done | `pages/Profile/Profile.tsx`, `profile-page.scss` |
+| Articles | Done | `pages/Articles.tsx`, `articles-page.scss` |
+| Services | Done | `pages/services/Services.tsx`, `data/servicesPage.tsx` |
+| Appearances | Done (content questions still open, see below) | `pages/appearances/Appearances.tsx`, `data/appearances.ts` |
+| The Book | Done | `pages/book/Book.tsx`, `book-page.scss` |
+| Testimonials | Done | `pages/testimonials/Testimonials.tsx` |
+| Contact | Done | `pages/Contact.tsx`, `contact-page.scss` |
+| Gallery | Done (new page, `_handoff/GALLERY-NOTES.md`) | `pages/Gallery/GalleryPage.tsx`, `data/gallery.ts`, `gallery-page.scss` |
+| Final pass (QA, Lighthouse, alt text) | To do | |
+| Legal pages (privacy/terms) | Parked by Ankita for the end | |
+
 ## Build order
 1. **Audit (read-only).** Map the repo: routes/pages, components, where styles live, fonts, image folders, how Lenis is wired. Give Ankita a one-screen summary plus a gap list (what each page needs vs today). No edits.
 2. **Global shell:** design tokens (CSS variables), fonts, header/nav (desktop + burger), footer, motion utilities (Reveal, Parallax, KenBurns components).
-3. Then page by page: Profile → Articles → Services → Appearances → Book → Testimonials → Contact.
+3. Then page by page: Profile → Articles → Services → Appearances → Book → Testimonials → Contact → Gallery.
 4. Final pass: responsive QA at all 3 widths, Lighthouse/performance check, image compression (WebP), alt text.
 
 ## Open items (ask Ankita; don't guess)
@@ -97,7 +123,7 @@ Images in the wireframes appear as `/_blob/<id>`. **`_handoff/ASSET-MAP.md` maps
 - Appearances: event types/dates are assumed (Tiffany 24 Sep 2026; Bordier and Christie's "Sep 2026"). Dates for Doha, GemGenève, Jaipur and Fabergé are TBC.
 - Christie's right-hand photo is a Higgsfield (AI) export (`hf_…`). Confirm Richa is OK with publishing it.
 - Bordier centre photo shows a William Grant & Sons screen. Confirm that's OK.
-- Contact email: `info@richa.com` (in the wireframes) vs `contact.richags@gmail.com`. Confirm which one.
+- Contact email: decided `info@richa.com`.
 - Tariffs article cover photo: Ankita to supply (rapaport.com blocks downloads; don't try to scrape it).
 - Rapaport article dates (3 articles); Shop the Book vendor links; Profile quote/numbers; typos carried over from the live site.
 
