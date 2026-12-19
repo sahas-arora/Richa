@@ -1,0 +1,301 @@
+// Gallery page. Matches _handoff/wireframes/Gallery*.dc.html
+// Desktop 1440 · iPad 820 (≤900px) · Phone 390 (≤600px)
+// px units on purpose: the site's html font-size changes per breakpoint.
+
+.gl {
+  --bg: #121211;
+  --gold: #cdae7d;
+  --gold-hover: #e9d1ab;
+  --text: #e8e2d6;
+  --text-3: #c9c1b2;
+  --muted: #a69c88;
+  --line-foot: #2a2722;
+  --line-card: #2e2b26;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: 64px;
+  --gap: 120px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+
+  @media (max-width: 900px) {
+    --pad: 40px;
+    --gap: 96px;
+  }
+  @media (max-width: 600px) {
+    --pad: 22px;
+    --gap: 72px;
+  }
+}
+
+/* ---------- hero (bright photo, soft fade only behind the title) ---------- */
+.gl-hero {
+  position: relative;
+  margin-top: calc(-1 * var(--snav-h, 0px));
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--pad) 70px;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    min-height: 600px;
+    padding-bottom: 56px;
+  }
+  @media (max-width: 600px) {
+    min-height: 520px;
+    padding-bottom: 40px;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 45%;
+      filter: brightness(0.95);
+      will-change: transform;
+    }
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 18, 17, 0.5) 0%,
+      rgba(18, 18, 17, 0) 18%,
+      rgba(18, 18, 17, 0) 50%,
+      rgba(18, 18, 17, 0.6) 78%,
+      #121211 100%
+    );
+  }
+
+  &__title {
+    position: relative;
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 1.05;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55);
+
+    @media (max-width: 900px) {
+      font-size: 52px;
+    }
+    @media (max-width: 600px) {
+      font-size: 34px;
+    }
+  }
+}
+
+/* ---------- intro ---------- */
+.gl-intro {
+  padding: 80px var(--pad) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+
+  @media (max-width: 900px) {
+    padding-top: 64px;
+  }
+  @media (max-width: 600px) {
+    padding-top: 48px;
+  }
+
+  p {
+    margin: 0;
+    max-width: 620px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-3);
+
+    @media (max-width: 900px) {
+      font-size: 17px;
+    }
+    @media (max-width: 600px) {
+      font-size: 16px;
+    }
+  }
+
+  &__index {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 14px;
+    row-gap: 6px;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--muted);
+
+    span {
+      white-space: nowrap;
+    }
+  }
+}
+
+/* ---------- chapters ---------- */
+.gl-ch {
+  padding: var(--gap) var(--pad) 0;
+  scroll-margin-top: 40px;
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 40px;
+
+    @media (max-width: 600px) {
+      padding-bottom: 28px;
+    }
+  }
+
+  &__label {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--muted);
+  }
+
+  &__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--line-card);
+    padding-bottom: 18px;
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: "AcademyEngraved", serif;
+      font-weight: 400;
+      font-size: 44px;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+
+      @media (max-width: 900px) {
+        font-size: 34px;
+      }
+      @media (max-width: 600px) {
+        font-size: 26px;
+      }
+    }
+
+    span {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: right;
+      max-width: 420px;
+
+      @media (max-width: 600px) {
+        text-align: left;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+/* ---------- bento grid ---------- */
+.gl-bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 170px;
+  gap: 8px;
+  padding: 8px;
+  background: #1a1917;
+  border: 1px solid var(--line-foot);
+  border-radius: 8px;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 150px;
+  }
+  @media (max-width: 600px) {
+    grid-auto-rows: 104px;
+    gap: 6px;
+    padding: 6px;
+  }
+}
+
+.gl-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #232120;
+  grid-column: var(--dc);
+  grid-row: var(--dr);
+
+  @media (max-width: 900px) {
+    grid-column: var(--sc);
+    grid-row: var(--sr);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s var(--ease), filter 0.9s var(--ease);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+    filter: saturate(1.2) brightness(1.06);
+  }
+
+  &__num {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    z-index: 2;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(232, 226, 214, 0.55);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    transition: color 0.4s;
+    pointer-events: none;
+
+    @media (max-width: 600px) {
+      left: 8px;
+      bottom: 6px;
+    }
+  }
+
+  &:hover &__num {
+    color: var(--gold-hover);
+  }
+}
+
+.gl-end {
+  height: 140px;
+
+  @media (max-width: 600px) {
+    height: 96px;
+  }
+}

@@ -18,11 +18,12 @@ import { ScrollToTop } from "./components/ScrollToTop";
 import "./sass/main.scss";
 import useWindowDimensions from "./hooks/useWindowDimensions";
 import { Testimonials } from "./pages/testimonials/Testimonials";
+import { GalleryPage } from "./pages/Gallery/GalleryPage";
 import { Helmet } from "react-helmet-async";
 
 // Pages already rebuilt to the new wireframes get the new footer.
 // Add a page's path here when it is upgraded. The homepage has no footer.
-const UPGRADED_PAGES = ["/profile", "/articles", "/services", "/appearances", "/testimonials", "/book", "/contact"];
+const UPGRADED_PAGES = ["/profile", "/articles", "/services", "/appearances", "/testimonials", "/book", "/contact", "/gallery"];
 
 const PageFooter = () => {
   const { pathname } = useLocation();
@@ -123,6 +124,16 @@ const App = (): JSX.Element => {
                 </>
               }
             />
+            <Route path="/gallery" element={
+              <>
+                <Helmet>
+                  <title>Gallery | Richa Goyal Sikri | Stones, Jewels and In the Field</title>
+                  <meta name="description" content="A visual notebook of stones, jewels and moments from Richa Goyal Sikri's work as a writer, gemologist and author." />
+                  <meta property="og:url" content="https://www.richagoyalsikri.com/gallery" />
+                </Helmet>
+                <GalleryPage />
+              </>
+            } />
             <Route path="/book" element={
               <>
                 <Helmet>
@@ -218,6 +229,16 @@ const App = (): JSX.Element => {
                 </>
               }
             />
+            <Route path="/gallery" element={
+              <>
+                <Helmet>
+                  <title>Gallery | Richa Goyal Sikri | Stones, Jewels and In the Field</title>
+                  <meta name="description" content="A visual notebook of stones, jewels and moments from Richa Goyal Sikri's work as a writer, gemologist and author." />
+                  <meta property="og:url" content="https://www.richagoyalsikri.com/gallery" />
+                </Helmet>
+                <GalleryPage />
+              </>
+            } />
             <Route path="/book" element={
               <>
                 <Helmet>
