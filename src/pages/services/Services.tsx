@@ -114,7 +114,7 @@ const Panel = ({ s }: { s: Service }) => (
 
     {/* Articles tab: links into the Articles page sections */}
     {s.slug === "articles" && (
-      <section className="sv-block sv-block--rule">
+      <section className="sv-block sv-block--rule" id="all-articles">
         <Reveal as="h2" className="sv-h3">
           EXPLORE ALL ARTICLES
         </Reveal>

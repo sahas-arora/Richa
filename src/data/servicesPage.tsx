@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import introDC from "../assets/images/services/v2/intro-digital-campaigns.webp";
-import introArticles from "../assets/images/services/v2/intro-articles.webp";
+import introArticles from "../assets/images/services/v2/intro-articles-iceberg-gem.webp";
 import introWriting from "../assets/images/services/v2/intro-creative-writing.webp";
 import introMaster from "../assets/images/services/v2/intro-masterclasses.webp";
 import introPanels from "../assets/images/services/v2/intro-panels.webp";
@@ -99,7 +99,8 @@ export const SERVICES: Service[] = [
     img: introArticles,
     intro:
       "Richa Goyal Sikri is an acclaimed journalist specializing in gemstones, diamonds, and jewellery. With a journey that began in 2014 through curated mine-to-market experiences and formal education in colored gemstones from GIA, she has become a trusted voice in the industry. Her work has been featured in prestigious publications such as Harper's Bazaar, Vogue, ELLE, Robb Report, Natural Diamond Council, India Today, and RAPAPORT magazine. Richa is celebrated for her ability to blend meticulous research with compelling narratives, making complex topics both accessible and inspiring.",
-    cta: CONTACT,
+    // Scrolls down to the "Explore all articles" links (Ankita, 19 Dec 2026)
+    cta: { label: "EXPLORE ALL", href: "#all-articles" },
     quote: {
       text: "Collaborating with Richa Goyal Sikri has been a true pleasure—working with her on stories and watching them come to life is always rewarding. Her immense knowledge of gems and jewellery, combined with her authentic voice, ensures every piece carries depth and distinction. Richa consistently brings something new and exciting to the table, offering our readers perspectives that are both informed and inspiring.",
       name: "RASNA BHASIN",
