@@ -504,7 +504,7 @@
   }
 }
 
-/* ---------- sapphire strip ---------- */
+/* ---------- closing strip (tourmaline) ---------- */
 .ct-strip {
   position: relative;
   height: 420px;
@@ -526,7 +526,14 @@
     width: 108%;
     height: 108%;
     object-fit: cover;
-    object-position: 50% 50%;
+    object-position: 50% 85%; // gem and the word TAJIKISTAN
+
+    @media (max-width: 900px) {
+      object-position: 50% 75%;
+    }
+    @media (max-width: 600px) {
+      object-position: 50% 60%;
+    }
   }
 
 }
