@@ -1,0 +1,540 @@
+// The Contact page (upgrade). Matches _handoff/wireframes/Contact*.dc.html
+// Desktop 1440 · iPad 820 (≤900px) · Phone 390 (≤600px)
+// px units on purpose: the site's html font-size changes per breakpoint.
+
+.ct {
+  --bg: #121211;
+  --well: #1b1a18;
+  --gold: #cdae7d;
+  --gold-hover: #e9d1ab;
+  --text: #e8e2d6;
+  --text-2: #d9d2c4;
+  --muted: #a69c88;
+  --placeholder: #6f675a;
+  --line-card: #2e2b26;
+  --line-btn: #3a352d;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: 64px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+
+  @media (max-width: 900px) {
+    --pad: 40px;
+  }
+  @media (max-width: 600px) {
+    --pad: 22px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* ---------- hero ---------- */
+.ct-hero {
+  position: relative;
+  margin-top: calc(-1 * var(--snav-h, 0px));
+  min-height: 780px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--pad) 70px;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    min-height: 650px;
+    padding-bottom: 56px;
+  }
+  @media (max-width: 600px) {
+    min-height: 560px;
+    padding-bottom: 40px;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 30% 40%;
+      filter: brightness(0.7);
+      will-change: transform;
+
+      @media (max-width: 600px) {
+        object-position: 25% 40%;
+      }
+    }
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 18, 17, 0.45) 0%,
+      rgba(18, 18, 17, 0) 35%,
+      #121211 100%
+    );
+  }
+
+  &__title {
+    position: relative;
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 1.05;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+
+    @media (max-width: 900px) {
+      font-size: 52px;
+    }
+    @media (max-width: 600px) {
+      font-size: 34px;
+    }
+  }
+}
+
+/* ---------- main: intro + form ---------- */
+.ct-main {
+  padding: 110px var(--pad);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 80px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    padding-top: 88px;
+    padding-bottom: 88px;
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  @media (max-width: 600px) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+.ct-side {
+  position: sticky;
+  top: 120px; // clears the sticky site header
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @media (max-width: 900px) {
+    position: static;
+    display: contents; // intro, photo and form stack as siblings
+  }
+}
+
+.ct-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+
+    @media (max-width: 900px) {
+      font-size: 34px;
+    }
+    @media (max-width: 600px) {
+      font-size: 28px;
+    }
+  }
+}
+
+.ct-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}
+
+// Email link row: slides right, faint gold wash, arrow nudges.
+.ct-lnk {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 8px;
+  border-top: 1px solid var(--line-card);
+  border-bottom: 1px solid var(--line-card);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  transition:
+    padding-left 0.6s var(--ease),
+    background 0.6s var(--ease),
+    color 0.4s;
+
+  @media (max-width: 900px) {
+    font-size: 20px;
+  }
+  @media (max-width: 600px) {
+    font-size: 17px;
+  }
+
+  &__txt {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__arr {
+    color: var(--gold);
+    transition: transform 0.6s var(--ease);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(205, 174, 125, 0.05);
+    padding-left: 18px;
+    color: var(--gold-hover);
+
+    .ct-lnk__arr {
+      transform: translateX(8px);
+    }
+  }
+}
+
+// Ruby photo, cropped inside the frame so no corners show.
+.ct-ruby {
+  position: relative;
+  overflow: hidden;
+  background: var(--well);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  @media (max-width: 900px) {
+    aspect-ratio: 16 / 9;
+  }
+  @media (max-width: 600px) {
+    aspect-ratio: 16 / 10;
+  }
+
+  img {
+    position: absolute;
+    top: -7%;
+    left: -7%;
+    width: 114%;
+    height: 114%;
+    object-fit: cover;
+    filter: saturate(0.95) brightness(0.85);
+    transition:
+      transform 1.2s var(--ease),
+      filter 0.9s var(--ease);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+    filter: saturate(1.2) brightness(1.06);
+  }
+}
+
+/* ---------- form card ---------- */
+.ct-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: 48px;
+  border: 1px solid var(--line-card);
+  box-sizing: border-box;
+
+  // gold line draws across the top on hover / while typing
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    height: 1px;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.9s var(--ease);
+  }
+  &:hover::before,
+  &:focus-within::before {
+    width: calc(100% + 2px);
+  }
+
+  @media (max-width: 900px) {
+    padding: 36px;
+  }
+  @media (max-width: 600px) {
+    padding: 22px;
+  }
+}
+
+.ct-group {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.ct-step {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-card);
+
+  &__num {
+    font-family: "AcademyEngraved", serif;
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold);
+  }
+
+  &__label {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--muted);
+  }
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 28px;
+
+  @media (max-width: 900px) {
+    gap: 26px 24px;
+  }
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ct-fl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  &--wide {
+    grid-column: 1 / -1;
+  }
+
+  > span {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    transition: color 0.4s;
+  }
+
+  &:focus-within > span {
+    color: var(--gold);
+  }
+
+  &.is-error {
+    > span {
+      color: #c98b7d;
+    }
+    .ct-fld {
+      border-color: #c98b7d;
+    }
+  }
+}
+
+.ct-err {
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #c98b7d;
+}
+
+.ct-fld {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-btn);
+  border-radius: 0;
+  padding: 10px 0 12px;
+  min-height: 44px;
+  color: var(--text);
+  font-family: "Outfit", sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  outline: none;
+  transition: border-color 0.5s;
+
+  &::placeholder {
+    color: var(--placeholder);
+  }
+  &:hover {
+    border-color: var(--placeholder);
+  }
+  &:focus {
+    border-color: var(--gold);
+  }
+
+  // stop the browser's autofill colours breaking the dark design
+  &:-webkit-autofill {
+    -webkit-text-fill-color: var(--text);
+    -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+    caret-color: var(--text);
+  }
+
+  &--box {
+    border: 1px solid var(--line-btn);
+    padding: 14px 16px;
+    line-height: 1.6;
+    resize: none;
+  }
+}
+
+/* NDA checkbox row */
+.ct-nda {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-btn);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+  transition:
+    border-color 0.5s,
+    background 0.5s;
+
+  &:hover {
+    border-color: var(--gold);
+    background: rgba(205, 174, 125, 0.05);
+  }
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__box {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 1px solid var(--placeholder);
+    position: relative;
+    transition:
+      background 0.4s,
+      border-color 0.4s;
+  }
+
+  &__input:focus-visible + &__box {
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  &__input:checked + &__box {
+    background: var(--gold);
+    border-color: var(--gold);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid #141414;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+/* Send button: a real CTA, so solid gold on hover. */
+.ct-btn {
+  min-height: 58px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Outfit", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  cursor: pointer;
+  transition:
+    background 0.5s var(--ease),
+    color 0.5s;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--gold);
+    color: #141414;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+/* ---------- sapphire strip ---------- */
+.ct-strip {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: var(--well);
+
+  @media (max-width: 900px) {
+    height: 320px;
+  }
+  @media (max-width: 600px) {
+    height: 240px;
+  }
+
+  // oversized a little so the photo's corners never show
+  img {
+    position: absolute;
+    top: -4%;
+    left: -4%;
+    width: 108%;
+    height: 108%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    filter: brightness(0.75);
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      #121211 0%,
+      rgba(18, 18, 17, 0) 45%,
+      #121211 100%
+    );
+  }
+}

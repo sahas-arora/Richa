@@ -21,7 +21,7 @@ import { Helmet } from "react-helmet-async";
 
 // Pages already rebuilt to the new wireframes get the new footer.
 // Add a page's path here when it is upgraded. The homepage has no footer.
-const UPGRADED_PAGES = ["/profile", "/articles", "/services", "/appearances", "/testimonials", "/book"];
+const UPGRADED_PAGES = ["/profile", "/articles", "/services", "/appearances", "/testimonials", "/book", "/contact"];
 
 const PageFooter = () => {
   const { pathname } = useLocation();
@@ -75,7 +75,16 @@ const App = (): JSX.Element => {
                 <Profile />
               </>
             } />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/contact" element={
+              <>
+                <Helmet>
+                  <title>Contact Richa Goyal Sikri | Writer, Journalist, Gemologist, Author, and Digital Storyteller</title>
+                  <meta name="description" content="Get in touch with Richa Goyal Sikri for digital campaigns, articles, creative writing, masterclasses and panels." />
+                  <meta property="og:url" content="https://www.richagoyalsikri.com/contact" />
+                </Helmet>
+                <Contact />
+              </>
+            } />
             <Route path="/appearances" element={
               <>
                 <Helmet>
@@ -160,7 +169,16 @@ const App = (): JSX.Element => {
                 <Profile />
               </>
             } />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/contact" element={
+              <>
+                <Helmet>
+                  <title>Contact Richa Goyal Sikri | Writer, Journalist, Gemologist, Author, and Digital Storyteller</title>
+                  <meta name="description" content="Get in touch with Richa Goyal Sikri for digital campaigns, articles, creative writing, masterclasses and panels." />
+                  <meta property="og:url" content="https://www.richagoyalsikri.com/contact" />
+                </Helmet>
+                <Contact />
+              </>
+            } />
             <Route path="/appearances" element={
               <>
                 <Helmet>
