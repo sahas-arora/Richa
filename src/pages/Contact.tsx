@@ -9,8 +9,8 @@ import { SuccessModal } from "../components/SuccessModal";
 import heroImg from "../assets/images/contact/contact_intro_updated.webp";
 // Ruby in tweezers (the repo's sharper copy of the wireframe image).
 import rubyImg from "../assets/images/contact/contact-ruby-tweezers.webp";
-// Pink tourmaline on a map of Tajikistan, strip at the bottom of the page.
-import stripImg from "../assets/images/contact/contact-tourmaline-tajikistan.webp";
+// Rough ruby on a vintage world map, strip at the bottom of the page.
+import stripImg from "../assets/images/contact/contact-rough-ruby-map.webp";
 
 // The Contact page (upgrade). Matches _handoff/wireframes/Contact*.dc.html
 // The form sends to the same place as before, with the same fields.

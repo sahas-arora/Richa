@@ -242,11 +242,12 @@
 
   img {
     position: absolute;
-    top: -7%;
-    left: -7%;
-    width: 114%;
-    height: 114%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    object-position: 18% 50%; // stone sits on the left: keep all of it
     filter: saturate(0.95) brightness(0.85);
     transition:
       transform 1.2s var(--ease),
@@ -504,36 +505,18 @@
   }
 }
 
-/* ---------- closing strip (tourmaline) ---------- */
+/* ---------- closing strip (rough ruby on a map) ---------- */
 .ct-strip {
   position: relative;
-  height: 420px;
   overflow: hidden;
   background: var(--well);
 
-  @media (max-width: 900px) {
-    height: 320px;
-  }
-  @media (max-width: 600px) {
-    height: 240px;
-  }
-
-  // oversized a little so the photo's corners never show
+  // whole photo at its own shape: no zoom, no crop
   img {
-    position: absolute;
-    top: -4%;
-    left: -4%;
-    width: 108%;
-    height: 108%;
-    object-fit: cover;
-    object-position: 50% 85%; // gem and the word TAJIKISTAN
-
-    @media (max-width: 900px) {
-      object-position: 50% 75%;
-    }
-    @media (max-width: 600px) {
-      object-position: 50% 60%;
-    }
+    display: block;
+    width: 100%;
+    height: auto;
   }
+
 
 }
