@@ -126,7 +126,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.5);
+      filter: brightness(0.9);
       will-change: transform;
     }
   }
@@ -136,13 +136,16 @@
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(18, 18, 17, 0.4) 0%,
-      rgba(18, 18, 17, 0) 40%,
+      rgba(18, 18, 17, 0.5) 0%,
+      rgba(18, 18, 17, 0) 18%,
+      rgba(18, 18, 17, 0) 36%,
+      rgba(18, 18, 17, 0.6) 78%,
       #121211 100%
     );
   }
 
   &__title {
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55); // keeps the gold title readable on brighter photos
     position: relative;
     margin: 0;
     font-family: "AcademyEngraved", serif;

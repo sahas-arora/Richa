@@ -67,7 +67,7 @@
       height: 100%;
       object-fit: cover;
       object-position: 30% 40%;
-      filter: brightness(0.7);
+      filter: brightness(0.95);
       will-change: transform;
 
       @media (max-width: 600px) {
@@ -81,13 +81,16 @@
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(18, 18, 17, 0.45) 0%,
-      rgba(18, 18, 17, 0) 35%,
+      rgba(18, 18, 17, 0.5) 0%,
+      rgba(18, 18, 17, 0) 18%,
+      rgba(18, 18, 17, 0) 50%,
+      rgba(18, 18, 17, 0.6) 78%,
       #121211 100%
     );
   }
 
   &__title {
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55); // keeps the gold title readable on brighter photos
     position: relative;
     margin: 0;
     font-family: "AcademyEngraved", serif;
