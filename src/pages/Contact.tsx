@@ -264,7 +264,6 @@ export const Contact = (): JSX.Element => {
       {/* ---------- sapphire strip ---------- */}
       <section className="ct-strip" aria-hidden="true">
         <img src={sapphireImg} alt="" loading="lazy" />
-        <div className="ct-strip__shade" />
       </section>
     </main>
   );

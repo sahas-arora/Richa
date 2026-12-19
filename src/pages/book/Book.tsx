@@ -215,7 +215,6 @@ export const Book = (): JSX.Element => {
       {/* ---------- closing image ---------- */}
       <section className="bk-outro" aria-hidden="true">
         <img src={signingImg} alt="" loading="lazy" />
-        <div className="bk-outro__shade" />
       </section>
     </main>
   );
