@@ -13,6 +13,7 @@ import { Book } from "./pages/book/Book";
 import { Services } from "./pages/services/Services";
 import FooterNew from "./components/FooterNew";
 import SiteFooter from "./components/SiteFooter";
+import { ScrollToTop } from "./components/ScrollToTop";
 
 import "./sass/main.scss";
 import useWindowDimensions from "./hooks/useWindowDimensions";
@@ -59,6 +60,7 @@ const App = (): JSX.Element => {
     <BrowserRouter>
       {width > 600 ?
         <ReactLenis root>
+          <ScrollToTop />
           <Navigation showSplash={showSplash} />
           <Routes>
             <Route
@@ -153,6 +155,7 @@ const App = (): JSX.Element => {
         </ReactLenis>
         :
         <>
+          <ScrollToTop />
           <Navigation showSplash={showSplash} />
           <Routes>
             <Route

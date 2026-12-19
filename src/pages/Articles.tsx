@@ -102,6 +102,7 @@ export const Articles = (): JSX.Element => {
     (id: string, smooth = true) => {
       const el = sectionRefs.current[id];
       if (!el) return;
+      lenis?.resize(); // page height may have just changed (new page, images)
       const top = el.getBoundingClientRect().top + window.scrollY;
       const goingUp = top < window.scrollY;
       const navH = (document.querySelector(".snav") as HTMLElement | null)?.offsetHeight ?? 0;
