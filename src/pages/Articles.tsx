@@ -13,7 +13,7 @@ import {
 import { Reveal, EASE } from "../components/motion/Reveal";
 import { articles } from "../data/articles";
 
-import heroImg from "../assets/images/articles/v2/articles-hero.webp";
+import heroImg from "../assets/images/articles/v2/articles-hero-tiffany-tsavorites.webp";
 import featDiamonds from "../assets/images/articles/v2/feature-diamonds.webp";
 import featGemstones from "../assets/images/articles/v2/feature-gemstones.webp";
 import featJewellery from "../assets/images/articles/v2/feature-jewellery.webp";
