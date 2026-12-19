@@ -16,7 +16,7 @@ import { articles } from "../data/articles";
 import heroImg from "../assets/images/articles/v2/articles-hero-tiffany-tsavorites.webp";
 import featDiamonds from "../assets/images/articles/v2/feature-diamonds.webp";
 import featGemstones from "../assets/images/articles/v2/feature-gemstones.webp";
-import featJewellery from "../assets/images/articles/v2/feature-jewellery.webp";
+import featJewellery from "../assets/images/articles/v2/feature-jewellery-emerald-setting.webp";
 import featBook from "../assets/images/articles/v2/feature-no-stone-unturned.webp";
 import featWatches from "../assets/images/articles/v2/feature-watches.webp";
 
