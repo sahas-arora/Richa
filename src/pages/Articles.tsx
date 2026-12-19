@@ -18,7 +18,7 @@ import featDiamonds from "../assets/images/articles/v2/feature-diamonds.webp";
 import featGemstones from "../assets/images/articles/v2/feature-gemstones.webp";
 import featJewellery from "../assets/images/articles/v2/feature-jewellery-emerald-setting.webp";
 import featBook from "../assets/images/articles/v2/feature-no-stone-unturned.webp";
-import featWatches from "../assets/images/articles/v2/feature-watches.webp";
+import featWatches from "../assets/images/articles/v2/feature-watches-piaget-opal.webp";
 
 // Articles page (upgrade). Matches _handoff/wireframes/Articles*.dc.html
 // Content and links come from src/data/articles.ts (unchanged source of truth).
