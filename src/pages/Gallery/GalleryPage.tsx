@@ -48,7 +48,7 @@ export const GalleryPage = (): JSX.Element => {
 
       {/* ---------- intro ---------- */}
       <Reveal as="section" className="gl-intro">
-        <p>A visual notebook of stones, jewels and moments from Richa's work — three chapters, 52 images.</p>
+        <p>A visual notebook of stones, jewels and moments from Richa's work, in three chapters, 52 images.</p>
         <span className="gl-intro__index">
           <span>I. STONES</span>
           <span aria-hidden="true">·</span>

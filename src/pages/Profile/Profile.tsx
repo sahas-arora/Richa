@@ -52,7 +52,7 @@ const journey = [
     img: journey3,
     alt: "Richa on a visit to a gem mine",
     title: "A second career in storytelling",
-    text: "Edutainment that combines her training as a marketeer with digital storytelling, research and communication — custom campaigns for gem and jewellery brands around the world.",
+    text: "Edutainment that combines her training as a marketeer with digital storytelling, research and communication: custom campaigns for gem and jewellery brands around the world.",
     short:
       "Edutainment that combines her training as a marketeer with digital storytelling, research and communication.",
   },

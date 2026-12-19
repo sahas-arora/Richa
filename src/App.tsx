@@ -72,7 +72,7 @@ const App = (): JSX.Element => {
               <>
                 <Helmet>
                   <title>Richa Goyal Sikri | Writer, Journalist, Gemologist, Author, and Digital Storyteller</title>
-                  <meta name="description" content="Discover the story of Richa Goyal Sikri — a travel writer and gemologist with over two decades of experience in storytelling, jewellery and experiential journeys." />
+                  <meta name="description" content="Discover the story of Richa Goyal Sikri, a travel writer and gemologist with over two decades of experience in storytelling, jewellery and experiential journeys." />
                   <meta property="og:url" content="https://www.richagoyalsikri.com/profile" />
                 </Helmet>
                 <Profile />
@@ -117,7 +117,7 @@ const App = (): JSX.Element => {
                 <>
                   <Helmet>
                     <title>Testimonials for Richa Goyal Sikri</title>
-                    <meta name="description" content="Discover stories and feedback from people who've worked with Richa Goyal Sikri — celebrating creativity, connection, and meaningful collaborations." />
+                    <meta name="description" content="Discover stories and feedback from people who've worked with Richa Goyal Sikri, celebrating creativity, connection, and meaningful collaborations." />
                     <meta property="og:url" content="https://www.richagoyalsikri.com/testimonials" />
                   </Helmet>
                   <Testimonials />
@@ -140,7 +140,7 @@ const App = (): JSX.Element => {
                   <title>No Stone Unturned by Richa Goyal Sikri | Writer, Journalist, Gemologist, Author, and Digital Storyteller</title>
                   <meta
                     name="description"
-                    content="Explore No Stone Unturned — the latest book by Richa Goyal Sikri, blending travel, gems, and human stories into a journey of discovery and reflection."
+                    content="Explore No Stone Unturned, the latest book by Richa Goyal Sikri, blending travel, gems, and human stories into a journey of discovery and reflection."
                   />
                   <meta property="og:url" content="https://www.richagoyalsikri.com/book" />
                 </Helmet>
@@ -177,7 +177,7 @@ const App = (): JSX.Element => {
               <>
                 <Helmet>
                   <title>Richa Goyal Sikri | Writer, Journalist, Gemologist, Author, and Digital Storyteller</title>
-                  <meta name="description" content="Discover the story of Richa Goyal Sikri — a travel writer and gemologist with over two decades of experience in storytelling, jewellery and experiential journeys." />
+                  <meta name="description" content="Discover the story of Richa Goyal Sikri, a travel writer and gemologist with over two decades of experience in storytelling, jewellery and experiential journeys." />
                   <meta property="og:url" content="https://www.richagoyalsikri.com/profile" />
                 </Helmet>
                 <Profile />
@@ -222,7 +222,7 @@ const App = (): JSX.Element => {
                 <>
                   <Helmet>
                     <title>Testimonials for Richa Goyal Sikri</title>
-                    <meta name="description" content="Discover stories and feedback from people who've worked with Richa Goyal Sikri — celebrating creativity, connection, and meaningful collaborations." />
+                    <meta name="description" content="Discover stories and feedback from people who've worked with Richa Goyal Sikri, celebrating creativity, connection, and meaningful collaborations." />
                     <meta property="og:url" content="https://www.richagoyalsikri.com/testimonials" />
                   </Helmet>
                   <Testimonials />
@@ -245,7 +245,7 @@ const App = (): JSX.Element => {
                   <title>No Stone Unturned by Richa Goyal Sikri | Writer, Journalist, Gemologist, Author, and Digital Storyteller</title>
                   <meta
                     name="description"
-                    content="Explore No Stone Unturned — the latest book by Richa Goyal Sikri, blending travel, gems, and human stories into a journey of discovery and reflection."
+                    content="Explore No Stone Unturned, the latest book by Richa Goyal Sikri, blending travel, gems, and human stories into a journey of discovery and reflection."
                   />
                   <meta property="og:url" content="https://www.richagoyalsikri.com/book" />
                 </Helmet>

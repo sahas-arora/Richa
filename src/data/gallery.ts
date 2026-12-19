@@ -20,7 +20,7 @@ export const galleryChapters: GalleryChapter[] = [
     id: "stones",
     label: "CHAPTER I",
     title: "STONES",
-    text: "Rough and cut — on the page, in the hand, under the loupe.",
+    text: "Rough and cut: on the page, in the hand, under the loupe.",
     tiles: [
       t(1, "g42", [1, 1, 1, 3]),
       t(2, "g07", [1, 1, 4, 1]),

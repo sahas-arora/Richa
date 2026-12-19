@@ -148,7 +148,7 @@ export const useServices = () => {
                     }
                 </div>
             </div>,
-            secondSectionText: "Her expertise lies in translating complex concepts into compelling narratives that engage diverse audiences—ranging from collectors and connoisseurs to industry professionals. Whether it’s unveiling a high jewellery collection, amplifying the voices of visionary designers, curating behind-the-scenes insights from global exhibitions, mines, manufacturing centres or unpacking solutions and services, Richa’s campaigns are designed to resonate and engage. With a journalistic eye and a marketer’s precision, she builds authentic brand stories that inspire, educate, and elevate luxury narratives in the digital space.",
+            secondSectionText: "Her expertise lies in translating complex concepts into compelling narratives that engage diverse audiences, ranging from collectors and connoisseurs to industry professionals. Whether it’s unveiling a high jewellery collection, amplifying the voices of visionary designers, curating behind-the-scenes insights from global exhibitions, mines, manufacturing centres or unpacking solutions and services, Richa’s campaigns are designed to resonate and engage. With a journalistic eye and a marketer’s precision, she builds authentic brand stories that inspire, educate, and elevate luxury narratives in the digital space.",
             firstSectionImg: width > 600 ? digital_campaigns_img_1 : digital_campaigns_img_1_mobile,
             secondSectionImg: width > 600 ? digital_campaigns_img_2 : digital_campaigns_img_2_mobile,
             shouldNotBrightenFirstImage: true,
@@ -268,7 +268,7 @@ export const useServices = () => {
                         }
                     </div>
                 </div>,
-            secondSectionText: "As the author of the book No Stone Unturned, Richa unveils the untold stories of Africa's gemstone trade, capturing the lives of miners, merchants, and local communities. Her work goes beyond storytelling—it forges connections between cultures, traditions, and the global jewellery industry. With her authentic voice and dedication to excellence, Richa continues to educate and inspire audiences, leaving a lasting legacy in the world of gems and luxury.",
+            secondSectionText: "As the author of the book No Stone Unturned, Richa unveils the untold stories of Africa's gemstone trade, capturing the lives of miners, merchants, and local communities. Her work goes beyond storytelling: it forges connections between cultures, traditions, and the global jewellery industry. With her authentic voice and dedication to excellence, Richa continues to educate and inspire audiences, leaving a lasting legacy in the world of gems and luxury.",
             firstSectionImg: width > 600 ? articles_text_img_1 : articles_text_img_1_mobile,
             secondSectionImg: width > 600 ? articles_text_img_2 : articles_text_img_2_mobile,
             shouldNotBrightenFirstImage: false,

@@ -296,7 +296,7 @@ export const articles = [
         id: "rubellite_light",
         publisher: "Rapaport Magazine",
         label: "Shining a light on rubellite",
-        text: "An insider's look at rubellites — one of the brightest gems around.",
+        text: "An insider's look at rubellites, one of the brightest gems around.",
         link: "https://rapaport.com/magazine-article/shining-a-light-on-rubellite/",
         img: rubellite
       },
@@ -478,7 +478,7 @@ export const articles = [
         id: "meaningful_valuable",
         publisher: "Harper's Bazaar",
         label: "How to curate a jewellery collection that's as meaningful as it is valuable",
-        text: "Because jewellery isn't just about sparkle—it's about legacy, emotion, and investment.",
+        text: "Because jewellery isn't just about sparkle. It's about legacy, emotion, and investment.",
         link: "https://www.harpersbazaar.in/fashion/story/crafted-value-1279725-2025-09-21",
         img: meaningful_valuable
       },

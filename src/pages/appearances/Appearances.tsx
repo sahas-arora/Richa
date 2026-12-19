@@ -119,7 +119,7 @@ export const Appearances = (): JSX.Element => {
 
       <section className="ap-intro">
         <Reveal as="p" className="ap-intro__p">
-          Talks, panels, masterclasses and conversations on gemstones, diamonds and jewellery — from
+          Talks, panels, masterclasses and conversations on gemstones, diamonds and jewellery, from
           Geneva to Doha to Singapore.
         </Reveal>
         <Reveal className="ap-filters" delay={0.1}>
