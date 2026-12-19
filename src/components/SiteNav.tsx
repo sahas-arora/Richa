@@ -5,9 +5,9 @@ import { useLenis } from "lenis/react";
 
 /*
  * Site navigation, built from _handoff/wireframes/Main.dc.html.
- * Desktop (1100px and up): wordmark + top bar with About / Articles / Services
+ * Desktop (1200px and up): wordmark + top bar with About / Articles / Services
  * dropdowns, Appearances, The Book and a Contact button.
- * Under 1100px: wordmark + 44px burger that opens a full-screen menu
+ * Under 1200px: wordmark + 44px burger that opens a full-screen menu
  * with accordions for the three dropdown groups.
  */
 
@@ -53,9 +53,9 @@ const NAV: NavEntry[] = [
       { label: "Panels & Speaking", to: "/services#panels-&-speaking-engagements" },
     ],
   },
-  // Appearances page is planned (see CLAUDE.md build order); the route is a placeholder for now.
-  { label: "Appearances", to: "/appearances", match: ["/appearances"] },
   { label: "The Book", to: "/book", match: ["/book"] },
+  { label: "Appearances", to: "/appearances", match: ["/appearances"] },
+  { label: "Gallery", to: "/gallery", match: ["/gallery"] },
 ];
 
 const CONTACT = { label: "Contact", to: "/contact" };

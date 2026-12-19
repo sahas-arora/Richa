@@ -1,5 +1,5 @@
 // Site navigation — built from _handoff/wireframes/Main.dc.html
-// Desktop top bar (>= 1100px) + burger and full-screen menu (< 1100px).
+// Desktop top bar (>= 1200px) + burger and full-screen menu (< 1200px).
 // px units on purpose: the site's html font-size changes per breakpoint.
 
 $sn-bg: #121211;
@@ -13,7 +13,7 @@ $sn-line-btn: #3A352D;
 $sn-line-row: #24211D;
 $sn-menu-bg: #1E1C19;
 $sn-ease: cubic-bezier(0.22, 1, 0.36, 1);
-$sn-break: 1100px;
+$sn-break: 1200px;
 
 // Header height, so page heroes can slide up underneath it:
 // margin-top: calc(-1 * var(--snav-h));
@@ -426,5 +426,21 @@ $sn-break: 1100px;
   .snav-panel__link,
   .snav-panel__sub a {
     transition-duration: 0.01s;
+  }
+}
+
+// Small laptops (1200–1399px): the desktop bar has seven items since
+// Gallery was added, so tighten the spacing a little so it never overflows.
+@media (min-width: $sn-break) and (max-width: 1399px) {
+  .snav {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  .snav__list {
+    gap: 26px;
+  }
+  .snav__link,
+  .snav__cta {
+    letter-spacing: 0.12em;
   }
 }
