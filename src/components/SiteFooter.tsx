@@ -24,7 +24,7 @@ const SOCIALS = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/richa-goyal-sikri-172679191/",
+    href: "https://www.linkedin.com/in/richa-goyal-172679191/",
     icon: (
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
         <rect x="3" y="3" width="18" height="18" rx="2" />

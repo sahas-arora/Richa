@@ -286,7 +286,7 @@ export const ServiceOutroContent = ({ titledCardImg1, titledCardImg2, leftSide, 
                                     <a href="https://www.instagram.com/richagoyalsikri/?hl=en" target="_blank" rel="noopener noreferrer">
                                         <InstaIcon fill={"#cccccc"} />
                                     </a>
-                                    <a style={{ marginLeft: "1rem" }} href="https://www.linkedin.com/in/richa-goyal-sikri-172679191/?originalSubdomain=sg" target="_blank" rel="noopener noreferrer">
+                                    <a style={{ marginLeft: "1rem" }} href="https://www.linkedin.com/in/richa-goyal-172679191/" target="_blank" rel="noopener noreferrer">
                                         <LinkedinIcon fill={"#cccccc"} />
                                     </a>
                                     <a style={{ marginLeft: "1rem" }} href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">
