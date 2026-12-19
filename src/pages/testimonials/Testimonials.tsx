@@ -6,13 +6,13 @@ import { TESTIMONIALS } from "../../data/testimonials";
 import type { Testimonial } from "../../data/testimonials";
 import heroImg from "../../assets/images/testimonials/testimonials-hero.webp";
 
-// Two paragraphs or fewer: show everything (as in the wireframe for Ronny Totah).
-// Longer: first paragraph as the quote, the rest behind "Read more".
+// One paragraph: show it all. Longer: first paragraph as the quote,
+// the rest behind "Read more" (Ankita, 19 Dec 2026: Ronny Totah too).
 const Row = ({ t, index }: { t: Testimonial; index: number }) => {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const [first, ...rest] = t.text;
-  const collapsible = t.text.length > 2;
+  const collapsible = t.text.length > 1;
   const showRest = !collapsible || open;
   const restId = `ts-more-${index}`;
 
