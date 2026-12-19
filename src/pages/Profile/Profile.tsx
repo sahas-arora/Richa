@@ -10,7 +10,7 @@ import { Reveal, EASE } from "../../components/motion/Reveal";
 
 import heroImg from "../../assets/images/profile/v2/profile-hero.webp";
 import portraitImg from "../../assets/images/profile/v2/profile-portrait-cutout.webp";
-import atWorkImg from "../../assets/images/profile/v2/profile-at-work.webp";
+import atWorkImg from "../../assets/images/profile/v2/profile-at-work-colour.webp";
 import bookImg from "../../assets/images/profile/v2/profile-book-brick-wall.webp";
 import journey1 from "../../assets/images/profile/v2/journey-gem-inspection.webp";
 import journey2 from "../../assets/images/profile/v2/journey-cutting-wheel.webp";
@@ -157,7 +157,7 @@ export const Profile = (): React.JSX.Element => {
       {/* AT WORK + SINCE 2018 */}
       <section className="pf-work">
         <div className="pf-work__img pf-photo">
-          <img src={atWorkImg} alt="Richa at work" loading="lazy" />
+          <img src={atWorkImg} alt="Richa speaking at a gem talk" loading="lazy" />
         </div>
         <Reveal className="pf-work__card">
           <span className="pf-label">SINCE 2018</span>
