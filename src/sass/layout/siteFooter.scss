@@ -1,0 +1,101 @@
+// New site footer (upgrade). Matches the <footer> in _handoff/wireframes/*.dc.html
+// Desktop 1440 · iPad 820 (≤900px) · Phone 390 (≤600px)
+
+.sf {
+  --sf-gold: #cdae7d;
+  --sf-gold-hover: #e9d1ab;
+  --sf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: #121211;
+  border-top: 1px solid #2a2722;
+  padding: 36px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+
+  a {
+    color: var(--sf-gold);
+    text-decoration: none;
+    transition: color 0.4s var(--sf-ease), border-color 0.4s var(--sf-ease);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--sf-gold-hover);
+    }
+  }
+
+  &__mark {
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.14em;
+  }
+
+  &__email {
+    font-size: 14px;
+    letter-spacing: 0.14em;
+  }
+
+  &__social {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+  }
+
+  &__soc-icon {
+    display: none;
+  }
+
+  // iPad + phone: stacked, centred, icon buttons
+  @media (max-width: 900px) {
+    flex-direction: column;
+    gap: 18px;
+    padding: 36px 40px;
+
+    &__mark {
+      font-size: 16px;
+      letter-spacing: 0.12em;
+    }
+
+    &__email {
+      font-size: 13px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    &__social {
+      gap: 12px;
+    }
+
+    &__soc {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #3a352d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover,
+      &:focus-visible {
+        border-color: var(--sf-gold);
+      }
+    }
+
+    &__soc-word {
+      display: none;
+    }
+
+    &__soc-icon {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 36px 22px;
+  }
+}

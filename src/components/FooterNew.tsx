@@ -31,7 +31,7 @@ const FooterNew = () => {
             <a href="https://www.instagram.com/richagoyalsikri/?hl=en" target="_blank" rel="noopener noreferrer">
               <InstaIcon fill={"#808080"} />
             </a>
-            <a style={{}} href="https://www.linkedin.com/in/richa-goyal-sikri-172679191/?originalSubdomain=sg" target="_blank" rel="noopener noreferrer">
+            <a style={{}} href="https://www.linkedin.com/in/richa-goyal-172679191/" target="_blank" rel="noopener noreferrer">
               <LinkedinIcon fill={"#808080"} />
             </a>
             <a style={{}} href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">
@@ -57,7 +57,7 @@ const FooterNew = () => {
             <a href="https://www.instagram.com/richagoyalsikri/?hl=en" target="_blank" rel="noopener noreferrer">
               <InstaIcon fill={"#808080"} />
             </a>
-            <a style={{ marginLeft: "1rem" }} href="https://www.linkedin.com/in/richa-goyal-sikri-172679191/?originalSubdomain=sg" target="_blank" rel="noopener noreferrer">
+            <a style={{ marginLeft: "1rem" }} href="https://www.linkedin.com/in/richa-goyal-172679191/" target="_blank" rel="noopener noreferrer">
               <LinkedinIcon fill={"#808080"} />
             </a>
             <a style={{ marginLeft: "1rem" }} href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">

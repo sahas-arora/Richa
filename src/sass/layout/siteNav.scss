@@ -1,0 +1,446 @@
+// Site navigation — built from _handoff/wireframes/Main.dc.html
+// Desktop top bar (>= 1200px) + burger and full-screen menu (< 1200px).
+// px units on purpose: the site's html font-size changes per breakpoint.
+
+$sn-bg: #121211;
+$sn-gold: #CDAE7D;
+$sn-gold-hover: #E9D1AB;
+$sn-text: #E8E2D6;
+$sn-text-2: #C9C1B2;
+$sn-muted: #A69C88;
+$sn-line: #2E2B26;
+$sn-line-btn: #3A352D;
+$sn-line-row: #24211D;
+$sn-menu-bg: #1E1C19;
+$sn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+$sn-break: 1200px;
+
+// Header height, so page heroes can slide up underneath it:
+// margin-top: calc(-1 * var(--snav-h));
+:root {
+  --snav-h: 105px;
+
+  @media (max-width: $sn-break - 1) {
+    --snav-h: 93px;
+  }
+
+  @media (max-width: 600px) {
+    --snav-h: 81px;
+  }
+}
+
+.snav {
+  position: sticky;
+  top: 0;
+  z-index: 10001; // above the pages' own sticky sub-navs (z 10000)
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 64px;
+  font-family: Outfit, system-ui, sans-serif;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 0.6s $sn-ease,
+    background-color 0.5s $sn-ease,
+    padding 0.5s $sn-ease,
+    border-color 0.5s $sn-ease;
+
+  &.is-scrolled {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background: rgba(18, 18, 17, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: $sn-line;
+  }
+
+  // Floats over the page without taking up space (homepage).
+  &--overlay {
+    margin-bottom: calc(-1 * var(--snav-h));
+  }
+
+  &.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  @media (max-width: $sn-break - 1) {
+    padding: 24px 40px;
+
+    &.is-scrolled {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 18px 20px;
+
+    &.is-scrolled {
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+  }
+}
+
+.snav__wordmark {
+  font-family: AcademyEngraved, serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $sn-gold;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.4s $sn-ease;
+
+  &:hover {
+    color: $sn-gold-hover;
+  }
+
+  @media (max-width: $sn-break - 1) {
+    font-size: 18px;
+  }
+
+  @media (max-width: 600px) {
+    font-size: 16px;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* ---------- Desktop bar ---------- */
+
+.snav__desktop {
+  @media (max-width: $sn-break - 1) {
+    display: none;
+  }
+}
+
+.snav__list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.snav__item {
+  position: relative;
+}
+
+.snav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $sn-gold;
+  text-decoration: none;
+  transition: color 0.4s $sn-ease;
+
+  // Gold hairline that draws left→right on hover; stays for the current section.
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: $sn-gold;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s $sn-ease;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &.is-open {
+    color: $sn-gold-hover;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  &.is-active {
+    color: $sn-gold-hover;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.snav__chev {
+  transition: transform 0.5s $sn-ease;
+
+  &.is-open {
+    transform: rotate(180deg);
+  }
+}
+
+// Dropdown panel
+.snav__menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin: 18px 0 0 -130px; // centred under the label (260px wide)
+  width: 260px;
+  padding: 10px 0;
+  list-style: none;
+  background: $sn-menu-bg;
+  border: 1px solid $sn-line-btn;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+
+  // invisible bridge so the pointer can travel from label to panel
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -20px;
+    height: 20px;
+  }
+}
+
+.snav__menu-link {
+  position: relative;
+  display: block;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: $sn-gold;
+  text-decoration: none;
+  transition:
+    color 0.4s $sn-ease,
+    background-color 0.4s $sn-ease,
+    padding-left 0.5s $sn-ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $sn-gold-hover;
+    padding-left: 32px;
+    background: rgba(205, 174, 125, 0.06);
+  }
+}
+
+// Contact: the one real CTA, so it gets the solid gold fill on hover.
+.snav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  font-family: Outfit, system-ui, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $sn-gold;
+  text-decoration: none;
+  border: 1px solid $sn-gold;
+  transition:
+    background-color 0.45s $sn-ease,
+    color 0.45s $sn-ease;
+
+  &:hover,
+  &:focus-visible,
+  &.is-active {
+    background: $sn-gold;
+    color: #121211;
+  }
+}
+
+/* ---------- Burger ---------- */
+
+.snav__burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: $sn-gold;
+  background: rgba(18, 18, 17, 0.4);
+  border: 1px solid $sn-line-btn;
+  cursor: pointer;
+  transition:
+    border-color 0.4s $sn-ease,
+    color 0.4s $sn-ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $sn-gold;
+    color: $sn-gold-hover;
+  }
+}
+
+.snav__burger--open {
+  @media (min-width: $sn-break) {
+    display: none;
+  }
+}
+
+/* ---------- Full-screen menu ---------- */
+
+.snav-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: flex;
+  flex-direction: column;
+  background: $sn-bg;
+  font-family: Outfit, system-ui, sans-serif;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.snav-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+  border-bottom: 1px solid $sn-line;
+
+  @media (max-width: 600px) {
+    padding: 18px 20px;
+  }
+}
+
+.snav-panel__list {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 40px;
+
+  @media (max-width: 600px) {
+    padding: 16px 20px;
+  }
+}
+
+.snav-panel__row {
+  border-bottom: 1px solid $sn-line-row;
+}
+
+.snav-panel__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 14px 0;
+  font-family: AcademyEngraved, serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: $sn-gold;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    color 0.4s $sn-ease,
+    transform 0.5s $sn-ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $sn-gold-hover;
+    transform: translateX(6px);
+  }
+
+  &.is-active {
+    color: $sn-gold-hover;
+  }
+
+  @media (min-width: 601px) {
+    font-size: 26px;
+    padding: 18px 0;
+  }
+}
+
+.snav-panel__sign {
+  font-family: Outfit, system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.snav-panel__sub {
+  margin: 0;
+  padding: 0 0 10px 12px;
+  list-style: none;
+  overflow: hidden;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 300;
+    color: $sn-text-2;
+    text-decoration: none;
+    transition:
+      color 0.4s $sn-ease,
+      transform 0.5s $sn-ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $sn-gold-hover;
+      transform: translateX(6px);
+    }
+  }
+
+  @media (min-width: 601px) {
+    a {
+      font-size: 17px;
+    }
+  }
+}
+
+.snav-panel__cta {
+  margin: auto 40px 32px;
+  padding-top: 32px;
+
+  .snav__cta {
+    display: flex;
+    width: 100%;
+    padding: 14px;
+  }
+
+  @media (max-width: 600px) {
+    margin: auto 20px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snav,
+  .snav__link::after,
+  .snav__menu-link,
+  .snav-panel__link,
+  .snav-panel__sub a {
+    transition-duration: 0.01s;
+  }
+}
+
+// Small laptops (1200–1399px): the desktop bar has seven items since
+// Gallery was added, so tighten the spacing a little so it never overflows.
+@media (min-width: $sn-break) and (max-width: 1399px) {
+  .snav {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  .snav__list {
+    gap: 26px;
+  }
+  .snav__link,
+  .snav__cta {
+    letter-spacing: 0.12em;
+  }
+}

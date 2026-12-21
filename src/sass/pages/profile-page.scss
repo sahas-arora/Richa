@@ -1,0 +1,918 @@
+// Profile page (upgrade). Matches _handoff/wireframes/Profile*.dc.html
+// Desktop 1440 · iPad 820 (≤900px) · Phone 390 (≤600px)
+
+.pf {
+  --bg: #121211;
+  --well: #1b1a18;
+  --gold: #cdae7d;
+  --gold-hover: #e9d1ab;
+  --text: #e8e2d6;
+  --text-2: #d9d2c4;
+  --text-3: #a8a091;
+  --muted: #a69c88;
+  --line: #2a2722;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: 64px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip; // clip sideways only, so the hero can slide up under the header
+  -webkit-font-smoothing: antialiased;
+
+  @media (max-width: 900px) {
+    --pad: 40px;
+  }
+  @media (max-width: 600px) {
+    --pad: 20px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+}
+
+.pf-engraved {
+  font-family: "AcademyEngraved", serif;
+  font-weight: 400;
+}
+
+// Shown on desktop/iPad, swapped on phone
+.pf-short {
+  display: none;
+}
+@media (max-width: 600px) {
+  .pf-long {
+    display: none;
+  }
+  .pf-short {
+    display: inline;
+  }
+  .pf-br {
+    display: none;
+  }
+}
+
+// Visually hidden, kept for search engines and screen readers
+.pf-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pf-label {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+  font-weight: 400;
+  @media (max-width: 600px) {
+    font-size: 11px;
+  }
+}
+
+// Text link with a gold line that grows on hover
+.pf-cta {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  font-weight: 400;
+  color: var(--gold);
+  transition: color 0.6s var(--ease), transform 0.6s var(--ease);
+
+  &__line {
+    display: inline-block;
+    width: 64px;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.8s var(--ease);
+    @media (max-width: 600px) {
+      width: 48px;
+    }
+  }
+
+  &:hover {
+    color: var(--gold-hover);
+  }
+  &:hover &__line {
+    width: 96px;
+  }
+}
+
+// Photo hover: keeps colour, gentle zoom
+.pf-photo {
+  overflow: hidden;
+  background: var(--well);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      transform 1.2s var(--ease),
+      filter 1.2s var(--ease);
+  }
+  &:hover img {
+    transform: scale(1.05);
+    filter: saturate(1.2) brightness(1.06);
+  }
+}
+
+/* ---------- HERO ---------- */
+.pf-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // Hero slides up under the site header (wireframe: margin-top -102px).
+  margin-top: calc(-1 * var(--snav-h, 0px));
+  padding-top: calc(258px + var(--snav-h, 0px));
+  text-align: center;
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 820px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.92);
+      will-change: transform;
+    }
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 18, 17, 0.5) 0%,
+      rgba(18, 18, 17, 0) 18%,
+      rgba(18, 18, 17, 0) 50%,
+      rgba(18, 18, 17, 0.6) 78%,
+      #121211 100%
+    );
+  }
+
+  &__title {
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55); // keeps the gold title readable on brighter photos
+    position: relative;
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: clamp(54px, 8.4vw, 120px);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+  }
+
+  &__portrait {
+    position: relative;
+    width: 340px;
+    margin-top: 40px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__intro {
+    position: relative;
+    margin-top: -40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 0 var(--pad);
+  }
+
+  &__name {
+    font-family: "AcademyEngraved", serif;
+    font-size: 56px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+  &__roles {
+    font-size: 22px;
+    line-height: 1.5;
+  }
+  &__spec {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-3);
+  }
+
+  @media (max-width: 900px) {
+    padding-top: calc(180px + var(--snav-h, 0px));
+    &__bg {
+      height: 640px;
+    }
+    &__title {
+      font-size: 84px;
+    }
+    &__portrait {
+      width: 270px;
+      margin-top: 30px;
+    }
+    &__intro {
+      margin-top: -30px;
+      gap: 12px;
+    }
+    &__name {
+      font-size: 40px;
+    }
+    &__roles {
+      font-size: 19px;
+    }
+    &__spec {
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding-top: calc(160px + var(--snav-h, 0px));
+    &__bg {
+      height: 520px;
+    }
+    &__shade {
+      background: linear-gradient(
+      180deg,
+      rgba(18, 18, 17, 0.5) 0%,
+      rgba(18, 18, 17, 0) 18%,
+      rgba(18, 18, 17, 0) 50%,
+      rgba(18, 18, 17, 0.6) 78%,
+      #121211 100%
+    );
+    }
+    &__title {
+      font-size: 54px;
+    }
+    &__portrait {
+      width: 230px;
+      margin-top: 16px;
+    }
+    &__intro {
+      margin-top: -20px;
+      gap: 10px;
+    }
+    &__name {
+      font-size: min(30px, 7.2vw);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    &__roles {
+      font-size: 16px;
+    }
+    &__spec {
+      font-size: 14px;
+    }
+  }
+}
+
+/* ---------- QUOTE + BIO ---------- */
+.pf-bio {
+  position: relative;
+  padding: 120px var(--pad) 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 80px;
+  align-items: start;
+
+  &__quote {
+    font-family: "AcademyEngraved", serif;
+    font-size: clamp(36px, 3.2vw, 46px);
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    position: sticky;
+    top: 120px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: 12px;
+
+    p {
+      font-size: 20px;
+      line-height: 1.75;
+      color: var(--text-2);
+    }
+    em {
+      color: var(--gold-hover);
+    }
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 64px var(--pad) 56px;
+    &__quote {
+      position: static;
+      font-size: 36px;
+    }
+    &__body {
+      padding-top: 0;
+      p {
+        font-size: 18px;
+      }
+    }
+  }
+  @media (max-width: 600px) {
+    padding: 72px var(--pad) 48px;
+    gap: 24px;
+    &__quote {
+      font-size: 30px;
+    }
+    &__body {
+      gap: 24px;
+      p {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+/* ---------- AT WORK ---------- */
+.pf-work {
+  position: relative;
+  height: 640px;
+  margin-top: 40px;
+
+  &__img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 72%;
+    height: 560px;
+  }
+
+  &__card {
+    position: absolute;
+    right: var(--pad);
+    bottom: 0;
+    width: 520px;
+    max-width: calc(100% - 2 * var(--pad));
+    box-sizing: border-box;
+    padding: 48px;
+    background: rgba(18, 18, 17, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    p {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text-2);
+    }
+  }
+
+  @media (max-width: 900px) {
+    height: auto;
+    margin-top: 16px;
+    &__img {
+      position: static;
+      width: 100%;
+      height: 400px;
+    }
+    &__card {
+      position: relative;
+      right: auto;
+      margin: -90px var(--pad) 0 120px;
+      width: auto;
+      max-width: none;
+      padding: 36px;
+      gap: 14px;
+      background: rgba(18, 18, 17, 0.78);
+      p {
+        font-size: 16px;
+      }
+    }
+  }
+  @media (max-width: 600px) {
+    margin: 0 0 48px;
+    &__img {
+      height: 260px;
+    }
+    &__card {
+      margin: -60px var(--pad) 0;
+      padding: 24px;
+      gap: 12px;
+      background: rgba(18, 18, 17, 0.8);
+      p {
+        font-size: 15px;
+        line-height: 1.7;
+      }
+    }
+  }
+}
+
+/* ---------- FACTS ---------- */
+.pf-facts {
+  padding: 140px var(--pad) 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px 24px;
+    padding: 90px var(--pad) 24px;
+  }
+  @media (max-width: 600px) {
+    gap: 32px 20px;
+    padding: 24px var(--pad) 48px;
+  }
+}
+
+.pf-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__n {
+    font-family: "AcademyEngraved", serif;
+    font-size: clamp(64px, 6.2vw, 90px);
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold);
+  }
+  &__l {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    max-width: 220px;
+    font-weight: 400;
+  }
+
+  @media (max-width: 900px) {
+    &__n {
+      font-size: 72px;
+      line-height: 0.95;
+    }
+    &__l {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 600px) {
+    gap: 8px;
+    &__n {
+      font-size: 52px;
+      line-height: 0.9;
+    }
+    &__l {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+  }
+}
+
+/* ---------- WRITES FOR ---------- */
+.pf-writes {
+  padding: 100px 0 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  &__label {
+    padding: 0 var(--pad);
+  }
+
+  @media (max-width: 900px) {
+    padding: 72px 0 80px;
+    gap: 22px;
+  }
+  @media (max-width: 600px) {
+    padding: 0 0 64px;
+    gap: 18px;
+  }
+}
+
+@keyframes pf-tick {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.pf-ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 30px 0;
+
+  &__track {
+    display: flex;
+    width: max-content;
+    font-family: "AcademyEngraved", serif;
+    font-size: 44px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    animation: pf-tick 28s linear infinite;
+  }
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+  &__item {
+    display: inline-flex;
+    gap: 80px;
+    padding-right: 80px;
+  }
+
+  @media (max-width: 900px) {
+    padding: 24px 0;
+    &__track {
+      font-size: 32px;
+    }
+    &__item {
+      gap: 56px;
+      padding-right: 56px;
+    }
+  }
+  @media (max-width: 600px) {
+    padding: 18px 0;
+    &__track {
+      font-size: 26px;
+      letter-spacing: 0;
+    }
+    &__item {
+      gap: 40px;
+      padding-right: 40px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &__track {
+      animation-duration: 90s;
+    }
+  }
+}
+
+/* ---------- WHERE THE JOURNEY BEGAN ---------- */
+.pf-journey {
+  position: relative;
+  padding: 40px var(--pad) 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+  &__title {
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: clamp(52px, 5.8vw, 84px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+  }
+  &__lede {
+    max-width: 420px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-3);
+  }
+  &__line {
+    height: 1px;
+    background: linear-gradient(90deg, #cdae7d, rgba(205, 174, 125, 0));
+    transform-origin: left center;
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px;
+    margin-top: -48px;
+  }
+
+  @media (max-width: 900px) {
+    padding: 24px var(--pad) 100px;
+    gap: 40px;
+    &__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 40px;
+    }
+    &__title {
+      font-size: 52px;
+      line-height: 1.05;
+    }
+    &__lede {
+      max-width: 520px;
+    }
+    &__grid {
+      gap: 24px;
+      margin-top: -26px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 0 var(--pad) 72px;
+    &__title {
+      font-size: 40px;
+      .pf-br-keep {
+        display: none;
+      }
+    }
+    &__lede,
+    &__line {
+      display: none;
+    }
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+      margin-top: 0;
+      border-left: 1px solid var(--gold);
+      padding-left: 20px;
+    }
+  }
+}
+
+.pf-step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &--2 {
+    margin-top: 120px;
+  }
+  &--3 {
+    margin-top: 40px;
+  }
+
+  &__dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 6px rgba(205, 174, 125, 0.15);
+  }
+  &__yr {
+    font-family: "AcademyEngraved", serif;
+    font-size: clamp(40px, 4.4vw, 64px);
+    line-height: 1;
+    color: var(--gold);
+  }
+  &__img {
+    width: 100%;
+    height: 280px;
+  }
+  &__title {
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 400;
+  }
+  &__text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-3);
+  }
+
+  @media (max-width: 900px) {
+    &--2 {
+      margin-top: 72px;
+    }
+    &--3 {
+      margin-top: 24px;
+    }
+    &__dot {
+      width: 12px;
+      height: 12px;
+    }
+    &__yr {
+      font-size: 40px;
+    }
+    &__img {
+      height: 200px;
+    }
+    &__title {
+      font-size: 18px;
+    }
+    &__text {
+      font-size: 14px;
+      line-height: 1.65;
+    }
+  }
+
+  @media (max-width: 600px) {
+    gap: 12px;
+    &--2,
+    &--3 {
+      margin-top: 0;
+    }
+    &__dot {
+      display: none;
+    }
+    &__img {
+      height: 190px;
+    }
+    &__title {
+      font-size: 19px;
+    }
+    &__text {
+      line-height: 1.7;
+    }
+  }
+}
+
+/* ---------- THE BOOK ---------- */
+.pf-book {
+  position: relative;
+  height: 720px;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45);
+      transition: transform 1.6s var(--ease);
+    }
+  }
+  &:hover &__bg img {
+    transform: scale(1.04);
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #121211 0%, rgba(18, 18, 17, 0.2) 60%);
+  }
+
+  &__copy {
+    position: absolute;
+    left: var(--pad);
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 640px;
+  }
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__title {
+    font-family: "AcademyEngraved", serif;
+    font-size: 64px;
+    line-height: 1.05;
+    color: var(--gold);
+  }
+  &__text {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 900px) {
+    height: 600px;
+    &__shade {
+      background: linear-gradient(90deg, #121211 0%, rgba(18, 18, 17, 0.25) 80%);
+    }
+    &__copy {
+      max-width: 520px;
+    }
+    &__inner {
+      gap: 20px;
+    }
+    &__title {
+      font-size: 48px;
+      line-height: 1.1;
+    }
+    &__text {
+      font-size: 17px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    height: 560px;
+    &__bg img {
+      filter: brightness(0.4);
+      object-position: 72% center;
+    }
+    &__shade {
+      background: linear-gradient(180deg, rgba(18, 18, 17, 0) 30%, #121211 100%);
+    }
+    &__copy {
+      left: var(--pad);
+      right: var(--pad);
+      top: auto;
+      bottom: 40px;
+      transform: none;
+    }
+    &__inner {
+      gap: 14px;
+    }
+    &__title {
+      font-size: 36px;
+      line-height: 1.05;
+    }
+    &__text {
+      font-size: 15px;
+    }
+  }
+}
+
+/* THE BOOK, bright photo (Ankita, 19 Dec 2026): Richa with the book
+   against a white brick wall. The photo sits on the right at full
+   brightness; the text keeps a dark panel on the left. iPad and phone:
+   photo on top, text underneath. */
+.pf-book {
+  &__bg {
+    left: 40%;
+    img {
+      filter: none;
+      object-position: 48% 30%;
+    }
+  }
+  &__shade {
+    background: linear-gradient(90deg, #121211 40%, rgba(18, 18, 17, 0) 54%);
+  }
+
+  @media (max-width: 900px) {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+
+    &__bg {
+      position: relative;
+      inset: auto;
+      left: 0;
+      height: 460px;
+      img {
+        object-position: 50% 25%;
+      }
+    }
+    &__shade {
+      inset: auto;
+      top: 300px;
+      height: 160px;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, rgba(18, 18, 17, 0) 0%, #121211 100%);
+    }
+    &__copy {
+      position: relative;
+      left: auto;
+      right: auto;
+      top: auto;
+      bottom: auto;
+      transform: none;
+      max-width: none;
+      padding: 8px var(--pad) 72px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__bg {
+      height: 360px;
+      img {
+        filter: none;
+        object-position: 50% 25%;
+      }
+    }
+    &__shade {
+      top: 240px;
+      height: 120px;
+    }
+    &__copy {
+      padding-bottom: 56px;
+    }
+  }
+}

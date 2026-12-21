@@ -102,7 +102,7 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                         <a href="https://www.instagram.com/richagoyalsikri/?hl=en" target="_blank" rel="noopener noreferrer">
                             <InstaIcon fill={"#C9B083"} />
                         </a>
-                        <a href="https://www.linkedin.com/in/richa-goyal-sikri-172679191/?originalSubdomain=sg" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.linkedin.com/in/richa-goyal-172679191/" target="_blank" rel="noopener noreferrer">
                             <LinkedinIcon fill={"#C9B083"} />
                         </a>
                         <a href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">
@@ -114,7 +114,7 @@ export const NewNaV = ({ showSplash }: { showSplash: boolean }) => {
                         <a href="https://www.instagram.com/richagoyalsikri/?hl=en" target="_blank" rel="noopener noreferrer">
                             <InstaIcon fill={"#C9B083"} />
                         </a>
-                        <a href="https://www.linkedin.com/in/richa-goyal-sikri-172679191/?originalSubdomain=sg" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.linkedin.com/in/richa-goyal-172679191/" target="_blank" rel="noopener noreferrer">
                             <LinkedinIcon fill={"#C9B083"} />
                         </a>
                         <a href="https://www.youtube.com/@richagoyalsikri" target="_blank" rel="noopener noreferrer">

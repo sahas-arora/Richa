@@ -1,0 +1,497 @@
+// Appearances page (upgrade). Matches _handoff/wireframes/Appearances*.dc.html
+// Desktop 1440 · iPad 820 (≤900px) · Phone 390 (≤600px)
+// px units on purpose: the site's html font-size changes per breakpoint.
+
+.ap {
+  --bg: #121211;
+  --well: #1b1a18;
+  --gold: #cdae7d;
+  --gold-hover: #e9d1ab;
+  --text: #e8e2d6;
+  --text-2: #c9c1b2;
+  --muted: #a69c88;
+  --line-card: #2e2b26;
+  --line-btn: #3a352d;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: 64px;
+  --gap: 88px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+
+  @media (max-width: 900px) {
+    --pad: 40px;
+    --gap: 72px;
+  }
+  @media (max-width: 600px) {
+    --pad: 22px;
+    --gap: 56px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.ap-label {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}
+
+.ap-tag {
+  display: inline-block;
+  flex: none;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  border: 1px solid var(--line-btn);
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.ap-arr {
+  color: var(--gold);
+  transition: transform 0.6s var(--ease);
+}
+
+/* ---------- hero ---------- */
+.ap-hero {
+  position: relative;
+  margin-top: calc(-1 * var(--snav-h, 0px));
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--pad) 70px;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    min-height: 600px;
+    padding-bottom: 56px;
+  }
+  @media (max-width: 600px) {
+    min-height: 520px;
+    padding-bottom: 40px;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+      filter: brightness(0.92);
+      will-change: transform;
+    }
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 18, 17, 0.5) 0%,
+      rgba(18, 18, 17, 0) 18%,
+      rgba(18, 18, 17, 0) 50%,
+      rgba(18, 18, 17, 0.6) 78%,
+      #121211 100%
+    );
+  }
+
+  &__title {
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55); // keeps the gold title readable on brighter photos
+    position: relative;
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 1.05;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+
+    @media (max-width: 900px) {
+      font-size: 52px;
+    }
+    @media (max-width: 600px) {
+      font-size: 34px;
+    }
+  }
+}
+
+/* ---------- intro + filter chips ---------- */
+.ap-intro {
+  padding: var(--gap) var(--pad) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+
+  &__p {
+    margin: 0;
+    max-width: 620px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-2);
+    @media (max-width: 900px) {
+      font-size: 17px;
+    }
+    @media (max-width: 600px) {
+      font-size: 16px;
+    }
+  }
+}
+
+.ap-filters__row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ap-chip {
+  min-height: 44px;
+  padding: 0 20px;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-btn);
+  transition:
+    background 0.5s var(--ease),
+    color 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--gold);
+  }
+
+  // Active chip: solid gold, black text
+  &.is-active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #141414;
+  }
+
+  @media (max-width: 600px) {
+    padding: 0 16px;
+    font-size: 12px;
+  }
+}
+
+/* ---------- sections ---------- */
+.ap-sec {
+  padding: var(--gap) var(--pad) 0;
+  display: flex;
+  flex-direction: column;
+
+  &--last {
+    padding-bottom: var(--gap);
+  }
+
+  &__label {
+    padding-bottom: 20px;
+  }
+}
+
+/* ---------- recent events ---------- */
+.ap-ev {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 56px 0;
+  border-top: 1px solid var(--line-card);
+
+  @media (max-width: 900px) {
+    gap: 24px;
+    padding: 44px 0;
+  }
+  @media (max-width: 600px) {
+    gap: 20px;
+    padding: 36px 0;
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    max-width: 900px;
+    font-size: 34px;
+    font-weight: 300;
+    line-height: 1.25;
+    transition: color 0.4s var(--ease);
+    @media (max-width: 900px) {
+      font-size: 28px;
+    }
+    @media (max-width: 600px) {
+      font-size: 22px;
+    }
+  }
+  &:hover &__title {
+    color: var(--gold-hover);
+  }
+
+  &__host {
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  &__desc {
+    font-size: 14px;
+    color: #8e8574;
+    font-style: italic;
+  }
+}
+
+.ap-photos {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+
+  .ap-img--c {
+    aspect-ratio: 4 / 3;
+  }
+
+  // iPad / phone: Richa's photo full width on top, the other two below
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+
+    .ap-img--c {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    .ap-img--l,
+    .ap-img--r {
+      grid-row: 2;
+      aspect-ratio: 4 / 5;
+    }
+  }
+  @media (max-width: 600px) {
+    gap: 10px;
+  }
+}
+
+// Image wells: crop inside, keep colour, gentle zoom on hover
+.ap-img {
+  position: relative;
+  overflow: hidden;
+  background: var(--well);
+
+  img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92) brightness(0.9);
+    transition:
+      transform 1.2s var(--ease),
+      filter 0.9s var(--ease);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+    filter: saturate(1.2) brightness(1.06) contrast(1.04);
+  }
+}
+
+// Link row directly under the photos
+.ap-lnk {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 22px 8px;
+  border-top: 1px solid var(--line-card);
+  border-bottom: 1px solid var(--line-card);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--text) !important;
+  transition:
+    padding-left 0.6s var(--ease),
+    background 0.6s var(--ease),
+    color 0.4s var(--ease);
+
+  span:first-child {
+    min-width: 0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    padding-left: 18px;
+    background: rgba(205, 174, 125, 0.05);
+    color: var(--gold-hover) !important;
+
+    .ap-arr {
+      transform: translateX(8px);
+    }
+  }
+}
+
+// Darker event photos (Christie's Hong Kong): no resting dim, a touch brighter
+.ap-ev--bright .ap-img {
+  img {
+    filter: saturate(1) brightness(1.08);
+  }
+  &:hover img {
+    filter: saturate(1.2) brightness(1.14) contrast(1.04);
+  }
+}
+
+/* ---------- earlier rows ---------- */
+.ap-rows {
+  border-bottom: 1px solid var(--line-card);
+}
+
+.ap-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 170px 1fr 40px;
+  gap: 24px;
+  align-items: center;
+  padding: 26px 8px;
+  border-top: 1px solid var(--line-card);
+  color: var(--text);
+  transition:
+    padding-left 0.6s var(--ease),
+    background 0.6s var(--ease);
+
+  // gold line that draws left → right on hover
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.9s var(--ease);
+  }
+
+  &__tag {
+    justify-self: start;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: 20px;
+    line-height: 1.35;
+    transition: color 0.4s var(--ease);
+  }
+
+  &__host {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  &__arr {
+    justify-self: end;
+  }
+
+  &__more {
+    display: none;
+  }
+
+  &:hover {
+    padding-left: 18px;
+    background: rgba(205, 174, 125, 0.05);
+
+    &::before {
+      width: 100%;
+    }
+    .ap-row__title {
+      color: var(--gold-hover);
+    }
+    .ap-arr {
+      transform: translateX(8px);
+    }
+  }
+
+  // iPad / phone: stacked; date + type on one line, then title, host, link
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 24px 4px;
+
+    &__when {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    &__tag {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+    &__body {
+      grid-column: 1 / -1;
+      gap: 10px;
+    }
+    &__title {
+      font-size: 19px;
+    }
+    &__arr {
+      grid-column: 1 / -1;
+      justify-self: start;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+    }
+    &__more {
+      display: inline;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-img img,
+  .ap-lnk,
+  .ap-row,
+  .ap-row::before,
+  .ap-arr {
+    transition-duration: 0.01s;
+  }
+}

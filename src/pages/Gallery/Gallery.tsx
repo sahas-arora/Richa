@@ -135,7 +135,7 @@ export const Gallery = () => {
           <div className="gallery-header">
             <h1 className="gallery-heading">TESTIMONIALS</h1>
             <h2 className="gallery-subheading">
-              From museum rarities to modern marvels —
+              From museum rarities to modern marvels,
             </h2>
             <h3 className="gallery-sub-subheading">
               explore Richa's lens on the world of jewellery.

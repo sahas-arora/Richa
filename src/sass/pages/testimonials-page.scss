@@ -1,0 +1,375 @@
+// Testimonials page (upgrade). Matches _handoff/wireframes/Testimonials*.dc.html
+// Desktop 1440 · iPad 820 (≤900px) · Phone 390 (≤600px)
+// px units on purpose: the site's html font-size changes per breakpoint.
+
+.ts {
+  --bg: #121211;
+  --well: #1b1a18;
+  --gold: #cdae7d;
+  --gold-hover: #e9d1ab;
+  --text: #e8e2d6;
+  --text-3: #b9b1a0;
+  --muted: #a69c88;
+  --line-card: #2e2b26;
+  --line-btn: #3a352d;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: 64px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+
+  @media (max-width: 900px) {
+    --pad: 40px;
+  }
+  @media (max-width: 600px) {
+    --pad: 22px;
+  }
+}
+
+/* ---------- hero ---------- */
+.ts-hero {
+  position: relative;
+  margin-top: calc(-1 * var(--snav-h, 0px));
+  min-height: 820px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--pad) 70px;
+  box-sizing: border-box;
+
+  @media (max-width: 900px) {
+    min-height: 700px;
+    padding-bottom: 56px;
+  }
+  @media (max-width: 600px) {
+    min-height: 620px;
+    padding-bottom: 40px;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      filter: brightness(0.92);
+      will-change: transform;
+
+      @media (max-width: 600px) {
+        object-position: 38% 50%;
+      }
+    }
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 18, 17, 0.5) 0%,
+      rgba(18, 18, 17, 0) 18%,
+      rgba(18, 18, 17, 0) 50%,
+      rgba(18, 18, 17, 0.6) 78%,
+      #121211 100%
+    );
+  }
+
+  &__title {
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55); // keeps the gold title readable on brighter photos
+    position: relative;
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 1.05;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+
+    @media (max-width: 900px) {
+      font-size: 52px;
+    }
+    @media (max-width: 600px) {
+      font-size: 34px;
+    }
+  }
+}
+
+/* ---------- numbered list ---------- */
+.ts-list {
+  padding: 110px var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+
+  @media (max-width: 900px) {
+    padding-top: 88px;
+    padding-bottom: 88px;
+    gap: 56px;
+  }
+  @media (max-width: 600px) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    gap: 44px;
+  }
+}
+
+.ts-row {
+  position: relative;
+  display: flex;
+  gap: 80px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--line-card);
+  transition: opacity 0.6s var(--ease);
+
+  // gold hairline draws left → right on hover
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 1px;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.9s var(--ease);
+  }
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: 56px;
+  }
+  @media (max-width: 600px) {
+    gap: 22px;
+    padding-bottom: 44px;
+  }
+
+  &__side {
+    flex: 0 0 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    @media (max-width: 900px) {
+      flex: none;
+      gap: 20px;
+    }
+    @media (max-width: 600px) {
+      gap: 18px;
+    }
+  }
+
+  &__num {
+    font-family: "AcademyEngraved", serif;
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold);
+    transition: -webkit-text-stroke-color 0.5s var(--ease);
+
+    @media (max-width: 900px) {
+      font-size: 36px;
+    }
+    @media (max-width: 600px) {
+      font-size: 30px;
+    }
+  }
+
+  &__who {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__name {
+    margin: 0;
+    font-family: "AcademyEngraved", serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-bottom: 0.1em;
+
+    @media (max-width: 600px) {
+      font-size: 24px;
+    }
+  }
+
+  &__roles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    span {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      line-height: 1.7;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+  }
+
+  // image well: photo oversized and centred so no baked-in frame shows
+  &__img {
+    position: relative;
+    overflow: hidden;
+    background: var(--well);
+    height: 190px;
+
+    @media (max-width: 900px) {
+      height: 240px;
+    }
+    @media (max-width: 600px) {
+      height: 180px;
+    }
+
+    img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 114%;
+      height: 114%;
+      object-fit: cover;
+      translate: -50% -50%;
+      filter: saturate(0.95) brightness(0.8);
+      transition: transform 1.2s var(--ease), filter 0.8s var(--ease);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: flex-start;
+  }
+
+  &__quote {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.55;
+    font-weight: 300;
+    color: var(--text);
+    transition: color 0.5s var(--ease);
+
+    @media (max-width: 900px) {
+      font-size: 22px;
+    }
+    @media (max-width: 600px) {
+      font-size: 19px;
+    }
+  }
+
+  &__rest {
+    overflow: hidden;
+
+    p {
+      margin: 0 0 18px;
+      font-size: 16px;
+      line-height: 1.85;
+      font-weight: 300;
+      color: var(--text-3);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 600px) {
+        font-size: 15px;
+      }
+    }
+  }
+
+  // The copy carries old inline "white" highlights; the wireframe shows the
+  // quote in one even colour, so let them follow the paragraph.
+  &__quote span,
+  &__rest span {
+    color: inherit !important;
+    font-weight: inherit !important;
+  }
+}
+
+/* Read more: a quiet text link, not a CTA */
+.ts-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  transition: color 0.4s var(--ease);
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--line-btn);
+    font-size: 14px;
+    letter-spacing: 0;
+    transition: border-color 0.4s var(--ease), transform 0.6s var(--ease);
+  }
+
+  &:hover {
+    color: var(--gold-hover);
+  }
+  &:hover &__icon {
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+  &:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+  }
+}
+
+/* hover (mouse only): line draws, quote warms, number brightens, others dim */
+@media (hover: hover) {
+  .ts-row:hover {
+    &::after {
+      width: 100%;
+    }
+    .ts-row__quote {
+      color: var(--gold-hover);
+    }
+    .ts-row__num {
+      -webkit-text-stroke-color: var(--gold-hover);
+    }
+    .ts-row__img img {
+      transform: scale(1.05);
+      filter: saturate(1.2) brightness(1.06);
+    }
+  }
+  .ts-list:hover .ts-row:not(:hover) {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-row__img img {
+    transition: none;
+  }
+}
