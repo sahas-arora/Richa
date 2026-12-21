@@ -1,6 +1,6 @@
 # CLAUDE.md — richagoyalsikri.com upgrade
 
-Read this whole file before doing anything in this repo.
+Read this whole file before doing anything in this repository.
 
 ## Who you're working with
 - **Ankita Khanna** (Black Prism Designs). She's a designer, not a developer. Keep explanations short and plain, don't use jargon, and show her the result, not the code.
